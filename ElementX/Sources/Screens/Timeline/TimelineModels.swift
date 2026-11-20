@@ -134,7 +134,7 @@ struct TimelineViewState: BindableState {
     
     var isViewSourceEnabled: Bool
     var areThreadsEnabled: Bool
-    var linkPreviewsMode: LinkPreviewMode
+    var linkPreviewsMode = LinkPreviewMode.off
     var jumpToReadMarkerEnabled: Bool
     
     var messageSelection = TimelineMessageSelectionState()
