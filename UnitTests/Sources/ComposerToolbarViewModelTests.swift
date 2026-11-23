@@ -747,6 +747,40 @@ final class ComposerToolbarViewModelTests {
         try await deferred.fulfill()
     }
     
+    @Test("Emoji suggestions replace their shortcode and emoticons are sent as inline images")
+    func selectedEmojiSuggestions() async throws {
+        viewModel.context.composerFormattingEnabled = false
+        viewModel.context.plainComposerText = NSAttributedString(string: ":wa :blob")
+        
+        let emoticon = try ImagePack.Image(shortcode: "blobcat", body: "A blob cat", mediaSource: MediaSourceProxy(url: .mockMXCImage, mimeType: "image/png"))
+        viewModel.context.send(viewAction: .selectedSuggestion(.init(suggestionType: .emoticon(emoticon), range: .init(location: 4, length: 5), rawSuggestionText: "blob")))
+        viewModel.context.send(viewAction: .selectedSuggestion(.init(suggestionType: .emoji(.init(unicode: "👋", shortcode: "wave")), range: .init(location: 0, length: 3), rawSuggestionText: "wa")))
+        
+        let attachment = viewModel.context.plainComposerText.attribute(.attachment, at: 3, effectiveRange: nil) as? EmoticonTextAttachment
+        #expect(attachment?.url == .mockMXCImage)
+        #expect(attachment?.accessibilityLabel == "A blob cat")
+        #expect(viewModel.context.viewState.bindings.selectedRange == .init(location: 2, length: 0))
+        
+        let deferred = deferFulfillment(viewModel.actions) { action in
+            guard case let .sendMessage(plainText, _, _, _) = action else { return false }
+            return plainText == "👋 <img data-mx-emoticon src=\"\(URL.mockMXCImage)\" alt=\"A blob cat\" title=\"blobcat\" height=\"32\">"
+        }
+        viewModel.process(viewAction: .sendMessage)
+        try await deferred.fulfill()
+    }
+    
+    @Test("Emoticons without a body use their shortcode wrapped in colons as alt text")
+    func emoticonWithoutBody() throws {
+        viewModel.context.composerFormattingEnabled = false
+        viewModel.context.plainComposerText = NSAttributedString(string: ":blob")
+        
+        let emoticon = try ImagePack.Image(shortcode: "blobcat", body: "blobcat", mediaSource: MediaSourceProxy(url: .mockMXCImage, mimeType: "image/png"))
+        viewModel.context.send(viewAction: .selectedSuggestion(.init(suggestionType: .emoticon(emoticon), range: .init(location: 0, length: 5), rawSuggestionText: "blob")))
+        
+        let attachment = viewModel.context.plainComposerText.attribute(.attachment, at: 0, effectiveRange: nil) as? EmoticonTextAttachment
+        #expect(attachment?.fallbackText == ":blobcat:")
+    }
+    
     @Test("Suggestions are ignored once the composer's text no longer contains their range")
     func staleSuggestion() {
         viewModel.context.composerFormattingEnabled = false
@@ -758,6 +792,24 @@ final class ComposerToolbarViewModelTests {
         viewModel.context.send(viewAction: .selectedSuggestion(emoji))
         
         #expect(viewModel.context.plainComposerText.string == "@al")
+    }
+    
+    @Test("Emoticons are restored as images when editing a message")
+    func restoreEmoticonInPlainText() async throws {
+        viewModel.context.composerFormattingEnabled = false
+        let text = "Hello <img data-mx-emoticon src=\"\(URL.mockMXCImage)\" alt=\":blobcat:\" title=\":blobcat:\" height=\"32\">!"
+        viewModel.process(timelineAction: .setText(plainText: text, htmlText: nil))
+        
+        let attachment = viewModel.context.plainComposerText.attribute(.attachment, at: 6, effectiveRange: nil) as? EmoticonTextAttachment
+        #expect(attachment?.url == .mockMXCImage)
+        #expect(attachment?.accessibilityLabel == ":blobcat:")
+        
+        let deferred = deferFulfillment(viewModel.actions) { action in
+            guard case let .sendMessage(plainText, _, _, _) = action else { return false }
+            return plainText == text
+        }
+        viewModel.process(viewAction: .sendMessage)
+        try await deferred.fulfill()
     }
     
     @Test

@@ -11,15 +11,24 @@ import UIKit
 /// The view is provided by ``EmoticonAttachmentViewProvider``, registered for `InfoPlistReader.emoticonsUTType` on launch.
 final nonisolated class EmoticonTextAttachment: NSTextAttachment {
     private(set) var url: URL!
+    /// The emoticon's shortcode, sent as its title.
+    private(set) var shortcode: String?
+    /// The emoticon's alt text (e.g. `A waving hand`), read out by VoiceOver.
+    private(set) var fallbackText = ""
     private var descender: CGFloat = 0
     private var lineHeight: CGFloat = 0
     
-    /// - Parameter fallbackText: The emoticon's alt text (e.g. `:wave:`), read out by VoiceOver.
-    convenience init(url: URL, fallbackText: String, font: UIFont) {
+    override var accessibilityLabel: String? {
+        get { fallbackText }
+        set { }
+    }
+    
+    convenience init(url: URL, shortcode: String? = nil, fallbackText: String, font: UIFont) {
         // The type must be declared in the Info.plist, UIKit drops undeclared ones and the view provider is never used.
         self.init(data: Data(url.absoluteString.utf8), ofType: InfoPlistReader.main.emoticonsUTType)
         self.url = url
-        accessibilityLabel = fallbackText
+        self.shortcode = shortcode
+        self.fallbackText = fallbackText
         descender = font.descender
         lineHeight = font.lineHeight
     }

@@ -482,6 +482,16 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
             }
         } while shouldMakeAnotherPass
         
+        // Emoticons are sent as inline HTML, which the markdown parser keeps in the formatted body.
+        let fullRange = NSRange(location: 0, length: attributedString.length)
+        attributedString.enumerateAttribute(.attachment, in: fullRange, options: .reverse) { value, range, _ in
+            guard let emoticon = value as? EmoticonTextAttachment else { return }
+            let fallbackText = emoticon.fallbackText.replacingOccurrences(of: "\"", with: "&quot;")
+            let title = emoticon.shortcode.map { " title=\"\($0.replacingOccurrences(of: "\"", with: "&quot;"))\"" } ?? ""
+            attributedString.replaceCharacters(in: range,
+                                               with: "<img data-mx-emoticon src=\"\(emoticon.url.absoluteString)\" alt=\"\(fallbackText)\"\(title) height=\"32\">")
+        }
+        
         return .init(text: attributedString.string, mentionedUserIDs: userIDs, containsAtRoomMention: containsAtRoom)
     }
     
@@ -583,7 +593,9 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
         case let .emoji(emoji):
             replaceSuggestion(suggestion) { $0.replaceCharacters(in: suggestion.range, with: emoji.unicode) }
         case let .emoticon(emoticon):
-            let attachment = EmoticonTextAttachment(url: emoticon.mediaSource.url, fallbackText: ":\(emoticon.shortcode):", font: .preferredFont(forTextStyle: .body))
+            // Without a body the alt text is the shortcode, wrapped in colons so text-only renderings read like it was typed.
+            let fallbackText = emoticon.body == emoticon.shortcode ? ":\(emoticon.shortcode):" : emoticon.body
+            let attachment = EmoticonTextAttachment(url: emoticon.mediaSource.url, shortcode: emoticon.shortcode, fallbackText: fallbackText, font: .preferredFont(forTextStyle: .body))
             replaceSuggestion(suggestion) { $0.replaceCharacters(in: suggestion.range, with: NSAttributedString(attachment: attachment)) }
         }
     }
@@ -679,8 +691,25 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
             }
             
             attributedStringBuilder.addMatrixEntityPermalinkAttributesTo(attributedString)
+            addEmoticons(to: attributedString)
             
             state.bindings.plainComposerText = attributedString
+        }
+    }
+    
+    /// Turns the inline HTML emoticons of sent messages and drafts back into images.
+    private func addEmoticons(to attributedString: NSMutableAttributedString) {
+        let string = attributedString.string
+        for match in string.matches(of: /<img [^>]*data-mx-emoticon[^>]*>/).reversed() {
+            let tag = string[match.range]
+            guard let src = tag.firstMatch(of: /src="([^"]*)"/)?.1,
+                  let url = URL(string: String(src)) else {
+                continue
+            }
+            let fallbackText = tag.firstMatch(of: /alt="([^"]*)"/).map { String($0.1).replacingOccurrences(of: "&quot;", with: "\"") } ?? ""
+            let shortcode = tag.firstMatch(of: /title="([^"]*)"/).map { String($0.1).replacingOccurrences(of: "&quot;", with: "\"") }
+            let attachment = EmoticonTextAttachment(url: url, shortcode: shortcode, fallbackText: fallbackText, font: .preferredFont(forTextStyle: .body))
+            attributedString.replaceCharacters(in: NSRange(match.range, in: string), with: NSAttributedString(attachment: attachment))
         }
     }
     
