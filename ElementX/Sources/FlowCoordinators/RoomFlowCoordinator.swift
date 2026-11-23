@@ -670,7 +670,9 @@ class RoomFlowCoordinator: FlowCoordinatorProtocol {
         self.timelineController = timelineController
         
         let completionSuggestionService = CompletionSuggestionService(roomProxy: roomProxy,
-                                                                      roomListPublisher: userSession.clientProxy.staticRoomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                                      roomListPublisher: userSession.clientProxy.staticRoomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                                      emojiProvider: flowParameters.emojiProvider,
+                                                                      imagePackProvider: userSession.clientProxy.imagePackProvider(roomID: roomProxy.id))
         let composerDraftService = ComposerDraftService(roomProxy: roomProxy,
                                                         timelineItemfactory: timelineItemFactory,
                                                         threadRootEventID: nil)
@@ -786,7 +788,9 @@ class RoomFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         let completionSuggestionService = CompletionSuggestionService(roomProxy: roomProxy,
-                                                                      roomListPublisher: userSession.clientProxy.staticRoomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                                      roomListPublisher: userSession.clientProxy.staticRoomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                                      emojiProvider: flowParameters.emojiProvider,
+                                                                      imagePackProvider: userSession.clientProxy.imagePackProvider(roomID: roomProxy.id))
         let composerDraftService = ComposerDraftService(roomProxy: roomProxy,
                                                         timelineItemfactory: timelineItemFactory,
                                                         threadRootEventID: threadRootEventID)
