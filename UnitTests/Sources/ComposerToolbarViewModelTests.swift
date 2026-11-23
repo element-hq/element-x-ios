@@ -747,6 +747,19 @@ final class ComposerToolbarViewModelTests {
         try await deferred.fulfill()
     }
     
+    @Test("Suggestions are ignored once the composer's text no longer contains their range")
+    func staleSuggestion() {
+        viewModel.context.composerFormattingEnabled = false
+        viewModel.context.plainComposerText = NSAttributedString(string: "@al")
+        
+        let user = SuggestionItem(suggestionType: .user(.init(id: "@alice:matrix.org", displayName: "Alice", avatarURL: nil)), range: .init(location: 0, length: 6), rawSuggestionText: "alice")
+        viewModel.context.send(viewAction: .selectedSuggestion(user))
+        let emoji = SuggestionItem(suggestionType: .emoji(.init(unicode: "👋", shortcode: "wave")), range: .init(location: 0, length: 5), rawSuggestionText: "wave")
+        viewModel.context.send(viewAction: .selectedSuggestion(emoji))
+        
+        #expect(viewModel.context.plainComposerText.string == "@al")
+    }
+    
     @Test
     func restoreAmbiguousMention() async throws {
         viewModel.context.composerFormattingEnabled = false

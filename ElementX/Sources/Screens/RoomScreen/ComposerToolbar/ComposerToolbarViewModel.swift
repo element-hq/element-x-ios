@@ -561,23 +561,13 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
             if context.composerFormattingEnabled {
                 wysiwygViewModel.setMention(url: url.absoluteString, name: user.id, mentionType: .user)
             } else {
-                let attributedString = NSMutableAttributedString(attributedString: state.bindings.plainComposerText)
-                mentionBuilder.handleUserMention(for: attributedString, in: suggestion.range, url: url, userID: user.id, userDisplayName: user.displayName)
-                state.bindings.plainComposerText = attributedString
-                
-                let newSelectedRange = NSRange(location: state.bindings.selectedRange.location - suggestion.rawSuggestionText.count, length: 0)
-                state.bindings.selectedRange = newSelectedRange
+                replaceSuggestion(suggestion) { mentionBuilder.handleUserMention(for: $0, in: suggestion.range, url: url, userID: user.id, userDisplayName: user.displayName) }
             }
         case .allUsers:
             if context.composerFormattingEnabled {
                 wysiwygViewModel.setAtRoomMention()
             } else {
-                let attributedString = NSMutableAttributedString(attributedString: state.bindings.plainComposerText)
-                mentionBuilder.handleAllUsersMention(for: attributedString, in: suggestion.range)
-                state.bindings.plainComposerText = attributedString
-                
-                let newSelectedRange = NSRange(location: state.bindings.selectedRange.location - suggestion.rawSuggestionText.count, length: 0)
-                state.bindings.selectedRange = newSelectedRange
+                replaceSuggestion(suggestion) { mentionBuilder.handleAllUsersMention(for: $0, in: suggestion.range) }
             }
         case let .room(room):
             guard let url = try? URL(string: matrixToRoomAliasPermalink(roomAlias: room.canonicalAlias)) else {
@@ -588,14 +578,28 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
             if context.composerFormattingEnabled {
                 wysiwygViewModel.setMention(url: url.absoluteString, name: room.name, mentionType: .room)
             } else {
-                let attributedString = NSMutableAttributedString(attributedString: state.bindings.plainComposerText)
-                mentionBuilder.handleRoomAliasMention(for: attributedString, in: suggestion.range, url: url, roomAlias: room.canonicalAlias, roomDisplayName: room.name)
-                state.bindings.plainComposerText = attributedString
-                
-                let newSelectedRange = NSRange(location: state.bindings.selectedRange.location - suggestion.rawSuggestionText.count, length: 0)
-                state.bindings.selectedRange = newSelectedRange
+                replaceSuggestion(suggestion) { mentionBuilder.handleRoomAliasMention(for: $0, in: suggestion.range, url: url, roomAlias: room.canonicalAlias, roomDisplayName: room.name) }
             }
+        case let .emoji(emoji):
+            replaceSuggestion(suggestion) { $0.replaceCharacters(in: suggestion.range, with: emoji.unicode) }
+        case let .emoticon(emoticon):
+            let attachment = EmoticonTextAttachment(url: emoticon.mediaSource.url, fallbackText: ":\(emoticon.shortcode):", font: .preferredFont(forTextStyle: .body))
+            replaceSuggestion(suggestion) { $0.replaceCharacters(in: suggestion.range, with: NSAttributedString(attachment: attachment)) }
         }
+    }
+    
+    /// Replaces the suggestion's trigger text in the plain composer using `edit`, moving the cursor after the replacement.
+    private func replaceSuggestion(_ suggestion: SuggestionItem, using edit: (NSMutableAttributedString) -> Void) {
+        let attributedString = NSMutableAttributedString(attributedString: state.bindings.plainComposerText)
+        // The text may have shrunk since the suggestion was made.
+        guard NSMaxRange(suggestion.range) <= attributedString.length else {
+            MXLog.error("Ignoring a suggestion outside of the composer's text")
+            return
+        }
+        let lengthBefore = attributedString.length
+        edit(attributedString)
+        state.bindings.plainComposerText = attributedString
+        state.bindings.selectedRange = NSRange(location: suggestion.range.upperBound + attributedString.length - lengthBefore, length: 0)
     }
     
     private func processIdentityStatusChanges(_ changes: [IdentityStatusChange]) async {
