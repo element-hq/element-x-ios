@@ -10,13 +10,20 @@ import Combine
 import SwiftUI
 
 struct RoomSelectionScreenCoordinatorParameters {
+    let payload: ShareExtensionPayload
     let userSession: UserSessionProtocol
     let roomSummaryProvider: RoomSummaryProviderProtocol
+    let userIndicatorController: UserIndicatorControllerProtocol
 }
 
 enum RoomSelectionScreenCoordinatorAction {
     case dismiss
-    case confirm(roomID: String)
+    /// Opens the room with the shared text in its composer.
+    case openRoomWithPayload(roomID: String)
+    /// Previews the shared media, which the preview then sends to the picked rooms' timelines.
+    case presentMediaUploadPreview(mediaURLs: [URL], mediaSenders: [MediaSenderProtocol])
+    /// Opens the only picked room once it got the shared media.
+    case openRoom(roomID: String)
 }
 
 final class RoomSelectionScreenCoordinator: CoordinatorProtocol {
@@ -29,8 +36,10 @@ final class RoomSelectionScreenCoordinator: CoordinatorProtocol {
     }
     
     init(parameters: RoomSelectionScreenCoordinatorParameters) {
-        viewModel = RoomSelectionScreenViewModel(userSession: parameters.userSession,
-                                                 roomSummaryProvider: parameters.roomSummaryProvider)
+        viewModel = RoomSelectionScreenViewModel(payload: parameters.payload,
+                                                 userSession: parameters.userSession,
+                                                 roomSummaryProvider: parameters.roomSummaryProvider,
+                                                 userIndicatorController: parameters.userIndicatorController)
     }
     
     func start() {
@@ -38,8 +47,12 @@ final class RoomSelectionScreenCoordinator: CoordinatorProtocol {
             switch action {
             case .dismiss:
                 self?.actionsSubject.send(.dismiss)
-            case .confirm(let roomID):
-                self?.actionsSubject.send(.confirm(roomID: roomID))
+            case .openRoomWithPayload(let roomID):
+                self?.actionsSubject.send(.openRoomWithPayload(roomID: roomID))
+            case .presentMediaUploadPreview(let mediaURLs, let mediaSenders):
+                self?.actionsSubject.send(.presentMediaUploadPreview(mediaURLs: mediaURLs, mediaSenders: mediaSenders))
+            case .openRoom(let roomID):
+                self?.actionsSubject.send(.openRoom(roomID: roomID))
             }
         }
         .store(in: &cancellables)
@@ -47,6 +60,11 @@ final class RoomSelectionScreenCoordinator: CoordinatorProtocol {
     
     func stop() {
         viewModel.stop()
+    }
+    
+    /// Finishes sharing the media once the preview sent it, with how many rooms got at least one of the files.
+    func finishSharingMedia(sentRoomCount: Int) {
+        viewModel.finishSharingMedia(sentRoomCount: sentRoomCount)
     }
     
     func toPresentable() -> AnyView {

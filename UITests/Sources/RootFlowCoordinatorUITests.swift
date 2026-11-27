@@ -133,6 +133,41 @@ class RootFlowCoordinatorUITests: XCTestCase {
         XCTAssertTrue(composer.waitForExistence(timeout: 5.0), "The shared text should be in the room's composer.")
     }
     
+    func testShareToSeveralRooms() {
+        let app = Application.launch(.rootFlowShare)
+        
+        let roomNames = ["Foundation 🔭🪐🌌", "Foundation and Empire"]
+        let rooms = roomNames.map { app.descendants(matching: .any).matching(identifier: A11yIdentifiers.roomSelectionScreen.roomName($0)).firstMatch }
+        for room in rooms {
+            XCTAssertTrue(room.waitForExistence(timeout: 5.0), "Sharing without a room should show the share sheet.")
+            room.tap()
+        }
+        app.buttons["Share"].tap()
+        
+        XCTAssertTrue(rooms[0].waitForNonExistence(timeout: 5.0), "Sending to several rooms should close the share sheet.")
+        for roomName in roomNames {
+            XCTAssertFalse(app.buttons[roomName].exists, "Sending to several rooms shouldn't open any of them.")
+        }
+    }
+    
+    func testShareMediaToSeveralRooms() {
+        let app = Application.launch(.rootFlowShareMedia)
+        
+        let rooms = ["Foundation 🔭🪐🌌", "Foundation and Empire"].map { app.descendants(matching: .any).matching(identifier: A11yIdentifiers.roomSelectionScreen.roomName($0)).firstMatch }
+        for room in rooms {
+            XCTAssertTrue(room.waitForExistence(timeout: 5.0), "Sharing without a room should show the share sheet.")
+            room.tap()
+        }
+        app.buttons["Share"].tap()
+        
+        let sendButton = app.buttons["Send"]
+        XCTAssertTrue(sendButton.waitForExistence(timeout: 5.0), "Sharing media should preview it before sending.")
+        
+        app.buttons["Cancel"].firstMatch.tap()
+        XCTAssertTrue(sendButton.waitForNonExistence(timeout: 5.0), "Cancelling the preview should go back to the share sheet.")
+        XCTAssertTrue(rooms[0].exists, "Cancelling the preview shouldn't close the share sheet.")
+    }
+    
     func testSessionVerificationRequestFromAnotherAccount() async throws {
         let client = try UITestsSignalling.Client(mode: .tests)
         let app = Application.launch(.rootFlowSessionVerification)

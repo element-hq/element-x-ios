@@ -14,6 +14,8 @@ struct RoomSelectionScreen: View {
     
     var body: some View {
         content
+            .backportSafeAreaBar(edge: .top, spacing: 0, fallbackBackground: .compound.bgSubtleSecondaryLevel0) { selectedRooms }
+            .animation(.easeInOut, value: context.viewState.selectedRooms.isEmpty)
             .compoundList()
             .navigationTitle(L10n.screenRoomlistMainSpaceTitle)
             .navigationBarTitleDisplayMode(.inline)
@@ -31,15 +33,27 @@ struct RoomSelectionScreen: View {
         }
     }
     
+    @ViewBuilder
+    private var selectedRooms: some View {
+        if !context.viewState.selectedRooms.isEmpty {
+            SelectedItemsCarousel(rooms: context.viewState.selectedRooms, mediaProvider: context.mediaProvider) { room in
+                context.send(viewAction: .removeRoom(roomID: room.id))
+            }
+            .padding(.vertical, 8)
+        }
+    }
+    
     private var roomList: some View {
         Form {
             Section {
                 ForEach(context.viewState.rooms) { room in
+                    let isSelected = context.viewState.selectedRooms.contains { $0.id == room.id }
                     RoomSelectionListRow(room: room,
-                                         isSelected: context.viewState.selectedRoomID == room.id,
+                                         isSelected: isSelected,
                                          mediaProvider: context.mediaProvider) {
-                        context.send(viewAction: .selectRoom(roomID: room.id))
+                        context.send(viewAction: .toggleRoom(roomID: room.id))
                     }
+                    .disabled(!isSelected && context.viewState.isAtRoomSelectionLimit)
                 }
                 // Replace these with ScrollView's `scrollPosition` when dropping iOS 16.
             } header: {
@@ -101,9 +115,11 @@ struct RoomSelectionScreen: View {
         
         ToolbarItem(placement: .confirmationAction) {
             ToolbarButton(role: .confirm(title: L10n.actionShare)) {
+                // Ends search editing first, or the search keyboard can stay up over the media preview and come back after it.
+                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 context.send(viewAction: .confirm)
             }
-            .disabled(context.viewState.selectedRoomID == nil)
+            .disabled(context.viewState.selectedRooms.isEmpty)
         }
     }
 }
@@ -155,7 +171,8 @@ private extension View {
 
 struct RoomSelectionScreen_Previews: PreviewProvider, TestablePreview {
     static let viewModel = makeViewModel()
-    static let selectedViewModel = makeViewModel(selectedRoomID: "2")
+    static let selectedViewModel = makeViewModel(selectedRoomIDs: ["2", "3"])
+    static let atLimitViewModel = makeViewModel(selectedRoomIDs: ["1", "2", "3", "4", "5"])
     static let resultsViewModel = makeViewModel(searchQuery: "Foundation and")
     static let noResultsViewModel = makeViewModel(searchQuery: "Nothing matches this")
     
@@ -169,6 +186,11 @@ struct RoomSelectionScreen_Previews: PreviewProvider, TestablePreview {
             RoomSelectionScreen(context: selectedViewModel.context)
         }
         .previewDisplayName("Selected")
+        
+        ElementNavigationStack {
+            RoomSelectionScreen(context: atLimitViewModel.context)
+        }
+        .previewDisplayName("At limit")
         
         ElementNavigationStack {
             RoomSelectionScreen(context: resultsViewModel.context)
@@ -185,12 +207,14 @@ struct RoomSelectionScreen_Previews: PreviewProvider, TestablePreview {
                              precision: 0.999)
     }
     
-    static func makeViewModel(selectedRoomID: String? = nil, searchQuery: String? = nil) -> RoomSelectionScreenViewModel {
-        let viewModel = RoomSelectionScreenViewModel(userSession: UserSessionMock(.init()),
-                                                     roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded(.mockRooms))))
+    static func makeViewModel(selectedRoomIDs: [String] = [], searchQuery: String? = nil) -> RoomSelectionScreenViewModel {
+        let viewModel = RoomSelectionScreenViewModel(payload: .text(roomID: nil, text: "Shared text"),
+                                                     userSession: UserSessionMock(.init()),
+                                                     roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded(.mockRooms))),
+                                                     userIndicatorController: UserIndicatorControllerMock())
         
-        if let selectedRoomID {
-            viewModel.context.send(viewAction: .selectRoom(roomID: selectedRoomID))
+        for roomID in selectedRoomIDs {
+            viewModel.context.send(viewAction: .toggleRoom(roomID: roomID))
         }
         
         if let searchQuery {

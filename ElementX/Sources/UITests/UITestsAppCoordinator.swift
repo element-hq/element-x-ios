@@ -631,7 +631,7 @@ class MockScreen: Identifiable {
             retainedState.append(flowCoordinator)
             
             return nil
-        case .rootFlow, .rootFlowSignedIn, .rootFlowShare, .rootFlowRemoteLogout, .rootFlowSessionVerification:
+        case .rootFlow, .rootFlowSignedIn, .rootFlowShare, .rootFlowShareMedia, .rootFlowRemoteLogout, .rootFlowSessionVerification:
             let userID = "@mock:client.com"
             let userSettings = appSettings.userSettings(for: userID)
             userSettings.account.hasRunIdentityConfirmationOnboarding = true
@@ -724,6 +724,8 @@ class MockScreen: Identifiable {
             
             if id == .rootFlowShare {
                 flowCoordinator.handleAppRoute(.share(.text(roomID: nil, text: "Shared from another app")), animated: false)
+            } else if id == .rootFlowShareMedia, let imageURL = Bundle.main.url(forResource: "preview_image", withExtension: "jpg") {
+                flowCoordinator.handleAppRoute(.share(.mediaFiles(roomID: nil, mediaFiles: [.init(url: imageURL, suggestedName: nil)])), animated: false)
             } else if id == .rootFlowSessionVerification {
                 // The test signals to show the verification on top of the settings screen.
                 flowCoordinator.handleAppRoute(.settings, animated: false)

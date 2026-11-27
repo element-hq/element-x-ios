@@ -11,13 +11,24 @@ import MatrixRustSDK
 
 enum RoomSelectionScreenViewModelAction {
     case dismiss
-    case confirm(roomID: String)
+    /// Opens the room with the shared text in its composer.
+    case openRoomWithPayload(roomID: String)
+    /// Previews the shared media, which the preview then sends to the picked rooms' timelines.
+    case presentMediaUploadPreview(mediaURLs: [URL], mediaSenders: [MediaSenderProtocol])
+    /// Opens the only picked room once it got the shared media.
+    case openRoom(roomID: String)
 }
 
 struct RoomSelectionScreenViewState: BindableState {
     var rooms: [RoomSelectionRoom] = []
-    var selectedRoomID: String?
+    /// The picked rooms, in the order they were picked.
+    var selectedRooms: [RoomSelectionRoom] = []
+    let maxRoomSelectionCount = 5
     var bindings = RoomSelectionScreenViewStateBindings()
+    
+    var isAtRoomSelectionLimit: Bool {
+        selectedRooms.count >= maxRoomSelectionCount
+    }
     
     var isSearching: Bool {
         !bindings.searchQuery.isEmpty
@@ -35,7 +46,8 @@ struct RoomSelectionScreenViewStateBindings {
 enum RoomSelectionScreenViewAction {
     case cancel
     case confirm
-    case selectRoom(roomID: String)
+    case toggleRoom(roomID: String)
+    case removeRoom(roomID: String)
     case reachedTop
     case reachedBottom
 }
