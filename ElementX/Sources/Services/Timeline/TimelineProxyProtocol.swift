@@ -188,3 +188,45 @@ protocol TimelineProxyProtocol: Sendable {
 
 // sourcery: AutoMockable
 extension TimelineProxyProtocol { }
+
+extension TimelineProxyProtocol {
+    /// Sends the media as one gallery when galleries are enabled and there are several files, otherwise as one message per file.
+    ///
+    /// The caption goes on the first file that's sent, and a file that fails doesn't stop the others.
+    /// - Returns: How many files were sent, and the last error when any of them failed.
+    func sendMedia(_ mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool) async -> (sentCount: Int, error: TimelineProxyError?) {
+        if galleryEnabled, mediaInfos.count > 1 {
+            switch await sendGallery(itemInfos: mediaInfos.map(\.galleryItemInfo), caption: caption, inReplyToEventID: nil) {
+            case .success:
+                return (mediaInfos.count, nil)
+            case .failure(let error):
+                return (0, error)
+            }
+        }
+        
+        var sentCount = 0
+        var lastError: TimelineProxyError?
+        for mediaInfo in mediaInfos {
+            switch await sendAttachment(mediaInfo, caption: sentCount == 0 ? caption : nil) {
+            case .success:
+                sentCount += 1
+            case .failure(let error):
+                lastError = error
+            }
+        }
+        return (sentCount, lastError)
+    }
+    
+    private func sendAttachment(_ mediaInfo: MediaInfo, caption: String?) async -> Result<Void, TimelineProxyError> {
+        switch mediaInfo {
+        case let .image(imageURL, thumbnailURL, imageInfo):
+            await sendImage(url: imageURL, thumbnailURL: thumbnailURL, imageInfo: imageInfo, caption: caption) { _ in }
+        case let .video(videoURL, thumbnailURL, videoInfo):
+            await sendVideo(url: videoURL, thumbnailURL: thumbnailURL, videoInfo: videoInfo, caption: caption) { _ in }
+        case let .audio(audioURL, audioInfo):
+            await sendAudio(url: audioURL, audioInfo: audioInfo, caption: caption) { _ in }
+        case let .file(fileURL, fileInfo):
+            await sendFile(url: fileURL, fileInfo: fileInfo, caption: caption) { _ in }
+        }
+    }
+}

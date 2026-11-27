@@ -363,72 +363,16 @@ class TimelineController: TimelineControllerProtocol {
         }
     }
     
-    func sendAudio(url: URL,
-                   audioInfo: MatrixRustSDK.AudioInfo,
+    func sendMedia(_ mediaInfos: [MediaInfo],
                    caption: String?,
-                   requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
-        switch await activeTimeline.sendAudio(url: url,
-                                              audioInfo: audioInfo,
-                                              caption: caption,
-                                              requestHandle: requestHandle).mapError(TimelineControllerError.timelineProxyError) {
-        case .success:
+                   galleryEnabled: Bool) async -> (sentCount: Int, error: TimelineProxyError?) {
+        let result = await activeTimeline.sendMedia(mediaInfos, caption: caption, galleryEnabled: galleryEnabled)
+        
+        if result.sentCount > 0 {
             callbacks.send(.messageSentOrEdited)
-            return .success(())
-        case .failure(let error):
-            return .failure(error)
         }
-    }
-    
-    func sendFile(url: URL,
-                  fileInfo: MatrixRustSDK.FileInfo,
-                  caption: String?,
-                  requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
-        switch await activeTimeline.sendFile(url: url,
-                                             fileInfo: fileInfo,
-                                             caption: caption,
-                                             requestHandle: requestHandle).mapError(TimelineControllerError.timelineProxyError) {
-        case .success:
-            callbacks.send(.messageSentOrEdited)
-            return .success(())
-        case .failure(let error):
-            return .failure(error)
-        }
-    }
-    
-    func sendImage(url: URL,
-                   thumbnailURL: URL,
-                   imageInfo: MatrixRustSDK.ImageInfo,
-                   caption: String?,
-                   requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
-        switch await activeTimeline.sendImage(url: url,
-                                              thumbnailURL: thumbnailURL,
-                                              imageInfo: imageInfo,
-                                              caption: caption,
-                                              requestHandle: requestHandle).mapError(TimelineControllerError.timelineProxyError) {
-        case .success:
-            callbacks.send(.messageSentOrEdited)
-            return .success(())
-        case .failure(let error):
-            return .failure(error)
-        }
-    }
-    
-    func sendVideo(url: URL,
-                   thumbnailURL: URL,
-                   videoInfo: MatrixRustSDK.VideoInfo,
-                   caption: String?,
-                   requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
-        switch await activeTimeline.sendVideo(url: url,
-                                              thumbnailURL: thumbnailURL,
-                                              videoInfo: videoInfo,
-                                              caption: caption,
-                                              requestHandle: requestHandle).mapError(TimelineControllerError.timelineProxyError) {
-        case .success:
-            callbacks.send(.messageSentOrEdited)
-            return .success(())
-        case .failure(let error):
-            return .failure(error)
-        }
+        
+        return result
     }
     
     func sendLocation(body: String,
@@ -461,14 +405,6 @@ class TimelineController: TimelineControllerProtocol {
         case .failure(let error):
             return .failure(error)
         }
-    }
-    
-    func sendGallery(itemInfos: [GalleryItemInfo],
-                     caption: String?,
-                     inReplyToEventID: String?) async -> Result<Void, TimelineControllerError> {
-        await activeTimeline.sendGallery(itemInfos: itemInfos,
-                                         caption: caption,
-                                         inReplyToEventID: inReplyToEventID).mapError(TimelineControllerError.timelineProxyError)
     }
     
     // MARK: - Polls

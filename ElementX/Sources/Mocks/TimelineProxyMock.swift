@@ -46,3 +46,5 @@ extension TimelineProxyMock {
         }
     }
 }
+
+extension TimelineProxyMock: MediaSenderProtocol { }

@@ -45,7 +45,7 @@ enum TimelineControllerError: Error {
 /// It, for example, permits switching from a live timeline to an event focused one, building view specific
 /// timeline items, grouping together state events, donating intents to the larger system etc.
 @MainActor
-protocol TimelineControllerProtocol: Sendable {
+protocol TimelineControllerProtocol: MediaSenderProtocol, Sendable {
     var timelineKind: TimelineKind { get }
     
     /// The gallery attachments this timeline includes, or `nil` when it isn't filtered.
@@ -116,43 +116,17 @@ protocol TimelineControllerProtocol: Sendable {
                      inReplyToEventID: String?,
                      intentionalMentions: IntentionalMentions) async
     
-    func sendAudio(url: URL,
-                   audioInfo: AudioInfo,
-                   caption: String?,
-                   requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>
-    
-    func sendFile(url: URL,
-                  fileInfo: FileInfo,
-                  caption: String?,
-                  requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>
-    
-    func sendImage(url: URL,
-                   thumbnailURL: URL,
-                   imageInfo: ImageInfo,
-                   caption: String?,
-                   requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>
-    
     func sendLocation(body: String,
                       geoURI: GeoURI,
                       description: String?,
                       zoomLevel: UInt8?,
                       assetType: AssetType?) async -> Result<Void, TimelineControllerError>
     
-    func sendVideo(url: URL,
-                   thumbnailURL: URL,
-                   videoInfo: VideoInfo,
-                   caption: String?,
-                   requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>
-    
     func sendVoiceMessage(url: URL,
                           audioInfo: AudioInfo,
                           waveform: [Float],
                           inReplyToEventID: String?,
                           requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>
-    
-    func sendGallery(itemInfos: [GalleryItemInfo],
-                     caption: String?,
-                     inReplyToEventID: String?) async -> Result<Void, TimelineControllerError>
     
     // MARK: - Poll
     

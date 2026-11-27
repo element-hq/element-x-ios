@@ -274,7 +274,7 @@ final class MediaUploadPreviewScreenViewModelTests {
     }
     
     @Test("With galleries disabled each media is sent as its own message")
-    func galleryDisabledSendsIndividualMessages() async throws {
+    func galleryDisabled() async throws {
         // Given an upload screen with multiple media files and gallery sending disabled.
         setUpViewModel(urls: [fileURL, imageURL, fileURL], expectedCaption: nil, galleryEnabled: false)
         #expect(!context.viewState.shouldDisableInteraction)
@@ -290,8 +290,25 @@ final class MediaUploadPreviewScreenViewModelTests {
         #expect(timelineProxy.sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCount == 1)
     }
     
+    @Test("A file that fails to send doesn't stop the others, and the caption moves to the next one sent")
+    func partialSendFailure() async throws {
+        // Given two files with galleries disabled, where the first one fails to send.
+        let caption = "Some caption"
+        setUpViewModel(urls: [fileURL, imageURL], expectedCaption: caption, galleryEnabled: false)
+        timelineProxy.sendFileUrlFileInfoCaptionRequestHandleClosure = { _, _, _, _ in .failure(.sdkError(TestError.unknown)) }
+        context.caption = .init(string: caption)
+        
+        // When sending them.
+        try await send()
+        
+        // Then the second file is still sent, with the caption, and an error is shown.
+        #expect(timelineProxy.sendFileUrlFileInfoCaptionRequestHandleCallsCount == 1)
+        #expect(timelineProxy.sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCount == 1)
+        #expect(userIndicatorController.submitIndicatorDelayCallsCount == 2, "An error indicator should be shown.")
+    }
+    
     @Test("Only still pictures can be drawn on")
-    func onlyStillPicturesCanBeDrawnOn() {
+    func drawableMedia() {
         // Given a still picture, an animated GIF, a video and a PDF.
         let urls = [assertResourceURL(filename: "test_image.png"), imageURL, videoURL, fileURL]
         
@@ -301,7 +318,7 @@ final class MediaUploadPreviewScreenViewModelTests {
     }
     
     @Test("Saving a drawing reloads the preview and prepares the pictures again")
-    func drawingReloadsThePreviewAndPreparesThePicturesAgain() async throws {
+    func savedDrawing() async throws {
         // Given a picture whose preparation has started once.
         let (startsStream, startsContinuation) = AsyncStream<Int>.makeStream()
         var preparationStarts = 0
@@ -321,7 +338,7 @@ final class MediaUploadPreviewScreenViewModelTests {
     }
     
     @Test("Saving a drawing blocks sending until it lands")
-    func savingADrawingBlocksSendingUntilItLands() {
+    func savingDrawing() {
         // Given a picture that can be drawn on.
         setUpViewModel(urls: [assertResourceURL(filename: "test_image.png")], expectedCaption: nil)
         
@@ -339,7 +356,7 @@ final class MediaUploadPreviewScreenViewModelTests {
     }
     
     @Test("Saving without a drawing unblocks sending without reloading")
-    func savingWithoutADrawingUnblocksSending() {
+    func savingWithoutDrawing() {
         // Given a picture that can be drawn on.
         setUpViewModel(urls: [assertResourceURL(filename: "test_image.png")], expectedCaption: nil)
         
@@ -417,7 +434,7 @@ final class MediaUploadPreviewScreenViewModelTests {
                                                       shouldShowCaptionWarning: true,
                                                       galleryEnabled: galleryEnabled,
                                                       mediaUploadingPreprocessor: MediaUploadingPreprocessor(userSettings: userSettings),
-                                                      timelineController: TimelineControllerMock(.init(timelineProxy: timelineProxy)),
+                                                      mediaSender: timelineProxy,
                                                       clientProxy: clientProxy,
                                                       userIndicatorController: userIndicatorController)
     }

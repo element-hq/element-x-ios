@@ -429,7 +429,7 @@ struct MediaUploadPreviewScreen_Previews: PreviewProvider, TestablePreview {
                                                              shouldShowCaptionWarning: true,
                                                              galleryEnabled: true,
                                                              mediaUploadingPreprocessor: MediaUploadingPreprocessor(userSettings: .mock()),
-                                                             timelineController: TimelineControllerMock(.init()),
+                                                             mediaSender: TimelineControllerMock(.init()),
                                                              clientProxy: ClientProxyMock(.init()),
                                                              userIndicatorController: UserIndicatorControllerMock())
     static var previews: some View {
