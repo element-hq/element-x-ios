@@ -290,18 +290,14 @@ final class MediaUploadPreviewScreenViewModelTests {
         #expect(timelineProxy.sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCount == 1)
     }
     
-    @Test("Only still pictures can be drawn on, and only when drawing is enabled")
+    @Test("Only still pictures can be drawn on")
     func onlyStillPicturesCanBeDrawnOn() {
         // Given a still picture, an animated GIF, a video and a PDF.
         let urls = [assertResourceURL(filename: "test_image.png"), imageURL, videoURL, fileURL]
         
-        // When drawing is enabled, then only the still picture can be drawn on.
-        setUpViewModel(urls: urls, expectedCaption: nil, imageDrawingEnabled: true)
+        // When previewing them, then only the still picture can be drawn on.
+        setUpViewModel(urls: urls, expectedCaption: nil)
         #expect(context.viewState.drawableMediaIndices == [0])
-        
-        // When drawing is disabled, then nothing can be drawn on.
-        setUpViewModel(urls: urls, expectedCaption: nil, imageDrawingEnabled: false)
-        #expect(context.viewState.drawableMediaIndices.isEmpty)
     }
     
     @Test("Saving a drawing reloads the preview and prepares the pictures again")
@@ -309,7 +305,7 @@ final class MediaUploadPreviewScreenViewModelTests {
         // Given a picture whose preparation has started once.
         let (startsStream, startsContinuation) = AsyncStream<Int>.makeStream()
         var preparationStarts = 0
-        setUpViewModel(urls: [assertResourceURL(filename: "test_image.png")], expectedCaption: nil, imageDrawingEnabled: true) {
+        setUpViewModel(urls: [assertResourceURL(filename: "test_image.png")], expectedCaption: nil) {
             preparationStarts += 1
             startsContinuation.yield(preparationStarts)
             return .success(100 * 1024 * 1024)
@@ -327,7 +323,7 @@ final class MediaUploadPreviewScreenViewModelTests {
     @Test("Saving a drawing blocks sending until it lands")
     func savingADrawingBlocksSendingUntilItLands() {
         // Given a picture that can be drawn on.
-        setUpViewModel(urls: [assertResourceURL(filename: "test_image.png")], expectedCaption: nil, imageDrawingEnabled: true)
+        setUpViewModel(urls: [assertResourceURL(filename: "test_image.png")], expectedCaption: nil)
         
         // When Save is tapped in the drawing editor, before QuickLook has written the drawing.
         context.send(viewAction: .savingDrawing)
@@ -345,7 +341,7 @@ final class MediaUploadPreviewScreenViewModelTests {
     @Test("Saving without a drawing unblocks sending without reloading")
     func savingWithoutADrawingUnblocksSending() {
         // Given a picture that can be drawn on.
-        setUpViewModel(urls: [assertResourceURL(filename: "test_image.png")], expectedCaption: nil, imageDrawingEnabled: true)
+        setUpViewModel(urls: [assertResourceURL(filename: "test_image.png")], expectedCaption: nil)
         
         // When Save is tapped in the drawing editor and no drawing follows.
         context.send(viewAction: .savingDrawing)
@@ -390,7 +386,6 @@ final class MediaUploadPreviewScreenViewModelTests {
                                 maxUploadSizeResult: Result<UInt, ClientProxyError>? = nil,
                                 simulateGallerySendFailure: Bool = false,
                                 galleryEnabled: Bool = true,
-                                imageDrawingEnabled: Bool = false,
                                 maxUploadSizeClosure: (() async -> Result<UInt, ClientProxyError>)? = nil) {
         timelineProxy = TimelineProxyMock(.init())
         timelineProxy.sendAudioUrlAudioInfoCaptionRequestHandleClosure = { [weak self] _, _, caption, _ in
@@ -421,7 +416,6 @@ final class MediaUploadPreviewScreenViewModelTests {
                                                       title: "Some File",
                                                       shouldShowCaptionWarning: true,
                                                       galleryEnabled: galleryEnabled,
-                                                      imageDrawingEnabled: imageDrawingEnabled,
                                                       mediaUploadingPreprocessor: MediaUploadingPreprocessor(userSettings: userSettings),
                                                       timelineController: TimelineControllerMock(.init(timelineProxy: timelineProxy)),
                                                       clientProxy: clientProxy,

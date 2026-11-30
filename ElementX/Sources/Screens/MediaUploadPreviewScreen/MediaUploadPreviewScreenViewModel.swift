@@ -37,7 +37,6 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
          title: String?,
          shouldShowCaptionWarning: Bool,
          galleryEnabled: Bool,
-         imageDrawingEnabled: Bool,
          mediaUploadingPreprocessor: MediaUploadingPreprocessor,
          timelineController: TimelineControllerProtocol,
          clientProxy: ClientProxyProtocol,
@@ -52,8 +51,7 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
         // Start processing the media whilst the user is reviewing it/adding a caption.
         processingTask = Self.processMedia(at: mediaURLs, preprocessor: mediaUploadingPreprocessor, clientProxy: clientProxy)
         
-        let canDrawOnMedia = imageDrawingEnabled && !ProcessInfo.processInfo.isiOSAppOnMac
-        let drawableMediaIndices = canDrawOnMedia ? Set(mediaURLs.indices.filter { Self.canDraw(onMediaAt: mediaURLs[$0]) }) : []
+        let drawableMediaIndices = ProcessInfo.processInfo.isiOSAppOnMac ? [] : Set(mediaURLs.indices.filter { Self.canDraw(onMediaAt: mediaURLs[$0]) })
         
         super.init(initialViewState: MediaUploadPreviewScreenViewState(mediaURLs: mediaURLs,
                                                                        title: title,

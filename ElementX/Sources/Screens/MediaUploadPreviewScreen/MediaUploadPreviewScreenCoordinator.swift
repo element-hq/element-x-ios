@@ -16,7 +16,6 @@ struct MediaUploadPreviewScreenCoordinatorParameters {
     let shouldShowCaptionWarning: Bool
     /// When `false`, multiple attachments are sent as individual messages.
     let galleryEnabled: Bool
-    let imageDrawingEnabled: Bool
     let mediaUploadingPreprocessor: MediaUploadingPreprocessor
     let timelineController: TimelineControllerProtocol
     let clientProxy: ClientProxyProtocol
@@ -42,7 +41,6 @@ final class MediaUploadPreviewScreenCoordinator: CoordinatorProtocol {
                                                       title: parameters.title,
                                                       shouldShowCaptionWarning: parameters.shouldShowCaptionWarning,
                                                       galleryEnabled: parameters.galleryEnabled,
-                                                      imageDrawingEnabled: parameters.imageDrawingEnabled,
                                                       mediaUploadingPreprocessor: parameters.mediaUploadingPreprocessor,
                                                       timelineController: parameters.timelineController,
                                                       clientProxy: parameters.clientProxy,
