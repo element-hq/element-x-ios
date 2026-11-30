@@ -146,6 +146,7 @@ struct SpacesScreen_Previews: PreviewProvider, TestablePreview {
         clientProxy.spaceService = SpaceServiceProxyMock(.init(topLevelSpaces: isEmpty ? [] : .mockJoinedSpaces))
         
         return SpacesScreenViewModel(userSession: UserSessionMock(.init(clientProxy: clientProxy)),
+                                     availableSessionsPublisher: .init([]),
                                      selectedSpacePublisher: .init(nil),
                                      userIndicatorController: UserIndicatorControllerMock())
     }

@@ -14,6 +14,7 @@ import SwiftUI
 enum ChatsTabFlowCoordinatorAction {
     case switchToChatsTab
     case showSettings
+    case switchAccount(userID: String)
     case verifyUser(userID: String)
     case addAccount
 }
@@ -393,6 +394,8 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
                     }
                 case .presentSettingsScreen:
                     actionsSubject.send(.showSettings)
+                case .switchAccount(let userID):
+                    actionsSubject.send(.switchAccount(userID: userID))
                 case .presentFeedbackScreen:
                     stateMachine.processEvent(.feedbackScreen)
                 case .presentRecoveryKeyScreen:

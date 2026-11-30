@@ -28,6 +28,7 @@ enum HomeScreenCoordinatorAction {
     case roomLeft(roomIdentifier: String)
     case transferOwnership(roomIdentifier: String)
     case presentSettingsScreen
+    case switchAccount(userID: String)
     case presentFeedbackScreen
     case presentRecoveryKeyScreen
     case presentEncryptionResetScreen
@@ -76,6 +77,8 @@ final class HomeScreenCoordinator: CoordinatorProtocol {
                     actionsSubject.send(.presentFeedbackScreen)
                 case .presentSettingsScreen:
                     actionsSubject.send(.presentSettingsScreen)
+                case .switchAccount(let userID):
+                    actionsSubject.send(.switchAccount(userID: userID))
                 case .presentRecoveryKeyScreen:
                     actionsSubject.send(.presentRecoveryKeyScreen)
                 case .presentEncryptionResetScreen:

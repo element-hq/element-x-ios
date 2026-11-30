@@ -503,6 +503,16 @@ final class HomeScreenViewModelTests {
         #expect(userSettings.app.hasSeenMultiAccountAnnouncement)
     }
     
+    @Test("Every signed in account is listed and selecting another asks to switch to it")
+    func switchAccount() async throws {
+        setupViewModel(otherAccountUserIDs: ["@other:client.com"])
+        #expect(context.viewState.availableSessions.map(\.userID) == ["@mock:client.com", "@other:client.com"])
+        
+        let deferred = deferFulfillment(viewModel.actions) { $0 == .switchAccount(userID: "@other:client.com") }
+        context.send(viewAction: .switchAccount(userID: "@other:client.com"))
+        try await deferred.fulfill()
+    }
+    
     // MARK: - Helpers
     
     enum InviteType { case rooms, spaces }
@@ -637,12 +647,12 @@ final class HomeScreenViewModelTests {
             userSession.sessionSecurityStatePublisher = securityStatePublisher
         }
         
-        let sessionDetails = [UserSessionDetails(userSession: userSession)] + otherAccountUserIDs.map {
+        let availableSessions = [UserSessionDetails(userSession: userSession)] + otherAccountUserIDs.map {
             UserSessionDetails(userProfile: .init(userID: $0), unreadCount: 0, mediaProvider: MediaProviderMock(.init()))
         }
         
         viewModel = HomeScreenViewModel(userSession: userSession,
-                                        availableSessionsPublisher: .init(sessionDetails),
+                                        availableSessionsPublisher: .init(availableSessions),
                                         selectedRoomPublisher: CurrentValueSubject<String?, Never>(nil).asCurrentValuePublisher(),
                                         analyticsService: AnalyticsServiceMock(.init()),
                                         bugReportService: BugReportServiceMock(.init()),
@@ -687,6 +697,8 @@ extension HomeScreenViewModelAction: @MainActor @retroactive Equatable {
             true
         case (.presentSettingsScreen, .presentSettingsScreen):
             true
+        case (.switchAccount(let lhsUserID), .switchAccount(let rhsUserID)):
+            lhsUserID == rhsUserID
         case (.presentFeedbackScreen, .presentFeedbackScreen):
             true
         case (.presentStartChatScreen, .presentStartChatScreen):

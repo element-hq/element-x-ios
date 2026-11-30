@@ -11,11 +11,13 @@ import Foundation
 enum SpacesScreenViewModelAction {
     case selectSpace(SpaceRoomListProxyProtocol)
     case showSettings
+    case switchAccount(userID: String)
     case showCreateSpace
 }
 
 struct SpacesScreenViewState: BindableState {
     var userProfile: UserProfile
+    var availableSessions: [UserSessionDetails] = []
     
     var topLevelSpaces: [SpaceServiceRoom]
     var selectedSpaceID: String?
@@ -24,5 +26,6 @@ struct SpacesScreenViewState: BindableState {
 enum SpacesScreenViewAction {
     case spaceAction(SpaceRoomCell.Action)
     case showSettings
+    case switchAccount(userID: String)
     case createSpace
 }

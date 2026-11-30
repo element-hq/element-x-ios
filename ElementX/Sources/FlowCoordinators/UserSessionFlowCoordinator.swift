@@ -252,6 +252,8 @@ class UserSessionFlowCoordinator: FlowCoordinatorProtocol {
                     navigationTabCoordinator.selectedTab = .chats
                 case .showSettings:
                     handleAppRoute(.settings, animated: true)
+                case .switchAccount(let userID):
+                    actionsSubject.send(.switchAccount(userID: userID))
                 case .verifyUser(let userID):
                     actionsSubject.send(.verifyUser(userID: userID))
                 case .addAccount:
@@ -268,6 +270,8 @@ class UserSessionFlowCoordinator: FlowCoordinatorProtocol {
                     actionsSubject.send(.verifyUser(userID: userID))
                 case .showSettings:
                     stateMachine.tryEvent(.showSettingsScreen)
+                case .switchAccount(let userID):
+                    actionsSubject.send(.switchAccount(userID: userID))
                 }
             }
             .store(in: &cancellables)
