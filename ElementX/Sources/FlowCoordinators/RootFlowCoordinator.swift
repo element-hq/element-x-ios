@@ -302,33 +302,27 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             case (.loggingOut(_, let presented), .startUserSession(let userID)):
                 .userSessionFlow(userID: userID, presented: presented)
                 
-            // Not while a verification is shown, which takes priority over any share,
-            // or while another share is shown, which must be dismissed first.
-            case (.userSessionFlow(let userID, let presented), .presentShareRoomSelection)
-                where !fromState.isPresenting(.sessionVerification) && !fromState.isPresenting(.shareRoomSelection):
+            case (.userSessionFlow(let userID, let presented), .presentShareRoomSelection) where fromState.canPresentSheet:
                 .userSessionFlow(userID: userID, presented: .shareRoomSelection(previousState: presented))
             case (_, .dismissedShareRoomSelection) where fromState.isPresenting(.shareRoomSelection):
                 fromState.removingPresented(.shareRoomSelection)
                 
-            // A second request would cut off the verification in progress.
-            case (_, .presentSessionVerification(let userID)) where !fromState.isPresenting(.sessionVerification):
+            case (_, .presentSessionVerification(let userID)) where fromState.canPresentSheet:
                 fromState.presenting(.sessionVerification(userID: userID, previousState: fromState.presented))
             case (_, .dismissedSessionVerification) where fromState.isPresenting(.sessionVerification):
                 fromState.removingPresented(.sessionVerification)
                 
-            case (.userSessionFlow(let userID, let presented), .presentPermalink)
-                where !fromState.isPresenting(.sessionVerification) && !fromState.isPresenting(.permalink):
+            case (.userSessionFlow(let userID, let presented), .presentPermalink) where fromState.canPresentSheet:
                 .userSessionFlow(userID: userID, presented: .permalink(previousState: presented))
             case (_, .dismissedPermalink) where fromState.isPresenting(.permalink):
                 fromState.removingPresented(.permalink)
                 
-            // Further logged out accounts are appended to the cover that's already shown.
+            // Any additional remote logouts reuse the existing flow so this is only valid once.
             case (_, .startRemoteLogoutFlow) where !fromState.isPresenting(.remoteLogout):
                 fromState.presenting(.remoteLogout(previousState: fromState.presented))
             case (_, .stopRemoteLogoutFlow) where fromState.isPresenting(.remoteLogout):
                 fromState.removingPresented(.remoteLogout)
                 
-            // Another call is replaced where it is, otherwise the call goes on top.
             case (_, .presentCallScreen(let callScreen)) where fromState.isPresenting(.callScreen):
                 fromState.replacingCallScreen(with: callScreen, isMinimized: false)
             case (_, .presentCallScreen(let callScreen)):
@@ -1062,18 +1056,24 @@ private extension RootFlowCoordinator.State {
         }
     }
     
-    /// Whether anything of the given kind is presented above the root.
-    func isPresenting(_ kind: RootFlowCoordinator.PresentedState.Kind) -> Bool {
-        presented?.contains(kind) ?? false
-    }
-    
-    /// Everything presented above the root, from the top down.
+    /// Similar to ``presented`` but with previous states mapped into an array, from the top down.
     var presentedStates: [RootFlowCoordinator.PresentedState] {
         guard let presented else { return [] }
         return Array(sequence(first: presented) { $0.previousState })
     }
     
-    /// This state with the same root, but something else presented above it.
+    /// Whether anything of the given kind is presented above the root.
+    func isPresenting(_ kind: RootFlowCoordinator.PresentedState.Kind) -> Bool {
+        presented?.contains(kind) ?? false
+    }
+    
+    /// Whether a new sheet can be presented. An ongoing verification intentionally takes priority,
+    /// whereas any other sheet is free to be replaced by the new sheet.
+    var canPresentSheet: Bool {
+        !isPresenting(.sessionVerification)
+    }
+    
+    /// A new copy of the state with the root preserved and the given presentation state applied.
     func presenting(_ presented: RootFlowCoordinator.PresentedState?) -> Self {
         switch self {
         case .initial:
@@ -1089,12 +1089,12 @@ private extension RootFlowCoordinator.State {
         }
     }
     
-    /// This state with the topmost presentation of the given kind taken out, keeping everything presented after it.
+    /// A new copy of the state with the topmost presentation of the given kind taken out.
     func removingPresented(_ kind: RootFlowCoordinator.PresentedState.Kind) -> Self {
         presenting(presented?.transforming(kind) { $0.previousState })
     }
     
-    /// This state with its call screen updated where it is, and optionally replaced by another call screen.
+    /// A new copy of the state with its call screen updated to be minimised/restored or optionally replaced by a new call.
     func replacingCallScreen(with callScreen: RootFlowCoordinator.PresentedCallScreen? = nil, isMinimized: Bool) -> Self {
         presenting(presented?.transforming(.callScreen) { presented in
             guard case .callScreen(let currentCallScreen, _, let previousState) = presented else { return presented }
