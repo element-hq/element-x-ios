@@ -17,16 +17,12 @@ final class AuthenticationStartScreenViewModelTests {
     var client: ClientSDKMock!
     var classicAppManager: ClassicAppManagerMock?
     var notificationCenter: NotificationCenter!
-    var appSettings: AppSettings!
+    let appSettings = AppSettings.volatile()
     var authenticationService: AuthenticationServiceProtocol!
     
     var viewModel: AuthenticationStartScreenViewModel!
     var context: AuthenticationStartScreenViewModel.Context {
         viewModel.context
-    }
-    
-    init() {
-        appSettings = AppSettings.volatile()
     }
     
     @Test

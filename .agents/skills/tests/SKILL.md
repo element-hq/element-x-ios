@@ -25,20 +25,21 @@ Tests live in suite named for type they test.
 ## Shape
 
 Building subject under test (X), simplest first:
-- Inline init — few tests, no helper.
+- Inline instantiation — few tests, no helper.
 - `makeX(…)` — build X, return it. Caller pass all deps in. No need for suite state.
+- Suite `init` — every test same X, no config. Build X + its mocks in `init`, store on suite.
 - `setupX(…)` — `mutating`, build X + its mocks, store on suite. Tests read `viewModel`/`context`/mocks from suite. Always name subject (`setupViewModel`, `setupService`), never bare `setup`/`setUp`.
 
-`makeX` tests need more than helper return — mocks it built, suite state it touched? Change to `setupX`, store on suite. No tuple returns.
+`makeX` tests need more than helper return — mocks it built, suite state it touched? Change to `init` (no config) or `setupX`, store on suite. No tuple returns.
 
-Suite use `setupX` or `makeX`, not both. Has `setupX`, tempted add `makeX`? Instead:
+Suite pick one: `init`, `makeX` or `setupX`. Has `init`, test need different X? Move to `setupX` + param. Has `setupX`, tempted add `makeX`? Instead:
 - `setupX` param.
 - Mock `Configuration` param.
 - Static mock on type extension (e.g. `RoomMemberProxyMock.mockAdmin`, `UserSettings.mock()`). Test-only fixture? `private extension` at bottom of test file fine.
 
 Mock or fixture needed by 2+ tests? Share it (options above). One test only? Can stay inline.
 
-Suite properties = only what tests touch: subject under test, mocks asserted on or reconfigured mid-test. Dependency only passed to init? Build inline in `setupX`, no property.
+Suite properties = only what tests touch: subject under test, mocks asserted on or reconfigured mid-test. Dependency only passed to X? Build inline in `init`/`setupX`, no property.
 
 One test build subject by hand, rest via helper? Use helper, add parameter.
 

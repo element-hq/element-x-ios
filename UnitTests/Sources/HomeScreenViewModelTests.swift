@@ -20,13 +20,9 @@ final class HomeScreenViewModelTests {
     var clientProxy: ClientProxyMock!
     var roomSummaryProvider: RoomSummaryProviderMock!
     var notificationService: NotificationServiceMock!
-    private let userSettings: UserSettings
+    private let userSettings = UserSettings.mock()
     
     var cancellables = Set<AnyCancellable>()
-    
-    init() {
-        userSettings = UserSettings.mock()
-    }
     
     @Test("Selecting a room asks to present it")
     func selectRoom() async {

@@ -32,11 +32,7 @@ final class JoinRoomScreenViewModelTests {
         viewModel.context
     }
     
-    private let userSettings: UserSettings
-    
-    init() {
-        userSettings = UserSettings.mock()
-    }
+    private let userSettings = UserSettings.mock()
     
     isolated deinit {
         viewModel = nil
