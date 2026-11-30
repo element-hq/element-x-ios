@@ -365,10 +365,10 @@ class TimelineController: TimelineControllerProtocol {
     
     func sendMedia(_ mediaInfos: [MediaInfo],
                    caption: String?,
-                   galleryEnabled: Bool) async -> (sentCount: Int, error: TimelineProxyError?) {
+                   galleryEnabled: Bool) async -> Result<Int, TimelineProxyError> {
         let result = await activeTimeline.sendMedia(mediaInfos, caption: caption, galleryEnabled: galleryEnabled)
         
-        if result.sentCount > 0 {
+        if case .success = result {
             callbacks.send(.messageSentOrEdited)
         }
         

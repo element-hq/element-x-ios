@@ -109,11 +109,11 @@ struct TimelineControllerMockConfiguration {
         sendMediaCaptionGalleryEnabledClosure = { [weak self, timelineProxy] mediaInfos, caption, galleryEnabled in
             guard let timelineProxy else {
                 self?.callbacks.send(.messageSentOrEdited)
-                return (mediaInfos.count, nil)
+                return .success(mediaInfos.count)
             }
             
             let result = await timelineProxy.sendMedia(mediaInfos, caption: caption, galleryEnabled: galleryEnabled)
-            if result.sentCount > 0 {
+            if case .success = result {
                 self?.callbacks.send(.messageSentOrEdited)
             }
             return result

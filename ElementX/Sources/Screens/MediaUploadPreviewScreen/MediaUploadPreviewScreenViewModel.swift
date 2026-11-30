@@ -75,7 +75,13 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
                 guard !processingTask.isCancelled else { return }
                 switch result {
                 case .success(let mediaInfos):
-                    if let error = await mediaSender.sendMedia(mediaInfos, caption: caption, galleryEnabled: galleryEnabled).error {
+                    switch await mediaSender.sendMedia(mediaInfos, caption: caption, galleryEnabled: galleryEnabled) {
+                    case .success(let sentCount) where sentCount < mediaInfos.count:
+                        MXLog.error("Failed sending \(mediaInfos.count - sentCount) of \(mediaInfos.count) files.")
+                        showError(label: L10n.screenMediaUploadPreviewErrorFailedSending)
+                    case .success:
+                        break
+                    case .failure(let error):
                         MXLog.error("Failed sending media with error: \(error)")
                         showError(label: L10n.screenMediaUploadPreviewErrorFailedSending)
                     }

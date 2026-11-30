@@ -76,6 +76,7 @@ enum TimelineProxyError: Error {
     case sdkError(Error)
 }
 
+// sourcery: AutoMockable
 /// Element X proxies generally wrap the counterpart RustSDK objects while providing platform specific
 /// interfaces. In this case it composes methods for interacting with a room's timeline and should be used alongside
 /// the ``TimelineItemProviderProtocol`` which offers a reactive interface to timeline changes.
@@ -186,22 +187,14 @@ protocol TimelineProxyProtocol: MediaSenderProtocol {
                                 intentionalMentions: Mentions) -> RoomMessageEventContentWithoutRelation
 }
 
-// sourcery: AutoMockable
-extension TimelineProxyProtocol { }
-
 extension TimelineProxyProtocol {
     /// Sends the media as one gallery when galleries are enabled and there are several files, otherwise as one message per file.
     ///
     /// The caption goes on the first file that's sent, and a file that fails doesn't stop the others.
-    /// - Returns: How many files were sent, and the last error when any of them failed.
-    func sendMedia(_ mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool) async -> (sentCount: Int, error: TimelineProxyError?) {
+    /// - Returns: How many files were sent, or the last error when none of them were.
+    func sendMedia(_ mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool) async -> Result<Int, TimelineProxyError> {
         if galleryEnabled, mediaInfos.count > 1 {
-            switch await sendGallery(itemInfos: mediaInfos.map(\.galleryItemInfo), caption: caption, inReplyToEventID: nil) {
-            case .success:
-                return (mediaInfos.count, nil)
-            case .failure(let error):
-                return (0, error)
-            }
+            return await sendGallery(itemInfos: mediaInfos.map(\.galleryItemInfo), caption: caption, inReplyToEventID: nil).map { mediaInfos.count }
         }
         
         var sentCount = 0
@@ -211,10 +204,15 @@ extension TimelineProxyProtocol {
             case .success:
                 sentCount += 1
             case .failure(let error):
+                MXLog.error("Failed sending a file with error: \(error)")
                 lastError = error
             }
         }
-        return (sentCount, lastError)
+        
+        if sentCount == 0, let lastError {
+            return .failure(lastError)
+        }
+        return .success(sentCount)
     }
     
     private func sendAttachment(_ mediaInfo: MediaInfo, caption: String?) async -> Result<Void, TimelineProxyError> {

@@ -8,6 +8,6 @@
 /// Something that sends prepared media into a room.
 protocol MediaSenderProtocol: Sendable {
     /// Sends the media with the caption, as one gallery or as one message per file.
-    /// - Returns: How many files were sent, and the last error when any of them failed.
-    func sendMedia(_ mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool) async -> (sentCount: Int, error: TimelineProxyError?)
+    /// - Returns: How many files were sent, or the last error when none of them were.
+    func sendMedia(_ mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool) async -> Result<Int, TimelineProxyError>
 }

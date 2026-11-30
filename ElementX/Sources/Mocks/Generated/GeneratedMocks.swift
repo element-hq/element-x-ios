@@ -14138,14 +14138,14 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
 
     private let sendMediaCaptionGalleryEnabledReturnValueLock = NSLock()
-    private nonisolated(unsafe) var sendMediaCaptionGalleryEnabledUnderlyingReturnValue: (sentCount: Int, error: TimelineProxyError?)!
-    var sendMediaCaptionGalleryEnabledReturnValue: (sentCount: Int, error: TimelineProxyError?)! {
+    private nonisolated(unsafe) var sendMediaCaptionGalleryEnabledUnderlyingReturnValue: Result<Int, TimelineProxyError>!
+    var sendMediaCaptionGalleryEnabledReturnValue: Result<Int, TimelineProxyError>! {
         get { sendMediaCaptionGalleryEnabledReturnValueLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingReturnValue } }
         set { sendMediaCaptionGalleryEnabledReturnValueLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingReturnValue = newValue } }
     }
-    nonisolated(unsafe) var sendMediaCaptionGalleryEnabledClosure: (([MediaInfo], String?, Bool) async -> (sentCount: Int, error: TimelineProxyError?))?
+    nonisolated(unsafe) var sendMediaCaptionGalleryEnabledClosure: (([MediaInfo], String?, Bool) async -> Result<Int, TimelineProxyError>)?
 
-    @concurrent func sendMedia(_ mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool) async -> (sentCount: Int, error: TimelineProxyError?) {
+    @concurrent func sendMedia(_ mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool) async -> Result<Int, TimelineProxyError> {
         sendMediaCaptionGalleryEnabledCallsCountLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingCallsCount += 1 }
         sendMediaCaptionGalleryEnabledReceivedArguments = (mediaInfos: mediaInfos, caption: caption, galleryEnabled: galleryEnabled)
         sendMediaCaptionGalleryEnabledReceivedInvocationsLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingReceivedInvocations.append((mediaInfos: mediaInfos, caption: caption, galleryEnabled: galleryEnabled)) }

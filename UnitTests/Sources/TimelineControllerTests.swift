@@ -104,7 +104,7 @@ struct TimelineControllerTests {
         
         #expect(timeline.sendFileUrlFileInfoCaptionRequestHandleCallsCount == 2)
         #expect(clearedComposer == clearsComposer)
-        #expect(result.error != nil, "Any failed file fails the send.")
+        #expect((try? result.get()) == (clearsComposer ? 1 : nil), "Only a send where no file went fails.")
     }
     
     // MARK: - Helpers
