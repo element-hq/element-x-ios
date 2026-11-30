@@ -698,8 +698,6 @@ final class TimelineProxy: TimelineProxyProtocol {
     }
 }
 
-extension TimelineProxy: MediaSenderProtocol { }
-
 private extension MatrixRustSDK.PollKind {
     init(pollKind: Poll.Kind) {
         switch pollKind {
