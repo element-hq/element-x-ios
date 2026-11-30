@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "사용자 세부 정보를 가져올 수 없습니다.";
 "screen_room_grouped_state_events_expand" = "펼치기";
 "screen_room_grouped_state_events_reduce" = "줄이다";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "그들을 다시 초대하시겠습니까?";
 "screen_room_invite_again_alert_title" = "이 채팅에는 귀하만 있습니다.";
 "screen_room_live_location_banner" = "실시간 위치 공유 중";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "스페이스 상세 정보";
 "screen_room_roles_and_permissions_title" = "역할 및 권한";
 "screen_room_select_error_cannot_load_rooms" = "The room list associated with this account cannot be loaded.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "수락";
 "screen_room_single_knock_request_title" = "%1$@ 이 방에 참여하고 싶습니다.";
 "screen_room_single_knock_request_view_button_title" = "보기";
@@ -1550,7 +1554,7 @@
 "screen_settings_user_status_away" = "Away";
 "screen_settings_user_status_be_right_back" = "Be right back";
 "screen_settings_user_status_custom" = "Custom…";
-"screen_settings_user_status_custom_hint" = "Custom status…";
+"screen_settings_user_status_custom_hint" = "Status (required)";
 "screen_settings_user_status_focus_time" = "Focus time";
 "screen_settings_user_status_in_a_meeting" = "In a meeting";
 "screen_settings_user_status_on_the_road" = "On the road";

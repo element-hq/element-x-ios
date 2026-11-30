@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Nu am putut găsi detaliile utilizatorului";
 "screen_room_grouped_state_events_expand" = "Extindeți";
 "screen_room_grouped_state_events_reduce" = "Reduceți";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Doriți să îi invitați înapoi?";
 "screen_room_invite_again_alert_title" = "Sunteți singura persoană din această conversație";
 "screen_room_live_location_banner" = "Se partajează locația în timp real";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Detaliile spațiului";
 "screen_room_roles_and_permissions_title" = "Roluri și permisiuni";
 "screen_room_select_error_cannot_load_rooms" = "Lista de camere asociată acestui cont nu poate fi încărcată.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Acceptați";
 "screen_room_single_knock_request_title" = "%1$@ dorește să se alăture acestei camere";
 "screen_room_single_knock_request_view_button_title" = "Vizualizați";

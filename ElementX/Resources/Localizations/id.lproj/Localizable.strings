@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Tidak dapat mengambil detail pengguna";
 "screen_room_grouped_state_events_expand" = "Buka";
 "screen_room_grouped_state_events_reduce" = "Kurangi";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Apakah Anda ingin mengundang mereka kembali?";
 "screen_room_invite_again_alert_title" = "Anda sendirian di obrolan ini";
 "screen_room_live_location_banner" = "Berbagi lokasi secara langsung";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Detail ruang";
 "screen_room_roles_and_permissions_title" = "Peran dan perizinan";
 "screen_room_select_error_cannot_load_rooms" = "Daftar kamar yang terkait dengan akun ini tidak dapat dimuat.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Terima";
 "screen_room_single_knock_request_title" = "%1$@ ingin bergabung ke ruangan ini";
 "screen_room_single_knock_request_view_button_title" = "Lihat";

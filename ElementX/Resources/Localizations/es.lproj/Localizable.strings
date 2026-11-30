@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "No se pudieron recuperar los detalles del usuario";
 "screen_room_grouped_state_events_expand" = "Expandir";
 "screen_room_grouped_state_events_reduce" = "Reducir";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "¿Quieres volver a invitarlos?";
 "screen_room_invite_again_alert_title" = "Estás solo en este chat";
 "screen_room_live_location_banner" = "Compartiendo ubicación en tiempo real";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Detalles del espacio";
 "screen_room_roles_and_permissions_title" = "Roles y permisos";
 "screen_room_select_error_cannot_load_rooms" = "The room list associated with this account cannot be loaded.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Aceptar";
 "screen_room_single_knock_request_title" = "%1$@ quiere unirse a esta sala";
 "screen_room_single_knock_request_view_button_title" = "Ver";

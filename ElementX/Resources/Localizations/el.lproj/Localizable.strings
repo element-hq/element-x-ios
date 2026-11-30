@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Δεν ήταν δυνατή η ανάκτηση στοιχείων χρήστη";
 "screen_room_grouped_state_events_expand" = "Επέκταση";
 "screen_room_grouped_state_events_reduce" = "Μείωση";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Θα ήθελες να τους προσκαλέσεις και συ;";
 "screen_room_invite_again_alert_title" = "Είσαι μόνος σε αυτή τη συνομιλία";
 "screen_room_live_location_banner" = "Κοινοποιείς την τοποθεσία σε πραγματικό χρόνο";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Λεπτομέρειες χώρου";
 "screen_room_roles_and_permissions_title" = "Ρόλοι και δικαιώματα";
 "screen_room_select_error_cannot_load_rooms" = "The room list associated with this account cannot be loaded.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Αποδοχή";
 "screen_room_single_knock_request_title" = "%1$@ θέλει να συμμετάσχει σε αυτή την αίθουσα";
 "screen_room_single_knock_request_view_button_title" = "Προβολή";

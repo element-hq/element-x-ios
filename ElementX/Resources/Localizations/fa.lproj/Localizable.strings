@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "نمی توان جزئیات کاربر را بازیابی کرد";
 "screen_room_grouped_state_events_expand" = "گسترش";
 "screen_room_grouped_state_events_reduce" = "کاهش";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "می‌خواهید دوباره دعوتش کنید؟";
 "screen_room_invite_again_alert_title" = "در این گپ تنهایید";
 "screen_room_live_location_banner" = "اشتراک گذاری موقعیت مکانی زنده";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "جزئیات فضا";
 "screen_room_roles_and_permissions_title" = "نقش‌ها و مجوزها";
 "screen_room_select_error_cannot_load_rooms" = "The room list associated with this account cannot be loaded.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "پذیرش";
 "screen_room_single_knock_request_title" = "%1$@ می‌خواهد به این اتاق بپیوندد";
 "screen_room_single_knock_request_view_button_title" = "نما";

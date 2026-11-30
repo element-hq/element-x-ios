@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "無法擷取使用者詳細資訊";
 "screen_room_grouped_state_events_expand" = "展開";
 "screen_room_grouped_state_events_reduce" = "減少";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "您想要邀請他們回來嗎？";
 "screen_room_invite_again_alert_title" = "此聊天室只有您一個人";
 "screen_room_live_location_banner" = "分享即時位置";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "空間詳細資訊";
 "screen_room_roles_and_permissions_title" = "角色與權限";
 "screen_room_select_error_cannot_load_rooms" = "與此帳號相關的聊天室清單無法載入。";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "接受";
 "screen_room_single_knock_request_title" = "%1$@ 想要加入此聊天室";
 "screen_room_single_knock_request_view_button_title" = "檢視";
