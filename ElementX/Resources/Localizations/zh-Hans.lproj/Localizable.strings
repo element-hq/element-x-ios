@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "无法获取用户信息";
 "screen_room_grouped_state_events_expand" = "展开";
 "screen_room_grouped_state_events_reduce" = "折叠";
+"screen_room_image_packs_title" = "Emoji 与 贴纸";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "贴纸";
 "screen_room_invite_again_alert_message" = "你想邀请他们回来吗？";
 "screen_room_invite_again_alert_title" = "此聊天中只有你一人";
 "screen_room_live_location_banner" = "正在共享实时位置";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "空间详细信息";
 "screen_room_roles_and_permissions_title" = "角色与权限";
 "screen_room_select_error_cannot_load_rooms" = "无法加载与此账户关联的房间列表。";
+"screen_room_select_search_placeholder" = "搜索聊天…";
 "screen_room_single_knock_request_accept_button_title" = "接受";
 "screen_room_single_knock_request_title" = "%1$@ 想加入此房间";
 "screen_room_single_knock_request_view_button_title" = "查看";
@@ -1550,7 +1554,7 @@
 "screen_settings_user_status_away" = "离开";
 "screen_settings_user_status_be_right_back" = "马上回来";
 "screen_settings_user_status_custom" = "自定义…";
-"screen_settings_user_status_custom_hint" = "自定义状态…";
+"screen_settings_user_status_custom_hint" = "状态（必填）";
 "screen_settings_user_status_focus_time" = "专注时间";
 "screen_settings_user_status_in_a_meeting" = "正在开会";
 "screen_settings_user_status_on_the_road" = "在路上";

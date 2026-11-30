@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Kunne ikke hente brukerdetaljer";
 "screen_room_grouped_state_events_expand" = "Utvid";
 "screen_room_grouped_state_events_reduce" = "Reduser";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Vil du invitere dem tilbake?";
 "screen_room_invite_again_alert_title" = "Du er alene i denne chatten";
 "screen_room_live_location_banner" = "Deler lokasjon i sanntid";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Detaljer om området";
 "screen_room_roles_and_permissions_title" = "Roller og tillatelser";
 "screen_room_select_error_cannot_load_rooms" = "The room list associated with this account cannot be loaded.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Godta";
 "screen_room_single_knock_request_title" = "%1$@ ønsker å bli med i dette rommet";
 "screen_room_single_knock_request_view_button_title" = "Vis";

@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Não foi possível obter os detalhes de utilizador.";
 "screen_room_grouped_state_events_expand" = "Expandir";
 "screen_room_grouped_state_events_reduce" = "Reduzir";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Gostarias de convidá-lo de volta?";
 "screen_room_invite_again_alert_title" = "Estás sozinho nesta conversa";
 "screen_room_live_location_banner" = "Sharing live location";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Detalhes do espaço";
 "screen_room_roles_and_permissions_title" = "Cargos e permissões";
 "screen_room_select_error_cannot_load_rooms" = "The room list associated with this account cannot be loaded.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Aceitar";
 "screen_room_single_knock_request_title" = "%1$@ quer entrar nesta sala";
 "screen_room_single_knock_request_view_button_title" = "Ver";
@@ -1550,7 +1554,7 @@
 "screen_settings_user_status_away" = "Away";
 "screen_settings_user_status_be_right_back" = "Be right back";
 "screen_settings_user_status_custom" = "Custom…";
-"screen_settings_user_status_custom_hint" = "Custom status…";
+"screen_settings_user_status_custom_hint" = "Status (required)";
 "screen_settings_user_status_focus_time" = "Focus time";
 "screen_settings_user_status_in_a_meeting" = "In a meeting";
 "screen_settings_user_status_on_the_road" = "On the road";

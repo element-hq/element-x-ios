@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Nije moguće dohvatiti korisničke podatke";
 "screen_room_grouped_state_events_expand" = "Proširi";
 "screen_room_grouped_state_events_reduce" = "Smanji";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Želite li ih pozvati natrag?";
 "screen_room_invite_again_alert_title" = "Sami ste u ovom razgovoru";
 "screen_room_live_location_banner" = "Dijeljenje lokacije uživo";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Pojedinosti o prostoru";
 "screen_room_roles_and_permissions_title" = "Uloge i dopuštenja";
 "screen_room_select_error_cannot_load_rooms" = "Popis soba povezan s ovim računom ne može se učitati.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Prihvati";
 "screen_room_single_knock_request_title" = "%1$@ želi se pridružiti ovoj sobi";
 "screen_room_single_knock_request_view_button_title" = "Prikaz";

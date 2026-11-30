@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Kasutaja andmete laadimine ei õnnestunud";
 "screen_room_grouped_state_events_expand" = "Näita rohkem";
 "screen_room_grouped_state_events_reduce" = "Näita vähem";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Kas sa sooviksid neid tagasi kutsuda?";
 "screen_room_invite_again_alert_title" = "Sa oled selles vestluses üksinda";
 "screen_room_live_location_banner" = "Asukoht on jagamisel reaalajas";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Kogukonna üksikasjad";
 "screen_room_roles_and_permissions_title" = "Rollid ja õigused";
 "screen_room_select_error_cannot_load_rooms" = "Selle kasutajakontoga seotud jututubade loendi laadimine ei õnnestu.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Nõustu";
 "screen_room_single_knock_request_title" = "%1$@ soovib selle jututoaga liituda";
 "screen_room_single_knock_request_view_button_title" = "Vaata";

@@ -3264,6 +3264,8 @@ internal nonisolated enum L10n {
   internal static var screenRoomRolesAndPermissionsTitle: String { return L10n.tr("Localizable", "screen_room_roles_and_permissions_title") }
   /// The room list associated with this account cannot be loaded.
   internal static var screenRoomSelectErrorCannotLoadRooms: String { return L10n.tr("Localizable", "screen_room_select_error_cannot_load_rooms") }
+  /// Search chats…
+  internal static var screenRoomSelectSearchPlaceholder: String { return L10n.tr("Localizable", "screen_room_select_search_placeholder") }
   /// Plural format key: "%#@COUNT@"
   internal static func screenRoomSelectionCount(_ p1: Int) -> String {
     return L10n.tr("Localizable", "screen_room_selection_count", p1)
@@ -3604,7 +3606,7 @@ internal nonisolated enum L10n {
   internal static var screenSettingsUserStatusBeRightBack: String { return L10n.tr("Localizable", "screen_settings_user_status_be_right_back") }
   /// Custom…
   internal static var screenSettingsUserStatusCustom: String { return L10n.tr("Localizable", "screen_settings_user_status_custom") }
-  /// Custom status…
+  /// Status (required)
   internal static var screenSettingsUserStatusCustomHint: String { return L10n.tr("Localizable", "screen_settings_user_status_custom_hint") }
   /// Focus time
   internal static var screenSettingsUserStatusFocusTime: String { return L10n.tr("Localizable", "screen_settings_user_status_focus_time") }

@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Nem sikerült letölteni a felhasználói adatokat";
 "screen_room_grouped_state_events_expand" = "Kibontás";
 "screen_room_grouped_state_events_reduce" = "Csökkentés";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Visszahívja?";
 "screen_room_invite_again_alert_title" = "Egyedül van ebben a csevegésben";
 "screen_room_live_location_banner" = "Élő helymegosztás";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Tér részletei";
 "screen_room_roles_and_permissions_title" = "Szerepkörök és jogosultságok";
 "screen_room_select_error_cannot_load_rooms" = "A fiókhoz társított szobalista nem tölthető be.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Elfogadás";
 "screen_room_single_knock_request_title" = "%1$@ szeretne csatlakozni ehhez a szobához";
 "screen_room_single_knock_request_view_button_title" = "Megtekintés";

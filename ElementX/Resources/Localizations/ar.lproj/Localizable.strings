@@ -1336,6 +1336,9 @@
 "screen_room_error_failed_retrieving_user_details" = "تعذّر استرداد معلومات المستخدم";
 "screen_room_grouped_state_events_expand" = "توسيع";
 "screen_room_grouped_state_events_reduce" = "طي";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "هل تريد دعوته مجدداً؟";
 "screen_room_invite_again_alert_title" = "أنت لوحدك في هذه المحادثة";
 "screen_room_live_location_banner" = "مشاركة الموقع المباشر";
@@ -1407,6 +1410,7 @@
 "screen_room_roles_and_permissions_space_details" = "تفاصيل المساحة";
 "screen_room_roles_and_permissions_title" = "الأدوار والصلاحيات";
 "screen_room_select_error_cannot_load_rooms" = "The room list associated with this account cannot be loaded.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "قبول";
 "screen_room_single_knock_request_title" = "%1$@ يريد الانضمام إلى هذه الغرفة";
 "screen_room_single_knock_request_view_button_title" = "عرض";

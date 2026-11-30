@@ -944,7 +944,7 @@
 "screen_labs_enable_gallery" = "Gallery messages";
 "screen_labs_enable_gallery_description" = "Invia più immagini o video contemporaneamente. Funziona su mobile, ma non è ancora supportato su web.";
 "screen_labs_enable_knocking" = "Richiedi accesso";
-"screen_labs_enable_knocking_description" = "Gli utenti possono chiedere di entrare in una stanza che non è aperta a tutti.\nStabile su mobile, l'implementazione web esiste ma ma è sperimentale";
+"screen_labs_enable_knocking_description" = "Gli utenti possono chiedere di entrare in una stanza che non è aperta a tutti. Stabile su mobile, l'implementazione web esiste ma è sperimentale.";
 "screen_labs_enable_threads" = "Abilita le risposte alle discussioni";
 "screen_labs_enable_threads_description" = "L'app si riavvierà per applicare questa modifica.";
 "screen_labs_header_description" = "Prova le nostre ultime idee in fase di sviluppo. Queste funzionalità non sono definitive; potrebbero essere instabili e soggette a modifiche.";
@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Impossibile recuperare i dettagli dell'utente";
 "screen_room_grouped_state_events_expand" = "Espandi";
 "screen_room_grouped_state_events_reduce" = "Riduci";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Vorresti invitarli di nuovo?";
 "screen_room_invite_again_alert_title" = "Ci sei solo tu in questa chat";
 "screen_room_live_location_banner" = "Condivisione posizione in tempo reale";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Dettagli dello spazio";
 "screen_room_roles_and_permissions_title" = "Ruoli e autorizzazioni";
 "screen_room_select_error_cannot_load_rooms" = "Non è possibile caricare l’elenco delle stanze associato a questo account.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Accetta";
 "screen_room_single_knock_request_title" = "%1$@ vuole entrare in questa stanza";
 "screen_room_single_knock_request_view_button_title" = "Visualizza";

@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Не ўдалося атрымаць інфармацыю пра карыстальніка";
 "screen_room_grouped_state_events_expand" = "Разгарнуць";
 "screen_room_grouped_state_events_reduce" = "Згарнуць";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Вы хочаце запрасіць іх назад?";
 "screen_room_invite_again_alert_title" = "Вы адзін у гэтым чаце";
 "screen_room_live_location_banner" = "Трансляцыя месцазнаходжання ў рэальным часе";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Звесткі пра прастору";
 "screen_room_roles_and_permissions_title" = "Ролі і дазволы";
 "screen_room_select_error_cannot_load_rooms" = "Не ўдаецца загрузіць спіс пакояў, звязаны з гэтым уліковым запісам.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Прыняць";
 "screen_room_single_knock_request_title" = "%1$@ хоча далучыцца да гэтага пакоя";
 "screen_room_single_knock_request_view_button_title" = "Прагляд";

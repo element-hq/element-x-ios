@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Käyttäjän tietojen hakeminen epäonnistui";
 "screen_room_grouped_state_events_expand" = "Laajenna";
 "screen_room_grouped_state_events_reduce" = "Pienennä";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Haluatko kutsua heidät takaisin?";
 "screen_room_invite_again_alert_title" = "Olet yksin tässä keskustelussa";
 "screen_room_live_location_banner" = "Jaetaan reaaliaikaista sijaintia";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Tilan tiedot";
 "screen_room_roles_and_permissions_title" = "Roolit ja oikeudet";
 "screen_room_select_error_cannot_load_rooms" = "Tähän tiliin liittyvää huoneluetteloa ei voida ladata.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Hyväksy";
 "screen_room_single_knock_request_title" = "%1$@ haluaa liittyä tähän huoneeseen";
 "screen_room_single_knock_request_view_button_title" = "Näytä";

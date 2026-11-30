@@ -1337,6 +1337,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Не удалось получить данные о пользователе";
 "screen_room_grouped_state_events_expand" = "Развернуть";
 "screen_room_grouped_state_events_reduce" = "Уменьшить";
+"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_usage_emoji" = "Emoji";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "Хотите пригласить их снова?";
 "screen_room_invite_again_alert_title" = "Вы одни в этой комнате";
 "screen_room_live_location_banner" = "Поделиться текущим местоположением...";
@@ -1408,6 +1411,7 @@
 "screen_room_roles_and_permissions_space_details" = "Информация о пространстве";
 "screen_room_roles_and_permissions_title" = "Роли и разрешения";
 "screen_room_select_error_cannot_load_rooms" = "The room list associated with this account cannot be loaded.";
+"screen_room_select_search_placeholder" = "Search chats…";
 "screen_room_single_knock_request_accept_button_title" = "Разрешить";
 "screen_room_single_knock_request_title" = "%1$@ хочет присоединиться к этой комнате";
 "screen_room_single_knock_request_view_button_title" = "Просмотреть";
