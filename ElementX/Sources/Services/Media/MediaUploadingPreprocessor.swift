@@ -68,6 +68,34 @@ nonisolated enum MediaInfo {
             return nil
         }
     }
+    
+    /// The media as an item of a gallery, without a caption of its own.
+    var galleryItemInfo: GalleryItemInfo {
+        switch self {
+        case let .image(imageURL, thumbnailURL, imageInfo):
+            .image(imageInfo: imageInfo,
+                   source: .file(filename: imageURL.path(percentEncoded: false)),
+                   caption: nil,
+                   formattedCaption: nil,
+                   thumbnailSource: .file(filename: thumbnailURL.path(percentEncoded: false)))
+        case let .video(videoURL, thumbnailURL, videoInfo):
+            .video(videoInfo: videoInfo,
+                   source: .file(filename: videoURL.path(percentEncoded: false)),
+                   caption: nil,
+                   formattedCaption: nil,
+                   thumbnailSource: .file(filename: thumbnailURL.path(percentEncoded: false)))
+        case let .audio(audioURL, audioInfo):
+            .audio(audioInfo: audioInfo,
+                   source: .file(filename: audioURL.path(percentEncoded: false)),
+                   caption: nil,
+                   formattedCaption: nil)
+        case let .file(fileURL, fileInfo):
+            .file(fileInfo: fileInfo,
+                  source: .file(filename: fileURL.path(percentEncoded: false)),
+                  caption: nil,
+                  formattedCaption: nil)
+        }
+    }
 }
 
 private nonisolated struct ImageProcessingInfo {

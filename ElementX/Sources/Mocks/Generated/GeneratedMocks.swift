@@ -13875,90 +13875,6 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
         sendMessageHtmlInReplyToEventIDIntentionalMentionsReceivedInvocationsLock.withLock { sendMessageHtmlInReplyToEventIDIntentionalMentionsUnderlyingReceivedInvocations.append((message: message, html: html, inReplyToEventID: inReplyToEventID, intentionalMentions: intentionalMentions)) }
         await sendMessageHtmlInReplyToEventIDIntentionalMentionsClosure?(message, html, inReplyToEventID, intentionalMentions)
     }
-    //MARK: - sendAudio
-
-    private let sendAudioUrlAudioInfoCaptionRequestHandleCallsCountLock = NSLock()
-    private nonisolated(unsafe) var sendAudioUrlAudioInfoCaptionRequestHandleUnderlyingCallsCount = 0
-    var sendAudioUrlAudioInfoCaptionRequestHandleCallsCount: Int {
-        get { sendAudioUrlAudioInfoCaptionRequestHandleCallsCountLock.withLock { sendAudioUrlAudioInfoCaptionRequestHandleUnderlyingCallsCount } }
-        set { sendAudioUrlAudioInfoCaptionRequestHandleCallsCountLock.withLock { sendAudioUrlAudioInfoCaptionRequestHandleUnderlyingCallsCount = newValue } }
-    }
-    var sendAudioUrlAudioInfoCaptionRequestHandleCalled: Bool {
-        return sendAudioUrlAudioInfoCaptionRequestHandleCallsCount > 0
-    }
-
-    private let sendAudioUrlAudioInfoCaptionRequestHandleReturnValueLock = NSLock()
-    private nonisolated(unsafe) var sendAudioUrlAudioInfoCaptionRequestHandleUnderlyingReturnValue: Result<Void, TimelineControllerError>!
-    var sendAudioUrlAudioInfoCaptionRequestHandleReturnValue: Result<Void, TimelineControllerError>! {
-        get { sendAudioUrlAudioInfoCaptionRequestHandleReturnValueLock.withLock { sendAudioUrlAudioInfoCaptionRequestHandleUnderlyingReturnValue } }
-        set { sendAudioUrlAudioInfoCaptionRequestHandleReturnValueLock.withLock { sendAudioUrlAudioInfoCaptionRequestHandleUnderlyingReturnValue = newValue } }
-    }
-    nonisolated(unsafe) var sendAudioUrlAudioInfoCaptionRequestHandleClosure: ((URL, AudioInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>)?
-
-    @concurrent func sendAudio(url: URL, audioInfo: AudioInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
-        sendAudioUrlAudioInfoCaptionRequestHandleCallsCountLock.withLock { sendAudioUrlAudioInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
-        if let sendAudioUrlAudioInfoCaptionRequestHandleClosure = sendAudioUrlAudioInfoCaptionRequestHandleClosure {
-            return await sendAudioUrlAudioInfoCaptionRequestHandleClosure(url, audioInfo, caption, requestHandle)
-        } else {
-            return sendAudioUrlAudioInfoCaptionRequestHandleReturnValue
-        }
-    }
-    //MARK: - sendFile
-
-    private let sendFileUrlFileInfoCaptionRequestHandleCallsCountLock = NSLock()
-    private nonisolated(unsafe) var sendFileUrlFileInfoCaptionRequestHandleUnderlyingCallsCount = 0
-    var sendFileUrlFileInfoCaptionRequestHandleCallsCount: Int {
-        get { sendFileUrlFileInfoCaptionRequestHandleCallsCountLock.withLock { sendFileUrlFileInfoCaptionRequestHandleUnderlyingCallsCount } }
-        set { sendFileUrlFileInfoCaptionRequestHandleCallsCountLock.withLock { sendFileUrlFileInfoCaptionRequestHandleUnderlyingCallsCount = newValue } }
-    }
-    var sendFileUrlFileInfoCaptionRequestHandleCalled: Bool {
-        return sendFileUrlFileInfoCaptionRequestHandleCallsCount > 0
-    }
-
-    private let sendFileUrlFileInfoCaptionRequestHandleReturnValueLock = NSLock()
-    private nonisolated(unsafe) var sendFileUrlFileInfoCaptionRequestHandleUnderlyingReturnValue: Result<Void, TimelineControllerError>!
-    var sendFileUrlFileInfoCaptionRequestHandleReturnValue: Result<Void, TimelineControllerError>! {
-        get { sendFileUrlFileInfoCaptionRequestHandleReturnValueLock.withLock { sendFileUrlFileInfoCaptionRequestHandleUnderlyingReturnValue } }
-        set { sendFileUrlFileInfoCaptionRequestHandleReturnValueLock.withLock { sendFileUrlFileInfoCaptionRequestHandleUnderlyingReturnValue = newValue } }
-    }
-    nonisolated(unsafe) var sendFileUrlFileInfoCaptionRequestHandleClosure: ((URL, FileInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>)?
-
-    @concurrent func sendFile(url: URL, fileInfo: FileInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
-        sendFileUrlFileInfoCaptionRequestHandleCallsCountLock.withLock { sendFileUrlFileInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
-        if let sendFileUrlFileInfoCaptionRequestHandleClosure = sendFileUrlFileInfoCaptionRequestHandleClosure {
-            return await sendFileUrlFileInfoCaptionRequestHandleClosure(url, fileInfo, caption, requestHandle)
-        } else {
-            return sendFileUrlFileInfoCaptionRequestHandleReturnValue
-        }
-    }
-    //MARK: - sendImage
-
-    private let sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCountLock = NSLock()
-    private nonisolated(unsafe) var sendImageUrlThumbnailURLImageInfoCaptionRequestHandleUnderlyingCallsCount = 0
-    var sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCount: Int {
-        get { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCountLock.withLock { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleUnderlyingCallsCount } }
-        set { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCountLock.withLock { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleUnderlyingCallsCount = newValue } }
-    }
-    var sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCalled: Bool {
-        return sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCount > 0
-    }
-
-    private let sendImageUrlThumbnailURLImageInfoCaptionRequestHandleReturnValueLock = NSLock()
-    private nonisolated(unsafe) var sendImageUrlThumbnailURLImageInfoCaptionRequestHandleUnderlyingReturnValue: Result<Void, TimelineControllerError>!
-    var sendImageUrlThumbnailURLImageInfoCaptionRequestHandleReturnValue: Result<Void, TimelineControllerError>! {
-        get { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleReturnValueLock.withLock { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleUnderlyingReturnValue } }
-        set { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleReturnValueLock.withLock { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleUnderlyingReturnValue = newValue } }
-    }
-    nonisolated(unsafe) var sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure: ((URL, URL, ImageInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>)?
-
-    @concurrent func sendImage(url: URL, thumbnailURL: URL, imageInfo: ImageInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
-        sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCountLock.withLock { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
-        if let sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure = sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure {
-            return await sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure(url, thumbnailURL, imageInfo, caption, requestHandle)
-        } else {
-            return sendImageUrlThumbnailURLImageInfoCaptionRequestHandleReturnValue
-        }
-    }
     //MARK: - sendLocation
 
     private let sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeCallsCountLock = NSLock()
@@ -14001,34 +13917,6 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
             return sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeReturnValue
         }
     }
-    //MARK: - sendVideo
-
-    private let sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleCallsCountLock = NSLock()
-    private nonisolated(unsafe) var sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleUnderlyingCallsCount = 0
-    var sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleCallsCount: Int {
-        get { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleCallsCountLock.withLock { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleUnderlyingCallsCount } }
-        set { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleCallsCountLock.withLock { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleUnderlyingCallsCount = newValue } }
-    }
-    var sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleCalled: Bool {
-        return sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleCallsCount > 0
-    }
-
-    private let sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleReturnValueLock = NSLock()
-    private nonisolated(unsafe) var sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleUnderlyingReturnValue: Result<Void, TimelineControllerError>!
-    var sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleReturnValue: Result<Void, TimelineControllerError>! {
-        get { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleReturnValueLock.withLock { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleUnderlyingReturnValue } }
-        set { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleReturnValueLock.withLock { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleUnderlyingReturnValue = newValue } }
-    }
-    nonisolated(unsafe) var sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure: ((URL, URL, VideoInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>)?
-
-    @concurrent func sendVideo(url: URL, thumbnailURL: URL, videoInfo: VideoInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
-        sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleCallsCountLock.withLock { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
-        if let sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure = sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure {
-            return await sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure(url, thumbnailURL, videoInfo, caption, requestHandle)
-        } else {
-            return sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleReturnValue
-        }
-    }
     //MARK: - sendVoiceMessage
 
     private let sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleCallsCountLock = NSLock()
@@ -14055,48 +13943,6 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
             return await sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleClosure(url, audioInfo, waveform, inReplyToEventID, requestHandle)
         } else {
             return sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleReturnValue
-        }
-    }
-    //MARK: - sendGallery
-
-    private let sendGalleryItemInfosCaptionInReplyToEventIDCallsCountLock = NSLock()
-    private nonisolated(unsafe) var sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingCallsCount = 0
-    var sendGalleryItemInfosCaptionInReplyToEventIDCallsCount: Int {
-        get { sendGalleryItemInfosCaptionInReplyToEventIDCallsCountLock.withLock { sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingCallsCount } }
-        set { sendGalleryItemInfosCaptionInReplyToEventIDCallsCountLock.withLock { sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingCallsCount = newValue } }
-    }
-    var sendGalleryItemInfosCaptionInReplyToEventIDCalled: Bool {
-        return sendGalleryItemInfosCaptionInReplyToEventIDCallsCount > 0
-    }
-    private let sendGalleryItemInfosCaptionInReplyToEventIDReceivedArgumentsLock = NSLock()
-    private nonisolated(unsafe) var sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingReceivedArguments: (itemInfos: [GalleryItemInfo], caption: String?, inReplyToEventID: String?)?
-    var sendGalleryItemInfosCaptionInReplyToEventIDReceivedArguments: (itemInfos: [GalleryItemInfo], caption: String?, inReplyToEventID: String?)? {
-        get { sendGalleryItemInfosCaptionInReplyToEventIDReceivedArgumentsLock.withLock { sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingReceivedArguments } }
-        set { sendGalleryItemInfosCaptionInReplyToEventIDReceivedArgumentsLock.withLock { sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingReceivedArguments = newValue } }
-    }
-    private let sendGalleryItemInfosCaptionInReplyToEventIDReceivedInvocationsLock = NSLock()
-    private nonisolated(unsafe) var sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingReceivedInvocations: [(itemInfos: [GalleryItemInfo], caption: String?, inReplyToEventID: String?)] = []
-    var sendGalleryItemInfosCaptionInReplyToEventIDReceivedInvocations: [(itemInfos: [GalleryItemInfo], caption: String?, inReplyToEventID: String?)] {
-        get { sendGalleryItemInfosCaptionInReplyToEventIDReceivedInvocationsLock.withLock { sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingReceivedInvocations } }
-        set { sendGalleryItemInfosCaptionInReplyToEventIDReceivedInvocationsLock.withLock { sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingReceivedInvocations = newValue } }
-    }
-
-    private let sendGalleryItemInfosCaptionInReplyToEventIDReturnValueLock = NSLock()
-    private nonisolated(unsafe) var sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingReturnValue: Result<Void, TimelineControllerError>!
-    var sendGalleryItemInfosCaptionInReplyToEventIDReturnValue: Result<Void, TimelineControllerError>! {
-        get { sendGalleryItemInfosCaptionInReplyToEventIDReturnValueLock.withLock { sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingReturnValue } }
-        set { sendGalleryItemInfosCaptionInReplyToEventIDReturnValueLock.withLock { sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingReturnValue = newValue } }
-    }
-    nonisolated(unsafe) var sendGalleryItemInfosCaptionInReplyToEventIDClosure: (([GalleryItemInfo], String?, String?) async -> Result<Void, TimelineControllerError>)?
-
-    @concurrent func sendGallery(itemInfos: [GalleryItemInfo], caption: String?, inReplyToEventID: String?) async -> Result<Void, TimelineControllerError> {
-        sendGalleryItemInfosCaptionInReplyToEventIDCallsCountLock.withLock { sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingCallsCount += 1 }
-        sendGalleryItemInfosCaptionInReplyToEventIDReceivedArguments = (itemInfos: itemInfos, caption: caption, inReplyToEventID: inReplyToEventID)
-        sendGalleryItemInfosCaptionInReplyToEventIDReceivedInvocationsLock.withLock { sendGalleryItemInfosCaptionInReplyToEventIDUnderlyingReceivedInvocations.append((itemInfos: itemInfos, caption: caption, inReplyToEventID: inReplyToEventID)) }
-        if let sendGalleryItemInfosCaptionInReplyToEventIDClosure = sendGalleryItemInfosCaptionInReplyToEventIDClosure {
-            return await sendGalleryItemInfosCaptionInReplyToEventIDClosure(itemInfos, caption, inReplyToEventID)
-        } else {
-            return sendGalleryItemInfosCaptionInReplyToEventIDReturnValue
         }
     }
     //MARK: - createPoll
@@ -14265,6 +14111,48 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
             return await endPollPollStartIDTextClosure(pollStartID, text)
         } else {
             return endPollPollStartIDTextReturnValue
+        }
+    }
+    //MARK: - sendMedia
+
+    private let sendMediaCaptionGalleryEnabledCallsCountLock = NSLock()
+    private nonisolated(unsafe) var sendMediaCaptionGalleryEnabledUnderlyingCallsCount = 0
+    var sendMediaCaptionGalleryEnabledCallsCount: Int {
+        get { sendMediaCaptionGalleryEnabledCallsCountLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingCallsCount } }
+        set { sendMediaCaptionGalleryEnabledCallsCountLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingCallsCount = newValue } }
+    }
+    var sendMediaCaptionGalleryEnabledCalled: Bool {
+        return sendMediaCaptionGalleryEnabledCallsCount > 0
+    }
+    private let sendMediaCaptionGalleryEnabledReceivedArgumentsLock = NSLock()
+    private nonisolated(unsafe) var sendMediaCaptionGalleryEnabledUnderlyingReceivedArguments: (mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool)?
+    var sendMediaCaptionGalleryEnabledReceivedArguments: (mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool)? {
+        get { sendMediaCaptionGalleryEnabledReceivedArgumentsLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingReceivedArguments } }
+        set { sendMediaCaptionGalleryEnabledReceivedArgumentsLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingReceivedArguments = newValue } }
+    }
+    private let sendMediaCaptionGalleryEnabledReceivedInvocationsLock = NSLock()
+    private nonisolated(unsafe) var sendMediaCaptionGalleryEnabledUnderlyingReceivedInvocations: [(mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool)] = []
+    var sendMediaCaptionGalleryEnabledReceivedInvocations: [(mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool)] {
+        get { sendMediaCaptionGalleryEnabledReceivedInvocationsLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingReceivedInvocations } }
+        set { sendMediaCaptionGalleryEnabledReceivedInvocationsLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let sendMediaCaptionGalleryEnabledReturnValueLock = NSLock()
+    private nonisolated(unsafe) var sendMediaCaptionGalleryEnabledUnderlyingReturnValue: Result<Int, TimelineProxyError>!
+    var sendMediaCaptionGalleryEnabledReturnValue: Result<Int, TimelineProxyError>! {
+        get { sendMediaCaptionGalleryEnabledReturnValueLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingReturnValue } }
+        set { sendMediaCaptionGalleryEnabledReturnValueLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingReturnValue = newValue } }
+    }
+    nonisolated(unsafe) var sendMediaCaptionGalleryEnabledClosure: (([MediaInfo], String?, Bool) async -> Result<Int, TimelineProxyError>)?
+
+    @concurrent func sendMedia(_ mediaInfos: [MediaInfo], caption: String?, galleryEnabled: Bool) async -> Result<Int, TimelineProxyError> {
+        sendMediaCaptionGalleryEnabledCallsCountLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingCallsCount += 1 }
+        sendMediaCaptionGalleryEnabledReceivedArguments = (mediaInfos: mediaInfos, caption: caption, galleryEnabled: galleryEnabled)
+        sendMediaCaptionGalleryEnabledReceivedInvocationsLock.withLock { sendMediaCaptionGalleryEnabledUnderlyingReceivedInvocations.append((mediaInfos: mediaInfos, caption: caption, galleryEnabled: galleryEnabled)) }
+        if let sendMediaCaptionGalleryEnabledClosure = sendMediaCaptionGalleryEnabledClosure {
+            return await sendMediaCaptionGalleryEnabledClosure(mediaInfos, caption, galleryEnabled)
+        } else {
+            return sendMediaCaptionGalleryEnabledReturnValue
         }
     }
 }

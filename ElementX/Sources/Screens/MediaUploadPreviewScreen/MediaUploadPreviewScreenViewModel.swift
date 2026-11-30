@@ -8,21 +8,19 @@
 
 import Combine
 import ImageIO
-import MatrixRustSDK
 import SwiftUI
 import UniformTypeIdentifiers
 
 typealias MediaUploadPreviewScreenViewModelType = StateStoreViewModelV2<MediaUploadPreviewScreenViewState, MediaUploadPreviewScreenViewAction>
 
 class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, MediaUploadPreviewScreenViewModelProtocol {
-    private let timelineController: TimelineControllerProtocol
+    private let mediaSender: MediaSenderProtocol
     private let userIndicatorController: UserIndicatorControllerProtocol
     
     private let mediaUploadingPreprocessor: MediaUploadingPreprocessor
     private var mediaURLs: [URL]
     
     private var processingTask: Task<Result<[MediaInfo], MediaUploadingPreprocessorError>, Never>
-    private var requestHandle: SendAttachmentJoinHandleProtocol?
     private let clientProxy: ClientProxyProtocol
     private let galleryEnabled: Bool
     
@@ -38,12 +36,12 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
          shouldShowCaptionWarning: Bool,
          galleryEnabled: Bool,
          mediaUploadingPreprocessor: MediaUploadingPreprocessor,
-         timelineController: TimelineControllerProtocol,
+         mediaSender: MediaSenderProtocol,
          clientProxy: ClientProxyProtocol,
          userIndicatorController: UserIndicatorControllerProtocol) {
         self.mediaURLs = mediaURLs
         self.mediaUploadingPreprocessor = mediaUploadingPreprocessor
-        self.timelineController = timelineController
+        self.mediaSender = mediaSender
         self.clientProxy = clientProxy
         self.userIndicatorController = userIndicatorController
         self.galleryEnabled = galleryEnabled
@@ -77,25 +75,15 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
                 guard !processingTask.isCancelled else { return }
                 switch result {
                 case .success(let mediaInfos):
-                    if galleryEnabled, mediaInfos.count > 1 {
-                        switch await sendGallery(mediaInfos: mediaInfos, caption: caption) {
-                        case .success:
-                            break
-                        case .failure(let error):
-                            MXLog.error("Failed sending gallery with error: \(error)")
-                            showError(label: L10n.screenMediaUploadPreviewErrorFailedSending)
-                        }
-                    } else {
-                        var perItemCaption = caption
-                        for mediaInfo in mediaInfos {
-                            switch await sendAttachment(mediaInfo: mediaInfo, caption: perItemCaption) {
-                            case .success:
-                                perItemCaption = nil // Set the caption only on the first uploaded file.
-                            case .failure(let error):
-                                MXLog.error("Failed sending media with error: \(error)")
-                                showError(label: L10n.screenMediaUploadPreviewErrorFailedSending)
-                            }
-                        }
+                    switch await mediaSender.sendMedia(mediaInfos, caption: caption, galleryEnabled: galleryEnabled) {
+                    case .success(let sentCount) where sentCount < mediaInfos.count:
+                        MXLog.error("Failed sending \(mediaInfos.count - sentCount) of \(mediaInfos.count) files.")
+                        showError(label: L10n.screenMediaUploadPreviewErrorFailedSending)
+                    case .success:
+                        break
+                    case .failure(let error):
+                        MXLog.error("Failed sending media with error: \(error)")
+                        showError(label: L10n.screenMediaUploadPreviewErrorFailedSending)
                     }
                     
                     actionsSubject.send(.dismiss)
@@ -109,7 +97,6 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
                 }
             }
         case .cancel:
-            requestHandle?.cancel()
             actionsSubject.send(.dismiss)
         case .editedMedia(let image, let index):
             guard mediaURLs.indices.contains(index),
@@ -130,39 +117,6 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
             guard didDraw, mediaURLs.indices.contains(index) else { return }
             reloadEditedMedia()
         }
-    }
-    
-    private func sendGallery(mediaInfos: [MediaInfo], caption: String?) async -> Result<Void, TimelineControllerError> {
-        let itemInfos: [GalleryItemInfo] = mediaInfos.map { mediaInfo in
-            switch mediaInfo {
-            case let .image(imageURL, thumbnailURL, imageInfo):
-                .image(imageInfo: imageInfo,
-                       source: .file(filename: imageURL.path(percentEncoded: false)),
-                       caption: nil,
-                       formattedCaption: nil,
-                       thumbnailSource: .file(filename: thumbnailURL.path(percentEncoded: false)))
-            case let .video(videoURL, thumbnailURL, videoInfo):
-                .video(videoInfo: videoInfo,
-                       source: .file(filename: videoURL.path(percentEncoded: false)),
-                       caption: nil,
-                       formattedCaption: nil,
-                       thumbnailSource: .file(filename: thumbnailURL.path(percentEncoded: false)))
-            case let .audio(audioURL, audioInfo):
-                .audio(audioInfo: audioInfo,
-                       source: .file(filename: audioURL.path(percentEncoded: false)),
-                       caption: nil,
-                       formattedCaption: nil)
-            case let .file(fileURL, fileInfo):
-                .file(fileInfo: fileInfo,
-                      source: .file(filename: fileURL.path(percentEncoded: false)),
-                      caption: nil,
-                      formattedCaption: nil)
-            }
-        }
-        
-        return await timelineController.sendGallery(itemInfos: itemInfos,
-                                                    caption: caption,
-                                                    inReplyToEventID: nil)
     }
     
     func stopProcessing() {
@@ -197,37 +151,6 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
         }
     }
     
-    private func sendAttachment(mediaInfo: MediaInfo, caption: String?) async -> Result<Void, TimelineControllerError> {
-        let requestHandle: (@MainActor @Sendable (SendAttachmentJoinHandleProtocol) -> Void) = { [weak self] handle in
-            self?.requestHandle = handle
-        }
-        
-        switch mediaInfo {
-        case let .image(imageURL, thumbnailURL, imageInfo):
-            return await timelineController.sendImage(url: imageURL,
-                                                      thumbnailURL: thumbnailURL,
-                                                      imageInfo: imageInfo,
-                                                      caption: caption,
-                                                      requestHandle: requestHandle)
-        case let .video(videoURL, thumbnailURL, videoInfo):
-            return await timelineController.sendVideo(url: videoURL,
-                                                      thumbnailURL: thumbnailURL,
-                                                      videoInfo: videoInfo,
-                                                      caption: caption,
-                                                      requestHandle: requestHandle)
-        case let .audio(audioURL, audioInfo):
-            return await timelineController.sendAudio(url: audioURL,
-                                                      audioInfo: audioInfo,
-                                                      caption: caption,
-                                                      requestHandle: requestHandle)
-        case let .file(fileURL, fileInfo):
-            return await timelineController.sendFile(url: fileURL,
-                                                     fileInfo: fileInfo,
-                                                     caption: caption,
-                                                     requestHandle: requestHandle)
-        }
-    }
-    
     private static let loadingIndicatorIdentifier = "\(MediaUploadPreviewScreenViewModel.self)-Loading"
     
     private func startLoading() {
@@ -243,7 +166,6 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
     private func stopLoading() {
         userIndicatorController.retractIndicatorWithId(Self.loadingIndicatorIdentifier)
         state.shouldDisableInteraction = false
-        requestHandle = nil
     }
     
     private func showError(label: String) {
