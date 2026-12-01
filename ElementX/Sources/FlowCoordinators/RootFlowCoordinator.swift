@@ -133,6 +133,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     private var callScreenCancellable: AnyCancellable?
     
     private var remoteLogoutFlowCoordinator: RemoteLogoutFlowCoordinator?
+    private var shareSheetFlowCoordinator: ShareSheetFlowCoordinator?
     
     private var cancellables = Set<AnyCancellable>()
     
@@ -800,30 +801,35 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         let stackCoordinator = NavigationStackCoordinator()
-        let coordinator = RoomSelectionScreenCoordinator(parameters: .init(payload: payload,
-                                                                           userSession: userSession,
-                                                                           roomSummaryProvider: userSession.clientProxy.alternateRoomSummaryProvider,
-                                                                           userIndicatorController: userIndicatorController))
+        let coordinator = ShareSheetFlowCoordinator(payload: payload,
+                                                    userSession: userSession,
+                                                    navigationStackCoordinator: stackCoordinator,
+                                                    userIndicatorController: userIndicatorController)
         coordinator.actionsPublisher
-            .sink { [weak self, weak stackCoordinator, weak coordinator] action in
-                guard let self, let stackCoordinator, let coordinator else { return }
+            .sink { [weak self] action in
+                guard let self else { return }
                 
                 switch action {
-                case .dismiss:
+                case .finished(let result):
                     navigationRootCoordinator.setSheetCoordinator(nil)
-                case .openRoomWithPayload(let roomID):
-                    completeShare(payload, roomID: roomID, animated: animated)
-                case .presentMediaUploadPreview(let mediaURLs, let mediaSenders):
-                    presentShareMediaUploadPreview(for: mediaURLs, mediaSenders: mediaSenders, from: coordinator, on: stackCoordinator)
-                case .openRoom(let roomID):
-                    handleUserSessionRoute(.room(roomID: roomID, via: []), userID: nil, awaitsRoom: false, animated: animated)
+                    
+                    switch result {
+                    case .dismissed:
+                        break
+                    case .roomWithPayload(let roomID):
+                        completeShare(payload, roomID: roomID, animated: animated)
+                    case .room(let roomID):
+                        handleUserSessionRoute(.room(roomID: roomID, via: []), userID: nil, awaitsRoom: false, animated: animated)
+                    }
                 }
             }
             .store(in: &cancellables)
         
-        stackCoordinator.setRootCoordinator(coordinator)
+        shareSheetFlowCoordinator = coordinator
+        coordinator.start(animated: animated)
         
         navigationRootCoordinator.setSheetCoordinator(stackCoordinator, animated: animated) { [weak self] in
+            self?.shareSheetFlowCoordinator = nil
             self?.stateMachine.tryEvent(.dismissedShareRoomSelection)
         }
     }
@@ -831,46 +837,6 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     /// Finishes a share once its room is known, handing it to the shown account's screens.
     private func completeShare(_ payload: ShareExtensionPayload, roomID: String, animated: Bool) {
         handleUserSessionRoute(.share(payload.withRoomID(roomID)), userID: nil, awaitsRoom: false, animated: animated)
-    }
-    
-    /// Shows the shared media's preview above the share sheet, handing what it sent back to the share sheet.
-    private func presentShareMediaUploadPreview(for mediaURLs: [URL],
-                                                mediaSenders: [MediaSenderProtocol],
-                                                from shareSheetCoordinator: RoomSelectionScreenCoordinator,
-                                                on stackCoordinator: NavigationStackCoordinator) {
-        guard stackCoordinator.sheetCoordinator == nil else {
-            MXLog.info("Ignoring the share sheet's media, its preview is already shown.")
-            return
-        }
-        
-        guard let userSession = userSessionManager.activeSession else {
-            MXLog.error("Cannot preview the share sheet's media without an active session.")
-            return
-        }
-        
-        let parameters = MediaUploadPreviewScreenCoordinatorParameters(mediaURLs: mediaURLs,
-                                                                       caption: nil,
-                                                                       title: mediaURLs.count == 1 ? mediaURLs.first?.lastPathComponent : nil,
-                                                                       shouldShowCaptionWarning: userSession.userSettings.app.shouldShowMediaCaptionWarning,
-                                                                       galleryEnabled: userSession.userSettings.app.galleryEnabled,
-                                                                       mediaUploadingPreprocessor: MediaUploadingPreprocessor(userSettings: userSession.userSettings),
-                                                                       mediaSenders: mediaSenders,
-                                                                       clientProxy: userSession.clientProxy,
-                                                                       userIndicatorController: userIndicatorController)
-        let coordinator = MediaUploadPreviewScreenCoordinator(parameters: parameters)
-        coordinator.actions
-            .sink { [weak stackCoordinator, weak shareSheetCoordinator] action in
-                switch action {
-                case .dismiss(let sentRoomCount):
-                    stackCoordinator?.setSheetCoordinator(nil)
-                    if let sentRoomCount {
-                        shareSheetCoordinator?.finishSharingMedia(sentRoomCount: sentRoomCount)
-                    }
-                }
-            }
-            .store(in: &cancellables)
-        
-        stackCoordinator.setSheetCoordinator(coordinator)
     }
     
     // MARK: - Calls
