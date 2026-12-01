@@ -369,6 +369,13 @@ extension PreviewTests {
     }
 
     @Test
+    func homeScreenMultiAccountGestureBanner() async throws {
+        for (index, preview) in HomeScreenMultiAccountGestureBanner_Previews._allPreviews.enumerated() {
+            try await assertSnapshots(matching: preview, step: index)
+        }
+    }
+
+    @Test
     func homeScreenNewSoundBanner() async throws {
         for (index, preview) in HomeScreenNewSoundBanner_Previews._allPreviews.enumerated() {
             try await assertSnapshots(matching: preview, step: index)

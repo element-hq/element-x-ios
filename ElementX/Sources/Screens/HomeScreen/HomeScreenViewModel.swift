@@ -134,6 +134,14 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
             }
             .store(in: &cancellables)
         
+        availableSessionsPublisher
+            .combineLatest(userSettings.app.hasSeenMultiAccountGestureBannerPublisher)
+            .map { sessions, hasSeenMultiAccountGestureBanner in sessions.count > 1 && !hasSeenMultiAccountGestureBanner }
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .weakAssign(to: \.state.shouldShowMultiAccountGestureBanner, on: self)
+            .store(in: &cancellables)
+        
         userSession.clientProxy.hideInviteAvatarsPublisher
             .removeDuplicates()
             .receive(on: DispatchQueue.main)
@@ -217,6 +225,8 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
             state.securityBannerMode = .dismissed
         case .dismissNewSoundBanner:
             userSettings.app.hasSeenNewSoundBanner = true
+        case .dismissMultiAccountGestureBanner:
+            userSettings.app.hasSeenMultiAccountGestureBanner = true
         case .screenAppeared:
             // Use a task otherwise the presentation isn't animated.
             Task { presentMultiAccountAnnouncementIfNeeded() }

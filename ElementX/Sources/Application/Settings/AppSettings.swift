@@ -120,6 +120,10 @@ final nonisolated class AppSettings: @unchecked Sendable {
     @UserPreference(defaultValue: true)
     var hasSeenMultiAccountAnnouncement: Bool
     
+    /// Whether the banner explaining how to swipe the avatar to switch accounts has been dismissed.
+    @UserPreference(defaultValue: false)
+    var hasSeenMultiAccountGestureBanner: Bool
+    
     /// Whether Settings lists the other accounts, rather than only showing their avatars.
     @UserPreference(defaultValue: true)
     var hasExpandedAccountPicker: Bool

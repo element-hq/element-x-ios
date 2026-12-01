@@ -211,6 +211,10 @@ extension AccessibilityTests {
         try await performAccessibilityAudit(named: "HomeScreenKnockedCell_Previews")
     }
 
+    func testHomeScreenMultiAccountGestureBanner() async throws {
+        try await performAccessibilityAudit(named: "HomeScreenMultiAccountGestureBanner_Previews")
+    }
+
     func testHomeScreenNewSoundBanner() async throws {
         try await performAccessibilityAudit(named: "HomeScreenNewSoundBanner_Previews")
     }

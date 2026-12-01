@@ -125,6 +125,8 @@ struct HomeScreenContent: View {
                     HomeScreenRecoveryKeyConfirmationBanner(state: state, context: context)
                 } else if context.viewState.shouldShowNewSoundBanner {
                     HomeScreenNewSoundBanner { context.send(viewAction: .dismissNewSoundBanner) }
+                } else if context.viewState.shouldShowMultiAccountGestureBanner {
+                    HomeScreenMultiAccountGestureBanner { context.send(viewAction: .dismissMultiAccountGestureBanner) }
                 }
             }
             .background(Color.compound.bgCanvasDefault)
