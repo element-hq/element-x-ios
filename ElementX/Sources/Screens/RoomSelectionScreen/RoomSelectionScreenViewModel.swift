@@ -19,8 +19,6 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
     private let shareSender = RoomSelectionScreenShareSender()
     
     private var isSharing = false
-    /// The found rooms in the order of the media preview's senders, and every room picked for the media.
-    private var mediaShare: (roomIDs: [String], pickedRoomIDs: [String])?
     
     private var actionsSubject: PassthroughSubject<RoomSelectionScreenViewModelAction, Never> = .init()
     
@@ -83,22 +81,6 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         roomSummaryProvider.setFilter(.all(filters: []))
     }
     
-    func finishSharingMedia(sentRoomCount: Int) {
-        guard let mediaShare else { return }
-        self.mediaShare = nil
-        
-        guard sentRoomCount > 0 else {
-            // The preview showed its failure, the share sheet stays to try again.
-            MXLog.error("The share sheet failed sending media to all \(mediaShare.pickedRoomIDs.count) rooms.")
-            return
-        }
-        
-        // The preview showed a failure when one of the rooms it sent to got nothing.
-        finishSharing(sentRoomCount: sentRoomCount,
-                      pickedRoomIDs: mediaShare.pickedRoomIDs,
-                      isFailureShown: sentRoomCount < mediaShare.roomIDs.count)
-    }
-    
     // MARK: - Private
     
     /// Shares the payload with the picked rooms: text for a single room goes to its composer, media is previewed before it's sent.
@@ -138,32 +120,30 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         }
     }
     
-    /// Previews the media for the picked rooms that are found, the preview then sends it to each of their timelines.
+    /// Previews the media for the picked rooms, the preview then sends it to each of their timelines.
     private func previewMedia(at mediaURLs: [URL], forRoomIDs roomIDs: [String]) {
         isSharing = true
         
         Task {
             defer { isSharing = false }
             
-            var foundRoomIDs: [String] = []
             var mediaSenders: [MediaSenderProtocol] = []
             for roomID in roomIDs {
                 guard case let .joined(roomProxy) = await userSession.clientProxy.roomForIdentifier(roomID) else {
                     MXLog.error("Failed sharing to \(roomID), the room isn't joined.")
-                    continue
+                    showFailureToast()
+                    return
                 }
-                foundRoomIDs.append(roomID)
                 mediaSenders.append(roomProxy.timeline)
             }
             
-            guard !mediaSenders.isEmpty else {
-                MXLog.error("The share sheet found none of the \(roomIDs.count) rooms.")
-                showFailureToast()
-                return
-            }
+            let (stream, continuation) = AsyncStream<Int>.makeStream()
+            actionsSubject.send(.presentMediaUploadPreview(mediaURLs: mediaURLs, mediaSenders: mediaSenders, continuation: continuation))
             
-            mediaShare = (roomIDs: foundRoomIDs, pickedRoomIDs: roomIDs)
-            actionsSubject.send(.presentMediaUploadPreview(mediaURLs: mediaURLs, mediaSenders: mediaSenders))
+            // The preview shows any failure itself, and the share sheet stays when no room got the media.
+            for await sentRoomCount in stream where sentRoomCount > 0 {
+                finishSharing(sentRoomCount: sentRoomCount, pickedRoomIDs: roomIDs, isFailureShown: true)
+            }
         }
     }
     

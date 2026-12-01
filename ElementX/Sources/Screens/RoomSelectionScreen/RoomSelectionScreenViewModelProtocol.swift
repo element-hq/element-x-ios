@@ -13,7 +13,4 @@ protocol RoomSelectionScreenViewModelProtocol {
     var context: RoomSelectionScreenViewModelType.Context { get }
     
     func stop()
-    
-    /// Finishes sharing the media once the preview sent it, with how many rooms got at least one of the files.
-    func finishSharingMedia(sentRoomCount: Int)
 }

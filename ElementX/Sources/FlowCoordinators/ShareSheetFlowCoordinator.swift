@@ -28,7 +28,6 @@ class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
     private let navigationStackCoordinator: NavigationStackCoordinator
     private let userIndicatorController: UserIndicatorControllerProtocol
     
-    private var roomSelectionScreenCoordinator: RoomSelectionScreenCoordinator?
     private var cancellables = Set<AnyCancellable>()
     
     private let actionsSubject: PassthroughSubject<ShareSheetFlowCoordinatorAction, Never> = .init()
@@ -74,25 +73,21 @@ class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
                     actionsSubject.send(.finished(.dismissed))
                 case .openRoomWithPayload(let roomID):
                     actionsSubject.send(.finished(.roomWithPayload(roomID: roomID)))
-                case .presentMediaUploadPreview(let mediaURLs, let mediaSenders):
-                    presentMediaUploadPreview(for: mediaURLs, mediaSenders: mediaSenders)
+                case .presentMediaUploadPreview(let mediaURLs, let mediaSenders, let continuation):
+                    presentMediaUploadPreview(for: mediaURLs, mediaSenders: mediaSenders, continuation: continuation)
                 case .openRoom(let roomID):
                     actionsSubject.send(.finished(.room(roomID: roomID)))
                 }
             }
             .store(in: &cancellables)
         
-        roomSelectionScreenCoordinator = coordinator
         navigationStackCoordinator.setRootCoordinator(coordinator)
     }
     
-    /// Shows the shared media's preview, handing what it sent back to the room selection.
-    private func presentMediaUploadPreview(for mediaURLs: [URL], mediaSenders: [MediaSenderProtocol]) {
-        guard navigationStackCoordinator.sheetCoordinator == nil else {
-            MXLog.info("Ignoring the share sheet's media, its preview is already shown.")
-            return
-        }
-        
+    /// Shows the shared media's preview, yielding how many rooms it sent the media to.
+    private func presentMediaUploadPreview(for mediaURLs: [URL],
+                                           mediaSenders: [MediaSenderProtocol],
+                                           continuation: AsyncStream<Int>.Continuation) {
         let parameters = MediaUploadPreviewScreenCoordinatorParameters(mediaURLs: mediaURLs,
                                                                        caption: nil,
                                                                        title: mediaURLs.count == 1 ? mediaURLs.first?.lastPathComponent : nil,
@@ -109,14 +104,17 @@ class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
                 
                 switch action {
                 case .dismiss(let sentRoomCount):
-                    navigationStackCoordinator.setSheetCoordinator(nil)
+                    // Yield first, closing the preview finishes the continuation and would drop the value.
                     if let sentRoomCount {
-                        roomSelectionScreenCoordinator?.finishSharingMedia(sentRoomCount: sentRoomCount)
+                        continuation.yield(sentRoomCount)
                     }
+                    navigationStackCoordinator.setSheetCoordinator(nil)
                 }
             }
             .store(in: &cancellables)
         
-        navigationStackCoordinator.setSheetCoordinator(coordinator)
+        navigationStackCoordinator.setSheetCoordinator(coordinator) {
+            continuation.finish()
+        }
     }
 }

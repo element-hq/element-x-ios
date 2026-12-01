@@ -13,8 +13,9 @@ enum RoomSelectionScreenViewModelAction {
     case dismiss
     /// Opens the room with the shared text in its composer.
     case openRoomWithPayload(roomID: String)
-    /// Previews the shared media, which the preview then sends to the picked rooms' timelines.
-    case presentMediaUploadPreview(mediaURLs: [URL], mediaSenders: [MediaSenderProtocol])
+    /// Previews the shared media, which the preview then sends to the picked rooms' timelines,
+    /// yielding how many rooms got at least one of the files.
+    case presentMediaUploadPreview(mediaURLs: [URL], mediaSenders: [MediaSenderProtocol], continuation: AsyncStream<Int>.Continuation)
     /// Opens the only picked room once it got the shared media.
     case openRoom(roomID: String)
 }

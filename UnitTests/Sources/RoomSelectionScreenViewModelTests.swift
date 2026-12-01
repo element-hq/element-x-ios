@@ -129,7 +129,7 @@ struct RoomSelectionScreenViewModelTests {
     @Test("Media is previewed for the picked rooms' timelines, then the share sheet closes saying how many got it")
     mutating func mediaToSeveralRooms() async throws {
         setupViewModel(sharing: mediaPayload)
-        let mediaSenders = try await confirmMedia(toRoomIDs: ["1", "2"])
+        let (mediaSenders, continuation) = try await confirmMedia(toRoomIDs: ["1", "2"])
         #expect(try areTimelines(mediaSenders, ofRoomIDs: ["1", "2"]))
         #expect(shownIndicatorTitles.isEmpty)
         
@@ -137,7 +137,7 @@ struct RoomSelectionScreenViewModelTests {
             guard case .dismiss = action else { return false }
             return true
         }
-        viewModel.finishSharingMedia(sentRoomCount: 2)
+        continuation.yield(2)
         try await deferred.fulfill()
         
         #expect(shownIndicatorTitles == [L10n.screenRoomSelectSentToast(2)])
@@ -146,14 +146,14 @@ struct RoomSelectionScreenViewModelTests {
     @Test("Media sent to the only picked room opens that room")
     mutating func mediaToOneRoom() async throws {
         setupViewModel(sharing: mediaPayload)
-        let mediaSenders = try await confirmMedia(toRoomIDs: ["1"])
+        let (mediaSenders, continuation) = try await confirmMedia(toRoomIDs: ["1"])
         #expect(try areTimelines(mediaSenders, ofRoomIDs: ["1"]))
         
         let deferred = deferFulfillment(viewModel.actionsPublisher) { action in
             guard case .openRoom(roomID: "1") = action else { return false }
             return true
         }
-        viewModel.finishSharingMedia(sentRoomCount: 1)
+        continuation.yield(1)
         try await deferred.fulfill()
         
         #expect(shownIndicatorTitles.isEmpty)
@@ -162,13 +162,13 @@ struct RoomSelectionScreenViewModelTests {
     @Test("Media that only some of the rooms got closes the share sheet, leaving the error to the preview")
     mutating func mediaToSomeRooms() async throws {
         setupViewModel(sharing: mediaPayload)
-        _ = try await confirmMedia(toRoomIDs: ["1", "2"])
+        let (_, continuation) = try await confirmMedia(toRoomIDs: ["1", "2"])
         
         let deferred = deferFulfillment(viewModel.actionsPublisher) { action in
             guard case .dismiss = action else { return false }
             return true
         }
-        viewModel.finishSharingMedia(sentRoomCount: 1)
+        continuation.yield(1)
         try await deferred.fulfill()
         
         #expect(shownIndicatorTitles.isEmpty)
@@ -177,34 +177,18 @@ struct RoomSelectionScreenViewModelTests {
     @Test("Media that no room got keeps the share sheet open, leaving the error to the preview")
     mutating func mediaToNoRoom() async throws {
         setupViewModel(sharing: mediaPayload)
-        _ = try await confirmMedia(toRoomIDs: ["1", "2"])
+        let (_, continuation) = try await confirmMedia(toRoomIDs: ["1", "2"])
         
         let deferredFailure = deferFailure(viewModel.actionsPublisher, timeout: .milliseconds(100), message: "The share sheet should stay open.") { _ in true }
-        viewModel.finishSharingMedia(sentRoomCount: 0)
+        continuation.yield(0)
         try await deferredFailure.fulfill()
         
         #expect(shownIndicatorTitles.isEmpty)
         #expect(context.viewState.selectedRooms.map(\.id) == ["1", "2"])
     }
     
-    @Test("Media for a room that can't be found goes to the others, then the share sheet closes with an error")
+    @Test("Media for a picked room that can't be found isn't previewed and keeps the share sheet open with an error")
     mutating func mediaToMissingRoom() async throws {
-        setupViewModel(sharing: mediaPayload)
-        let mediaSenders = try await confirmMedia(toRoomIDs: ["3", "1"])
-        #expect(try areTimelines(mediaSenders, ofRoomIDs: ["1"]))
-        
-        let deferred = deferFulfillment(viewModel.actionsPublisher) { action in
-            guard case .dismiss = action else { return false }
-            return true
-        }
-        viewModel.finishSharingMedia(sentRoomCount: 1)
-        try await deferred.fulfill()
-        
-        #expect(shownIndicatorTitles == [L10n.errorUnknown])
-    }
-    
-    @Test("Media for rooms that can't be found isn't previewed and keeps the share sheet open with an error")
-    mutating func mediaToMissingRooms() async throws {
         setupViewModel(sharing: mediaPayload)
         
         let (submitted, continuation) = AsyncStream<Void>.makeStream()
@@ -212,14 +196,14 @@ struct RoomSelectionScreenViewModelTests {
         let deferredToast = deferFulfillment(submitted) { _ in true }
         let deferredFailure = deferFailure(viewModel.actionsPublisher, timeout: .milliseconds(100), message: "The media shouldn't be previewed.") { _ in true }
         
+        context.send(viewAction: .toggleRoom(roomID: "1"))
         context.send(viewAction: .toggleRoom(roomID: "3"))
-        context.send(viewAction: .toggleRoom(roomID: "4"))
         context.send(viewAction: .confirm)
         try await deferredToast.fulfill()
         try await deferredFailure.fulfill()
         
         #expect(shownIndicatorTitles == [L10n.errorUnknown])
-        #expect(context.viewState.selectedRooms.map(\.id) == ["3", "4"])
+        #expect(context.viewState.selectedRooms.map(\.id) == ["1", "3"])
     }
     
     // MARK: - Helpers
@@ -248,8 +232,9 @@ struct RoomSelectionScreenViewModelTests {
                                                  userIndicatorController: userIndicatorController)
     }
     
-    /// Shares the media with the given rooms, returning the senders the preview sends the media with.
-    private func confirmMedia(toRoomIDs roomIDs: [String]) async throws -> [MediaSenderProtocol] {
+    /// Shares the media with the given rooms, returning the senders the preview sends the media with,
+    /// and the continuation the preview yields how many rooms got the media on.
+    private func confirmMedia(toRoomIDs roomIDs: [String]) async throws -> (mediaSenders: [MediaSenderProtocol], continuation: AsyncStream<Int>.Continuation) {
         let deferred = deferFulfillment(viewModel.actionsPublisher) { action in
             guard case .presentMediaUploadPreview = action else { return false }
             return true
@@ -259,11 +244,11 @@ struct RoomSelectionScreenViewModelTests {
         }
         context.send(viewAction: .confirm)
         
-        guard case let .presentMediaUploadPreview(mediaURLs, mediaSenders) = try await deferred.fulfill() else {
+        guard case let .presentMediaUploadPreview(mediaURLs, mediaSenders, continuation) = try await deferred.fulfill() else {
             throw UnexpectedActionError()
         }
         #expect(mediaURLs == [mediaURL])
-        return mediaSenders
+        return (mediaSenders, continuation)
     }
     
     /// Whether the senders are the given rooms' timelines, in the same order.

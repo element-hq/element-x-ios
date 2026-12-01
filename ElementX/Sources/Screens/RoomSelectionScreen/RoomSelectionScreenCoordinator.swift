@@ -20,8 +20,9 @@ enum RoomSelectionScreenCoordinatorAction {
     case dismiss
     /// Opens the room with the shared text in its composer.
     case openRoomWithPayload(roomID: String)
-    /// Previews the shared media, which the preview then sends to the picked rooms' timelines.
-    case presentMediaUploadPreview(mediaURLs: [URL], mediaSenders: [MediaSenderProtocol])
+    /// Previews the shared media, which the preview then sends to the picked rooms' timelines,
+    /// yielding how many rooms got at least one of the files.
+    case presentMediaUploadPreview(mediaURLs: [URL], mediaSenders: [MediaSenderProtocol], continuation: AsyncStream<Int>.Continuation)
     /// Opens the only picked room once it got the shared media.
     case openRoom(roomID: String)
 }
@@ -49,8 +50,8 @@ final class RoomSelectionScreenCoordinator: CoordinatorProtocol {
                 self?.actionsSubject.send(.dismiss)
             case .openRoomWithPayload(let roomID):
                 self?.actionsSubject.send(.openRoomWithPayload(roomID: roomID))
-            case .presentMediaUploadPreview(let mediaURLs, let mediaSenders):
-                self?.actionsSubject.send(.presentMediaUploadPreview(mediaURLs: mediaURLs, mediaSenders: mediaSenders))
+            case .presentMediaUploadPreview(let mediaURLs, let mediaSenders, let continuation):
+                self?.actionsSubject.send(.presentMediaUploadPreview(mediaURLs: mediaURLs, mediaSenders: mediaSenders, continuation: continuation))
             case .openRoom(let roomID):
                 self?.actionsSubject.send(.openRoom(roomID: roomID))
             }
@@ -60,11 +61,6 @@ final class RoomSelectionScreenCoordinator: CoordinatorProtocol {
     
     func stop() {
         viewModel.stop()
-    }
-    
-    /// Finishes sharing the media once the preview sent it, with how many rooms got at least one of the files.
-    func finishSharingMedia(sentRoomCount: Int) {
-        viewModel.finishSharingMedia(sentRoomCount: sentRoomCount)
     }
     
     func toPresentable() -> AnyView {
