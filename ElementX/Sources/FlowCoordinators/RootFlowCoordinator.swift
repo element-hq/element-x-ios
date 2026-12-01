@@ -371,7 +371,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 logout(userID: userID)
             case (.userSessionFlow, .startUserSession, .userSessionFlow):
                 stopUserSessionFlow()
-                startUserSessionFlow(isNewLogin: false)
+                startUserSessionFlow(isNewLogin: false, animated: false) // Don't animated account switching (the toolbar does a weird transition).
             case (.clearingCache, .startAuthentication(let isAddingAccount), .authenticationFlow),
                  (.loggingOut, .startAuthentication(let isAddingAccount), .authenticationFlow):
                 hideLoadingIndicator()
@@ -589,7 +589,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
     }
     
-    private func startUserSessionFlow(isAppLaunch: Bool = false, isNewLogin: Bool, showing appRoute: AppRoute? = nil) {
+    private func startUserSessionFlow(isAppLaunch: Bool = false, isNewLogin: Bool, showing appRoute: AppRoute? = nil, animated: Bool = true) {
         guard let userSession = userSessionManager.activeSession else {
             fatalError("User session not setup")
         }
@@ -647,7 +647,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             .store(in: &cancellables)
         
         userSessionFlowCoordinator = coordinator
-        coordinator.start()
+        coordinator.start(animated: animated)
         
         if let appRoute {
             userSessionFlowCoordinator?.handleAppRoute(appRoute, animated: false)
