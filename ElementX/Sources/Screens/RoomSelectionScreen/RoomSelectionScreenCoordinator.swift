@@ -13,6 +13,7 @@ struct RoomSelectionScreenCoordinatorParameters {
     let payload: ShareExtensionPayload
     let userSession: UserSessionProtocol
     let roomSummaryProvider: RoomSummaryProviderProtocol
+    let appMediator: AppMediatorProtocol
     let userIndicatorController: UserIndicatorControllerProtocol
 }
 
@@ -40,6 +41,7 @@ final class RoomSelectionScreenCoordinator: CoordinatorProtocol {
         viewModel = RoomSelectionScreenViewModel(payload: parameters.payload,
                                                  userSession: parameters.userSession,
                                                  roomSummaryProvider: parameters.roomSummaryProvider,
+                                                 appMediator: parameters.appMediator,
                                                  userIndicatorController: parameters.userIndicatorController)
     }
     

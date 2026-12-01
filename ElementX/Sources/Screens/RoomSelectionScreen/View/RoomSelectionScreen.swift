@@ -115,8 +115,6 @@ struct RoomSelectionScreen: View {
         
         ToolbarItem(placement: .confirmationAction) {
             ToolbarButton(role: .confirm(title: L10n.actionShare)) {
-                // Ends search editing first, or the search keyboard can stay up over the media preview and come back after it.
-                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 context.send(viewAction: .confirm)
             }
             .disabled(context.viewState.selectedRooms.isEmpty)
@@ -211,6 +209,7 @@ struct RoomSelectionScreen_Previews: PreviewProvider, TestablePreview {
         let viewModel = RoomSelectionScreenViewModel(payload: .text(roomID: nil, text: "Shared text"),
                                                      userSession: UserSessionMock(.init()),
                                                      roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded(.mockRooms))),
+                                                     appMediator: AppMediatorMock(.init()),
                                                      userIndicatorController: UserIndicatorControllerMock())
         
         for roomID in selectedRoomIDs {

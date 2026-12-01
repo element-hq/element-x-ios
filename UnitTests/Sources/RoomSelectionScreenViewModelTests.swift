@@ -229,6 +229,7 @@ struct RoomSelectionScreenViewModelTests {
         viewModel = RoomSelectionScreenViewModel(payload: payload,
                                                  userSession: UserSessionMock(.init(clientProxy: clientProxy)),
                                                  roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded(.mockRooms))),
+                                                 appMediator: AppMediatorMock(.init()),
                                                  userIndicatorController: userIndicatorController)
     }
     

@@ -15,6 +15,7 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
     private let payload: ShareExtensionPayload
     private let userSession: UserSessionProtocol
     private let roomSummaryProvider: RoomSummaryProviderProtocol
+    private let appMediator: AppMediatorProtocol
     private let userIndicatorController: UserIndicatorControllerProtocol
     private let shareSender = RoomSelectionScreenShareSender()
     
@@ -29,10 +30,12 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
     init(payload: ShareExtensionPayload,
          userSession: UserSessionProtocol,
          roomSummaryProvider: RoomSummaryProviderProtocol,
+         appMediator: AppMediatorProtocol,
          userIndicatorController: UserIndicatorControllerProtocol) {
         self.payload = payload
         self.userSession = userSession
         self.roomSummaryProvider = roomSummaryProvider
+        self.appMediator = appMediator
         self.userIndicatorController = userIndicatorController
         
         super.init(initialViewState: RoomSelectionScreenViewState(), mediaProvider: userSession.mediaProvider)
@@ -87,6 +90,9 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
     private func confirm() {
         let roomIDs = state.selectedRooms.map(\.id)
         guard let firstRoomID = roomIDs.first, !isSharing else { return }
+        
+        // Ends search editing first, or the search keyboard can stay up over the media preview and come back after it.
+        appMediator.windowManager.mainWindow?.endEditing(true)
         
         switch payload {
         case .text where roomIDs.count == 1:

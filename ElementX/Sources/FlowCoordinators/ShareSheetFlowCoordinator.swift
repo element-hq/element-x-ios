@@ -26,6 +26,7 @@ class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
     private let payload: ShareExtensionPayload
     private let userSession: UserSessionProtocol
     private let navigationStackCoordinator: NavigationStackCoordinator
+    private let appMediator: AppMediatorProtocol
     private let userIndicatorController: UserIndicatorControllerProtocol
     
     private var cancellables = Set<AnyCancellable>()
@@ -38,10 +39,12 @@ class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
     init(payload: ShareExtensionPayload,
          userSession: UserSessionProtocol,
          navigationStackCoordinator: NavigationStackCoordinator,
+         appMediator: AppMediatorProtocol,
          userIndicatorController: UserIndicatorControllerProtocol) {
         self.payload = payload
         self.userSession = userSession
         self.navigationStackCoordinator = navigationStackCoordinator
+        self.appMediator = appMediator
         self.userIndicatorController = userIndicatorController
     }
     
@@ -63,6 +66,7 @@ class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
         let coordinator = RoomSelectionScreenCoordinator(parameters: .init(payload: payload,
                                                                            userSession: userSession,
                                                                            roomSummaryProvider: userSession.clientProxy.alternateRoomSummaryProvider,
+                                                                           appMediator: appMediator,
                                                                            userIndicatorController: userIndicatorController))
         coordinator.actionsPublisher
             .sink { [weak self] action in

@@ -55,14 +55,14 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     /// The chain follows the order things were presented in, not how they're layered on screen,
     /// e.g. a sheet is always drawn above the call screen's overlay, even when presented first.
     indirect enum PresentedState: Hashable {
-        /// The share sheet is picking the rooms that a share without one is sent to.
-        case shareRoomSelection(previousState: PresentedState?)
+        /// The share sheet flow is picking the rooms that a share without one is sent to.
+        case shareSheetFlow(previousState: PresentedState?)
         /// The session verification sheet is verifying the given account, which may not be the shown one.
         case sessionVerification(userID: String, previousState: PresentedState?)
         /// The permalink sheet is shown. Not built yet.
         case permalink(previousState: PresentedState?)
         /// The full screen cover is telling the user that the server logged out one or more accounts.
-        case remoteLogout(previousState: PresentedState?)
+        case remoteLogoutFlow(previousState: PresentedState?)
         
         /// The call screen is shown full screen on the overlay, or when minimized stays on the
         /// overlay but is hidden, in picture in picture or the system's call window.
@@ -81,8 +81,8 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         /// Request logging out the active account.
         case logout
         
-        case presentShareRoomSelection
-        case dismissedShareRoomSelection
+        case startShareSheetFlow
+        case stopShareSheetFlow
         case presentSessionVerification(userID: String)
         case dismissedSessionVerification
         case presentPermalink
@@ -129,11 +129,11 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     /// A stored route that was received before the flow was ready.
     private var pendingAppRoute: PendingAppRoute?
     
+    private var shareSheetFlowCoordinator: ShareSheetFlowCoordinator?
+    private var remoteLogoutFlowCoordinator: RemoteLogoutFlowCoordinator?
+    
     private var callScreenPictureInPictureController: AVPictureInPictureController?
     private var callScreenCancellable: AnyCancellable?
-    
-    private var remoteLogoutFlowCoordinator: RemoteLogoutFlowCoordinator?
-    private var shareSheetFlowCoordinator: ShareSheetFlowCoordinator?
     
     private var cancellables = Set<AnyCancellable>()
     
@@ -297,10 +297,10 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             case (.loggingOut(_, let presented), .startUserSession(let userID)):
                 .userSessionFlow(userID: userID, presented: presented)
                 
-            case (.userSessionFlow(let userID, let presented), .presentShareRoomSelection) where fromState.canPresentSheet:
-                .userSessionFlow(userID: userID, presented: .shareRoomSelection(previousState: presented))
-            case (_, .dismissedShareRoomSelection) where fromState.isPresenting(.shareRoomSelection):
-                fromState.removingPresented(.shareRoomSelection)
+            case (.userSessionFlow(let userID, let presented), .startShareSheetFlow) where fromState.canPresentSheet:
+                .userSessionFlow(userID: userID, presented: .shareSheetFlow(previousState: presented))
+            case (_, .stopShareSheetFlow) where fromState.isPresenting(.shareSheetFlow):
+                fromState.removingPresented(.shareSheetFlow)
                 
             case (_, .presentSessionVerification(let userID)) where fromState.canPresentSheet:
                 fromState.presenting(.sessionVerification(userID: userID, previousState: fromState.presented))
@@ -313,10 +313,10 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 fromState.removingPresented(.permalink)
                 
             // Any additional remote logouts reuse the existing flow so this is only valid once.
-            case (_, .startRemoteLogoutFlow) where !fromState.isPresenting(.remoteLogout):
-                fromState.presenting(.remoteLogout(previousState: fromState.presented))
-            case (_, .stopRemoteLogoutFlow) where fromState.isPresenting(.remoteLogout):
-                fromState.removingPresented(.remoteLogout)
+            case (_, .startRemoteLogoutFlow) where !fromState.isPresenting(.remoteLogoutFlow):
+                fromState.presenting(.remoteLogoutFlow(previousState: fromState.presented))
+            case (_, .stopRemoteLogoutFlow) where fromState.isPresenting(.remoteLogoutFlow):
+                fromState.removingPresented(.remoteLogoutFlow)
                 
             case (_, .presentCallScreen(let callScreen)) where fromState.isPresenting(.callScreen):
                 fromState.replacingCallScreen(with: callScreen, isMinimized: false)
@@ -376,12 +376,12 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 hideLoadingIndicator()
                 startUserSessionFlow(isNewLogin: false)
                 
-            case (_, .presentShareRoomSelection, _):
+            case (_, .startShareSheetFlow, _):
                 guard let userInfo = context.userInfo as? EventUserInfo, let payload = userInfo.sharePayload else {
                     fatalError("The share payload is missing.")
                 }
-                presentShareRoomSelection(for: payload, animated: userInfo.animated)
-            case (_, .dismissedShareRoomSelection, _):
+                startShareSheetFlow(for: payload, animated: userInfo.animated)
+            case (_, .stopShareSheetFlow, _):
                 break
                 
             case (_, .presentSessionVerification, _):
@@ -516,9 +516,9 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             } else if userSessionManager.userIDs.isEmpty {
                 for presentedState in stateMachine.state.presentedStates {
                     switch presentedState {
-                    case .shareRoomSelection, .permalink:
+                    case .shareSheetFlow, .permalink:
                         navigationRootCoordinator.setSheetCoordinator(nil) // There's no accounts to select!
-                    case .sessionVerification, .remoteLogout, .callScreen:
+                    case .sessionVerification, .remoteLogoutFlow, .callScreen:
                         break // These are dismissed by their session's removal.
                     }
                 }
@@ -689,12 +689,12 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             case .sessionVerification:
                 MXLog.info("Ignoring an app route while session verification is in progress.")
                 return
-            case .shareRoomSelection, .permalink:
+            case .shareSheetFlow, .permalink:
                 navigationRootCoordinator.setSheetCoordinator(nil) // The route replaces it.
             case .callScreen(let callScreen, _, _):
                 // Minimise any ongoing call so the route's screen is visible.
                 userSessionManager.session(for: callScreen.userID)?.elementCallService.minimizeCall()
-            case .remoteLogout:
+            case .remoteLogoutFlow:
                 break
             }
         }
@@ -704,7 +704,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         if case .share(let payload) = appRoute, payload.roomID == nil {
-            stateMachine.tryEvent(.presentShareRoomSelection, userInfo: EventUserInfo(animated: animated, sharePayload: payload))
+            stateMachine.tryEvent(.startShareSheetFlow, userInfo: EventUserInfo(animated: animated, sharePayload: payload))
             return
         }
         
@@ -792,7 +792,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     // MARK: - Sharing
     
     /// Shows the share sheet above the shown account's screens, to pick the rooms the payload is shared to.
-    private func presentShareRoomSelection(for payload: ShareExtensionPayload, animated: Bool) {
+    private func startShareSheetFlow(for payload: ShareExtensionPayload, animated: Bool) {
         userSessionFlowCoordinator?.clearRoute(animated: animated)
         
         guard let userSession = userSessionManager.activeSession else {
@@ -804,6 +804,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         let coordinator = ShareSheetFlowCoordinator(payload: payload,
                                                     userSession: userSession,
                                                     navigationStackCoordinator: stackCoordinator,
+                                                    appMediator: appMediator,
                                                     userIndicatorController: userIndicatorController)
         coordinator.actionsPublisher
             .sink { [weak self] action in
@@ -830,7 +831,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         
         navigationRootCoordinator.setSheetCoordinator(stackCoordinator, animated: animated) { [weak self] in
             self?.shareSheetFlowCoordinator = nil
-            self?.stateMachine.tryEvent(.dismissedShareRoomSelection)
+            self?.stateMachine.tryEvent(.stopShareSheetFlow)
         }
     }
     
@@ -1079,14 +1080,14 @@ private extension RootFlowCoordinator.State {
 }
 
 private extension RootFlowCoordinator.PresentedState {
-    enum Kind { case shareRoomSelection, sessionVerification, permalink, remoteLogout, callScreen }
+    enum Kind { case shareSheetFlow, sessionVerification, permalink, remoteLogoutFlow, callScreen }
     
     var kind: Kind {
         switch self {
-        case .shareRoomSelection: .shareRoomSelection
+        case .shareSheetFlow: .shareSheetFlow
         case .sessionVerification: .sessionVerification
         case .permalink: .permalink
-        case .remoteLogout: .remoteLogout
+        case .remoteLogoutFlow: .remoteLogoutFlow
         case .callScreen: .callScreen
         }
     }
@@ -1123,10 +1124,10 @@ private extension RootFlowCoordinator.PresentedState {
     /// What was presented before this.
     var previousState: Self? {
         switch self {
-        case .shareRoomSelection(let previousState),
+        case .shareSheetFlow(let previousState),
              .sessionVerification(_, let previousState),
              .permalink(let previousState),
-             .remoteLogout(let previousState),
+             .remoteLogoutFlow(let previousState),
              .callScreen(_, _, let previousState):
             previousState
         }
@@ -1135,14 +1136,14 @@ private extension RootFlowCoordinator.PresentedState {
     /// This presented after something else instead.
     func replacingPreviousState(with previousState: Self?) -> Self {
         switch self {
-        case .shareRoomSelection:
-            .shareRoomSelection(previousState: previousState)
+        case .shareSheetFlow:
+            .shareSheetFlow(previousState: previousState)
         case .sessionVerification(let userID, _):
             .sessionVerification(userID: userID, previousState: previousState)
         case .permalink:
             .permalink(previousState: previousState)
-        case .remoteLogout:
-            .remoteLogout(previousState: previousState)
+        case .remoteLogoutFlow:
+            .remoteLogoutFlow(previousState: previousState)
         case .callScreen(let callScreen, let isMinimized, _):
             .callScreen(callScreen, isMinimized: isMinimized, previousState: previousState)
         }

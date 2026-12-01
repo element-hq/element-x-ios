@@ -115,32 +115,6 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
     
     // MARK: - Private
     
-    /// Sends the media with each sender in turn, showing one error when any of them didn't send every file.
-    /// - Returns: How many senders sent at least one of the files.
-    private func sendMedia(_ mediaInfos: [MediaInfo], caption: String?) async -> Int {
-        var sentRoomCount = 0
-        var hasFailure = false
-        
-        for mediaSender in mediaSenders {
-            switch await mediaSender.sendMedia(mediaInfos, caption: caption, galleryEnabled: galleryEnabled) {
-            case .success(let sentCount) where sentCount < mediaInfos.count:
-                MXLog.error("Failed sending \(mediaInfos.count - sentCount) of \(mediaInfos.count) files.")
-                hasFailure = true
-                sentRoomCount += 1
-            case .success:
-                sentRoomCount += 1
-            case .failure(let error):
-                MXLog.error("Failed sending media with error: \(error)")
-                hasFailure = true
-            }
-        }
-        
-        if hasFailure {
-            showError(label: L10n.screenMediaUploadPreviewErrorFailedSending)
-        }
-        return sentRoomCount
-    }
-    
     /// Reloads the preview and prepares the media again after a picture was changed on disk.
     private func reloadEditedMedia() {
         state.mediaEditVersion += 1
@@ -165,6 +139,32 @@ class MediaUploadPreviewScreenViewModel: MediaUploadPreviewScreenViewModelType, 
             guard case let .success(maxUploadSize) = await clientProxy.maxMediaUploadSize else { return .failure(.maxUploadSizeUnknown) }
             return await preprocessor.processMedia(at: urls, maxUploadSize: maxUploadSize)
         }
+    }
+    
+    /// Sends the media with each sender in turn, showing one error when any of them didn't send every file.
+    /// - Returns: How many senders sent at least one of the files.
+    private func sendMedia(_ mediaInfos: [MediaInfo], caption: String?) async -> Int {
+        var sentRoomCount = 0
+        var hasFailure = false
+        
+        for mediaSender in mediaSenders {
+            switch await mediaSender.sendMedia(mediaInfos, caption: caption, galleryEnabled: galleryEnabled) {
+            case .success(let sentCount) where sentCount < mediaInfos.count:
+                MXLog.error("Failed sending \(mediaInfos.count - sentCount) of \(mediaInfos.count) files.")
+                hasFailure = true
+                sentRoomCount += 1
+            case .success:
+                sentRoomCount += 1
+            case .failure(let error):
+                MXLog.error("Failed sending media with error: \(error)")
+                hasFailure = true
+            }
+        }
+        
+        if hasFailure {
+            showError(label: L10n.screenMediaUploadPreviewErrorFailedSending)
+        }
+        return sentRoomCount
     }
     
     private static let loadingIndicatorIdentifier = "\(MediaUploadPreviewScreenViewModel.self)-Loading"
