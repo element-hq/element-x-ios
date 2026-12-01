@@ -84,7 +84,7 @@ struct SpacesScreenViewModelTests {
     @Test("Selecting another account asks to switch to it")
     func switchAccount() async throws {
         let deferred = deferFulfillment(viewModel.actionsPublisher) { $0.switchAccountUserID == "@other:client.com" }
-        context.send(viewAction: .switchAccount(userID: "@other:client.com"))
+        context.send(viewAction: .avatarAction(.switchAccount(userID: "@other:client.com")))
         try await deferred.fulfill()
     }
 }

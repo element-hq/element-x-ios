@@ -35,8 +35,7 @@ enum HomeScreenViewAction {
     case leaveRoom(roomIdentifier: String)
     case confirmLeaveRoom(roomIdentifier: String)
     case reportRoom(roomIdentifier: String)
-    case showSettings
-    case switchAccount(userID: String)
+    case avatarAction(AvatarSettingsButton.Action)
     case startChat
     case setupRecovery
     case confirmRecoveryKey

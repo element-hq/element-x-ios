@@ -96,8 +96,9 @@ struct SpacesScreen: View {
         // Use the title placement on iOS 26 to match the chats tab and fix a weird animation.
         ToolbarItem(placement: Compound.supportsGlass ? .title : .navigationBarLeading) {
             AvatarSettingsButton(userProfile: context.viewState.userProfile,
-                                 mediaProvider: context.mediaProvider) {
-                context.send(viewAction: .showSettings)
+                                 availableSessions: context.viewState.availableSessions,
+                                 mediaProvider: context.mediaProvider) { action in
+                context.send(viewAction: .avatarAction(action))
             }
             .buttonStyle(.borderless)
         }

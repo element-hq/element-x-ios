@@ -12,35 +12,192 @@ struct AvatarSettingsButton: View {
     @Environment(\.isInSidebar) private var isInSidebar
     
     let userProfile: UserProfile
+    var availableSessions: [UserSessionDetails] = []
     let mediaProvider: MediaProviderProtocol?
-    let action: () -> Void
+    
+    enum Action { case showSettings, switchAccount(userID: String) }
+    let action: (Action) -> Void
+    
+    @State private var avatarScrollPosition = ScrollPosition(idType: ScrollID.self)
+    @State private var isScrolling = false
     
     var isCompact: Bool {
         guard #available(iOS 26, *) else { return true }
         return isInSidebar // iPad doesn't use glass buttons in the sidebar.
     }
     
+    private var avatarSize: Avatars.Size {
+        .user(on: isCompact ? .chatsCompact : .chats)
+    }
+    
+    /// The padding above and below each avatar in the switcher, so a page is exactly one avatar.
+    private var avatarPadding: CGFloat {
+        avatarSize.value / 6
+    }
+    
+    /// The available sessions in a stable order, so swiping always moves between the same neighbours.
+    private var sortedSessions: [UserSessionDetails] {
+        availableSessions.sorted { $0.userID < $1.userID }
+    }
+    
+    /// The session above the current one in the switcher.
+    private var previousSession: UserSessionDetails? {
+        adjacentSession(offset: -1)
+    }
+    
+    /// The session below the current one in the switcher.
+    private var nextSession: UserSessionDetails? {
+        adjacentSession(offset: 1)
+    }
+    
+    private var isStatusBlurred: Bool {
+        guard !isScrolling else { return true }
+        guard let scrollID = avatarScrollPosition.viewID(type: ScrollID.self) else { return false }
+        return scrollID.userID != userProfile.id
+    }
+    
     var body: some View {
         HStack(spacing: 4) {
-            Button(action: action) {
-                LoadableAvatarImage(url: userProfile.avatarURL,
-                                    name: userProfile.displayName,
-                                    contentID: userProfile.id,
-                                    avatarSize: .user(on: isCompact ? .chatsCompact : .chats),
-                                    mediaProvider: mediaProvider)
+            if availableSessions.count > 1 {
+                sessionSwitcher
+            } else {
+                currentSessionButton
+                    .accessibilityLabel(L10n.commonSettings)
+                    .accessibilityIdentifier(A11yIdentifiers.homeScreen.userAvatar)
             }
-            .accessibilityLabel(L10n.commonSettings)
-            .accessibilityIdentifier(A11yIdentifiers.homeScreen.userAvatar)
             
             if let statusEmoji = userProfile.status.displayed?.emoji {
                 Text(String(statusEmoji))
                     .font(isCompact ? .compound.bodyXSSemibold : .compound.bodyLGSemibold)
                     .foregroundStyle(.compound.textPrimary)
+                    .blur(radius: isStatusBlurred ? 3 : 0)
+                    .animation(.elementDefault, value: isStatusBlurred)
                     .accessibilityLabel(L10n.a11yStatus)
                     .accessibilityValue(String(statusEmoji))
             }
         }
         .geometryGroup()
+    }
+    
+    private var currentSessionButton: some View {
+        AvatarButton(avatarURL: userProfile.avatarURL,
+                     displayName: userProfile.displayName,
+                     userID: userProfile.id,
+                     avatarSize: avatarSize,
+                     mediaProvider: mediaProvider) {
+            action(.showSettings)
+        }
+    }
+    
+    private var sessionSwitcher: some View {
+        ScrollView(.vertical) {
+            VStack(spacing: 0) {
+                if let previousSession {
+                    AvatarButton(session: previousSession, avatarSize: avatarSize) { action(.showSettings) }
+                        .avatarScrollTransition()
+                        .padding(.vertical, avatarPadding)
+                        .id(ScrollID(position: .above, userID: previousSession.userID))
+                }
+                
+                currentSessionButton
+                    .avatarScrollTransition()
+                    .padding(.vertical, avatarPadding)
+                    .id(ScrollID(position: .current, userID: userProfile.id))
+                
+                if let nextSession {
+                    AvatarButton(session: nextSession, avatarSize: avatarSize) { action(.showSettings) }
+                        .avatarScrollTransition()
+                        .padding(.vertical, avatarPadding)
+                        .id(ScrollID(position: .below, userID: nextSession.userID))
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollIndicators(.hidden)
+        .scrollClipDisabled() // The scroll transition fades the avatars out instead.
+        .scrollTargetBehavior(.paging)
+        .scrollPosition($avatarScrollPosition)
+        .defaultScrollAnchor(.center, for: .initialOffset) // Start on the current session in the middle.
+        .frame(width: avatarSize.value, height: avatarSize.value + 2 * avatarPadding)
+        .padding(.vertical, -avatarPadding) // Remove the avatar spacing from this view's frame.
+        .onScrollPhaseChange { _, newPhase in
+            isScrolling = newPhase.isScrolling
+            if newPhase == .idle {
+                selectScrolledSession()
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel(L10n.commonSettings)
+        .accessibilityIdentifier(A11yIdentifiers.homeScreen.userAvatar)
+        .accessibilityAction { action(.showSettings) }
+    }
+    
+    /// The session `offset` places from the current one, wrapping around so both directions are always available.
+    private func adjacentSession(offset: Int) -> UserSessionDetails? {
+        let sessions = sortedSessions
+        guard sessions.count > 1, let index = sessions.firstIndex(where: { $0.userID == userProfile.id }) else { return nil }
+        return sessions[(index + offset + sessions.count) % sessions.count]
+    }
+    
+    private func selectScrolledSession() {
+        guard let scrollID = avatarScrollPosition.viewID(type: ScrollID.self),
+              scrollID.userID != userProfile.id else {
+            return
+        }
+        
+        action(.switchAccount(userID: scrollID.userID))
+    }
+    
+    /// Identifies each avatar in the switcher, as with two sessions the other one is both above and below.
+    private nonisolated struct ScrollID: Hashable {
+        nonisolated enum Position { case above, current, below }
+        
+        /// Keeps the IDs unique when the same session is both above and below.
+        let position: Position
+        let userID: String
+    }
+}
+
+private struct AvatarButton: View {
+    let avatarURL: URL?
+    let displayName: String?
+    let userID: String
+    let avatarSize: Avatars.Size
+    let mediaProvider: MediaProviderProtocol?
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            LoadableAvatarImage(url: avatarURL,
+                                name: displayName,
+                                contentID: userID,
+                                avatarSize: avatarSize,
+                                mediaProvider: mediaProvider)
+        }
+    }
+}
+
+private extension AvatarButton {
+    init(session: UserSessionDetails, avatarSize: Avatars.Size, action: @escaping () -> Void) {
+        self.init(avatarURL: session.userProfile.avatarURL,
+                  displayName: session.userProfile.displayName,
+                  userID: session.userID,
+                  avatarSize: avatarSize,
+                  mediaProvider: session.mediaProvider,
+                  action: action)
+    }
+}
+
+private extension View {
+    /// Applies the session switcher's scroll transition to an avatar.
+    func avatarScrollTransition() -> some View {
+        scrollTransition { content, phase in
+            content
+                .scaleEffect(1 - abs(phase.value) * 0.5, anchor: phase.value < 0 ? .bottom : .top)
+                .opacity(1 - abs(phase.value))
+                .blur(radius: abs(phase.value) * 3)
+        }
     }
 }
 
@@ -60,12 +217,20 @@ struct AvatarSettingsButton_Previews: PreviewProvider, TestablePreview {
     static var states: some View {
         HStack(spacing: 16) {
             AvatarSettingsButton(userProfile: .mockAlice,
-                                 mediaProvider: MediaProviderMock(.init())) { }
+                                 mediaProvider: MediaProviderMock(.init())) { _ in }
             
             AvatarSettingsButton(userProfile: .init(userID: "",
                                                     avatarURL: .mockMXCUserAvatar,
                                                     status: .mock(text: "", emoji: "🌴")),
-                                 mediaProvider: MediaProviderMock(.init())) { }
+                                 mediaProvider: MediaProviderMock(.init())) { _ in }
+            
+            AvatarSettingsButton(userProfile: .mockErin,
+                                 availableSessions: [.init(userProfile: .mockAlice, unreadCount: 0, mediaProvider: MediaProviderMock(.init())),
+                                                     .init(userProfile: .mockBob, unreadCount: 0, mediaProvider: MediaProviderMock(.init())),
+                                                     .init(userProfile: .mockCharlie, unreadCount: 0, mediaProvider: MediaProviderMock(.init())),
+                                                     .init(userProfile: .mockDan, unreadCount: 0, mediaProvider: MediaProviderMock(.init())),
+                                                     .init(userProfile: .mockErin, unreadCount: 0, mediaProvider: MediaProviderMock(.init()))],
+                                 mediaProvider: MediaProviderMock(.init())) { _ in }
         }
     }
 }

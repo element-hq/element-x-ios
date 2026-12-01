@@ -211,9 +211,9 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
             Task { await leaveRoom(roomID: roomIdentifier) }
         case .reportRoom(let roomIdentifier):
             actionsSubject.send(.presentReportRoom(roomIdentifier: roomIdentifier))
-        case .showSettings:
+        case .avatarAction(.showSettings):
             actionsSubject.send(.presentSettingsScreen)
-        case .switchAccount(let userID):
+        case .avatarAction(.switchAccount(let userID)):
             actionsSubject.send(.switchAccount(userID: userID))
         case .setupRecovery, .confirmRecoveryKey:
             actionsSubject.send(.presentRecoveryKeyScreen)

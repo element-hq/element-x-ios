@@ -67,7 +67,7 @@ final class HomeScreenViewModelTests {
             }
             .store(in: &cancellables)
         
-        context.send(viewAction: .showSettings)
+        context.send(viewAction: .avatarAction(.showSettings))
         await Task.yield()
         #expect(correctResult)
     }
@@ -509,7 +509,7 @@ final class HomeScreenViewModelTests {
         #expect(context.viewState.availableSessions.map(\.userID) == ["@mock:client.com", "@other:client.com"])
         
         let deferred = deferFulfillment(viewModel.actions) { $0 == .switchAccount(userID: "@other:client.com") }
-        context.send(viewAction: .switchAccount(userID: "@other:client.com"))
+        context.send(viewAction: .avatarAction(.switchAccount(userID: "@other:client.com")))
         try await deferred.fulfill()
     }
     

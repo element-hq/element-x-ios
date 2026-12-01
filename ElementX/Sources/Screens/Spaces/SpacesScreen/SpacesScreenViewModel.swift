@@ -60,9 +60,9 @@ class SpacesScreenViewModel: SpacesScreenViewModelType, SpacesScreenViewModelPro
             Task { await selectSpace(spaceServiceRoom) }
         case .spaceAction(.join):
             fatalError("There shouldn't be any unjoined spaces in the joined spaces list.")
-        case .showSettings:
+        case .avatarAction(.showSettings):
             actionsSubject.send(.showSettings)
-        case .switchAccount(let userID):
+        case .avatarAction(.switchAccount(let userID)):
             actionsSubject.send(.switchAccount(userID: userID))
         case .createSpace:
             actionsSubject.send(.showCreateSpace)

@@ -25,7 +25,6 @@ struct SpacesScreenViewState: BindableState {
 
 enum SpacesScreenViewAction {
     case spaceAction(SpaceRoomCell.Action)
-    case showSettings
-    case switchAccount(userID: String)
+    case avatarAction(AvatarSettingsButton.Action)
     case createSpace
 }
