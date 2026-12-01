@@ -20,6 +20,8 @@ struct AvatarSettingsButton: View {
     
     @State private var avatarScrollPosition = ScrollPosition(idType: ScrollID.self)
     @State private var isScrolling = false
+    /// A vertical offset that eases out the rubber banding at the scroll view's edges.
+    @State private var overscrollCorrection: CGFloat = 0
     
     var isCompact: Bool {
         guard #available(iOS 26, *) else { return true }
@@ -94,7 +96,7 @@ struct AvatarSettingsButton: View {
             VStack(spacing: 0) {
                 if let previousSession {
                     AvatarButton(session: previousSession, avatarSize: avatarSize) { action(.showSettings) }
-                        .avatarScrollTransition()
+                        .avatarScrollTransition(zoomEdges: .top)
                         .padding(.vertical, avatarPadding)
                         .id(ScrollID(position: .above, userID: previousSession.userID))
                 }
@@ -106,12 +108,18 @@ struct AvatarSettingsButton: View {
                 
                 if let nextSession {
                     AvatarButton(session: nextSession, avatarSize: avatarSize) { action(.showSettings) }
-                        .avatarScrollTransition()
+                        .avatarScrollTransition(zoomEdges: .bottom)
                         .padding(.vertical, avatarPadding)
                         .id(ScrollID(position: .below, userID: nextSession.userID))
                 }
             }
             .scrollTargetLayout()
+            .offset(y: overscrollCorrection)
+        }
+        .onScrollGeometryChange(for: CGFloat.self) { [avatarHeight = avatarSize.value] geometry in
+            geometry.overscrollCorrection(avatarHeight: avatarHeight)
+        } action: { _, correction in
+            overscrollCorrection = correction
         }
         .scrollIndicators(.hidden)
         .scrollClipDisabled() // The scroll transition fades the avatars out instead.
@@ -191,13 +199,32 @@ private extension AvatarButton {
 
 private extension View {
     /// Applies the session switcher's scroll transition to an avatar.
-    func avatarScrollTransition() -> some View {
+    func avatarScrollTransition(zoomEdges: Edge.Set = [.top, .bottom]) -> some View {
         scrollTransition { content, phase in
-            content
-                .scaleEffect(1 - abs(phase.value) * 0.5, anchor: phase.value < 0 ? .bottom : .top)
-                .opacity(1 - abs(phase.value))
+            // Only zoom between avatars, not when overscrolling past the first or last one.
+            let isZooming = phase.value < 0 ? zoomEdges.contains(.top) : zoomEdges.contains(.bottom)
+            let zoomProgress = isZooming ? abs(phase.value) : 0
+            
+            return content
+                .scaleEffect(1 - zoomProgress * 0.5, anchor: phase.value < 0 ? .bottom : .top)
+                .opacity(1 - (isZooming ? abs(phase.value) : min(abs(phase.value), 0.2)))
                 .blur(radius: abs(phase.value) * 3)
         }
+    }
+}
+
+private extension ScrollGeometry {
+    /// The offset that eases out rubber banding beyond a quarter of an avatar.
+    nonisolated func overscrollCorrection(avatarHeight: CGFloat) -> CGFloat {
+        // How far the content is pulled past either end: negative at the top, positive at the bottom.
+        let minOffset = -contentInsets.top
+        let maxOffset = contentSize.height - containerSize.height + contentInsets.bottom
+        let overscroll = contentOffset.y - min(max(contentOffset.y, minOffset), maxOffset)
+        
+        // Ease out any movement beyond a quarter of an avatar to constrain the rubber banding offset.
+        let excess = max(0, abs(overscroll) / avatarHeight - 0.25)
+        let correction = (excess - excess / (1 + 4 * excess)) * avatarHeight
+        return overscroll < 0 ? -correction : correction
     }
 }
 
