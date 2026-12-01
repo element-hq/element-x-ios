@@ -10,7 +10,8 @@ import Foundation
 import UIKit
 
 enum MediaUploadPreviewScreenViewModelAction {
-    case dismiss
+    /// The screen is done, with how many rooms got at least one of the files, or `nil` when nothing was sent.
+    case dismiss(sentRoomCount: Int?)
 }
 
 struct MediaUploadPreviewScreenViewState: BindableState {

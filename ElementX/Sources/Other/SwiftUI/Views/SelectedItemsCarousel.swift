@@ -68,6 +68,17 @@ struct SelectedItemsCarousel: View {
         self.init(items: items, mediaProvider: mediaProvider)
     }
     
+    init(rooms: [RoomSelectionRoom],
+         mediaProvider: MediaProviderProtocol?,
+         removeAction: @escaping (RoomSelectionRoom) -> Void) {
+        let items = rooms.map { room in
+            Item(id: room.id, title: room.title, avatar: .room(room.avatar)) {
+                removeAction(room)
+            }
+        }
+        self.init(items: items, mediaProvider: mediaProvider)
+    }
+    
     private init(items: [Item], mediaProvider: MediaProviderProtocol?) {
         self.items = items
         self.mediaProvider = mediaProvider

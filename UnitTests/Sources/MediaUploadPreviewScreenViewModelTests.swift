@@ -10,7 +10,6 @@
 import Foundation
 import Testing
 
-@MainActor
 final class MediaUploadPreviewScreenViewModelTests {
     var timelineProxy: TimelineProxyMock!
     var clientProxy: ClientProxyMock!
@@ -140,7 +139,7 @@ final class MediaUploadPreviewScreenViewModelTests {
         #expect(userIndicatorController.submitIndicatorDelayCallsCount == 0)
         
         // When attempting to send the file
-        let deferredFailure = deferFailure(viewModel.actions, timeout: .milliseconds(300), message: "The screen should remain visible.") { $0 == .dismiss }
+        let deferredFailure = deferFailure(viewModel.actions, timeout: .milliseconds(300), message: "The screen should remain visible.") { $0.isDismiss }
         context.send(viewAction: .send)
         #expect(context.viewState.shouldDisableInteraction, "The interaction should be disabled while sending.")
         #expect(userIndicatorController.submitIndicatorDelayCallsCount == 1) // Loading indicator
@@ -163,7 +162,7 @@ final class MediaUploadPreviewScreenViewModelTests {
         
         // When attempting to send the media.
         let deferredAlert = deferFulfillment(context.observe(\.viewState.bindings.alertInfo)) { $0 != nil }
-        let deferredFailure = deferFailure(viewModel.actions, timeout: .milliseconds(300), message: "The screen should remain visible.") { $0 == .dismiss }
+        let deferredFailure = deferFailure(viewModel.actions, timeout: .milliseconds(300), message: "The screen should remain visible.") { $0.isDismiss }
         context.send(viewAction: .send)
         
         #expect(context.viewState.shouldDisableInteraction, "The interaction should be disabled while sending.")
@@ -176,7 +175,7 @@ final class MediaUploadPreviewScreenViewModelTests {
         #expect(context.alertInfo?.id == .maxUploadSizeUnknown)
         
         // When trying with the max upload size now available.
-        let deferredDismiss = deferFulfillment(viewModel.actions) { $0 == .dismiss }
+        let deferredDismiss = deferFulfillment(viewModel.actions) { $0.isDismiss }
         clientProxy.underlyingMaxMediaUploadSize = .success(100 * 1024 * 1024)
         context.alertInfo?.primaryButton.action?()
         
@@ -195,7 +194,7 @@ final class MediaUploadPreviewScreenViewModelTests {
         
         // When attempting to send an image that is larger the limit.
         let deferredAlert = deferFulfillment(context.observe(\.viewState.bindings.alertInfo)) { $0 != nil }
-        let deferredFailure = deferFailure(viewModel.actions, timeout: .milliseconds(300), message: "The screen should remain visible.") { $0 == .dismiss }
+        let deferredFailure = deferFailure(viewModel.actions, timeout: .milliseconds(300), message: "The screen should remain visible.") { $0.isDismiss }
         context.send(viewAction: .send)
         
         #expect(context.viewState.shouldDisableInteraction, "The interaction should be disabled while sending.")
@@ -216,7 +215,7 @@ final class MediaUploadPreviewScreenViewModelTests {
         #expect(userIndicatorController.submitIndicatorDelayCallsCount == 0)
         
         // When attempting to send the files.
-        let deferredDismiss = deferFulfillment(viewModel.actions) { $0 == .dismiss }
+        let deferredDismiss = deferFulfillment(viewModel.actions) { $0.isDismiss }
         context.send(viewAction: .send)
         
         #expect(context.viewState.shouldDisableInteraction, "The interaction should be disabled while sending.")
@@ -239,7 +238,7 @@ final class MediaUploadPreviewScreenViewModelTests {
         #expect(userIndicatorController.submitIndicatorDelayCallsCount == 0)
         
         // When attempting to send the file
-        let deferredFailure = deferFailure(viewModel.actions, timeout: .milliseconds(300), message: "The screen should remain visible.") { $0 == .dismiss }
+        let deferredFailure = deferFailure(viewModel.actions, timeout: .milliseconds(300), message: "The screen should remain visible.") { $0.isDismiss }
         context.send(viewAction: .send)
         #expect(context.viewState.shouldDisableInteraction, "The interaction should be disabled while sending.")
         #expect(userIndicatorController.submitIndicatorDelayCallsCount == 1) // Loading indicator
@@ -261,7 +260,7 @@ final class MediaUploadPreviewScreenViewModelTests {
         #expect(userIndicatorController.submitIndicatorDelayCallsCount == 0)
         
         // When attempting to send the files.
-        let deferredDismiss = deferFulfillment(viewModel.actions) { $0 == .dismiss }
+        let deferredDismiss = deferFulfillment(viewModel.actions) { $0.isDismiss }
         context.send(viewAction: .send)
         
         #expect(context.viewState.shouldDisableInteraction, "The interaction should be disabled while sending.")
@@ -280,7 +279,7 @@ final class MediaUploadPreviewScreenViewModelTests {
         #expect(!context.viewState.shouldDisableInteraction)
         
         // When attempting to send the files.
-        let deferredDismiss = deferFulfillment(viewModel.actions) { $0 == .dismiss }
+        let deferredDismiss = deferFulfillment(viewModel.actions) { $0.isDismiss }
         context.send(viewAction: .send)
         
         // Then each file should be sent as an individual message rather than a single gallery.
@@ -305,6 +304,24 @@ final class MediaUploadPreviewScreenViewModelTests {
         #expect(timelineProxy.sendFileUrlFileInfoCaptionRequestHandleCallsCount == 1)
         #expect(timelineProxy.sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCount == 1)
         #expect(userIndicatorController.submitIndicatorDelayCallsCount == 2, "An error indicator should be shown.")
+    }
+    
+    @Test("Media is sent with every sender, and one that fails shows an error and isn't counted")
+    func severalSenders() async throws {
+        // Given a file sent with two senders, where the second one fails.
+        let failingTimelineProxy = TimelineProxyMock(.init())
+        failingTimelineProxy.sendFileUrlFileInfoCaptionRequestHandleReturnValue = .failure(.sdkError(TestError.unknown))
+        setUpViewModel(urls: [fileURL], expectedCaption: nil, otherMediaSenders: [failingTimelineProxy])
+        #expect(userIndicatorController.submitIndicatorDelayCallsCount == 0)
+        
+        // When sending it.
+        let sentRoomCount = try await send()
+        
+        // Then both senders tried it, an error is shown and only the one that sent it is counted.
+        #expect(timelineProxy.sendFileUrlFileInfoCaptionRequestHandleCallsCount == 1)
+        #expect(failingTimelineProxy.sendFileUrlFileInfoCaptionRequestHandleCallsCount == 1)
+        #expect(userIndicatorController.submitIndicatorDelayCallsCount == 2, "An error indicator should be shown.")
+        #expect(sentRoomCount == 1)
     }
     
     @Test("Only still pictures can be drawn on")
@@ -403,6 +420,7 @@ final class MediaUploadPreviewScreenViewModelTests {
                                 maxUploadSizeResult: Result<UInt, ClientProxyError>? = nil,
                                 simulateGallerySendFailure: Bool = false,
                                 galleryEnabled: Bool = true,
+                                otherMediaSenders: [MediaSenderProtocol] = [],
                                 maxUploadSizeClosure: (() async -> Result<UInt, ClientProxyError>)? = nil) {
         timelineProxy = TimelineProxyMock(.init())
         timelineProxy.sendAudioUrlAudioInfoCaptionRequestHandleClosure = { [weak self] _, _, caption, _ in
@@ -434,7 +452,7 @@ final class MediaUploadPreviewScreenViewModelTests {
                                                       shouldShowCaptionWarning: true,
                                                       galleryEnabled: galleryEnabled,
                                                       mediaUploadingPreprocessor: MediaUploadingPreprocessor(userSettings: userSettings),
-                                                      mediaSender: timelineProxy,
+                                                      mediaSenders: [timelineProxy] + otherMediaSenders,
                                                       clientProxy: clientProxy,
                                                       userIndicatorController: userIndicatorController)
     }
@@ -447,14 +465,30 @@ final class MediaUploadPreviewScreenViewModelTests {
         return .success(())
     }
     
-    private func send(timeout: Duration = .seconds(10)) async throws {
+    /// Sends the media, returning the room count the screen is dismissed with.
+    @discardableResult
+    private func send(timeout: Duration = .seconds(10)) async throws -> Int? {
         #expect(!context.viewState.shouldDisableInteraction, "Attempting to send when interaction is disabled.")
         
-        let deferred = deferFulfillment(viewModel.actions, timeout: timeout) { $0 == .dismiss }
+        let deferred = deferFulfillment(viewModel.actions, timeout: timeout) { $0.isDismiss }
         context.send(viewAction: .send)
         
         #expect(context.viewState.shouldDisableInteraction, "The interaction should be disabled while sending.")
         
-        try await deferred.fulfill()
+        return try await deferred.fulfill().sentRoomCount
+    }
+}
+
+private extension MediaUploadPreviewScreenViewModelAction {
+    var isDismiss: Bool {
+        switch self {
+        case .dismiss: true
+        }
+    }
+    
+    var sentRoomCount: Int? {
+        switch self {
+        case .dismiss(let sentRoomCount): sentRoomCount
+        }
     }
 }

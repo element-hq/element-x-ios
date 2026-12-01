@@ -24,11 +24,12 @@ extension View {
     func backportSafeAreaBar(edge: VerticalEdge,
                              alignment: HorizontalAlignment = .center,
                              spacing: CGFloat? = nil,
+                             fallbackBackground: Color = .compound.bgCanvasDefault,
                              content: () -> some View) -> some View {
         if #available(iOS 26.0, *) {
             safeAreaBar(edge: edge, alignment: alignment, spacing: spacing, content: content)
         } else {
-            safeAreaInset(edge: edge, alignment: alignment, spacing: spacing) { content().background(Color.compound.bgCanvasDefault.ignoresSafeArea()) }
+            safeAreaInset(edge: edge, alignment: alignment, spacing: spacing) { content().background(fallbackBackground.ignoresSafeArea()) }
         }
     }
     

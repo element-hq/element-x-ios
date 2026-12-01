@@ -3267,6 +3267,10 @@ internal nonisolated enum L10n {
   /// Search chats…
   internal static var screenRoomSelectSearchPlaceholder: String { return L10n.tr("Localizable", "screen_room_select_search_placeholder") }
   /// Plural format key: "%#@COUNT@"
+  internal static func screenRoomSelectSentToast(_ p1: Int) -> String {
+    return L10n.tr("Localizable", "screen_room_select_sent_toast", p1)
+  }
+  /// Plural format key: "%#@COUNT@"
   internal static func screenRoomSelectionCount(_ p1: Int) -> String {
     return L10n.tr("Localizable", "screen_room_selection_count", p1)
   }
