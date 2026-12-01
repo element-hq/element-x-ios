@@ -915,6 +915,53 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
         }
     }
 
+    //MARK: - fetchPresence
+
+    open var fetchPresenceUserIdThrowableError: Error?
+    private let fetchPresenceUserIdCallsCountLock = NSLock()
+    private var fetchPresenceUserIdUnderlyingCallsCount = 0
+    open var fetchPresenceUserIdCallsCount: Int {
+        get { fetchPresenceUserIdCallsCountLock.withLock { fetchPresenceUserIdUnderlyingCallsCount } }
+        set { fetchPresenceUserIdCallsCountLock.withLock { fetchPresenceUserIdUnderlyingCallsCount = newValue } }
+    }
+    open var fetchPresenceUserIdCalled: Bool {
+        return fetchPresenceUserIdCallsCount > 0
+    }
+    private let fetchPresenceUserIdReceivedUserIdLock = NSLock()
+    private var fetchPresenceUserIdUnderlyingReceivedUserId: String?
+    open var fetchPresenceUserIdReceivedUserId: String? {
+        get { fetchPresenceUserIdReceivedUserIdLock.withLock { fetchPresenceUserIdUnderlyingReceivedUserId } }
+        set { fetchPresenceUserIdReceivedUserIdLock.withLock { fetchPresenceUserIdUnderlyingReceivedUserId = newValue } }
+    }
+    private let fetchPresenceUserIdReceivedInvocationsLock = NSLock()
+    private var fetchPresenceUserIdUnderlyingReceivedInvocations: [String] = []
+    open var fetchPresenceUserIdReceivedInvocations: [String] {
+        get { fetchPresenceUserIdReceivedInvocationsLock.withLock { fetchPresenceUserIdUnderlyingReceivedInvocations } }
+        set { fetchPresenceUserIdReceivedInvocationsLock.withLock { fetchPresenceUserIdUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let fetchPresenceUserIdReturnValueLock = NSLock()
+    open var fetchPresenceUserIdUnderlyingReturnValue: PresenceInfo!
+    open var fetchPresenceUserIdReturnValue: PresenceInfo! {
+        get { fetchPresenceUserIdReturnValueLock.withLock { fetchPresenceUserIdUnderlyingReturnValue } }
+        set { fetchPresenceUserIdReturnValueLock.withLock { fetchPresenceUserIdUnderlyingReturnValue = newValue } }
+    }
+    open var fetchPresenceUserIdClosure: ((String) async throws -> PresenceInfo)?
+
+    open override func fetchPresence(userId: String) async throws -> PresenceInfo {
+        if let error = fetchPresenceUserIdThrowableError {
+            throw error
+        }
+        fetchPresenceUserIdCallsCountLock.withLock { fetchPresenceUserIdUnderlyingCallsCount += 1 }
+        fetchPresenceUserIdReceivedUserId = userId
+        fetchPresenceUserIdReceivedInvocationsLock.withLock { fetchPresenceUserIdUnderlyingReceivedInvocations.append(userId) }
+        if let fetchPresenceUserIdClosure = fetchPresenceUserIdClosure {
+            return try await fetchPresenceUserIdClosure(userId)
+        } else {
+            return fetchPresenceUserIdReturnValue
+        }
+    }
+
     //MARK: - fetchRetentionConfiguration
 
     open var fetchRetentionConfigurationThrowableError: Error?
@@ -12058,6 +12105,100 @@ open class RoomSDKMock: MatrixRustSDK.Room, @unchecked Sendable {
         markAsReadReceiptTypeReceivedReceiptType = receiptType
         markAsReadReceiptTypeReceivedInvocationsLock.withLock { markAsReadReceiptTypeUnderlyingReceivedInvocations.append(receiptType) }
         try await markAsReadReceiptTypeClosure?(receiptType)
+    }
+
+    //MARK: - matrixEventPermalink
+
+    open var matrixEventPermalinkEventIdThrowableError: Error?
+    private let matrixEventPermalinkEventIdCallsCountLock = NSLock()
+    private var matrixEventPermalinkEventIdUnderlyingCallsCount = 0
+    open var matrixEventPermalinkEventIdCallsCount: Int {
+        get { matrixEventPermalinkEventIdCallsCountLock.withLock { matrixEventPermalinkEventIdUnderlyingCallsCount } }
+        set { matrixEventPermalinkEventIdCallsCountLock.withLock { matrixEventPermalinkEventIdUnderlyingCallsCount = newValue } }
+    }
+    open var matrixEventPermalinkEventIdCalled: Bool {
+        return matrixEventPermalinkEventIdCallsCount > 0
+    }
+    private let matrixEventPermalinkEventIdReceivedEventIdLock = NSLock()
+    private var matrixEventPermalinkEventIdUnderlyingReceivedEventId: String?
+    open var matrixEventPermalinkEventIdReceivedEventId: String? {
+        get { matrixEventPermalinkEventIdReceivedEventIdLock.withLock { matrixEventPermalinkEventIdUnderlyingReceivedEventId } }
+        set { matrixEventPermalinkEventIdReceivedEventIdLock.withLock { matrixEventPermalinkEventIdUnderlyingReceivedEventId = newValue } }
+    }
+    private let matrixEventPermalinkEventIdReceivedInvocationsLock = NSLock()
+    private var matrixEventPermalinkEventIdUnderlyingReceivedInvocations: [String] = []
+    open var matrixEventPermalinkEventIdReceivedInvocations: [String] {
+        get { matrixEventPermalinkEventIdReceivedInvocationsLock.withLock { matrixEventPermalinkEventIdUnderlyingReceivedInvocations } }
+        set { matrixEventPermalinkEventIdReceivedInvocationsLock.withLock { matrixEventPermalinkEventIdUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let matrixEventPermalinkEventIdReturnValueLock = NSLock()
+    open var matrixEventPermalinkEventIdUnderlyingReturnValue: String!
+    open var matrixEventPermalinkEventIdReturnValue: String! {
+        get { matrixEventPermalinkEventIdReturnValueLock.withLock { matrixEventPermalinkEventIdUnderlyingReturnValue } }
+        set { matrixEventPermalinkEventIdReturnValueLock.withLock { matrixEventPermalinkEventIdUnderlyingReturnValue = newValue } }
+    }
+    open var matrixEventPermalinkEventIdClosure: ((String) async throws -> String)?
+
+    open override func matrixEventPermalink(eventId: String) async throws -> String {
+        if let error = matrixEventPermalinkEventIdThrowableError {
+            throw error
+        }
+        matrixEventPermalinkEventIdCallsCountLock.withLock { matrixEventPermalinkEventIdUnderlyingCallsCount += 1 }
+        matrixEventPermalinkEventIdReceivedEventId = eventId
+        matrixEventPermalinkEventIdReceivedInvocationsLock.withLock { matrixEventPermalinkEventIdUnderlyingReceivedInvocations.append(eventId) }
+        if let matrixEventPermalinkEventIdClosure = matrixEventPermalinkEventIdClosure {
+            return try await matrixEventPermalinkEventIdClosure(eventId)
+        } else {
+            return matrixEventPermalinkEventIdReturnValue
+        }
+    }
+
+    //MARK: - matrixPermalink
+
+    open var matrixPermalinkJoinThrowableError: Error?
+    private let matrixPermalinkJoinCallsCountLock = NSLock()
+    private var matrixPermalinkJoinUnderlyingCallsCount = 0
+    open var matrixPermalinkJoinCallsCount: Int {
+        get { matrixPermalinkJoinCallsCountLock.withLock { matrixPermalinkJoinUnderlyingCallsCount } }
+        set { matrixPermalinkJoinCallsCountLock.withLock { matrixPermalinkJoinUnderlyingCallsCount = newValue } }
+    }
+    open var matrixPermalinkJoinCalled: Bool {
+        return matrixPermalinkJoinCallsCount > 0
+    }
+    private let matrixPermalinkJoinReceivedJoinLock = NSLock()
+    private var matrixPermalinkJoinUnderlyingReceivedJoin: Bool?
+    open var matrixPermalinkJoinReceivedJoin: Bool? {
+        get { matrixPermalinkJoinReceivedJoinLock.withLock { matrixPermalinkJoinUnderlyingReceivedJoin } }
+        set { matrixPermalinkJoinReceivedJoinLock.withLock { matrixPermalinkJoinUnderlyingReceivedJoin = newValue } }
+    }
+    private let matrixPermalinkJoinReceivedInvocationsLock = NSLock()
+    private var matrixPermalinkJoinUnderlyingReceivedInvocations: [Bool] = []
+    open var matrixPermalinkJoinReceivedInvocations: [Bool] {
+        get { matrixPermalinkJoinReceivedInvocationsLock.withLock { matrixPermalinkJoinUnderlyingReceivedInvocations } }
+        set { matrixPermalinkJoinReceivedInvocationsLock.withLock { matrixPermalinkJoinUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let matrixPermalinkJoinReturnValueLock = NSLock()
+    open var matrixPermalinkJoinUnderlyingReturnValue: String!
+    open var matrixPermalinkJoinReturnValue: String! {
+        get { matrixPermalinkJoinReturnValueLock.withLock { matrixPermalinkJoinUnderlyingReturnValue } }
+        set { matrixPermalinkJoinReturnValueLock.withLock { matrixPermalinkJoinUnderlyingReturnValue = newValue } }
+    }
+    open var matrixPermalinkJoinClosure: ((Bool) async throws -> String)?
+
+    open override func matrixPermalink(join: Bool) async throws -> String {
+        if let error = matrixPermalinkJoinThrowableError {
+            throw error
+        }
+        matrixPermalinkJoinCallsCountLock.withLock { matrixPermalinkJoinUnderlyingCallsCount += 1 }
+        matrixPermalinkJoinReceivedJoin = join
+        matrixPermalinkJoinReceivedInvocationsLock.withLock { matrixPermalinkJoinUnderlyingReceivedInvocations.append(join) }
+        if let matrixPermalinkJoinClosure = matrixPermalinkJoinClosure {
+            return try await matrixPermalinkJoinClosure(join)
+        } else {
+            return matrixPermalinkJoinReturnValue
+        }
     }
 
     //MARK: - matrixToEventPermalink
