@@ -40,6 +40,13 @@ extension PreviewTests {
     }
 
     @Test
+    func announcementView() async throws {
+        for (index, preview) in AnnouncementView_Previews._allPreviews.enumerated() {
+            try await assertSnapshots(matching: preview, step: index)
+        }
+    }
+
+    @Test
     func appLockScreen() async throws {
         for (index, preview) in AppLockScreen_Previews._allPreviews.enumerated() {
             try await assertSnapshots(matching: preview, step: index)

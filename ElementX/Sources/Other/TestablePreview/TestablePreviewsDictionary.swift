@@ -14,6 +14,7 @@ enum TestablePreviewsDictionary {
             "ActiveCallTimelineItemView_Previews" : ActiveCallTimelineItemView_Previews.self,
             "AnalyticsPromptScreen_Previews" : AnalyticsPromptScreen_Previews.self,
             "AnalyticsSettingsScreen_Previews" : AnalyticsSettingsScreen_Previews.self,
+            "AnnouncementView_Previews" : AnnouncementView_Previews.self,
             "AppLockScreen_Previews" : AppLockScreen_Previews.self,
             "AppLockSetupBiometricsScreen_Previews" : AppLockSetupBiometricsScreen_Previews.self,
             "AppLockSetupPINScreen_Previews" : AppLockSetupPINScreen_Previews.self,
