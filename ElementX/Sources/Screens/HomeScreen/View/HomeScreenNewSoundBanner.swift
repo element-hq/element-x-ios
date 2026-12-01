@@ -22,5 +22,6 @@ struct HomeScreenNewSoundBanner: View {
 struct HomeScreenNewSoundBanner_Previews: PreviewProvider, TestablePreview {
     static var previews: some View {
         HomeScreenNewSoundBanner { }
+            .padding(.horizontal, 16)
     }
 }

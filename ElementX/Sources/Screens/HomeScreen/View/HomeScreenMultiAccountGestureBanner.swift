@@ -20,5 +20,6 @@ struct HomeScreenMultiAccountGestureBanner: View {
 struct HomeScreenMultiAccountGestureBanner_Previews: PreviewProvider, TestablePreview {
     static var previews: some View {
         HomeScreenMultiAccountGestureBanner { }
+            .padding(.horizontal, 16)
     }
 }

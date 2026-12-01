@@ -42,30 +42,30 @@ struct AnnouncementView: View {
             }
         }
         .padding(16)
-        .background(Color.compound.bgSubtleSecondary)
-        .cornerRadius(14)
-        .padding(.horizontal, 16)
+        .background(.compound.bgSubtleSecondary, in: .rect(cornerRadius: 14))
     }
     
     private var content: some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .center, spacing: 16) {
+            HStack(alignment: .top, spacing: 16) {
                 Text(title)
                     .font(.compound.bodyLGSemibold)
-                    .foregroundColor(.compound.textPrimary)
+                    .foregroundStyle(.compound.textPrimary)
+                    .padding(.vertical, 1) // Compensation for Figma line height.
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
                 if let dismissAction {
                     Button(action: dismissAction) {
                         CompoundIcon(\.close, size: .medium, relativeTo: .compound.bodyLGSemibold)
-                            .foregroundColor(.compound.iconSecondary)
+                            .foregroundStyle(.compound.iconSecondary)
                     }
+                    .accessibilityLabel(L10n.actionClose)
                 }
             }
             
             Text(message)
                 .font(.compound.bodyMD)
-                .foregroundColor(.compound.textSecondary)
+                .foregroundStyle(.compound.textSecondary)
         }
     }
     
@@ -129,5 +129,6 @@ struct AnnouncementView_Previews: PreviewProvider, TestablePreview {
                              primaryButton: .init(title: "Label") { },
                              secondaryButton: .init(title: "Label") { })
         }
+        .padding(.horizontal, 16)
     }
 }

@@ -70,9 +70,11 @@ struct HomeScreenRecoveryKeyConfirmationBanner_Previews: PreviewProvider, Testab
     static var previews: some View {
         HomeScreenRecoveryKeyConfirmationBanner(state: .setUpRecovery,
                                                 context: viewModel.context)
+            .padding(.horizontal, 16)
             .previewDisplayName("Set up recovery")
         HomeScreenRecoveryKeyConfirmationBanner(state: .recoveryOutOfSync,
                                                 context: viewModel.context)
+            .padding(.horizontal, 16)
             .previewDisplayName("Out of sync")
     }
     
