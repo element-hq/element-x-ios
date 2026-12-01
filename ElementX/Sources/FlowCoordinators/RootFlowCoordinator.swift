@@ -17,7 +17,8 @@ enum RootFlowCoordinatorAction {
     case forceLogout
 }
 
-/// Switches the app's root between the authentication flow and the user session flow, and shows calls above both.
+/// Switches the app's root between the authentication flow and the user session flow, and presents
+/// the screens that stay in place as the root changes, such as calls and session verification.
 class RootFlowCoordinator: FlowCoordinatorProtocol {
     private let navigationRootCoordinator: NavigationRootCoordinator
     private let userSessionManager: UserSessionManagerProtocol
@@ -50,6 +51,9 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     }
     
     /// Something presented above the root, along with whatever was presented before it.
+    ///
+    /// The chain follows the order things were presented in, not how they're layered on screen,
+    /// e.g. a sheet is always drawn above the call screen's overlay, even when presented first.
     indirect enum PresentedState: Hashable {
         /// The share sheet is picking the room that a share without one is sent to.
         case shareRoomSelection(previousState: PresentedState?)
@@ -60,7 +64,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         /// The full screen cover is telling the user that the server logged out one or more accounts.
         case remoteLogout(previousState: PresentedState?)
         
-        /// The call screen covers every account's screens, or when minimized stays on the
+        /// The call screen is shown full screen on the overlay, or when minimized stays on the
         /// overlay but is hidden, in picture in picture or the system's call window.
         case callScreen(PresentedCallScreen, isMinimized: Bool, previousState: PresentedState?)
     }
@@ -98,6 +102,13 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         var sharePayload: ShareExtensionPayload?
         var sessionVerificationRequest: SessionVerificationRequest?
         var userSessionDetails: UserSessionDetails?
+        var callScreenRequest: CallScreenRequest?
+    }
+    
+    /// A call screen to present, with the session of the call's account.
+    struct CallScreenRequest {
+        let userSession: UserSessionProtocol
+        let kind: CallScreenPresentation.Kind
     }
     
     private let stateMachine: StateMachine<State, Event>
@@ -107,25 +118,6 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         let userID: String
         let isNative: Bool
     }
-    
-    enum CallScreenState: StateType {
-        /// No call screen is on the overlay.
-        case notPresented
-        /// The call screen covers every account's screens.
-        case fullScreen(PresentedCallScreen)
-        /// The call screen stays on the overlay but is hidden, in picture in picture or the system's call window.
-        case minimized(PresentedCallScreen)
-    }
-    
-    enum CallScreenEvent: EventType {
-        /// Show a call screen full screen, replacing any other.
-        case present(PresentedCallScreen)
-        case minimize
-        case restore
-        case dismiss
-    }
-    
-    private let callScreenStateMachine: StateMachine<CallScreenState, CallScreenEvent>
     
     /// Information about an ``AppRoute`` that can be re-played when ready.
     private struct PendingAppRoute {
@@ -177,9 +169,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         self.authenticationServiceFactory = authenticationServiceFactory
         
         stateMachine = .init(state: .initial(presented: nil))
-        callScreenStateMachine = .init(state: .notPresented)
         configureStateMachine()
-        configureCallScreenStateMachine()
         
         setupSubscriptions()
     }
@@ -214,11 +204,15 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 MXLog.error("Received an OAuth callback without an authentication flow.")
             }
         case .roomList:
-            if case .userSessionFlow = stateMachine.state {
-                minimizeFullScreenCall()
-                userSessionFlowCoordinator?.handleAppRoute(appRoute, animated: animated)
-            } else if let userID = userSessionManager.activeSession?.clientProxy.userID {
-                stateMachine.tryEvent(.startUserSession(userID: userID))
+            switch stateMachine.state {
+            case .initial, .authenticationFlow(isAddingAccount: false, _):
+                if let activeUserID = userSessionManager.activeSession?.clientProxy.userID {
+                    stateMachine.tryEvent(.startUserSession(userID: activeUserID))
+                }
+            case .userSessionFlow:
+                handleUserSessionRoute(appRoute, userID: userID, awaitsRoom: awaitsRoom, animated: animated)
+            case .authenticationFlow, .clearingCache, .loggingOut:
+                break
             }
         case let .call(roomID, isVoiceCall, answeredFromCallKit):
             handleCallRoute(roomID: roomID, isVoiceCall: isVoiceCall, answeredFromCallKit: answeredFromCallKit, userID: userID)
@@ -256,7 +250,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         guard case .userSessionFlow = stateMachine.state else { return false }
         
         // The call screen covers the room.
-        if case .fullScreen = callScreenStateMachine.state {
+        if stateMachine.state.presented?.isCallScreenMinimized == false {
             return false
         }
         
@@ -410,8 +404,20 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             case (_, .stopRemoteLogoutFlow, _):
                 navigationRootCoordinator.setFullScreenCoverCoordinator(nil)
                 
-            case (_, .presentCallScreen, _), (_, .minimizeCallScreen, _), (_, .restoreCallScreen, _), (_, .dismissCallScreen, _):
-                break // To replace the call state machine
+            case (_, .presentCallScreen, _):
+                guard let userInfo = context.userInfo as? EventUserInfo, let request = userInfo.callScreenRequest else {
+                    fatalError("The call screen request is missing.")
+                }
+                presentCallScreen(for: request)
+            case (_, .minimizeCallScreen, let toState):
+                guard let callScreen = toState.presented?.callScreen else {
+                    fatalError("The call screen is missing.")
+                }
+                minimizeCallScreen(isNative: callScreen.isNative)
+            case (_, .restoreCallScreen, _):
+                navigationRootCoordinator.setOverlayPresentationMode(.fullScreen)
+            case (_, .dismissCallScreen, _):
+                dismissCallScreen()
                 
             default:
                 fatalError("Unhandled transition: \(context)")
@@ -419,7 +425,13 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         stateMachine.addErrorHandler { context in
-            fatalError("Unexpected transition: \(context)")
+            switch context.event {
+            case .minimizeCallScreen?, .restoreCallScreen?:
+                // These can be redundant, e.g. a route minimizing a call that's already minimized.
+                MXLog.info("Ignoring event `\(String(describing: context.event))` in state `\(context.fromState)`.")
+            default:
+                fatalError("Unexpected transition: \(context)")
+            }
         }
     }
     
@@ -650,7 +662,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         coordinator.start()
         
         if let appRoute {
-            userSessionFlowCoordinator?.handleAppRoute(appRoute, animated: false)
+            handleUserSessionRoute(appRoute, userID: nil, awaitsRoom: false, animated: false)
         } else if let pending = pendingAppRoute.take() {
             if pending.appRoute.isAuthenticationRoute {
                 // TODO: Start a flow to add a new account?
@@ -678,8 +690,9 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 return
             case .shareRoomSelection, .permalink:
                 navigationRootCoordinator.setSheetCoordinator(nil) // The route replaces it.
-            case .callScreen:
-                break // To replace the call state machine
+            case .callScreen(let callScreen, _, _):
+                // Minimise any ongoing call so the route's screen is visible.
+                userSessionManager.session(for: callScreen.userID)?.elementCallService.minimizeCall()
             case .remoteLogout:
                 break
             }
@@ -688,8 +701,6 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         if awaitsRoom, case .room(let roomID, _) = appRoute {
             userSession.clientProxy.roomsToAwait.insert(roomID)
         }
-        
-        minimizeFullScreenCall()
         
         if case .share(let payload) = appRoute, payload.roomID == nil {
             stateMachine.tryEvent(.presentShareRoomSelection, userInfo: EventUserInfo(animated: animated, sharePayload: payload))
@@ -721,7 +732,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         Task { await userSessionManager.clearCaches(userID: userID) }
     }
     
-    /// Shows the accounts that the server logged out in a fullscreen cover above every account's screens.
+    /// Shows the accounts that the server logged out in a full screen cover.
     private func startRemoteLogoutFlow(userSessionDetails: UserSessionDetails, animated: Bool) {
         let rootCoordinator = NavigationRootCoordinator()
         let coordinator = RemoteLogoutFlowCoordinator(userSessionDetails: userSessionDetails, navigationRootCoordinator: rootCoordinator)
@@ -744,7 +755,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     
     // MARK: - Session Verification
     
-    /// Shows the session verification screen above every account's screens, with the session of the account being verified.
+    /// Shows the session verification screen in a sheet, with the session of the account being verified.
     private func presentSessionVerificationScreen(for request: SessionVerificationRequest, animated: Bool) {
         let flow = request.screenFlow
         
@@ -813,8 +824,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     
     /// Finishes a share once its room is known, handing it to the shown account's screens.
     private func completeShare(_ payload: ShareExtensionPayload, roomID: String, animated: Bool) {
-        navigationRootCoordinator.setSheetCoordinator(nil)
-        userSessionFlowCoordinator?.handleAppRoute(.share(payload.withRoomID(roomID)), animated: animated)
+        handleUserSessionRoute(.share(payload.withRoomID(roomID)), userID: nil, awaitsRoom: false, animated: animated)
     }
     
     // MARK: - Calls
@@ -842,52 +852,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         elementCallManager.requestCall(userID: callUserID, roomID: roomID, isVoiceCall: isVoiceCall, answeredFromCallKit: answeredFromCallKit)
     }
     
-    /// Minimizes a full screen call, which would hide the screen a route leads to.
-    private func minimizeFullScreenCall() {
-        guard case .fullScreen(let callScreen) = callScreenStateMachine.state else { return }
-        userSessionManager.session(for: callScreen.userID)?.elementCallService.minimizeCall()
-    }
-    
-    private func configureCallScreenStateMachine() {
-        callScreenStateMachine.addRouteMapping { event, fromState, _ in
-            switch (fromState, event) {
-            case (_, .present(let callScreen)):
-                .fullScreen(callScreen)
-            case (.fullScreen(let callScreen), .minimize):
-                .minimized(callScreen)
-            case (.minimized(let callScreen), .restore):
-                .fullScreen(callScreen)
-            case (.fullScreen, .dismiss), (.minimized, .dismiss):
-                .notPresented
-            default:
-                nil
-            }
-        }
-        
-        callScreenStateMachine.addAnyHandler(.any => .any) { [weak self] context in
-            guard let self else { return }
-            
-            MXLog.info("Call screen transitioning from `\(context.fromState)` to `\(context.toState)` with event `\(String(describing: context.event))`.")
-            
-            switch context.toState {
-            case .fullScreen:
-                navigationRootCoordinator.setOverlayPresentationMode(.fullScreen)
-            case .minimized:
-                navigationRootCoordinator.setOverlayPresentationMode(.minimized)
-            case .notPresented:
-                callScreenCancellable = nil
-                callScreenPictureInPictureController = nil
-                navigationRootCoordinator.setOverlayCoordinator(nil)
-            }
-        }
-        
-        callScreenStateMachine.addErrorHandler { context in
-            // These events can be redundant, e.g. a call screen that is asked to go away twice.
-            MXLog.info("Call screen ignoring event `\(String(describing: context.event))` in state `\(context.fromState)`.")
-        }
-    }
-    
-    /// Shows the call screen above every account's screens, with the session of the call's account.
+    /// Applies the call manager's call screen presentation changes.
     private func handleCallScreen(_ presentation: CallScreenPresentation) {
         switch presentation {
         case .present(let userID, let kind):
@@ -896,19 +861,42 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 return
             }
             
-            switch kind {
-            case .webView(let call):
-                presentWebCallScreen(for: call, userSession: userSession)
-            case .native:
-                presentNativeCallScreen(userSession: userSession)
+            if kind == .native, ProcessInfo.processInfo.isiOSAppOnMac {
+                openNativeCallWindow(userSession: userSession)
+            } else {
+                stateMachine.tryEvent(.presentCallScreen(.init(userID: userID, isNative: kind == .native)),
+                                      userInfo: EventUserInfo(animated: true, callScreenRequest: .init(userSession: userSession, kind: kind)))
             }
         case .minimize:
-            minimizeCallScreen()
+            stateMachine.tryEvent(.minimizeCallScreen)
         case .restore:
-            restoreCallScreen()
+            if let callScreenPictureInPictureController, callScreenPictureInPictureController.isPictureInPictureActive {
+                MXLog.info("Stopping picture in picture to restore the call screen.")
+                // Stop the picture in picture controller and wait for its action to restore the navigation.
+                callScreenPictureInPictureController.stopPictureInPicture()
+            } else {
+                stateMachine.tryEvent(.restoreCallScreen)
+            }
         case .dismiss:
-            dismissCallScreen()
+            if ProcessInfo.processInfo.isiOSAppOnMac, !stateMachine.state.isPresenting(.callScreen) {
+                // The native call's own window, which isn't part of the state.
+                appMediator.windowManager.closeSecondaryWindow(forType: .call)
+            } else {
+                stateMachine.tryEvent(.dismissCallScreen)
+            }
         }
+    }
+    
+    /// Shows the call screen on the overlay, with the session of the call's account.
+    private func presentCallScreen(for request: CallScreenRequest) {
+        switch request.kind {
+        case .webView(let call):
+            presentWebCallScreen(for: call, userSession: request.userSession)
+        case .native:
+            presentNativeCallScreen(userSession: request.userSession)
+        }
+        
+        navigationRootCoordinator.setOverlayPresentationMode(.fullScreen)
     }
     
     private func presentWebCallScreen(for call: ElementCallServiceAction.RoomCall, userSession: UserSessionProtocol) {
@@ -935,90 +923,65 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 case .pictureInPictureIsAvailable(let controller):
                     callScreenPictureInPictureController = controller
                 case .pictureInPictureStarted:
-                    callScreenStateMachine.tryEvent(.minimize)
+                    stateMachine.tryEvent(.minimizeCallScreen)
                 case .pictureInPictureStopped:
-                    callScreenStateMachine.tryEvent(.restore)
+                    stateMachine.tryEvent(.restoreCallScreen)
                 case .dismiss:
-                    callScreenStateMachine.tryEvent(.dismiss)
+                    stateMachine.tryEvent(.dismissCallScreen)
                 }
             }
         
         callScreenPictureInPictureController = nil
         navigationRootCoordinator.setOverlayCoordinator(callScreenCoordinator, animated: true)
-        callScreenStateMachine.tryEvent(.present(.init(userID: userSession.clientProxy.userID, isNative: false)))
         
         analyticsService.track(screen: .RoomCall)
     }
     
     private func presentNativeCallScreen(userSession: UserSessionProtocol) {
         guard let controller = userSession.elementCallService.nativeCallController else {
+            fatalError("The native call controller is missing.")
+        }
+        
+        let parameters = NativeCallScreenCoordinatorParameters(controller: controller)
+        let coordinator = NativeCallScreenCoordinator(parameters: parameters)
+        navigationRootCoordinator.setOverlayCoordinator(coordinator, animated: true)
+        analyticsService.track(screen: .RoomCall)
+    }
+    
+    /// Opens a native call in its own window on Mac, leaving the overlay alone.
+    private func openNativeCallWindow(userSession: UserSessionProtocol) {
+        guard let controller = userSession.elementCallService.nativeCallController else {
             MXLog.error("Cannot present a native call without a call stack")
             return
         }
         
-        let callScreen = PresentedCallScreen(userID: userSession.clientProxy.userID, isNative: true)
-        
-        if case .minimized(callScreen) = callScreenStateMachine.state {
-            callScreenStateMachine.tryEvent(.restore)
-            return
-        }
-        
-        guard callScreenStateMachine.state != .fullScreen(callScreen) else { return }
-        
-        let coordinator = NativeCallScreenCoordinator(parameters: .init(controller: controller))
-        
-        if ProcessInfo.processInfo.isiOSAppOnMac {
-            // The call gets its own window, leaving the overlay alone.
-            appMediator.windowManager.registerCoordinator(coordinator, flowCoordinator: nil, forWindowType: .call)
-        } else {
-            callScreenCancellable = nil
-            navigationRootCoordinator.setOverlayCoordinator(coordinator, animated: true)
-            callScreenStateMachine.tryEvent(.present(callScreen))
-            analyticsService.track(screen: .RoomCall)
-        }
+        let parameters = NativeCallScreenCoordinatorParameters(controller: controller)
+        let coordinator = NativeCallScreenCoordinator(parameters: parameters)
+        appMediator.windowManager.registerCoordinator(coordinator, flowCoordinator: nil, forWindowType: .call)
     }
     
-    private func minimizeCallScreen() {
-        guard case .fullScreen(let callScreen) = callScreenStateMachine.state else { return }
-        
-        guard !callScreen.isNative else {
-            callScreenStateMachine.tryEvent(.minimize)
-            return
-        }
-        
-        guard let callScreenPictureInPictureController else {
-            MXLog.warning("Picture in picture isn't available, dismissing the call screen.")
-            callScreenStateMachine.tryEvent(.dismiss)
-            return
-        }
-        
-        MXLog.info("Starting picture in picture to hide the call screen.")
-        callScreenPictureInPictureController.startPictureInPicture()
-        callScreenStateMachine.tryEvent(.minimize)
-    }
-    
-    private func restoreCallScreen() {
-        switch callScreenStateMachine.state {
-        case .notPresented:
-            break
-        case .fullScreen(let callScreen), .minimized(let callScreen):
-            if !callScreen.isNative, let callScreenPictureInPictureController, callScreenPictureInPictureController.isPictureInPictureActive {
-                MXLog.info("Returning to the call on screen.")
-                // Stopping comes back as `.pictureInPictureStopped`, which restores the screen.
-                callScreenPictureInPictureController.stopPictureInPicture()
-            } else {
-                // Nothing would come back when picture in picture isn't running, e.g. when it failed to start.
-                callScreenStateMachine.tryEvent(.restore)
+    private func minimizeCallScreen(isNative: Bool) {
+        if !isNative {
+            guard let callScreenPictureInPictureController else {
+                MXLog.warning("Picture in picture isn't available, dismissing the call screen.")
+                stateMachine.tryEvent(.dismissCallScreen)
+                return
+            }
+            
+            // Already running when the user started picture in picture.
+            if !callScreenPictureInPictureController.isPictureInPictureActive {
+                MXLog.info("Starting picture in picture to hide the call screen.")
+                callScreenPictureInPictureController.startPictureInPicture()
             }
         }
+        
+        navigationRootCoordinator.setOverlayPresentationMode(.minimized)
     }
     
     private func dismissCallScreen() {
-        if ProcessInfo.processInfo.isiOSAppOnMac {
-            appMediator.windowManager.closeSecondaryWindow(forType: .call)
-        }
-        
-        callScreenStateMachine.tryEvent(.dismiss)
+        callScreenCancellable = nil
+        callScreenPictureInPictureController = nil
+        navigationRootCoordinator.setOverlayCoordinator(nil)
     }
     
     // MARK: - User Indicators
@@ -1056,7 +1019,7 @@ private extension RootFlowCoordinator.State {
         }
     }
     
-    /// Similar to ``presented`` but with previous states mapped into an array, from the top down.
+    /// Similar to ``presented`` but with previous states mapped into an array, most recently presented first.
     var presentedStates: [RootFlowCoordinator.PresentedState] {
         guard let presented else { return [] }
         return Array(sequence(first: presented) { $0.previousState })
@@ -1089,7 +1052,7 @@ private extension RootFlowCoordinator.State {
         }
     }
     
-    /// A new copy of the state with the topmost presentation of the given kind taken out.
+    /// A new copy of the state with the most recent presentation of the given kind taken out.
     func removingPresented(_ kind: RootFlowCoordinator.PresentedState.Kind) -> Self {
         presenting(presented?.transforming(kind) { $0.previousState })
     }
@@ -1121,6 +1084,14 @@ private extension RootFlowCoordinator.PresentedState {
         switch self {
         case .sessionVerification(let userID, _): userID
         default: previousState?.sessionVerificationUserID
+        }
+    }
+    
+    /// The call screen, or `nil` when there isn't one.
+    var callScreen: RootFlowCoordinator.PresentedCallScreen? {
+        switch self {
+        case .callScreen(let callScreen, _, _): callScreen
+        default: previousState?.callScreen
         }
     }
     
@@ -1165,7 +1136,7 @@ private extension RootFlowCoordinator.PresentedState {
         }
     }
     
-    /// This with the topmost presentation of the given kind transformed, keeping everything presented after it.
+    /// This with the most recent presentation of the given kind transformed, keeping everything presented after it.
     /// Unchanged when there's nothing of that kind.
     func transforming(_ kind: Kind, _ transform: (Self) -> Self?) -> Self? {
         if self.kind == kind {
