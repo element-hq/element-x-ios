@@ -60,7 +60,7 @@ struct AvatarSettingsButton: View {
     
     var body: some View {
         HStack(spacing: 4) {
-            if availableSessions.count > 1 {
+            if availableSessions.count > 1, !ProcessInfo.processInfo.isiOSAppOnMac {
                 sessionSwitcher
             } else {
                 currentSessionButton
