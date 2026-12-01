@@ -371,7 +371,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 logout(userID: userID)
             case (.userSessionFlow, .startUserSession, .userSessionFlow):
                 stopUserSessionFlow()
-                startUserSessionFlow(isNewLogin: false, animated: false) // Don't animated account switching (the toolbar does a weird transition).
+                startUserSessionFlow(isNewLogin: false, animated: false) // Don't animate account switching (the toolbar does a weird transition).
             case (.clearingCache, .startAuthentication(let isAddingAccount), .authenticationFlow),
                  (.loggingOut, .startAuthentication(let isAddingAccount), .authenticationFlow):
                 hideLoadingIndicator()

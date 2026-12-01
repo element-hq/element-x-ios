@@ -122,6 +122,7 @@ struct AvatarSettingsButton: View {
             overscrollCorrection = correction
         }
         .scrollIndicators(.hidden)
+        .introspect(.scrollView, on: .supportedVersions) { $0.scrollsToTop = false } // Ignore status bar taps.
         .scrollClipDisabled() // The scroll transition fades the avatars out instead.
         .scrollTargetBehavior(.paging)
         .scrollPosition($avatarScrollPosition)
