@@ -125,6 +125,7 @@ struct AvatarSettingsButton: View {
         .scrollClipDisabled() // The scroll transition fades the avatars out instead.
         .scrollTargetBehavior(.paging)
         .scrollPosition($avatarScrollPosition)
+        .sensoryFeedback(.selection, trigger: avatarScrollPosition.viewID(type: ScrollID.self))
         .defaultScrollAnchor(.center, for: .initialOffset) // Start on the current session in the middle.
         .frame(width: avatarSize.value, height: avatarSize.value + 2 * avatarPadding)
         .padding(.vertical, -avatarPadding) // Remove the avatar spacing from this view's frame.
