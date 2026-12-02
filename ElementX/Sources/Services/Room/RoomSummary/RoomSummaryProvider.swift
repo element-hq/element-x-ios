@@ -338,9 +338,7 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
                 let sender = TimelineItemSender(senderID: senderID, senderProfile: profile)
                 attributedLastMessage = eventStringBuilder.buildAttributedString(for: content, sender: sender, isOutgoing: isOwn)
                 lastMessageDate = Date(timeIntervalSince1970: TimeInterval(timestamp / 1000))
-            case .remoteInvite(let timestamp, let senderID, let profile):
-                lastMessageDate = Date(timeIntervalSince1970: TimeInterval(timestamp / 1000))
-                
+            case .remoteInvite(let senderID, let profile):
                 if let senderID {
                     let sender = TimelineItemSender(senderID: senderID, senderProfile: profile)
                     let senderDisplayName = sender.displayName ?? sender.id
