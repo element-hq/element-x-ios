@@ -558,6 +558,13 @@ extension PreviewTests {
     }
 
     @Test
+    func linkPreviewView() async throws {
+        for (index, preview) in LinkPreviewView_Previews._allPreviews.enumerated() {
+            try await assertSnapshots(matching: preview, step: index)
+        }
+    }
+
+    @Test
     func liveLocationRoomTimelineView() async throws {
         for (index, preview) in LiveLocationRoomTimelineView_Previews._allPreviews.enumerated() {
             try await assertSnapshots(matching: preview, step: index)

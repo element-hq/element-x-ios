@@ -319,6 +319,10 @@ extension AccessibilityTests {
         try await performAccessibilityAudit(named: "LinkNewDeviceScreen_Previews")
     }
 
+    func testLinkPreviewView() async throws {
+        try await performAccessibilityAudit(named: "LinkPreviewView_Previews")
+    }
+
     func testLiveLocationRoomTimelineView() async throws {
         try await performAccessibilityAudit(named: "LiveLocationRoomTimelineView_Previews")
     }

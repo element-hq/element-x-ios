@@ -6,11 +6,18 @@
 // Please see LICENSE files in the repository root for full details.
 //
 
-import Foundation
-import LinkPresentation
+import SwiftUI
 
 struct LinkMetadataProviderItem {
-    let metadata: LPLinkMetadata?
+    let metadata: LinkMetadata?
+}
+
+/// The details shown in a link preview.
+struct LinkMetadata {
+    let title: String?
+    let image: UIImage?
+    /// The site's icon, only shown when there's no image.
+    var icon: UIImage?
 }
 
 protocol LinkMetadataProviderProtocol {
