@@ -19,7 +19,7 @@ class ImagePackProvider: ImagePackProviderProtocol {
     
     func imagePacks() async -> Result<[ImagePack], ImagePackProviderError> {
         do {
-            return try await .success(room.imagePacks(spaceService: spaceService).map(ImagePack.init))
+            return try await .success(room.availableImagePacks(spaceService: spaceService).map(ImagePack.init))
         } catch {
             MXLog.error("Failed loading image packs with error: \(error)")
             return .failure(.sdkError(error))
@@ -28,8 +28,7 @@ class ImagePackProvider: ImagePackProviderProtocol {
     
     func roomImagePacks() async -> Result<[ImagePack], ImagePackProviderError> {
         do {
-            let roomID = room.id()
-            return try await .success(room.imagePacks(spaceService: spaceService).filter { $0.roomId == roomID }.map(ImagePack.init))
+            return try await .success(room.roomImagePacks().map(ImagePack.init))
         } catch {
             MXLog.error("Failed loading the room's image packs with error: \(error)")
             return .failure(.sdkError(error))
