@@ -130,6 +130,8 @@ Xcode scheme + simulator not linked. Switch scheme → switch simulator too.
 ## Architecture: MVVM-C
 
 Every screen = **MVVM-Coordinator**. Template: `Tools/Scripts/Templates/SimpleScreenExample/` + `createScreen.sh`.
+**Flow coordinators** chain screens into navigation.
+Pattern below = current. Older code may not follow — touching it? Update.
 
 ### Files Per Screen (`Foo`)
 
@@ -150,7 +152,20 @@ View ──send(viewAction:)──► ViewModel ──actionsPublisher──► 
      ◄──$context.bindings──►                                                              StateMachine<State,Event>
 ```
 
-### StateStoreViewModelV2
+- User act on screen → its view model do work.
+- Need result from new screen (e.g. picked emoji)? Request screen with `AsyncStream.Continuation` in action, await result.
+  - Flow hand continuation to new screen view model, which yield result + request dismissal.
+  - Result go back only if requester use it for own work (e.g. send reaction).
+    - Just outcome/where next? No continuation needed — screen doing work show toast/error + send action itself.
+
+### View Model
+
+- Own screen state + logic. View only render `viewState` + send view actions.
+  - Process view action → call services/proxies, update state, show feedback (indicators/errors below).
+- Talk outward only through view model actions.
+  - No navigation knowledge — action say what user want/what happened, flow decide how to show it.
+
+#### StateStoreViewModelV2
 
 Lives at `ElementX/Sources/Other/SwiftUI/ViewModel/StateStoreViewModelV2.swift` (uses Swift `Observation`):
 
@@ -165,7 +180,22 @@ Lives at `ElementX/Sources/Other/SwiftUI/ViewModel/StateStoreViewModelV2.swift` 
 
 > Some screens still use older `StateStoreViewModel.swift` (Combine/`ObservableObject`).
 
+#### User Indicators
+
+Via `UserIndicatorController`:
+- `.toast` — pill at top of screen (short confirmations, errors).
+- `.modal` — overlay, not actual modal. Can block while waiting.
+
+#### Error Presentation
+
+View model of screen user acted on show error. Flow never.
+
+1. **SwiftUI Alerts** — add `AlertInfo` to `bindings`. Present with one-liner in view.
+2. **Toasts** — `.toast` user indicator (above).
+
 ### Screen Coordinator
+
+Build view model, map view model actions, make presentable. Nothing more.
 
 ```swift
 final class FooScreenCoordinator: CoordinatorProtocol {
@@ -190,18 +220,15 @@ final class FooScreenCoordinator: CoordinatorProtocol {
 }
 ```
 
-### Error Presentation
+### Flow Coordinator
 
-1. **SwiftUI Alerts** — add `AlertInfo` to `bindings`. Present with one-liner in view.
-2. **User Indicators** (via `UserIndicatorController`):
-   - `.toast` — pill at top of screen (errors)
-   - `.modal` — not for errors (or actual modal). Blocking overlay for waiting.
+- Navigation only.
+  - Received actions carry enough to decide destination — flow pick from action + own state, no requests/work to decide.
+- Drive one navigation coordinator.
+  - Many flows may drive distinct parts of one stack.
+  - Presented sheet/full-screen always get own navigation coordinator. Navigate inside it (push, present more)? New flow to drive it.
 
----
-
-## Flow Coordinators & Navigation
-
-### FlowCoordinatorProtocol
+#### FlowCoordinatorProtocol
 
 ```swift
 @MainActor protocol FlowCoordinatorProtocol {
@@ -211,12 +238,24 @@ final class FooScreenCoordinator: CoordinatorProtocol {
 }
 ```
 
-### State Machines
+#### State Machines
 
-Uses `StateMachine<State, Event>` from [`ReactKit/SwiftState`](https://github.com/ReactKit/SwiftState):
+Simple flow: none needed. Logic decide what present when → add `StateMachine<State, Event>` from [`ReactKit/SwiftState`](https://github.com/ReactKit/SwiftState):
 - `State`/`Event` enums defined inside flow coordinator, conforming `StateType`/`EventType`.
 - Simple transitions: `addRoutes(event:transitions:)`. Associated values: `addRouteMapping`.
 - `addErrorHandler` should `fatalError` on unexpected transitions.
+- State machine drive navigation: send event, transition handler present/dismiss. User navigate by gesture (swipe back, sheet dismiss)? Dismissal callback send `dismissedFoo` event (past tense — already happened), keep state in sync.
+- Other flows: `startFooFlow`/`stopFooFlow` events, `fooFlow` state while running.
+  - **Child flow** — takes over this flow's navigation coordinator (e.g. pushes on same stack). Stored in `childFlowCoordinator`.
+  - **Presented flow** — drives own navigation coordinator in sheet/full-screen. Not child — own named property (e.g. `bugReportFlowCoordinator`).
+
+#### CommonFlowParameters
+
+Shared dependency bag for **flow coordinators only**. Never pass to screen coordinators or view models — they get specific dependencies via their `Parameters` struct.
+
+#### AppRoute (Deep Linking)
+
+`AppRoute` enum = deep-link destinations. Handled in `handleAppRoute` by rebuilding coordinators, clearing stack, or no-op.
 
 ### Navigation Coordinators
 
@@ -226,14 +265,6 @@ Uses `StateMachine<State, Event>` from [`ReactKit/SwiftState`](https://github.co
 | `NavigationSplitCoordinator` | `NavigationSplitView` | iPad split view |
 | `NavigationTabCoordinator` | `TabView` | Tab navigation |
 | `NavigationRootCoordinator` | Root view | Switch app root (e.g. auth → session) |
-
-### CommonFlowParameters
-
-Shared dependency bag for **flow coordinators only**. Never pass to screen coordinators or view models — they get specific dependencies via their `Parameters` struct.
-
-### AppRoute (Deep Linking)
-
-`AppRoute` enum = deep-link destinations. Handled in `handleAppRoute` by rebuilding coordinators, clearing stack, or no-op.
 
 ---
 
