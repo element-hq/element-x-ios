@@ -11,6 +11,10 @@ extension AccessibilityTests {
         try await performAccessibilityAudit(named: "AccountInfoCardView_Previews")
     }
 
+    func testAccountSwitcherView() async throws {
+        try await performAccessibilityAudit(named: "AccountSwitcherView_Previews")
+    }
+
     func testActiveCallTimelineItemView() async throws {
         try await performAccessibilityAudit(named: "ActiveCallTimelineItemView_Previews")
     }

@@ -19,6 +19,13 @@ extension PreviewTests {
     }
 
     @Test
+    func accountSwitcherView() async throws {
+        for (index, preview) in AccountSwitcherView_Previews._allPreviews.enumerated() {
+            try await assertSnapshots(matching: preview, step: index)
+        }
+    }
+
+    @Test
     func activeCallTimelineItemView() async throws {
         for (index, preview) in ActiveCallTimelineItemView_Previews._allPreviews.enumerated() {
             try await assertSnapshots(matching: preview, step: index)
