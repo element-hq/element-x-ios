@@ -1,3 +1,70 @@
+## Changes in 26.12.0 (2026-12-02)
+
+### What's Changed
+
+✨ Features
+* Offer the room's custom emoticons in the reaction picker by @stefanceriu in https://github.com/element-hq/element-x-ios/pull/6561
+* Add screens listing the room's emoji and sticker packs by @stefanceriu in https://github.com/element-hq/element-x-ios/pull/6567
+* Enable drawing on pictures before sending them by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6616
+* Share to several rooms at once by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6620
+
+🙌 Improvements
+* Show an account info card on various verification screens. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6545
+* Show account info on logout and change the confirmation alerts into new modes on the existing sheet. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6547
+* Present the share sheet from the root flow by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6560
+* Integrate the RemoteLogoutScreen. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6559
+* Element Call Native | add support for analytics and the new rust-sdk bindings by @BillCarsonFr in https://github.com/element-hq/element-x-ios/pull/6543
+* Move session verification presentation to the root flow coordinator. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6570
+* Redesign the share sheet by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6566
+* Expand the RootFlowCoordinator's state machine to include presented screens/flows too. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6613
+* Remove the call state machine and use the (already prepared) root flow's state machine instead. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6619
+
+🐛 Bugfixes
+* Show "Waiting to match…" while waiting for the other device to confirm the emojis by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6532
+* Use the system tab bar on iPhone Duo. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6563
+* Fix a crash when sharing to the app while an image is open full screen by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6569
+* Bugfix: Dismiss the keyboard when the call screen goes from PIP to full screen by @BillCarsonFr in https://github.com/element-hq/element-x-ios/pull/6544
+* Keep the original file name when sharing files into the app by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6529
+* Allow swiping away the media preview while it's still loading by @wykeenjenga in https://github.com/element-hq/element-x-ios/pull/6531
+* Fix the jump to unread button when the read marker is on a hidden event by @stefanceriu in https://github.com/element-hq/element-x-ios/pull/6432
+
+🗣 Translations
+* Translations update by @RiotRobot in https://github.com/element-hq/element-x-ios/pull/6550
+* Translations update by @RiotRobot in https://github.com/element-hq/element-x-ios/pull/6615
+
+🧱 Build
+* Stop the PR checks flagging the weekly translations update by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6554
+* Move testing context from AGENTS.md to a skill and expand on it. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6571
+* Tweak the tests skill to include the init pattern. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6617
+* Bump the calendar version ready for the next release by @RiotRobot in https://github.com/element-hq/element-x-ios/pull/6621
+* Flesh out the Architecture section of AGENTS.md a bit more with patterns to follow. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6631
+
+🚧 In development 🚧
+* Update element-call-ios to 0.2.0 and keep the call tests off the microphone permission by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6541
+* Run native calls for every signed-in account by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6520
+* Reduce the scope of the multi-account flag. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6549
+* Add a remote logout screen (not yet hooked up into the flow). by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6553
+* Enable reaction celebrations and hide custom emoticons when timeline media is hidden by @stefanceriu in https://github.com/element-hq/element-x-ios/pull/6556
+* Bump element-call-ios to version 0.3.0 by @BillCarsonFr in https://github.com/element-hq/element-x-ios/pull/6632
+
+Others
+* Update Project Dependencies by @renovate[bot] in https://github.com/element-hq/element-x-ios/pull/6538
+* Add new hooks for the AppCoordinator, RootFlowCoordinator and AuthenticationService. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6542
+* Update Project Dependencies (major) by @renovate[bot] in https://github.com/element-hq/element-x-ios/pull/6539
+* Update the SDK to 26.11.25 by @RiotRobot in https://github.com/element-hq/element-x-ios/pull/6555
+* Re-record the encryption UI test snapshots by @stefanceriu in https://github.com/element-hq/element-x-ios/pull/6564
+* Add a shared carousel for picked items by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6568
+* Re-record the room roles and permissions UI test snapshots by @stefanceriu in https://github.com/element-hq/element-x-ios/pull/6572
+* Update the SDK to 26.11.26 by @RiotRobot in https://github.com/element-hq/element-x-ios/pull/6573
+* Update zizmorcore/zizmor-action action to v0.9.1 by @renovate[bot] in https://github.com/element-hq/element-x-ios/pull/6614
+* Send media from the upload preview through one media sender by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6618
+* Update zizmorcore/zizmor-action action to v0.9.2 by @renovate[bot] in https://github.com/element-hq/element-x-ios/pull/6622
+* Update the SDK to 26.12.01 by @RiotRobot in https://github.com/element-hq/element-x-ios/pull/6623
+* Update the SDK to 26.12.02 by @RiotRobot in https://github.com/element-hq/element-x-ios/pull/6630
+
+
+**Full Changelog**: https://github.com/element-hq/element-x-ios/compare/release/26.11.3...release/26.12.0
+
 ## Changes in 26.11.3 (2026-11-18)
 
 ### What's Changed
