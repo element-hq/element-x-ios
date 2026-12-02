@@ -84,6 +84,7 @@ enum TestablePreviewsDictionary {
             "LeaveSpaceRoomDetailsCell_Previews" : LeaveSpaceRoomDetailsCell_Previews.self,
             "LeaveSpaceView_Previews" : LeaveSpaceView_Previews.self,
             "LegalInformationScreen_Previews" : LegalInformationScreen_Previews.self,
+            "LinkPreviewView_Previews" : LinkPreviewView_Previews.self,
             "LiveLocationRoomTimelineView_Previews" : LiveLocationRoomTimelineView_Previews.self,
             "LiveLocationSharingBannerView_Previews" : LiveLocationSharingBannerView_Previews.self,
             "LiveLocationSheet_Previews" : LiveLocationSheet_Previews.self,

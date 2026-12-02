@@ -6,54 +6,74 @@
 // Please see LICENSE files in the repository root for full details.
 //
 
-import LinkPresentation
+import Compound
 import SwiftUI
 
-struct LinkPreviewView: UIViewRepresentable {
+/// A card previewing a link, showing a spinner while its metadata is `nil`.
+struct LinkPreviewView: View {
     let url: URL
-    let metadata: LPLinkMetadata?
+    let metadata: LinkMetadata?
     
-    func makeUIView(context: Context) -> LPLinkView {
-        let preview = LPLinkView(url: url)
-        
-        if let metadata {
-            preview.metadata = metadata
+    var body: some View {
+        VStack(spacing: 0) {
+            if let image = metadata?.image {
+                // Tall images are cropped to a square.
+                Color.clear
+                    .aspectRatio(max(image.size.width / image.size.height, 1), contentMode: .fit)
+                    .overlay { Image(uiImage: image).resizable().scaledToFill() }
+                    .clipped()
+            }
+            
+            HStack(spacing: 12) {
+                if metadata?.image == nil, let icon = metadata?.icon {
+                    Image(uiImage: icon)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 32, height: 32)
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                }
+                
+                VStack(alignment: .leading, spacing: 2) {
+                    if let title = metadata?.title {
+                        Text(title)
+                            .font(.compound.bodyMDSemibold)
+                            .foregroundStyle(.compound.textPrimary)
+                            .lineLimit(2)
+                    }
+                    
+                    Text(url.host() ?? url.absoluteString)
+                        .font(.compound.bodySM)
+                        .foregroundStyle(.compound.textSecondary)
+                        .lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                
+                if metadata == nil {
+                    ProgressView()
+                }
+            }
+            .padding(12)
         }
-        
-        return preview
-    }
-    
-    func updateUIView(_ uiView: LPLinkView, context: Context) {
-        if let metadata {
-            uiView.metadata = metadata
-        }
-    }
-    
-    func sizeThatFits(_ proposal: ProposedViewSize, uiView: LPLinkView, context: Context) -> CGSize? {
-        let width = proposal.width ?? uiView.intrinsicContentSize.width
-        let bestFit = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
-        
-        return CGSize(width: width, height: bestFit.height)
+        .background(.compound.bgCanvasDefault)
+        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .accessibilityElement(children: .combine)
     }
 }
 
-struct LinkPreviewView_Previews: PreviewProvider {
-    static var previews: some View {
-        if let url = URL(string: "https://www.lunch.club") {
-            LinkPreviewView(url: url, metadata: appleMetadata)
-                .previewLayout(.sizeThatFits)
-        }
-    }
+struct LinkPreviewView_Previews: PreviewProvider, TestablePreview {
+    static let url: URL = "https://www.lunch.club"
+    static let image = Bundle.main.url(forResource: "preview_avatar_room", withExtension: "jpg").flatMap { UIImage(contentsOfFile: $0.path()) }
     
-    private static var appleMetadata: LPLinkMetadata {
-        let metadata = LPLinkMetadata()
-        metadata.title = "Lunch club"
-        
-        if let url = Bundle.main.url(forResource: "preview_avatar_room", withExtension: "jpg") {
-            metadata.url = url
-            metadata.imageProvider = NSItemProvider(contentsOf: url)
+    static var previews: some View {
+        VStack(spacing: 16) {
+            LinkPreviewView(url: url, metadata: .init(title: "Lunch club", image: image))
+            LinkPreviewView(url: url, metadata: .init(title: "Lunch club", image: nil, icon: image))
+            LinkPreviewView(url: url, metadata: .init(title: nil, image: nil))
+            LinkPreviewView(url: url, metadata: nil)
         }
-        
-        return metadata
+        .frame(width: TimelineMediaFrame.maxLinkPreviewWidth)
+        .padding()
+        .background(.compound.bgSubtleSecondary)
+        .previewLayout(.sizeThatFits)
     }
 }

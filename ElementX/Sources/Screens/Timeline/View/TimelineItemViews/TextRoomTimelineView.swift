@@ -58,9 +58,9 @@ struct TextRoomTimelineView: View, TextBasedRoomTimelineViewProtocol {
             return
         }
         
-        // Fetch the previews concurrently. The work stays on the main actor (the provider and
-        // its LPLinkMetadata are main actor bound) but each network fetch suspends, so they still
-        // overlap rather than running one after another.
+        // Fetch the previews concurrently. The work stays on the main actor (the provider is
+        // main actor bound) but each network fetch suspends, so they still overlap rather than
+        // running one after another.
         await withTaskGroup { taskGroup in
             for url in timelineItem.links.prefix(Self.maxLinkPreviewsToRender) {
                 taskGroup.addTask {
