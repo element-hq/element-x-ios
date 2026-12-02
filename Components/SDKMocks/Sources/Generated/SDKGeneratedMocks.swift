@@ -2183,6 +2183,39 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
         }
     }
 
+    //MARK: - isReportUserApiSupported
+
+    open var isReportUserApiSupportedThrowableError: Error?
+    private let isReportUserApiSupportedCallsCountLock = NSLock()
+    private var isReportUserApiSupportedUnderlyingCallsCount = 0
+    open var isReportUserApiSupportedCallsCount: Int {
+        get { isReportUserApiSupportedCallsCountLock.withLock { isReportUserApiSupportedUnderlyingCallsCount } }
+        set { isReportUserApiSupportedCallsCountLock.withLock { isReportUserApiSupportedUnderlyingCallsCount = newValue } }
+    }
+    open var isReportUserApiSupportedCalled: Bool {
+        return isReportUserApiSupportedCallsCount > 0
+    }
+
+    private let isReportUserApiSupportedReturnValueLock = NSLock()
+    open var isReportUserApiSupportedUnderlyingReturnValue: Bool!
+    open var isReportUserApiSupportedReturnValue: Bool! {
+        get { isReportUserApiSupportedReturnValueLock.withLock { isReportUserApiSupportedUnderlyingReturnValue } }
+        set { isReportUserApiSupportedReturnValueLock.withLock { isReportUserApiSupportedUnderlyingReturnValue = newValue } }
+    }
+    open var isReportUserApiSupportedClosure: (() async throws -> Bool)?
+
+    open override func isReportUserApiSupported() async throws -> Bool {
+        if let error = isReportUserApiSupportedThrowableError {
+            throw error
+        }
+        isReportUserApiSupportedCallsCountLock.withLock { isReportUserApiSupportedUnderlyingCallsCount += 1 }
+        if let isReportUserApiSupportedClosure = isReportUserApiSupportedClosure {
+            return try await isReportUserApiSupportedClosure()
+        } else {
+            return isReportUserApiSupportedReturnValue
+        }
+    }
+
     //MARK: - isRoomAliasAvailable
 
     open var isRoomAliasAvailableAliasThrowableError: Error?
@@ -2984,6 +3017,42 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
         }
         removeAvatarCallsCountLock.withLock { removeAvatarUnderlyingCallsCount += 1 }
         try await removeAvatarClosure?()
+    }
+
+    //MARK: - reportUser
+
+    open var reportUserUserIdReasonThrowableError: Error?
+    private let reportUserUserIdReasonCallsCountLock = NSLock()
+    private var reportUserUserIdReasonUnderlyingCallsCount = 0
+    open var reportUserUserIdReasonCallsCount: Int {
+        get { reportUserUserIdReasonCallsCountLock.withLock { reportUserUserIdReasonUnderlyingCallsCount } }
+        set { reportUserUserIdReasonCallsCountLock.withLock { reportUserUserIdReasonUnderlyingCallsCount = newValue } }
+    }
+    open var reportUserUserIdReasonCalled: Bool {
+        return reportUserUserIdReasonCallsCount > 0
+    }
+    private let reportUserUserIdReasonReceivedArgumentsLock = NSLock()
+    private var reportUserUserIdReasonUnderlyingReceivedArguments: (userId: String, reason: String)?
+    open var reportUserUserIdReasonReceivedArguments: (userId: String, reason: String)? {
+        get { reportUserUserIdReasonReceivedArgumentsLock.withLock { reportUserUserIdReasonUnderlyingReceivedArguments } }
+        set { reportUserUserIdReasonReceivedArgumentsLock.withLock { reportUserUserIdReasonUnderlyingReceivedArguments = newValue } }
+    }
+    private let reportUserUserIdReasonReceivedInvocationsLock = NSLock()
+    private var reportUserUserIdReasonUnderlyingReceivedInvocations: [(userId: String, reason: String)] = []
+    open var reportUserUserIdReasonReceivedInvocations: [(userId: String, reason: String)] {
+        get { reportUserUserIdReasonReceivedInvocationsLock.withLock { reportUserUserIdReasonUnderlyingReceivedInvocations } }
+        set { reportUserUserIdReasonReceivedInvocationsLock.withLock { reportUserUserIdReasonUnderlyingReceivedInvocations = newValue } }
+    }
+    open var reportUserUserIdReasonClosure: ((String, String) async throws -> Void)?
+
+    open override func reportUser(userId: String, reason: String) async throws {
+        if let error = reportUserUserIdReasonThrowableError {
+            throw error
+        }
+        reportUserUserIdReasonCallsCountLock.withLock { reportUserUserIdReasonUnderlyingCallsCount += 1 }
+        reportUserUserIdReasonReceivedArguments = (userId: userId, reason: reason)
+        reportUserUserIdReasonReceivedInvocationsLock.withLock { reportUserUserIdReasonUnderlyingReceivedInvocations.append((userId: userId, reason: reason)) }
+        try await reportUserUserIdReasonClosure?(userId, reason)
     }
 
     //MARK: - requestOpenidToken
@@ -14630,50 +14699,83 @@ open class RoomSDKMock: MatrixRustSDK.Room, @unchecked Sendable {
         }
     }
 
-    //MARK: - imagePacks
+    //MARK: - availableImagePacks
 
-    open var imagePacksSpaceServiceThrowableError: Error?
-    private let imagePacksSpaceServiceCallsCountLock = NSLock()
-    private var imagePacksSpaceServiceUnderlyingCallsCount = 0
-    open var imagePacksSpaceServiceCallsCount: Int {
-        get { imagePacksSpaceServiceCallsCountLock.withLock { imagePacksSpaceServiceUnderlyingCallsCount } }
-        set { imagePacksSpaceServiceCallsCountLock.withLock { imagePacksSpaceServiceUnderlyingCallsCount = newValue } }
+    open var availableImagePacksSpaceServiceThrowableError: Error?
+    private let availableImagePacksSpaceServiceCallsCountLock = NSLock()
+    private var availableImagePacksSpaceServiceUnderlyingCallsCount = 0
+    open var availableImagePacksSpaceServiceCallsCount: Int {
+        get { availableImagePacksSpaceServiceCallsCountLock.withLock { availableImagePacksSpaceServiceUnderlyingCallsCount } }
+        set { availableImagePacksSpaceServiceCallsCountLock.withLock { availableImagePacksSpaceServiceUnderlyingCallsCount = newValue } }
     }
-    open var imagePacksSpaceServiceCalled: Bool {
-        return imagePacksSpaceServiceCallsCount > 0
+    open var availableImagePacksSpaceServiceCalled: Bool {
+        return availableImagePacksSpaceServiceCallsCount > 0
     }
-    private let imagePacksSpaceServiceReceivedSpaceServiceLock = NSLock()
-    private var imagePacksSpaceServiceUnderlyingReceivedSpaceService: SpaceService?
-    open var imagePacksSpaceServiceReceivedSpaceService: SpaceService? {
-        get { imagePacksSpaceServiceReceivedSpaceServiceLock.withLock { imagePacksSpaceServiceUnderlyingReceivedSpaceService } }
-        set { imagePacksSpaceServiceReceivedSpaceServiceLock.withLock { imagePacksSpaceServiceUnderlyingReceivedSpaceService = newValue } }
+    private let availableImagePacksSpaceServiceReceivedSpaceServiceLock = NSLock()
+    private var availableImagePacksSpaceServiceUnderlyingReceivedSpaceService: SpaceService?
+    open var availableImagePacksSpaceServiceReceivedSpaceService: SpaceService? {
+        get { availableImagePacksSpaceServiceReceivedSpaceServiceLock.withLock { availableImagePacksSpaceServiceUnderlyingReceivedSpaceService } }
+        set { availableImagePacksSpaceServiceReceivedSpaceServiceLock.withLock { availableImagePacksSpaceServiceUnderlyingReceivedSpaceService = newValue } }
     }
-    private let imagePacksSpaceServiceReceivedInvocationsLock = NSLock()
-    private var imagePacksSpaceServiceUnderlyingReceivedInvocations: [SpaceService] = []
-    open var imagePacksSpaceServiceReceivedInvocations: [SpaceService] {
-        get { imagePacksSpaceServiceReceivedInvocationsLock.withLock { imagePacksSpaceServiceUnderlyingReceivedInvocations } }
-        set { imagePacksSpaceServiceReceivedInvocationsLock.withLock { imagePacksSpaceServiceUnderlyingReceivedInvocations = newValue } }
+    private let availableImagePacksSpaceServiceReceivedInvocationsLock = NSLock()
+    private var availableImagePacksSpaceServiceUnderlyingReceivedInvocations: [SpaceService] = []
+    open var availableImagePacksSpaceServiceReceivedInvocations: [SpaceService] {
+        get { availableImagePacksSpaceServiceReceivedInvocationsLock.withLock { availableImagePacksSpaceServiceUnderlyingReceivedInvocations } }
+        set { availableImagePacksSpaceServiceReceivedInvocationsLock.withLock { availableImagePacksSpaceServiceUnderlyingReceivedInvocations = newValue } }
     }
 
-    private let imagePacksSpaceServiceReturnValueLock = NSLock()
-    open var imagePacksSpaceServiceUnderlyingReturnValue: [ImagePack]!
-    open var imagePacksSpaceServiceReturnValue: [ImagePack]! {
-        get { imagePacksSpaceServiceReturnValueLock.withLock { imagePacksSpaceServiceUnderlyingReturnValue } }
-        set { imagePacksSpaceServiceReturnValueLock.withLock { imagePacksSpaceServiceUnderlyingReturnValue = newValue } }
+    private let availableImagePacksSpaceServiceReturnValueLock = NSLock()
+    open var availableImagePacksSpaceServiceUnderlyingReturnValue: [ImagePack]!
+    open var availableImagePacksSpaceServiceReturnValue: [ImagePack]! {
+        get { availableImagePacksSpaceServiceReturnValueLock.withLock { availableImagePacksSpaceServiceUnderlyingReturnValue } }
+        set { availableImagePacksSpaceServiceReturnValueLock.withLock { availableImagePacksSpaceServiceUnderlyingReturnValue = newValue } }
     }
-    open var imagePacksSpaceServiceClosure: ((SpaceService) async throws -> [ImagePack])?
+    open var availableImagePacksSpaceServiceClosure: ((SpaceService) async throws -> [ImagePack])?
 
-    open override func imagePacks(spaceService: SpaceService) async throws -> [ImagePack] {
-        if let error = imagePacksSpaceServiceThrowableError {
+    open override func availableImagePacks(spaceService: SpaceService) async throws -> [ImagePack] {
+        if let error = availableImagePacksSpaceServiceThrowableError {
             throw error
         }
-        imagePacksSpaceServiceCallsCountLock.withLock { imagePacksSpaceServiceUnderlyingCallsCount += 1 }
-        imagePacksSpaceServiceReceivedSpaceService = spaceService
-        imagePacksSpaceServiceReceivedInvocationsLock.withLock { imagePacksSpaceServiceUnderlyingReceivedInvocations.append(spaceService) }
-        if let imagePacksSpaceServiceClosure = imagePacksSpaceServiceClosure {
-            return try await imagePacksSpaceServiceClosure(spaceService)
+        availableImagePacksSpaceServiceCallsCountLock.withLock { availableImagePacksSpaceServiceUnderlyingCallsCount += 1 }
+        availableImagePacksSpaceServiceReceivedSpaceService = spaceService
+        availableImagePacksSpaceServiceReceivedInvocationsLock.withLock { availableImagePacksSpaceServiceUnderlyingReceivedInvocations.append(spaceService) }
+        if let availableImagePacksSpaceServiceClosure = availableImagePacksSpaceServiceClosure {
+            return try await availableImagePacksSpaceServiceClosure(spaceService)
         } else {
-            return imagePacksSpaceServiceReturnValue
+            return availableImagePacksSpaceServiceReturnValue
+        }
+    }
+
+    //MARK: - roomImagePacks
+
+    open var roomImagePacksThrowableError: Error?
+    private let roomImagePacksCallsCountLock = NSLock()
+    private var roomImagePacksUnderlyingCallsCount = 0
+    open var roomImagePacksCallsCount: Int {
+        get { roomImagePacksCallsCountLock.withLock { roomImagePacksUnderlyingCallsCount } }
+        set { roomImagePacksCallsCountLock.withLock { roomImagePacksUnderlyingCallsCount = newValue } }
+    }
+    open var roomImagePacksCalled: Bool {
+        return roomImagePacksCallsCount > 0
+    }
+
+    private let roomImagePacksReturnValueLock = NSLock()
+    open var roomImagePacksUnderlyingReturnValue: [ImagePack]!
+    open var roomImagePacksReturnValue: [ImagePack]! {
+        get { roomImagePacksReturnValueLock.withLock { roomImagePacksUnderlyingReturnValue } }
+        set { roomImagePacksReturnValueLock.withLock { roomImagePacksUnderlyingReturnValue = newValue } }
+    }
+    open var roomImagePacksClosure: (() async throws -> [ImagePack])?
+
+    open override func roomImagePacks() async throws -> [ImagePack] {
+        if let error = roomImagePacksThrowableError {
+            throw error
+        }
+        roomImagePacksCallsCountLock.withLock { roomImagePacksUnderlyingCallsCount += 1 }
+        if let roomImagePacksClosure = roomImagePacksClosure {
+            return try await roomImagePacksClosure()
+        } else {
+            return roomImagePacksReturnValue
         }
     }
 
