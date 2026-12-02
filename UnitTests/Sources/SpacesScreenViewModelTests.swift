@@ -10,10 +10,8 @@ import Combine
 @testable import ElementX
 import Testing
 
-@MainActor
-final class SpacesScreenViewModelTests {
+struct SpacesScreenViewModelTests {
     var topLevelSpacesSubject: CurrentValueSubject<[SpaceServiceRoom], Never>
-    var spaceServiceProxy: SpaceServiceProxyMock
     
     var viewModel: SpacesScreenViewModelProtocol
     
@@ -30,7 +28,7 @@ final class SpacesScreenViewModelTests {
             SpaceServiceRoom.mock(id: "space2", isSpace: true),
             SpaceServiceRoom.mock(id: "space3", isSpace: true)
         ])
-        spaceServiceProxy = SpaceServiceProxyMock(.init())
+        let spaceServiceProxy = SpaceServiceProxyMock(.init())
         spaceServiceProxy.topLevelSpacesPublisher = topLevelSpacesSubject.asCurrentValuePublisher()
         spaceServiceProxy.spaceRoomListSpaceIDClosure = { [topLevelSpacesSubject] spaceID in
             guard let spaceServiceRoom = topLevelSpacesSubject.value.first(where: { $0.id == spaceID }) else { return .failure(.missingSpace) }
@@ -38,17 +36,22 @@ final class SpacesScreenViewModelTests {
         }
         clientProxy.spaceService = spaceServiceProxy
         
+        let availableSessions = [UserSessionDetails(userSession: userSession),
+                                 UserSessionDetails(userProfile: .init(userID: "@other:client.com"), unreadCount: 0, mediaProvider: MediaProviderMock(.init()))]
+        
         viewModel = SpacesScreenViewModel(userSession: userSession,
+                                          availableSessionsPublisher: .init(availableSessions),
                                           selectedSpacePublisher: .init(nil),
                                           userIndicatorController: UserIndicatorControllerMock())
     }
     
-    @Test
+    @Test("The top level spaces and every signed in account are shown")
     func initialState() {
         #expect(context.viewState.topLevelSpaces.count == 3)
+        #expect(context.viewState.availableSessions.map(\.userID) == [context.viewState.userProfile.id, "@other:client.com"])
     }
     
-    @Test
+    @Test("The spaces list follows the top level spaces")
     func topLevelSpacesSubscription() async throws {
         var deferred = deferFulfillment(context.observe(\.viewState.topLevelSpaces)) { $0.isEmpty }
         topLevelSpacesSubject.send([])
@@ -63,8 +66,8 @@ final class SpacesScreenViewModelTests {
         #expect(context.viewState.topLevelSpaces.count == 1)
     }
     
-    @Test
-    func selectingSpace() async throws {
+    @Test("Selecting a space asks to present it")
+    func selectSpace() async throws {
         let selectedSpace = topLevelSpacesSubject.value[0]
         let deferred = deferFulfillment(viewModel.actionsPublisher) { _ in true }
         viewModel.context.send(viewAction: .spaceAction(.select(selectedSpace)))
@@ -75,6 +78,22 @@ final class SpacesScreenViewModelTests {
             break
         default:
             Issue.record("The action should select the space.")
+        }
+    }
+    
+    @Test("Selecting another account asks to switch to it")
+    func switchAccount() async throws {
+        let deferred = deferFulfillment(viewModel.actionsPublisher) { $0.switchAccountUserID == "@other:client.com" }
+        context.send(viewAction: .avatarAction(.switchAccount(userID: "@other:client.com")))
+        try await deferred.fulfill()
+    }
+}
+
+private extension SpacesScreenViewModelAction {
+    var switchAccountUserID: String? {
+        switch self {
+        case .switchAccount(let userID): userID
+        default: nil
         }
     }
 }

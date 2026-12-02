@@ -22,6 +22,7 @@ enum HomeScreenViewModelAction {
     case presentRecoveryKeyScreen
     case presentEncryptionResetScreen
     case presentSettingsScreen
+    case switchAccount(userID: String)
     case presentFeedbackScreen
     case presentStartChatScreen
     case addAccount
@@ -34,7 +35,7 @@ enum HomeScreenViewAction {
     case leaveRoom(roomIdentifier: String)
     case confirmLeaveRoom(roomIdentifier: String)
     case reportRoom(roomIdentifier: String)
-    case showSettings
+    case avatarAction(AvatarSettingsButton.Action)
     case startChat
     case setupRecovery
     case confirmRecoveryKey
@@ -98,6 +99,7 @@ enum HomeScreenSecurityBannerMode: Equatable {
 
 struct HomeScreenViewState: BindableState {
     var userProfile: UserProfile
+    var availableSessions: [UserSessionDetails] = []
     
     var securityBannerMode = HomeScreenSecurityBannerMode.none
     var shouldShowNewSoundBanner = false

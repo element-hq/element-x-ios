@@ -104,8 +104,9 @@ struct HomeScreen: View {
     
     private var settingsButton: some View {
         AvatarSettingsButton(userProfile: context.viewState.userProfile,
-                             mediaProvider: context.mediaProvider) {
-            context.send(viewAction: .showSettings)
+                             availableSessions: context.viewState.availableSessions,
+                             mediaProvider: context.mediaProvider) { action in
+            context.send(viewAction: .avatarAction(action))
         }
     }
     

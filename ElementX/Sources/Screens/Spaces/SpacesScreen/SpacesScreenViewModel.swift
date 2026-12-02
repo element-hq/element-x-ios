@@ -21,6 +21,7 @@ class SpacesScreenViewModel: SpacesScreenViewModelType, SpacesScreenViewModelPro
     }
     
     init(userSession: UserSessionProtocol,
+         availableSessionsPublisher: CurrentValuePublisher<[UserSessionDetails], Never>,
          selectedSpacePublisher: CurrentValuePublisher<String?, Never>,
          userIndicatorController: UserIndicatorControllerProtocol) {
         spaceServiceProxy = userSession.clientProxy.spaceService
@@ -43,6 +44,10 @@ class SpacesScreenViewModel: SpacesScreenViewModelType, SpacesScreenViewModelPro
             .receive(on: DispatchQueue.main)
             .weakAssign(to: \.state.userProfile, on: self)
             .store(in: &cancellables)
+        
+        availableSessionsPublisher
+            .weakAssign(to: \.state.availableSessions, on: self)
+            .store(in: &cancellables)
     }
     
     // MARK: - Public
@@ -55,8 +60,10 @@ class SpacesScreenViewModel: SpacesScreenViewModelType, SpacesScreenViewModelPro
             Task { await selectSpace(spaceServiceRoom) }
         case .spaceAction(.join):
             fatalError("There shouldn't be any unjoined spaces in the joined spaces list.")
-        case .showSettings:
+        case .avatarAction(.showSettings):
             actionsSubject.send(.showSettings)
+        case .avatarAction(.switchAccount(let userID)):
+            actionsSubject.send(.switchAccount(userID: userID))
         case .createSpace:
             actionsSubject.send(.showCreateSpace)
         }

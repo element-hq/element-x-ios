@@ -533,7 +533,7 @@ struct UserSessionManagerTests {
     }
     
     @Test("The sessions are republished when one of their profiles or unread counts changes")
-    func sessionDetailsChanges() async throws {
+    func availableSessionsChanges() async throws {
         let manager = makeManager(userIDs: [])
         let aliceClientProxy = ClientProxyMock(.init(userID: "@alice:matrix.org"))
         let aliceProfile = CurrentValueSubject<UserProfile, Never>(.init(userID: "@alice:matrix.org", displayName: "Alice"))
@@ -543,13 +543,13 @@ struct UserSessionManagerTests {
         bobNotificationService.badgeCountPublisher = bobUnreadCount.asCurrentValuePublisher()
         manager.addNewSession(UserSessionMock(.init(clientProxy: aliceClientProxy)))
         manager.addNewSession(UserSessionMock(.init(clientProxy: ClientProxyMock(.init(userID: "@bob:matrix.org")), notificationService: bobNotificationService)))
-        let sessionDetails = manager.sessionsPublisher.map { $0.map(UserSessionDetails.init) }
+        let availableSessions = manager.sessionsPublisher.map { $0.map(UserSessionDetails.init) }
         
-        let profileUpdated = deferFulfillment(sessionDetails) { $0.last?.userProfile.displayName == "Alice Liddell" }
+        let profileUpdated = deferFulfillment(availableSessions) { $0.last?.userProfile.displayName == "Alice Liddell" }
         aliceProfile.send(.init(userID: "@alice:matrix.org", displayName: "Alice Liddell"))
         try await profileUpdated.fulfill()
         
-        let unreadCountUpdated = deferFulfillment(sessionDetails) { $0.first?.unreadCount == 3 }
+        let unreadCountUpdated = deferFulfillment(availableSessions) { $0.first?.unreadCount == 3 }
         bobUnreadCount.send(3)
         try await unreadCountUpdated.fulfill()
     }
