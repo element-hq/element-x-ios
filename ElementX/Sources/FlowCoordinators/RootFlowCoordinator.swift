@@ -482,6 +482,9 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         case .initial where userID == userSessionManager.activeSession?.clientProxy.userID,
              .clearingCache(userID, _):
             stateMachine.tryEvent(.startUserSession(userID: userID))
+        case .userSessionFlow where pendingAppRoute?.userID == userID:
+            // Automatically switch to the restored account when it has a pending route.
+            userSessionManager.selectAccount(userID: userID)
         default:
             break
         }
@@ -680,16 +683,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         if let userID, userID != userSession.clientProxy.userID {
-            // TODO: Handle routes for accounts that aren't live yet instead of dropping them.
-            guard userSessionManager.session(for: userID) != nil else {
-                MXLog.info("Ignoring an app route for \(userID), its session isn't live.")
-                return
-            }
-            
-            // The new account's flow replays the route once it starts.
-            MXLog.info("Switching to \(userID) for an app route.")
-            pendingAppRoute = .init(appRoute: appRoute, userID: userID, awaitsRoom: awaitsRoom)
-            userSessionManager.selectAccount(userID: userID, animated: animated)
+            handleOtherAccountRoute(appRoute, userID: userID, awaitsRoom: awaitsRoom)
             return
         }
         
@@ -718,6 +712,22 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         userSessionFlowCoordinator?.handleAppRoute(appRoute, animated: animated)
+    }
+    
+    /// Stores a route for another signed in account, then selects that account, once restored if needed.
+    private func handleOtherAccountRoute(_ appRoute: AppRoute, userID: String, awaitsRoom: Bool) {
+        guard userSessionManager.userIDs.contains(userID) else {
+            MXLog.error("Received an app route for an unknown user: \(userID)")
+            return
+        }
+        
+        pendingAppRoute = .init(appRoute: appRoute, userID: userID, awaitsRoom: awaitsRoom)
+        
+        if userSessionManager.session(for: userID) != nil {
+            userSessionManager.selectAccount(userID: userID)
+        } else {
+            MXLog.info("Waiting for \(userID) to restore before switching to it.")
+        }
     }
     
     private func stopUserSessionFlow() {
