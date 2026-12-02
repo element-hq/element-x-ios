@@ -16,7 +16,7 @@ struct ImagePackProviderTests {
     func imagePacks() async throws {
         // Given a room with a pack containing a valid and an invalid image.
         let room = RoomSDKMock()
-        room.imagePacksSpaceServiceReturnValue = [
+        room.availableImagePacksSpaceServiceReturnValue = [
             MatrixRustSDK.ImagePack(roomId: "!room:example.org", stateKey: "emoticons", displayName: "Emoticons", avatarUrl: nil,
                                     isEmoticonPack: true, isStickerPack: false, isEnabledGlobally: false, attribution: nil,
                                     images: [ImagePackImage(shortcode: "wave", url: "mxc://example.org/wave", body: "Waving hand", info: nil),
