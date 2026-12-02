@@ -15,6 +15,7 @@ struct LabsScreen: View {
     var body: some View {
         Form {
             header
+            nativeCallsSection
             threadsSection
             gallerySection
             knockingSection
@@ -45,6 +46,18 @@ struct LabsScreen: View {
                 .compoundListSectionHeader()
             }
             .frame(maxWidth: .infinity)
+        }
+    }
+    
+    // The copy is untranslated until it is in Localazy.
+    private var nativeCallsSection: some View {
+        Section {
+            ListRow(label: .default(title: UntranslatedL10n.screenLabsEnableNativeCalls,
+                                    icon: \.videoCall),
+                    kind: .toggle($context.labsNativeCallsEnabled))
+        } footer: {
+            Text(UntranslatedL10n.screenLabsEnableNativeCallsDescription)
+                .compoundListSectionFooter()
         }
     }
     

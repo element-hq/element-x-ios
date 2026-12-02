@@ -20,6 +20,30 @@ struct AppSettingsTests {
         appSettings.override(allowOtherAccountProviders: false)
         #expect(appSettings.defaultAccountProvider == appSettings.accountProviders[0])
     }
+    
+    @Test("Native calls turned on in the developer options are on in Labs, once")
+    func developerNativeCallsOptionMovesToLabs() {
+        let store = VolatileUserDefaults()
+        store.set(true, forKey: "nativeCallEnabled")
+        
+        let appSettings = AppSettings(store: store)
+        #expect(appSettings.labsNativeCallsEnabled)
+        #expect(store.object(forKey: "nativeCallEnabled") == nil)
+        
+        // Turned off in Labs, it stays off at the next launch.
+        appSettings.labsNativeCallsEnabled = false
+        #expect(!AppSettings(store: store).labsNativeCallsEnabled)
+    }
+    
+    @Test("Native calls left off in the developer options stay off in Labs")
+    func developerNativeCallsOptionOffStaysOff() {
+        let store = VolatileUserDefaults()
+        store.set(false, forKey: "nativeCallEnabled")
+        
+        let appSettings = AppSettings(store: store)
+        #expect(!appSettings.labsNativeCallsEnabled)
+        #expect(store.object(forKey: "nativeCallEnabled") == nil)
+    }
 }
 
 // MARK: - Helpers

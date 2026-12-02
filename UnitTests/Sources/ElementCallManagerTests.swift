@@ -289,7 +289,7 @@ final class ElementCallManagerTests {
     
     @Test("The end of a replaced native call leaves the call that replaced it up")
     func endOfReplacedCall() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         
         // Leaving a call to start one in another room requests an end call action for the first,
         // then starts the second before the system performs it.
@@ -320,7 +320,7 @@ final class ElementCallManagerTests {
                       (.unanswered, .unanswered),
                       (.failed, .failed)])
     func callEndedWithoutUs(reason: CallEndReason, callKitReason: CXCallEndedReason) async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await startCallSession(kind: .native(takesOverAnsweredCall: false))
         let callID = try #require(callProvider.reportCallWithUpdatedReceivedArguments?.uuid)
         let requestsBeforeTheEnd = callController.requestCompletionCallsCount
@@ -406,7 +406,7 @@ final class ElementCallManagerTests {
     
     @Test("A call during a native call is reported as missed")
     func pushDuringNativeCall() async {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await startCallSession(kind: .native(takesOverAnsweredCall: false))
         
         let otherCall = PKPushPayloadMock().updatingExpiration(currentDate, lifetime: 60)
@@ -416,7 +416,7 @@ final class ElementCallManagerTests {
     
     @Test("A call while a native call is being answered is reported as missed")
     func pushWhileAnsweringNativeCall() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false)
         try await answerReportedCall()
         
@@ -509,7 +509,7 @@ final class ElementCallManagerTests {
     
     @Test("With native calls on, a voice call is reported without video")
     func nativeIncomingVoiceCall() async {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         
         await reportIncomingPush(isVoiceCall: true)
         
@@ -518,7 +518,7 @@ final class ElementCallManagerTests {
     
     @Test("With native calls on, a video call is still reported with video")
     func nativeIncomingVideoCall() async {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         
         await reportIncomingPush(isVoiceCall: false)
         
@@ -527,7 +527,7 @@ final class ElementCallManagerTests {
     
     @Test("With native calls on, answering keeps the call up for the stack to take over")
     func nativeAnswer() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false)
         await clock.waitForScheduledSleep()
         let deferredAnswer = deferFulfillment(manager.actionsPublisher) { $0 == .callAnswered(userID: "@alice:matrix.org", roomID: "!room:example.com", isVoiceCall: false) }
@@ -542,7 +542,7 @@ final class ElementCallManagerTests {
     
     @Test("An answered native call ends as failed when nothing takes it over")
     func nativeAnswerNotTakenOver() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false)
         await clock.waitForScheduledSleep()
         
@@ -566,7 +566,7 @@ final class ElementCallManagerTests {
     
     @Test("Dropping an answered native call ends it as failed")
     func dropAnsweredNativeCall() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false)
         let answeredUUID = try await answerReportedCall()
         
@@ -580,7 +580,7 @@ final class ElementCallManagerTests {
     
     @Test("The native call stack takes over the answered call under the same CallKit call")
     func nativeAnswerTakeOver() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false)
         await clock.waitForScheduledSleep()
         
@@ -608,7 +608,7 @@ final class ElementCallManagerTests {
     
     @Test("A native call in another room is a new CallKit call and ends the answered one")
     func nativeCallInOtherRoomAfterAnswer() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false)
         await clock.waitForScheduledSleep()
         
@@ -630,7 +630,7 @@ final class ElementCallManagerTests {
     
     @Test("A web call in the answered room ends the answered native call")
     func webStartAfterNativeAnswer() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false)
         let answeredUUID = try await answerReportedCall()
         
@@ -644,7 +644,7 @@ final class ElementCallManagerTests {
     
     @Test("Taking over an answered call whose caller hung up is refused")
     func takeOverOfEndedAnswer() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false)
         try await answerReportedCall()
         
@@ -901,7 +901,7 @@ final class ElementCallManagerTests {
     
     @Test("Another account's ring is ended, not adopted, by a native call in its room")
     func nativeStartInOtherAccountsRingingRoom() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false, receiverID: "@bob:matrix.org")
         let ringingUUID = try #require(callProvider.reportNewIncomingCallWithUpdateCompletionReceivedArguments?.uuid)
         
@@ -916,7 +916,7 @@ final class ElementCallManagerTests {
     
     @Test("A native start ends an answered call rather than taking it over", arguments: ["@alice:matrix.org", "@bob:matrix.org"])
     func nativeStartAfterAnswer(receiverID: String) async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false, receiverID: receiverID)
         let answeredUUID = try await answerReportedCall()
         
@@ -930,7 +930,7 @@ final class ElementCallManagerTests {
     
     @Test("Another account's answered call is never taken over as an answer")
     func takeOverOfOtherAccountsAnswer() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false, receiverID: "@bob:matrix.org")
         let answeredUUID = try await answerReportedCall()
         
@@ -945,7 +945,7 @@ final class ElementCallManagerTests {
     
     @Test("Another account's reports leave the ongoing call alone")
     func otherAccountsReports() async {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         let bobActions = PassthroughSubject<ElementCallServiceAction, Never>()
         manager.add(makeCallService(userID: "@bob:matrix.org", actions: bobActions))
         await startCallSession(kind: .native(takesOverAnsweredCall: false))
@@ -962,7 +962,7 @@ final class ElementCallManagerTests {
     
     @Test("An answered call names its receiver, the only account whose drop ends it", arguments: [true, false])
     func answeredCallReceiver(nativeCallEnabled: Bool) async throws {
-        appSettings.nativeCallEnabled = nativeCallEnabled
+        appSettings.labsNativeCallsEnabled = nativeCallEnabled
         await reportIncomingPush(isVoiceCall: false, receiverID: "@bob:matrix.org")
         await clock.waitForScheduledSleep()
         let deferredAnswer = deferFulfillment(manager.actionsPublisher) { $0 == .callAnswered(userID: "@bob:matrix.org", roomID: "!room:example.com", isVoiceCall: false) }
@@ -1175,7 +1175,7 @@ final class ElementCallManagerTests {
     
     @Test("Removing an account ends its answered native call")
     func removeAccountWithAnsweredNativeCall() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         manager.add(makeCallService(userID: "@bob:matrix.org"))
         await reportIncomingPush(isVoiceCall: false, receiverID: "@bob:matrix.org")
         let answeredUUID = try await answerReportedCall()
@@ -1192,7 +1192,7 @@ final class ElementCallManagerTests {
     
     @Test("A native call whose account is removed during its set-up still gets its set-up reply, as a refusal")
     func removeAccountDuringSetUp() async throws {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         let bobActions = PassthroughSubject<ElementCallServiceAction, Never>()
         let bob = makeCallService(userID: "@bob:matrix.org", actions: bobActions)
         manager.add(bob)
@@ -1583,7 +1583,7 @@ final class ElementCallManagerTests {
     
     /// Rings and answers a call for the native call stack, which keeps it up until a call takes it over or it's dropped.
     private func answerNativeCall(receiverID: String = "@alice:matrix.org") async throws -> UUID {
-        appSettings.nativeCallEnabled = true
+        appSettings.labsNativeCallsEnabled = true
         await reportIncomingPush(isVoiceCall: false, receiverID: receiverID)
         return try await answerReportedCall()
     }

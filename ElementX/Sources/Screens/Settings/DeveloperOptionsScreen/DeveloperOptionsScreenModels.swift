@@ -77,8 +77,6 @@ protocol DeveloperOptionsProtocol: AnyObject {
     var hasSeenMultiAccountAnnouncement: Bool { get set }
     var hasSeenMultiAccountGestureBanner: Bool { get set }
     
-    var nativeCallEnabled: Bool { get set }
-    
     var snowEnabled: Bool { get set }
 }
 
