@@ -42,6 +42,7 @@ enum HomeScreenViewAction {
     case resetEncryption
     case skipRecoveryKeyConfirmation
     case dismissNewSoundBanner
+    case dismissMultiAccountGestureBanner
     case screenAppeared
     case multiAccountAnnouncementAppeared
     case dismissMultiAccountAnnouncement
@@ -103,6 +104,7 @@ struct HomeScreenViewState: BindableState {
     
     var securityBannerMode = HomeScreenSecurityBannerMode.none
     var shouldShowNewSoundBanner = false
+    var shouldShowMultiAccountGestureBanner = false
     
     var rooms: [HomeScreenRoom] = []
     var roomListMode: HomeScreenRoomListMode = .awaitingCachedRooms
@@ -153,7 +155,7 @@ struct HomeScreenViewState: BindableState {
     }
     
     var shouldShowBanner: Bool {
-        securityBannerMode.isShown || shouldShowNewSoundBanner
+        securityBannerMode.isShown || shouldShowNewSoundBanner || shouldShowMultiAccountGestureBanner
     }
 }
 

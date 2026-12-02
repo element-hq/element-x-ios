@@ -394,6 +394,22 @@ final class HomeScreenViewModelTests {
         #expect(userSettings.app.hasSeenNewSoundBanner)
     }
     
+    @Test("The multi-account gesture banner shows with several accounts until it's dismissed")
+    func multiAccountGestureBanner() async throws {
+        userSettings.app.hasSeenMultiAccountGestureBanner = false
+        
+        setupViewModel(otherAccountUserIDs: ["@other:client.com"])
+        let deferred = deferFulfillment(context.$viewState) { $0.shouldShowMultiAccountGestureBanner }
+        try await deferred.fulfill()
+        #expect(context.viewState.shouldShowBanner)
+        
+        context.send(viewAction: .dismissMultiAccountGestureBanner)
+        let deferredDismissal = deferFulfillment(context.$viewState) { !$0.shouldShowMultiAccountGestureBanner }
+        try await deferredDismissal.fulfill()
+        #expect(!context.viewState.shouldShowBanner)
+        #expect(userSettings.app.hasSeenMultiAccountGestureBanner)
+    }
+    
     @Test("The multi-account announcement is presented when the screen appears and marked as seen once shown")
     func multiAccountAnnouncement() async throws {
         userSettings.app.multiAccountEnabled = true

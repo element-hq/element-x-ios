@@ -639,6 +639,7 @@ class MockScreen: Identifiable {
             userSettings.app.analyticsConsentState = .optedOut
             userSettings.app.multiAccountEnabled = true
             userSettings.app.hasSeenMultiAccountAnnouncement = true
+            userSettings.app.hasSeenMultiAccountGestureBanner = true
             
             let clientProxy = ClientProxyMock(.init(userID: userID,
                                                     deviceID: "MOCKCLIENT",

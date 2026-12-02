@@ -23,6 +23,10 @@ extension AccessibilityTests {
         try await performAccessibilityAudit(named: "AnalyticsSettingsScreen_Previews")
     }
 
+    func testAnnouncementView() async throws {
+        try await performAccessibilityAudit(named: "AnnouncementView_Previews")
+    }
+
     func testAppLockScreen() async throws {
         try await performAccessibilityAudit(named: "AppLockScreen_Previews")
     }
@@ -209,6 +213,10 @@ extension AccessibilityTests {
 
     func testHomeScreenKnockedCell() async throws {
         try await performAccessibilityAudit(named: "HomeScreenKnockedCell_Previews")
+    }
+
+    func testHomeScreenMultiAccountGestureBanner() async throws {
+        try await performAccessibilityAudit(named: "HomeScreenMultiAccountGestureBanner_Previews")
     }
 
     func testHomeScreenNewSoundBanner() async throws {

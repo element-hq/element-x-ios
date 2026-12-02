@@ -30,7 +30,10 @@ class DeveloperOptionsScreenViewModel: DeveloperOptionsScreenViewModelType, Deve
             .removeDuplicates()
             .dropFirst() // The publisher replays the current value, so only an actual toggle arms the announcement.
             .filter { $0 }
-            .sink { _ in developerOptions.hasSeenMultiAccountAnnouncement = false }
+            .sink { _ in
+                developerOptions.hasSeenMultiAccountAnnouncement = false
+                developerOptions.hasSeenMultiAccountGestureBanner = false
+            }
             .store(in: &cancellables)
         
         Task {
