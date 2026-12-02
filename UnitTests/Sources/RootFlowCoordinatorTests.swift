@@ -76,6 +76,65 @@ struct RootFlowCoordinatorTests {
         #expect(clientProxy.roomsToAwait == [inviteRoomID])
     }
     
+    // MARK: Routes for another account
+    
+    @Test("A route for another signed-in account switches to that account, then opens there")
+    func routeForOtherAccount() async throws {
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
+        _ = addBob()
+        switchAccountsOnSelection()
+        
+        rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
+        
+        #expect(userSessionManager.selectAccountUserIDReceivedUserID == "@bob:matrix.org")
+        #expect(navigationRootCoordinator.rootCoordinator !== aliceRootCoordinator)
+        let splitCoordinator = try #require(chatsSplitCoordinator)
+        let deferred = deferFulfillment(splitCoordinator.observe(\.detailRootCoordinatorID)) { $0 != nil }
+        try await deferred.fulfill()
+        #expect((splitCoordinator.detailCoordinator as? NavigationStackCoordinator)?.rootCoordinator is RoomScreenCoordinator)
+    }
+    
+    @Test("A route for another account waits for its room on that account")
+    func inviteForOtherAccount() throws {
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        _ = addBob()
+        switchAccountsOnSelection()
+        let bobClientProxy = try #require(userSessionManager.session(for: "@bob:matrix.org")?.clientProxy as? ClientProxyMock)
+        
+        rootFlowCoordinator.handleAppRoute(.room(roomID: inviteRoomID, via: []), userID: "@bob:matrix.org", awaitsRoom: true, animated: false)
+        
+        #expect(bobClientProxy.roomsToAwait == [inviteRoomID])
+        #expect(clientProxy.roomsToAwait.isEmpty)
+    }
+    
+    @Test("A route for an account whose session isn't live is dropped")
+    func routeForAccountNotLive() async throws {
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        let rootCoordinator = navigationRootCoordinator.rootCoordinator
+        
+        rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
+        
+        #expect(userSessionManager.selectAccountUserIDCallsCount == 0)
+        #expect(navigationRootCoordinator.rootCoordinator === rootCoordinator)
+        let splitCoordinator = try #require(chatsSplitCoordinator)
+        let deferred = deferFailure(splitCoordinator.observe(\.detailRootCoordinatorID), timeout: .seconds(1)) { $0 != nil }
+        try await deferred.fulfill()
+    }
+    
+    @Test("A route for another account is dropped while a verification is in progress")
+    func otherAccountRouteDuringVerification() throws {
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        _ = addBob()
+        sessionVerificationActions.send(.mockDevice)
+        let verificationScreen = try #require(sessionVerificationScreenCoordinator)
+        
+        rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
+        
+        #expect(userSessionManager.selectAccountUserIDCallsCount == 0)
+        #expect(sessionVerificationScreenCoordinator === verificationScreen)
+    }
+    
     // MARK: Routes while a flow is shown
     
     @Test("A route that needs a session is ignored when not signed in")
@@ -477,11 +536,14 @@ struct RootFlowCoordinatorTests {
     
     // MARK: - Helpers
     
-    /// Signs Bob in alongside Alice, returning his call service.
+    /// Signs Bob in alongside Alice, with the same rooms, returning his call service.
     private func addBob() -> ElementCallServiceMock {
+        let bobClientProxy = ClientProxyMock(.init(userID: "@bob:matrix.org",
+                                                   deviceID: "bob-device-id",
+                                                   roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded([RoomSummary].mockRooms + .mockInvites)))))
+        bobClientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock.invited())
         let bobCallService = ElementCallServiceMock(.init(userID: "@bob:matrix.org"))
-        let bob = UserSessionMock(.init(clientProxy: ClientProxyMock(.init(userID: "@bob:matrix.org", deviceID: "bob-device-id")),
-                                        elementCallService: bobCallService))
+        let bob = UserSessionMock(.init(clientProxy: bobClientProxy, elementCallService: bobCallService))
         let alice = userSessionManager.session(for: "@alice:matrix.org")
         userSessionManager.sessionForClosure = { userID in
             switch userID {
@@ -491,6 +553,15 @@ struct RootFlowCoordinatorTests {
             }
         }
         return bobCallService
+    }
+    
+    /// Makes selecting an account switch the active session and tell the root about it, like the real manager does.
+    private func switchAccountsOnSelection() {
+        userSessionManager.selectAccountUserIDClosure = { [userSessionManager, userSessionManagerCallbacks] userID in
+            guard userID != userSessionManager.activeSession?.clientProxy.userID else { return }
+            userSessionManager.activeSession = userSessionManager.session(for: userID)
+            userSessionManagerCallbacks.send(.didSelectAccount(userID: userID))
+        }
     }
     
     private func presentWebCall(userID: String, roomID: String) {

@@ -678,23 +678,32 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             fatalError("User session not setup")
         }
         
+        guard !stateMachine.state.isPresenting(.sessionVerification) else {
+            MXLog.info("Ignoring an app route while session verification is in progress.")
+            return
+        }
+        
         if let userID, userID != userSession.clientProxy.userID {
-            // TODO: Switch to the route's account (element-hq/element-meta#3328).
-            MXLog.info("Ignoring an app route for \(userID), it isn't the active account.")
+            guard userSessionManager.session(for: userID) != nil else {
+                MXLog.info("Ignoring an app route for \(userID), its session isn't live.")
+                return
+            }
+            
+            // The new account's flow replays the route once it starts.
+            MXLog.info("Switching to \(userID) for an app route.")
+            pendingAppRoute = .init(appRoute: appRoute, userID: userID, awaitsRoom: awaitsRoom)
+            userSessionManager.selectAccount(userID: userID)
             return
         }
         
         for presentedState in stateMachine.state.presentedStates {
             switch presentedState {
-            case .sessionVerification:
-                MXLog.info("Ignoring an app route while session verification is in progress.")
-                return
             case .shareSheetFlow, .permalink:
                 navigationRootCoordinator.setSheetCoordinator(nil) // The route replaces it.
             case .callScreen(let callScreen, _, _):
                 // Minimise any ongoing call so the route's screen is visible.
                 userSessionManager.session(for: callScreen.userID)?.elementCallService.minimizeCall()
-            case .remoteLogoutFlow:
+            case .sessionVerification, .remoteLogoutFlow:
                 break
             }
         }
