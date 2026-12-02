@@ -12,12 +12,14 @@ enum ShareSheetFlowCoordinatorAction {
     case finished(Result)
     
     enum Result {
-        /// Nothing left to show, e.g. the share was cancelled or went to several rooms.
+        /// Nothing left to show, as the share was cancelled.
         case dismissed
-        /// Opens the room with the shared text in its composer.
-        case roomWithPayload(roomID: String)
-        /// Opens the only picked room once it got the shared media.
-        case room(roomID: String)
+        /// Opens the account's room with the shared text in its composer.
+        case roomWithPayload(roomID: String, userID: String)
+        /// Opens the account's only picked room once it got the shared media.
+        case room(roomID: String, userID: String)
+        /// Shows the account's chats once a share to several rooms went out.
+        case roomList(userID: String)
     }
 }
 
@@ -25,6 +27,7 @@ enum ShareSheetFlowCoordinatorAction {
 class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
     private let payload: ShareExtensionPayload
     private let userSession: UserSessionProtocol
+    private let sessionsPublisher: CurrentValuePublisher<[UserSessionProtocol], Never>
     private let navigationStackCoordinator: NavigationStackCoordinator
     private let appMediator: AppMediatorProtocol
     private let userIndicatorController: UserIndicatorControllerProtocol
@@ -38,11 +41,13 @@ class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
     
     init(payload: ShareExtensionPayload,
          userSession: UserSessionProtocol,
+         sessionsPublisher: CurrentValuePublisher<[UserSessionProtocol], Never>,
          navigationStackCoordinator: NavigationStackCoordinator,
          appMediator: AppMediatorProtocol,
          userIndicatorController: UserIndicatorControllerProtocol) {
         self.payload = payload
         self.userSession = userSession
+        self.sessionsPublisher = sessionsPublisher
         self.navigationStackCoordinator = navigationStackCoordinator
         self.appMediator = appMediator
         self.userIndicatorController = userIndicatorController
@@ -65,7 +70,7 @@ class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
     private func presentRoomSelectionScreen() {
         let coordinator = RoomSelectionScreenCoordinator(parameters: .init(payload: payload,
                                                                            userSession: userSession,
-                                                                           roomSummaryProvider: userSession.clientProxy.alternateRoomSummaryProvider,
+                                                                           sessionsPublisher: sessionsPublisher,
                                                                            appMediator: appMediator,
                                                                            userIndicatorController: userIndicatorController))
         coordinator.actionsPublisher
@@ -75,12 +80,14 @@ class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
                 switch action {
                 case .dismiss:
                     actionsSubject.send(.finished(.dismissed))
-                case .openRoomWithPayload(let roomID):
-                    actionsSubject.send(.finished(.roomWithPayload(roomID: roomID)))
-                case .presentMediaUploadPreview(let mediaURLs, let mediaSenders, let continuation):
-                    presentMediaUploadPreview(for: mediaURLs, mediaSenders: mediaSenders, continuation: continuation)
-                case .openRoom(let roomID):
-                    actionsSubject.send(.finished(.room(roomID: roomID)))
+                case .openRoomWithPayload(let roomID, let userID):
+                    actionsSubject.send(.finished(.roomWithPayload(roomID: roomID, userID: userID)))
+                case .presentMediaUploadPreview(let mediaURLs, let mediaSenders, let userSession, let continuation):
+                    presentMediaUploadPreview(for: mediaURLs, mediaSenders: mediaSenders, userSession: userSession, continuation: continuation)
+                case .openRoom(let roomID, let userID):
+                    actionsSubject.send(.finished(.room(roomID: roomID, userID: userID)))
+                case .openRoomList(let userID):
+                    actionsSubject.send(.finished(.roomList(userID: userID)))
                 }
             }
             .store(in: &cancellables)
@@ -88,9 +95,10 @@ class ShareSheetFlowCoordinator: FlowCoordinatorProtocol {
         navigationStackCoordinator.setRootCoordinator(coordinator)
     }
     
-    /// Shows the shared media's preview, yielding how many rooms it sent the media to.
+    /// Shows the shared media's preview for the given account, yielding how many rooms it sent the media to.
     private func presentMediaUploadPreview(for mediaURLs: [URL],
                                            mediaSenders: [MediaSenderProtocol],
+                                           userSession: UserSessionProtocol,
                                            continuation: AsyncStream<Int>.Continuation) {
         let parameters = MediaUploadPreviewScreenCoordinatorParameters(mediaURLs: mediaURLs,
                                                                        caption: nil,

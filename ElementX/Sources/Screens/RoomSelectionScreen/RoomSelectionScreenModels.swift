@@ -11,16 +11,24 @@ import MatrixRustSDK
 
 enum RoomSelectionScreenViewModelAction {
     case dismiss
-    /// Opens the room with the shared text in its composer.
-    case openRoomWithPayload(roomID: String)
-    /// Previews the shared media, which the preview then sends to the picked rooms' timelines,
+    /// Opens the account's room with the shared text in its composer.
+    case openRoomWithPayload(roomID: String, userID: String)
+    /// Previews the shared media with the chosen account, which the preview then sends to the picked rooms' timelines,
     /// yielding how many rooms got at least one of the files.
-    case presentMediaUploadPreview(mediaURLs: [URL], mediaSenders: [MediaSenderProtocol], continuation: AsyncStream<Int>.Continuation)
-    /// Opens the only picked room once it got the shared media.
-    case openRoom(roomID: String)
+    case presentMediaUploadPreview(mediaURLs: [URL], mediaSenders: [MediaSenderProtocol], userSession: UserSessionProtocol, continuation: AsyncStream<Int>.Continuation)
+    /// Opens the account's only picked room once it got the shared media.
+    case openRoom(roomID: String, userID: String)
+    /// Shows the account's chats once a share to several rooms went out.
+    case openRoomList(userID: String)
 }
 
 struct RoomSelectionScreenViewState: BindableState {
+    /// The account the chats are listed from and the share goes out with.
+    var selectedAccount: UserSessionDetails
+    /// The other signed in accounts that can be chosen instead.
+    var otherAccounts: [UserSessionDetails] = []
+    /// Whether the chosen account's chats can't be listed, e.g. its session went away or they never loaded while offline.
+    var hasRoomListError = false
     var rooms: [RoomSelectionRoom] = []
     /// The picked rooms, in the order they were picked.
     var selectedRooms: [RoomSelectionRoom] = []
@@ -36,17 +44,23 @@ struct RoomSelectionScreenViewState: BindableState {
     }
     
     var showsNoResults: Bool {
-        isSearching && rooms.isEmpty
+        isSearching && rooms.isEmpty && !hasRoomListError
+    }
+    
+    var showsAccountSwitcher: Bool {
+        !otherAccounts.isEmpty && !isSearching
     }
 }
 
 struct RoomSelectionScreenViewStateBindings {
     var searchQuery = ""
+    var isAccountSwitcherExpanded = false
 }
 
 enum RoomSelectionScreenViewAction {
     case cancel
     case confirm
+    case selectAccount(userID: String)
     case toggleRoom(roomID: String)
     case removeRoom(roomID: String)
     case reachedTop

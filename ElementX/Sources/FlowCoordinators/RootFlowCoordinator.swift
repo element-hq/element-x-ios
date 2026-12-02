@@ -812,6 +812,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         let stackCoordinator = NavigationStackCoordinator()
         let coordinator = ShareSheetFlowCoordinator(payload: payload,
                                                     userSession: userSession,
+                                                    sessionsPublisher: userSessionManager.sessionsPublisher,
                                                     navigationStackCoordinator: stackCoordinator,
                                                     appMediator: appMediator,
                                                     userIndicatorController: userIndicatorController)
@@ -826,10 +827,12 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                     switch result {
                     case .dismissed:
                         break
-                    case .roomWithPayload(let roomID):
-                        completeShare(payload, roomID: roomID, animated: animated)
-                    case .room(let roomID):
-                        handleUserSessionRoute(.room(roomID: roomID, via: []), userID: nil, awaitsRoom: false, animated: animated)
+                    case .roomWithPayload(let roomID, let userID):
+                        completeShare(payload, roomID: roomID, userID: userID, animated: animated)
+                    case .room(let roomID, let userID):
+                        handleUserSessionRoute(.room(roomID: roomID, via: []), userID: userID, awaitsRoom: false, animated: animated)
+                    case .roomList(let userID):
+                        handleUserSessionRoute(.roomList, userID: userID, awaitsRoom: false, animated: animated)
                     }
                 }
             }
@@ -844,9 +847,9 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
     }
     
-    /// Finishes a share once its room is known, handing it to the shown account's screens.
-    private func completeShare(_ payload: ShareExtensionPayload, roomID: String, animated: Bool) {
-        handleUserSessionRoute(.share(payload.withRoomID(roomID)), userID: nil, awaitsRoom: false, animated: animated)
+    /// Finishes a share once its room is known, handing it to the account's screens.
+    private func completeShare(_ payload: ShareExtensionPayload, roomID: String, userID: String, animated: Bool) {
+        handleUserSessionRoute(.share(payload.withRoomID(roomID)), userID: userID, awaitsRoom: false, animated: animated)
     }
     
     // MARK: - Calls
