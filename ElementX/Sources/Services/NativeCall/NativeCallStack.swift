@@ -95,8 +95,12 @@ final class NativeCallStack {
         }
         
         // Starting rings the room; joining one already running happens quietly.
-        let callData = ElementCallData(isAudioCall: isVoiceCall,
-                                       isStartingCall: !roomProxy.infoPublisher.value.hasRoomCall)
+        // Always an intent, never nil: the Join buttons already pass the running call's own
+        // intent, which is what the package would fall back to. CallKit's answer screen is our
+        // pre-call screen, so a call answered there joins without the lobby.
+        let callData = ElementCallData(intent: isVoiceCall ? .audio : .video,
+                                       isStartingCall: !roomProxy.infoPublisher.value.hasRoomCall,
+                                       skipsLobby: answeredFromCallKit)
         system.answeredFromCallKit = answeredFromCallKit
         controller.startCall(callData, room: NativeCallRoomContext(roomProxy: roomProxy))
         actionsSubject.send(.present)

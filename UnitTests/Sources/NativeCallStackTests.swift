@@ -35,12 +35,21 @@ final class NativeCallStackTests {
             .store(in: &cancellables)
     }
     
-    @Test("Starting a call asks for its screen and reports the attempt to the analytics")
-    func startCall() {
+    @Test("Starting a group call asks for its screen, and the lobby reports no attempt before Join")
+    func startGroupCall() {
         stack.handleCallRequest(roomProxy: roomProxy(id: "!room:example.com"), isVoiceCall: false, answeredFromCallKit: false)
         
         #expect(presentations == [.present])
         #expect(stack.controller.room?.roomID == "!room:example.com")
+        // The attempt is reported when the user taps Join in the lobby, not when it opens.
+        #expect(!analytics.events.contains { $0.name == "CallJoinAttempted" })
+    }
+    
+    @Test("Starting a call in a direct chat skips the lobby and reports the attempt to the analytics")
+    func startDirectCall() {
+        stack.handleCallRequest(roomProxy: roomProxy(id: "!dm:example.com", isDirect: true), isVoiceCall: false, answeredFromCallKit: false)
+        
+        #expect(presentations == [.present])
         #expect(analytics.events.first?.name == "CallJoinAttempted")
     }
     
@@ -49,7 +58,8 @@ final class NativeCallStackTests {
         stack.handleCallRequest(roomProxy: roomProxy(id: "!empty:example.com", hasOngoingCall: false), isVoiceCall: true, answeredFromCallKit: false)
         // Starting rings the room; joining one already running happens quietly.
         #expect(stack.controller.callData?.isStartingCall == true)
-        #expect(stack.controller.callData?.isAudioCall == true)
+        #expect(stack.controller.callData?.intent == .audio)
+        #expect(stack.controller.callData?.skipsLobby == false)
         
         stack.endCall()
         
@@ -61,6 +71,14 @@ final class NativeCallStackTests {
                                       analytics: nil)
         joining.handleCallRequest(roomProxy: roomProxy(id: "!busy:example.com", hasOngoingCall: true), isVoiceCall: true, answeredFromCallKit: false)
         #expect(joining.controller.callData?.isStartingCall == false)
+    }
+    
+    @Test("A call answered from CallKit skips the lobby, CallKit having been the pre-call screen")
+    func answeredFromCallKitSkipsLobby() {
+        stack.handleCallRequest(roomProxy: roomProxy(id: "!room:example.com", hasOngoingCall: true), isVoiceCall: false, answeredFromCallKit: true)
+        
+        #expect(stack.controller.callData?.intent == .video)
+        #expect(stack.controller.callData?.skipsLobby == true)
     }
     
     @Test("Asking for the call you are already in restores its screen")
@@ -127,8 +145,8 @@ final class NativeCallStackTests {
     
     // MARK: - Helpers
     
-    private func roomProxy(id: String, hasOngoingCall: Bool = false) -> JoinedRoomProxyMock {
-        JoinedRoomProxyMock(.init(id: id, hasOngoingCall: hasOngoingCall))
+    private func roomProxy(id: String, isDirect: Bool = false, hasOngoingCall: Bool = false) -> JoinedRoomProxyMock {
+        JoinedRoomProxyMock(.init(id: id, isDirect: isDirect, hasOngoingCall: hasOngoingCall))
     }
     
     private func waitForPresentations(_ expected: [NativeCallPresentation]) async throws {

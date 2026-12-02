@@ -1,5 +1,5 @@
 {
-  "originHash" : "1de6d503c313f302f4233e3ddb45f1a470a53da0f7ed4e8aab1e382bde1ff145",
+  "originHash" : "45e29d6bc10239716be8baf92db4e330502df197fd292cb61b577398e58feb65",
   "pins" : [
     {
       "identity" : "compound-design-tokens",
@@ -60,8 +60,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/element-hq/element-call-ios",
       "state" : {
-        "revision" : "e6f857049525e90b2f036cd9b8c5b1cb702f1403",
-        "version" : "0.2.0"
+        "revision" : "79565ecb63c0aa6b4c20f07cb954e4cae055c53a"
       }
     },
     {
@@ -185,8 +184,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/element-hq/matrix-rust-rtc",
       "state" : {
-        "revision" : "bdff10ec5e235c274f571d0ddde30bf8215872ca",
-        "version" : "0.5.0-rc.11"
+        "revision" : "b14ae2b8b63a4135306838bf9c8ee7da0bd642e3",
+        "version" : "0.6.1"
       }
     },
     {
