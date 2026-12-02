@@ -70,7 +70,6 @@ struct TextRoomTimelineView: View, TextBasedRoomTimelineViewProtocol {
         }
     }
     
-    @MainActor
     private func fetchLinkPreview(for url: URL, mode: LinkPreviewMode) async {
         switch await context?.viewState.linkMetadataProvider?.fetchMetadataFor(url: url, mode: mode) {
         case .success(let metadata):

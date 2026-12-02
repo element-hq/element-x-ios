@@ -33,7 +33,7 @@ class LinkMetadataProvider: LinkMetadataProviderProtocol {
         
         do {
             let metadata = if mode == .homeserver {
-                try await homeserverMetadata(for: url, userSession: userSession)
+                try await homeserverMetadata(for: url)
             } else {
                 try await deviceMetadata(for: url)
             }
@@ -53,7 +53,7 @@ class LinkMetadataProvider: LinkMetadataProviderProtocol {
     
     // MARK: - Private
     
-    private func homeserverMetadata(for url: URL, userSession: UserSessionProtocol) async throws -> LinkMetadata {
+    private func homeserverMetadata(for url: URL) async throws -> LinkMetadata {
         let preview = try await userSession.clientProxy.urlPreview(for: url).get()
         
         var image: UIImage?
@@ -63,7 +63,7 @@ class LinkMetadataProvider: LinkMetadataProviderProtocol {
             image = UIImage(data: data)
         }
         
-        return LinkMetadata(title: preview.title, image: image)
+        return LinkMetadata(siteName: preview.siteName, title: preview.title, description: preview.description, image: image)
     }
     
     private func deviceMetadata(for url: URL) async throws -> LinkMetadata {

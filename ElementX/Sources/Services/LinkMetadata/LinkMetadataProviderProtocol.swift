@@ -14,9 +14,10 @@ struct LinkMetadataProviderItem {
 
 /// The details shown in a link preview.
 struct LinkMetadata {
+    var siteName: String?
     let title: String?
+    var description: String?
     let image: UIImage?
-    /// The site's icon, only shown when there's no image.
     var icon: UIImage?
 }
 

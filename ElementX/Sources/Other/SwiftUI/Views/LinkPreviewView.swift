@@ -15,25 +15,27 @@ struct LinkPreviewView: View {
     let metadata: LinkMetadata?
     
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 8) {
             if let image = metadata?.image {
-                // Tall images are cropped to a square.
                 Color.clear
+                    // Keeps the image's own shape, only cropping tall images to a square.
                     .aspectRatio(max(image.size.width / image.size.height, 1), contentMode: .fit)
                     .overlay { Image(uiImage: image).resizable().scaledToFill() }
                     .clipped()
+                    .overlay(alignment: .bottomLeading) { icon.padding(8) }
             }
             
-            HStack(spacing: 12) {
-                if metadata?.image == nil, let icon = metadata?.icon {
-                    Image(uiImage: icon)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 32, height: 32)
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
+            HStack(spacing: 8) {
+                if metadata?.image == nil {
+                    icon
                 }
                 
                 VStack(alignment: .leading, spacing: 2) {
+                    Text(metadata?.siteName ?? url.host() ?? url.absoluteString)
+                        .font(.compound.bodyXSSemibold)
+                        .foregroundStyle(.compound.textSecondary)
+                        .lineLimit(1)
+                    
                     if let title = metadata?.title {
                         Text(title)
                             .font(.compound.bodyMDSemibold)
@@ -41,10 +43,12 @@ struct LinkPreviewView: View {
                             .lineLimit(2)
                     }
                     
-                    Text(url.host() ?? url.absoluteString)
-                        .font(.compound.bodySM)
-                        .foregroundStyle(.compound.textSecondary)
-                        .lineLimit(1)
+                    if let description = metadata?.description {
+                        Text(description)
+                            .font(.compound.bodyXS)
+                            .foregroundStyle(.compound.textSecondary)
+                            .lineLimit(2)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 
@@ -52,21 +56,35 @@ struct LinkPreviewView: View {
                     ProgressView()
                 }
             }
-            .padding(12)
+            .padding(.horizontal, 8)
+            .padding(.top, metadata?.image == nil ? 8 : 0)
         }
+        .padding(.bottom, 8)
         .background(.compound.bgCanvasDefault)
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .accessibilityElement(children: .combine)
+    }
+    
+    @ViewBuilder
+    private var icon: some View {
+        if let icon = metadata?.icon {
+            Image(uiImage: icon)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 24, height: 24)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+        }
     }
 }
 
 struct LinkPreviewView_Previews: PreviewProvider, TestablePreview {
     static let url: URL = "https://www.lunch.club"
+    static let description = "Grab a bite with your colleagues every Friday and get to know the people you work with."
     static let image = Bundle.main.url(forResource: "preview_avatar_room", withExtension: "jpg").flatMap { UIImage(contentsOfFile: $0.path()) }
     
     static var previews: some View {
         VStack(spacing: 16) {
-            LinkPreviewView(url: url, metadata: .init(title: "Lunch club", image: image))
+            LinkPreviewView(url: url, metadata: .init(siteName: "Lunch Club", title: "Lunch club", description: description, image: image, icon: image))
             LinkPreviewView(url: url, metadata: .init(title: "Lunch club", image: nil, icon: image))
             LinkPreviewView(url: url, metadata: .init(title: nil, image: nil))
             LinkPreviewView(url: url, metadata: nil)

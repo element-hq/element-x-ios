@@ -31,7 +31,9 @@ struct LinkMetadataProviderTests {
     func homeserverMode() async throws {
         let item = try await makeProvider().fetchMetadataFor(url: url, mode: .homeserver).get()
         
+        #expect(item.metadata?.siteName == "Element")
         #expect(item.metadata?.title == "Element")
+        #expect(item.metadata?.description == "Secure collaboration and messaging")
         #expect(clientProxy.urlPreviewForCalled)
     }
     
@@ -59,7 +61,7 @@ struct LinkMetadataProviderTests {
     func cancelledFetch() async {
         clientProxy.urlPreviewForClosure = { _ in
             withUnsafeCurrentTask { $0?.cancel() }
-            return .success(.init(title: "Element", description: nil, imageURL: nil))
+            return .success(.init(siteName: nil, title: "Element", description: nil, imageURL: nil))
         }
         let provider = makeProvider()
         
@@ -72,10 +74,11 @@ struct LinkMetadataProviderTests {
     
     @Test("An invalid preview image keeps the rest of the preview")
     func invalidImage() throws {
-        let json = #"{"og:title": "Element", "og:description": "Secure collaboration", "og:image": ""}"#
+        let json = #"{"og:site_name": "Element", "og:title": "Element", "og:description": "Secure collaboration", "og:image": ""}"#
         
         let preview = try JSONDecoder().decode(URLPreview.self, from: Data(json.utf8))
         
+        #expect(preview.siteName == "Element")
         #expect(preview.title == "Element")
         #expect(preview.description == "Secure collaboration")
         #expect(preview.imageURL == nil)
