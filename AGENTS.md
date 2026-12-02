@@ -223,7 +223,7 @@ final class FooScreenCoordinator: CoordinatorProtocol {
 ### Flow Coordinator
 
 - Navigation only.
-  - Actions carry enough to decide destination — flow pick from action + own state, no requests/work to decide.
+  - Received actions carry enough to decide destination — flow pick from action + own state, no requests/work to decide.
 - Drive one navigation coordinator.
   - Many flows may drive distinct parts of one stack.
   - Presented sheet/full-screen always get own navigation coordinator. Navigate inside it (push, present more)? New flow to drive it.
