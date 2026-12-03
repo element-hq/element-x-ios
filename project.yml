@@ -151,7 +151,7 @@ packages:
     exactVersion: 7.0.0
   PostHog:
     url: https://github.com/PostHog/posthog-ios
-    exactVersion: 3.94.3
+    exactVersion: 4.1.0
   Sentry:
     url: https://github.com/getsentry/sentry-apple-binaries
     exactVersion: 9.33.0
