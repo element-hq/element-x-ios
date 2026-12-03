@@ -82,8 +82,8 @@ class NotificationSettingsScreenViewModel: NotificationSettingsScreenViewModelTy
     
     override func process(viewAction: NotificationSettingsScreenViewAction) {
         switch viewAction {
-        case .changedEnableNotifications:
-            toggleNotifications()
+        case .notificationsToggleChanged(let isEnabled):
+            userSettings.account.enableNotifications = isEnabled
         case .groupChatsTapped:
             actionsSubject.send(.editDefaultMode(chatType: .groupChat))
         case .directChatsTapped:
@@ -130,10 +130,6 @@ class NotificationSettingsScreenViewModel: NotificationSettingsScreenViewModelTy
         case .provisional, .ephemeral: .denied // Both are unreachable as we don't request or have an App Clip.
         @unknown default: .denied
         }
-    }
-    
-    func toggleNotifications() {
-        userSettings.account.enableNotifications.toggle()
     }
     
     private func setupDidBecomeActiveSubscription() {

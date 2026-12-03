@@ -27,11 +27,10 @@ struct NotificationSettingsScreenViewState: BindableState {
         systemPermission == .denied
     }
     
-    var showSystemNotificationsAlert: Bool {
+    var isNotificationsToggleOn: Bool {
         switch systemPermission {
-        case .denied: true
-        case .notDetermined: bindings.enableNotifications
-        case .authorized, nil: false
+        case .authorized: bindings.enableNotifications
+        case .notDetermined, .denied, nil: false
         }
     }
     
@@ -103,7 +102,7 @@ struct NotificationSettingsScreenStrings {
 }
 
 enum NotificationSettingsScreenViewAction {
-    case changedEnableNotifications
+    case notificationsToggleChanged(Bool)
     case groupChatsTapped
     case directChatsTapped
     case roomMentionChanged

@@ -18,7 +18,7 @@ struct NotificationSettingsScreen: View {
             if context.viewState.settings?.inconsistentSettings.isEmpty == false {
                 configurationMismatchSection
             } else {
-                if context.viewState.showSystemNotificationsAlert {
+                if context.viewState.isSystemPermissionDenied {
                     userPermissionSection
                 }
                 
@@ -35,7 +35,7 @@ struct NotificationSettingsScreen: View {
                         callsSection
                     }
                     
-                    if context.viewState.customToneSelectionEnabled, !context.viewState.isSystemPermissionDenied {
+                    if context.viewState.customToneSelectionEnabled, context.viewState.isNotificationsToggleOn {
                         soundSelectionSection
                     }
                 }
@@ -88,11 +88,9 @@ struct NotificationSettingsScreen: View {
     private var enableNotificationSection: some View {
         Section {
             ListRow(label: .plain(title: L10n.screenNotificationSettingsEnableNotifications),
-                    kind: .toggle(context.viewState.isSystemPermissionDenied ? .constant(false) : $context.enableNotifications))
+                    kind: .toggle(Binding(get: { context.viewState.isNotificationsToggleOn }, // Not ideal: Closure bindings defeat SwiftUI's change detection.
+                                          set: { context.send(viewAction: .notificationsToggleChanged($0)) })))
                 .disabled(context.viewState.isSystemPermissionDenied) // The toggle makes no sense when system notifications can't be delivered.
-                .onChange(of: context.enableNotifications) {
-                    context.send(viewAction: .changedEnableNotifications)
-                }
         }
     }
     
@@ -269,7 +267,8 @@ struct NotificationSettingsScreen_Previews: PreviewProvider, TestablePreview {
     
     static var previews: some View {
         NotificationSettingsScreen(context: viewModel.context)
-            .snapshotPreferences(expect: viewModel.context.observe(\.viewState.settings).map { $0 != nil })
+            .snapshotPreferences(expect: viewModel.context.observe(\.viewState).map { $0.settings != nil && $0.systemPermission != nil })
+            .previewDisplayName("Permission not determined")
         
         NotificationSettingsScreen(context: viewModelPermissionDenied.context)
             .snapshotPreferences(expect: viewModelPermissionDenied.context.observe(\.viewState).map { $0.settings != nil && $0.systemPermission != nil })
