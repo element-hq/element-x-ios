@@ -139,7 +139,7 @@ struct TimelineItemMenu: View {
                 dismiss()
                 // Otherwise we get errors that a sheet is already presented
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                    context.send(viewAction: .displayEmojiPicker(itemID: item.id))
+                    context.send(viewAction: .displayExpressionPicker(itemID: item.id))
                 }
             } label: {
                 CompoundIcon(\.reactionAdd, size: .medium, relativeTo: .compound.headingLG)

@@ -427,15 +427,15 @@ class RoomFlowCoordinator: FlowCoordinatorProtocol {
                 }
                 presentMediaUploadPickerWithMode(mode, caption: caption, timelineController: timelineController, animated: animated)
                 
-            case (_, .presentEmojiPicker, .emojiPicker(let selectedEmojis, _)):
+            case (_, .presentExpressionPicker, .expressionPicker(let selectedEmojis, _)):
                 guard let userInfo = context.userInfo as? EventUserInfo,
-                      let continuation = userInfo.emojiPickerContinuation else {
+                      let continuation = userInfo.expressionPickerContinuation else {
                     fatalError("Missing required emoji continuation")
                 }
-                presentEmojiPicker(mode: userInfo.emojiPickerMode ?? .reaction,
-                                   selectedEmojis: selectedEmojis,
-                                   emojiPickerContinuation: continuation,
-                                   animated: animated)
+                presentExpressionPicker(mode: userInfo.expressionPickerMode ?? .reaction,
+                                        selectedEmojis: selectedEmojis,
+                                        expressionPickerContinuation: continuation,
+                                        animated: animated)
                 
             case (_, .presentMessageForwarding(let forwardingPayload), .messageForwarding):
                 presentMessageForwarding(with: forwardingPayload)
@@ -706,9 +706,9 @@ class RoomFlowCoordinator: FlowCoordinatorProtocol {
                 case .presentMediaUploadPreviewScreen(let url, let caption):
                     stateMachine.tryEvent(.presentMediaUploadPreview(mediaURLs: url, caption: caption),
                                           userInfo: EventUserInfo(animated: animated, timelineController: timelineController))
-                case .presentEmojiPicker(let mode, let selectedEmojis, let continuation):
-                    stateMachine.tryEvent(.presentEmojiPicker(selectedEmojis: selectedEmojis),
-                                          userInfo: EventUserInfo(animated: animated, emojiPickerContinuation: continuation, emojiPickerMode: mode))
+                case .presentExpressionPicker(let mode, let selectedEmojis, let continuation):
+                    stateMachine.tryEvent(.presentExpressionPicker(selectedEmojis: selectedEmojis),
+                                          userInfo: EventUserInfo(animated: animated, expressionPickerContinuation: continuation, expressionPickerMode: mode))
                 case .presentLocationPicker:
                     stateMachine.tryEvent(.presentMapNavigator(interactionMode: .picker(shouldShowLiveLocationOption: true)),
                                           userInfo: EventUserInfo(animated: animated, timelineController: timelineController))
@@ -828,9 +828,9 @@ class RoomFlowCoordinator: FlowCoordinatorProtocol {
                 stateMachine.tryEvent(.presentMapNavigator(interactionMode: .viewStatic(location)),
                                       userInfo: EventUserInfo(animated: animated,
                                                               timelineController: timelineController))
-            case .presentEmojiPicker(let mode, let selectedEmojis, let continuation):
-                stateMachine.tryEvent(.presentEmojiPicker(selectedEmojis: selectedEmojis),
-                                      userInfo: EventUserInfo(animated: animated, emojiPickerContinuation: continuation, emojiPickerMode: mode))
+            case .presentExpressionPicker(let mode, let selectedEmojis, let continuation):
+                stateMachine.tryEvent(.presentExpressionPicker(selectedEmojis: selectedEmojis),
+                                      userInfo: EventUserInfo(animated: animated, expressionPickerContinuation: continuation, expressionPickerMode: mode))
             case .presentRoomMemberDetails(let userID):
                 stateMachine.tryEvent(.startMembersFlow(entryPoint: .roomMember(userID: userID)))
             case .presentMessageForwarding(let forwardingPayload):
@@ -1138,17 +1138,17 @@ class RoomFlowCoordinator: FlowCoordinatorProtocol {
         }
     }
     
-    private func presentEmojiPicker(mode: EmojiPickerScreenMode,
-                                    selectedEmojis: Set<String>,
-                                    emojiPickerContinuation: EmojiPickerScreenContinuation,
-                                    animated: Bool) {
-        let params = EmojiPickerScreenCoordinatorParameters(mode: mode,
-                                                            selectedEmojis: selectedEmojis,
-                                                            emojiProvider: flowParameters.emojiProvider,
-                                                            imagePackProvider: userSession.clientProxy.imagePackProvider(roomID: roomProxy.id),
-                                                            mediaProvider: userSession.mediaProvider,
-                                                            continuation: emojiPickerContinuation)
-        let coordinator = EmojiPickerScreenCoordinator(parameters: params)
+    private func presentExpressionPicker(mode: ExpressionPickerScreenMode,
+                                         selectedEmojis: Set<String>,
+                                         expressionPickerContinuation: ExpressionPickerScreenContinuation,
+                                         animated: Bool) {
+        let params = ExpressionPickerScreenCoordinatorParameters(mode: mode,
+                                                                 selectedEmojis: selectedEmojis,
+                                                                 emojiProvider: flowParameters.emojiProvider,
+                                                                 imagePackProvider: userSession.clientProxy.imagePackProvider(roomID: roomProxy.id),
+                                                                 mediaProvider: userSession.mediaProvider,
+                                                                 continuation: expressionPickerContinuation)
+        let coordinator = ExpressionPickerScreenCoordinator(parameters: params)
         
         coordinator.actions.sink { [weak self] action in
             guard let self else { return }
@@ -1161,7 +1161,7 @@ class RoomFlowCoordinator: FlowCoordinatorProtocol {
         .store(in: &cancellables)
         
         navigationStackCoordinator.setSheetCoordinator(coordinator, animated: animated) { [weak self] in
-            self?.stateMachine.tryEvent(.dismissEmojiPicker)
+            self?.stateMachine.tryEvent(.dismissExpressionPicker)
         }
     }
     

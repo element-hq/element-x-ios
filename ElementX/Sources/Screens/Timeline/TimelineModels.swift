@@ -12,7 +12,7 @@ import OrderedCollections
 import SwiftUI
 
 enum TimelineViewModelAction {
-    case displayEmojiPicker(mode: EmojiPickerScreenMode, selectedEmojis: Set<String>, continuation: EmojiPickerScreenContinuation)
+    case displayExpressionPicker(mode: ExpressionPickerScreenMode, selectedEmojis: Set<String>, continuation: ExpressionPickerScreenContinuation)
     case displayReportContent(itemID: TimelineItemIdentifier, senderID: String)
     case displayCameraPicker
     case displayMediaPicker
@@ -77,7 +77,7 @@ enum TimelineViewAction {
     
     case tappedOnSenderDetails(sender: TimelineItemSender)
     case displayReactionSummary(itemID: TimelineItemIdentifier, key: String)
-    case displayEmojiPicker(itemID: TimelineItemIdentifier)
+    case displayExpressionPicker(itemID: TimelineItemIdentifier)
     case displayReadReceipts(itemID: TimelineItemIdentifier)
     case displayThread(itemID: TimelineItemIdentifier)
     

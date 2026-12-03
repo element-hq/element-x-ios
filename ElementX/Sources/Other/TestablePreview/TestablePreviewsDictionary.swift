@@ -43,12 +43,12 @@ enum TestablePreviewsDictionary {
             "DeactivateAccountScreen_Previews" : DeactivateAccountScreen_Previews.self,
             "DeclineAndBlockScreen_Previews" : DeclineAndBlockScreen_Previews.self,
             "EditRoomAddressScreen_Previews" : EditRoomAddressScreen_Previews.self,
-            "EmojiPickerScreenHeaderView_Previews" : EmojiPickerScreenHeaderView_Previews.self,
             "EmoteRoomTimelineView_Previews" : EmoteRoomTimelineView_Previews.self,
             "EncryptedRoomTimelineView_Previews" : EncryptedRoomTimelineView_Previews.self,
             "EncryptionResetPasswordScreen_Previews" : EncryptionResetPasswordScreen_Previews.self,
             "EncryptionResetScreen_Previews" : EncryptionResetScreen_Previews.self,
             "EstimatedWaveformView_Previews" : EstimatedWaveformView_Previews.self,
+            "ExpressionPickerScreenHeaderView_Previews" : ExpressionPickerScreenHeaderView_Previews.self,
             "FileMediaEventsTimelineView_Previews" : FileMediaEventsTimelineView_Previews.self,
             "FileRoomTimelineView_Previews" : FileRoomTimelineView_Previews.self,
             "FloatingDateBadge_Previews" : FloatingDateBadge_Previews.self,
@@ -238,7 +238,7 @@ enum TestablePreviewsDictionary {
         // Previews carrying an @available attribute (e.g. those observing state through the iOS 26
         // Observations-based observe(_:)) can't be referenced unconditionally in this iOS 18 target.
         if #available(iOS 26.0, *) {
-            dictionary["EmojiPickerScreen_Previews"] = EmojiPickerScreen_Previews.self
+            dictionary["ExpressionPickerScreen_Previews"] = ExpressionPickerScreen_Previews.self
             dictionary["IdentityConfirmationScreen_Previews"] = IdentityConfirmationScreen_Previews.self
             dictionary["LinkNewDeviceScreen_Previews"] = LinkNewDeviceScreen_Previews.self
             dictionary["LoginScreen_Previews"] = LoginScreen_Previews.self

@@ -96,8 +96,8 @@ class SettingsFlowCoordinator: FlowCoordinatorProtocol {
                     
                 case .userDetails:
                     presentUserDetailsEditScreen()
-                case let .userStatusEmojiPicker(continuation):
-                    presentEmojiPicker(emojiPickerContinuation: continuation)
+                case let .userStatusExpressionPicker(continuation):
+                    presentExpressionPicker(expressionPickerContinuation: continuation)
                     
                 case .addAccount:
                     actionsSubject.send(.addAccount)
@@ -180,11 +180,11 @@ class SettingsFlowCoordinator: FlowCoordinatorProtocol {
         coordinator.start()
     }
     
-    private func presentEmojiPicker(emojiPickerContinuation: EmojiPickerScreenContinuation) {
-        let coordinator = EmojiPickerScreenCoordinator(parameters: .init(mode: .userStatus,
-                                                                         selectedEmojis: [],
-                                                                         emojiProvider: flowParameters.emojiProvider,
-                                                                         continuation: emojiPickerContinuation))
+    private func presentExpressionPicker(expressionPickerContinuation: ExpressionPickerScreenContinuation) {
+        let coordinator = ExpressionPickerScreenCoordinator(parameters: .init(mode: .userStatus,
+                                                                              selectedEmojis: [],
+                                                                              emojiProvider: flowParameters.emojiProvider,
+                                                                              continuation: expressionPickerContinuation))
         coordinator.actions
             .sink { [weak self] action in
                 switch action {

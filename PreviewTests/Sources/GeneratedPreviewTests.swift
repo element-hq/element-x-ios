@@ -243,20 +243,6 @@ extension PreviewTests {
     }
 
     @Test
-    func emojiPickerScreenHeaderView() async throws {
-        for (index, preview) in EmojiPickerScreenHeaderView_Previews._allPreviews.enumerated() {
-            try await assertSnapshots(matching: preview, step: index)
-        }
-    }
-
-    @Test
-    func emojiPickerScreen() async throws {
-        for (index, preview) in EmojiPickerScreen_Previews._allPreviews.enumerated() {
-            try await assertSnapshots(matching: preview, step: index)
-        }
-    }
-
-    @Test
     func emoteRoomTimelineView() async throws {
         for (index, preview) in EmoteRoomTimelineView_Previews._allPreviews.enumerated() {
             try await assertSnapshots(matching: preview, step: index)
@@ -287,6 +273,20 @@ extension PreviewTests {
     @Test
     func estimatedWaveformView() async throws {
         for (index, preview) in EstimatedWaveformView_Previews._allPreviews.enumerated() {
+            try await assertSnapshots(matching: preview, step: index)
+        }
+    }
+
+    @Test
+    func expressionPickerScreenHeaderView() async throws {
+        for (index, preview) in ExpressionPickerScreenHeaderView_Previews._allPreviews.enumerated() {
+            try await assertSnapshots(matching: preview, step: index)
+        }
+    }
+
+    @Test
+    func expressionPickerScreen() async throws {
+        for (index, preview) in ExpressionPickerScreen_Previews._allPreviews.enumerated() {
             try await assertSnapshots(matching: preview, step: index)
         }
     }

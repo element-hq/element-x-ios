@@ -260,9 +260,9 @@ struct SettingsScreenViewModelTests {
     
     /// Shows the emoji picker and selects the provided emoji through its continuation.
     private func selectCustomStatusEmoji(_ emoji: String) async throws {
-        let pickerPresented = deferFulfillment(viewModel.actions) { $0.isUserStatusEmojiPicker }
+        let pickerPresented = deferFulfillment(viewModel.actions) { $0.isUserStatusExpressionPicker }
         context.send(viewAction: .userStatus(.pickCustomEmoji))
-        guard case let .userStatusEmojiPicker(continuation) = try await pickerPresented.fulfill() else {
+        guard case let .userStatusExpressionPicker(continuation) = try await pickerPresented.fulfill() else {
             Issue.record("Expected the emoji picker to be presented.")
             return
         }
@@ -274,9 +274,9 @@ struct SettingsScreenViewModelTests {
 }
 
 private extension SettingsScreenViewModelAction {
-    var isUserStatusEmojiPicker: Bool {
+    var isUserStatusExpressionPicker: Bool {
         switch self {
-        case .userStatusEmojiPicker: true
+        case .userStatusExpressionPicker: true
         default: false
         }
     }

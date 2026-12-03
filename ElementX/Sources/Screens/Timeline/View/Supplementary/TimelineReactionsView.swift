@@ -67,7 +67,7 @@ struct TimelineReactionsView: View {
             }
             
             Button {
-                context.send(viewAction: .displayEmojiPicker(itemID: itemID))
+                context.send(viewAction: .displayExpressionPicker(itemID: itemID))
             } label: {
                 TimelineReactionAddMoreButtonLabel()
             }

@@ -11,11 +11,11 @@ import Foundation
 import Testing
 
 @MainActor
-struct EmojiPickerScreenViewModelTests {
-    var emojiPickerStream: AsyncStream<EmojiPickerItem>!
+struct ExpressionPickerScreenViewModelTests {
+    var expressionPickerStream: AsyncStream<ExpressionPickerItem>!
     
-    var viewModel: EmojiPickerScreenViewModel!
-    var context: EmojiPickerScreenViewModel.Context {
+    var viewModel: ExpressionPickerScreenViewModel!
+    var context: ExpressionPickerScreenViewModel.Context {
         viewModel.context
     }
     
@@ -31,7 +31,7 @@ struct EmojiPickerScreenViewModelTests {
         
         // Then the screen should dismiss and yield the emoji before finishing the stream.
         try await deferred.fulfill()
-        var iterator = emojiPickerStream.makeAsyncIterator()
+        var iterator = expressionPickerStream.makeAsyncIterator()
         #expect(await iterator.next() == .emoji(reaction))
         #expect(await iterator.next() == nil)
     }
@@ -45,7 +45,7 @@ struct EmojiPickerScreenViewModelTests {
         viewModel.stop()
         
         // Then the stream should finish without yielding an emoji.
-        var iterator = emojiPickerStream.makeAsyncIterator()
+        var iterator = expressionPickerStream.makeAsyncIterator()
         #expect(await iterator.next() == nil)
     }
     
@@ -84,7 +84,7 @@ struct EmojiPickerScreenViewModelTests {
         
         // Then the screen should dismiss and yield the image.
         try await deferred.fulfill()
-        var iterator = emojiPickerStream.makeAsyncIterator()
+        var iterator = expressionPickerStream.makeAsyncIterator()
         #expect(await iterator.next() == .customImage(blobcat))
         #expect(await iterator.next() == nil)
         
@@ -121,22 +121,22 @@ struct EmojiPickerScreenViewModelTests {
         
         // Then the sticker should be yielded, without becoming a frequently used reaction.
         try await deferred.fulfill()
-        var iterator = emojiPickerStream.makeAsyncIterator()
+        var iterator = expressionPickerStream.makeAsyncIterator()
         #expect(await iterator.next() == .customImage(sticker))
         #expect(EmojiProvider(userSettings: userSettings).frequentlyUsedSystemEmojis().isEmpty)
     }
     
     // MARK: - Helpers
     
-    private mutating func setupViewModel(mode: EmojiPickerScreenMode = .reaction, selectedEmojis: Set<String> = [], imagePackProvider: ImagePackProviderProtocol? = nil, userSettings: UserSettings = .mock()) {
-        let (stream, continuation) = AsyncStream<EmojiPickerItem>.makeStream()
-        emojiPickerStream = stream
+    private mutating func setupViewModel(mode: ExpressionPickerScreenMode = .reaction, selectedEmojis: Set<String> = [], imagePackProvider: ImagePackProviderProtocol? = nil, userSettings: UserSettings = .mock()) {
+        let (stream, continuation) = AsyncStream<ExpressionPickerItem>.makeStream()
+        expressionPickerStream = stream
         
-        viewModel = EmojiPickerScreenViewModel(mode: mode,
-                                               selectedEmojis: selectedEmojis,
-                                               emojiProvider: EmojiProvider(userSettings: userSettings),
-                                               imagePackProvider: imagePackProvider,
-                                               continuation: continuation)
+        viewModel = ExpressionPickerScreenViewModel(mode: mode,
+                                                    selectedEmojis: selectedEmojis,
+                                                    emojiProvider: EmojiProvider(userSettings: userSettings),
+                                                    imagePackProvider: imagePackProvider,
+                                                    continuation: continuation)
     }
     
     private func makeCustomImage(_ shortcode: String) throws -> ImagePack.Image {
@@ -144,7 +144,7 @@ struct EmojiPickerScreenViewModelTests {
     }
 }
 
-private extension EmojiPickerEmojiCategoryViewData {
+private extension ExpressionPickerEmojiCategoryViewData {
     var customImages: [ImagePack.Image] {
         emojis.compactMap { emoji in
             guard case let .customImage(image) = emoji.item else { return nil }
