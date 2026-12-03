@@ -123,7 +123,13 @@ class NotificationSettingsScreenViewModel: NotificationSettingsScreenViewModelTy
     // MARK: - Private
     
     func readSystemAuthorizationStatus() async {
-        state.isUserPermissionGranted = await userNotificationCenter.authorizationStatus() == .authorized
+        state.systemPermission = switch await userNotificationCenter.authorizationStatus() {
+        case .notDetermined: .notDetermined
+        case .authorized: .authorized
+        case .denied: .denied
+        case .provisional, .ephemeral: .denied // Both are unreachable as we don't request or have an App Clip.
+        @unknown default: .denied
+        }
     }
     
     func toggleNotifications() {

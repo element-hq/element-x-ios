@@ -35,7 +35,7 @@ struct NotificationSettingsScreen: View {
                         callsSection
                     }
                     
-                    if context.viewState.customToneSelectionEnabled {
+                    if context.viewState.customToneSelectionEnabled, !context.viewState.isSystemPermissionDenied {
                         soundSelectionSection
                     }
                 }
@@ -88,7 +88,8 @@ struct NotificationSettingsScreen: View {
     private var enableNotificationSection: some View {
         Section {
             ListRow(label: .plain(title: L10n.screenNotificationSettingsEnableNotifications),
-                    kind: .toggle($context.enableNotifications))
+                    kind: .toggle(context.viewState.isSystemPermissionDenied ? .constant(false) : $context.enableNotifications))
+                .disabled(context.viewState.isSystemPermissionDenied) // The toggle makes no sense when system notifications can't be delivered.
                 .onChange(of: context.enableNotifications) {
                     context.send(viewAction: .changedEnableNotifications)
                 }
@@ -262,13 +263,32 @@ struct NotificationSettingsScreen: View {
 
 @available(iOS 26.0, *)
 struct NotificationSettingsScreen_Previews: PreviewProvider, TestablePreview {
-    static let viewModel: NotificationSettingsScreenViewModel = {
-        let userSettings = UserSettings.mock()
+    static let viewModel = makeViewModel()
+    static let viewModelPermissionDenied = makeViewModel(authorizationStatus: .denied)
+    static let viewModelConfigurationMismatch = makeViewModel(hasConfigurationMismatch: true)
+    
+    static var previews: some View {
+        NotificationSettingsScreen(context: viewModel.context)
+            .snapshotPreferences(expect: viewModel.context.observe(\.viewState.settings).map { $0 != nil })
+        
+        NotificationSettingsScreen(context: viewModelPermissionDenied.context)
+            .snapshotPreferences(expect: viewModelPermissionDenied.context.observe(\.viewState).map { $0.settings != nil && $0.systemPermission != nil })
+            .previewDisplayName("Permission denied")
+        
+        NotificationSettingsScreen(context: viewModelConfigurationMismatch.context)
+            .snapshotPreferences(expect: viewModelConfigurationMismatch.context.observe(\.viewState.settings).map { $0 != nil })
+            .previewDisplayName("Configuration mismatch")
+    }
+    
+    static func makeViewModel(authorizationStatus: UNAuthorizationStatus = .notDetermined,
+                              hasConfigurationMismatch: Bool = false) -> NotificationSettingsScreenViewModel {
         let notificationCenter = UserNotificationCenterMock()
-        notificationCenter.authorizationStatusReturnValue = .notDetermined
+        notificationCenter.authorizationStatusReturnValue = authorizationStatus
         let notificationSettingsProxy = NotificationSettingsProxyMock(with: .init())
         notificationSettingsProxy.getDefaultRoomNotificationModeIsEncryptedIsOneToOneClosure = { isEncrypted, isOneToOne in
             switch (isEncrypted, isOneToOne) {
+            case (false, true) where hasConfigurationMismatch:
+                return .mute
             case (_, true):
                 return .allMessages
             default:
@@ -278,9 +298,7 @@ struct NotificationSettingsScreen_Previews: PreviewProvider, TestablePreview {
         notificationSettingsProxy.isRoomMentionEnabledReturnValue = true
         notificationSettingsProxy.isCallEnabledReturnValue = false
         
-        let userSession = UserSessionMock(.init(clientProxy: ClientProxyMock(.init(userID: "John Doe"))))
-        
-        var viewModel = NotificationSettingsScreenViewModel(userSettings: userSettings,
+        let viewModel = NotificationSettingsScreenViewModel(userSettings: UserSettings.mock(),
                                                             userNotificationCenter: notificationCenter,
                                                             notificationToneManager: NotificationToneManagerMock(.init()),
                                                             notificationSettingsProxy: notificationSettingsProxy,
@@ -288,44 +306,5 @@ struct NotificationSettingsScreen_Previews: PreviewProvider, TestablePreview {
                                                             isModallyPresented: true)
         viewModel.fetchInitialContent()
         return viewModel
-    }()
-    
-    static let viewModelConfigurationMismatch: NotificationSettingsScreenViewModel = {
-        let userSettings = UserSettings.mock()
-        let notificationCenter = UserNotificationCenterMock()
-        notificationCenter.authorizationStatusReturnValue = .notDetermined
-        let notificationSettingsProxy = NotificationSettingsProxyMock(with: .init())
-        notificationSettingsProxy.getDefaultRoomNotificationModeIsEncryptedIsOneToOneClosure = { isEncrypted, isOneToOne in
-            switch (isEncrypted, isOneToOne) {
-            case (true, true):
-                return .allMessages
-            case (false, true):
-                return .mute
-            default:
-                return .mentionsAndKeywordsOnly
-            }
-        }
-        notificationSettingsProxy.isRoomMentionEnabledReturnValue = true
-        notificationSettingsProxy.isCallEnabledReturnValue = false
-        
-        let userSession = UserSessionMock(.init(clientProxy: ClientProxyMock(.init(userID: "John Doe"))))
-        
-        var viewModel = NotificationSettingsScreenViewModel(userSettings: userSettings,
-                                                            userNotificationCenter: notificationCenter,
-                                                            notificationToneManager: NotificationToneManagerMock(.init()),
-                                                            notificationSettingsProxy: notificationSettingsProxy,
-                                                            userIndicatorController: UserIndicatorControllerMock(),
-                                                            isModallyPresented: true)
-        viewModel.fetchInitialContent()
-        return viewModel
-    }()
-    
-    static var previews: some View {
-        NotificationSettingsScreen(context: viewModel.context)
-            .snapshotPreferences(expect: viewModel.context.observe(\.viewState.settings).map { $0 != nil })
-        
-        NotificationSettingsScreen(context: viewModelConfigurationMismatch.context)
-            .snapshotPreferences(expect: viewModelConfigurationMismatch.context.observe(\.viewState.settings).map { $0 != nil })
-            .previewDisplayName("Configuration mismatch")
     }
 }
