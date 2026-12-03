@@ -189,7 +189,7 @@ class StartChatScreenViewModel: StartChatScreenViewModelType, StartChatScreenVie
         let parameters = userSession.userHooks.startChatScreenHook.update(.directRoom(userID: user.id))
         switch await userSession.clientProxy.createRoom(parameters) {
         case .success(let roomId):
-            analytics.trackCreatedRoom(isDM: true)
+            analytics.trackCreatedRoom(isDM: true, joinRule: .Invite)
             actionsSubject.send(.showRoom(roomID: roomId))
         case .failure:
             displayError()

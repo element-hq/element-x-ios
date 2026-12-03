@@ -226,7 +226,7 @@ class RoomMemberDetailsScreenViewModel: RoomMemberDetailsScreenViewModelType, Ro
         let parameters = userSession.userHooks.roomMemberDetailsScreenHook.update(.directRoom(userID: roomMemberProxy.userID))
         switch await userSession.clientProxy.createRoom(parameters) {
         case .success(let roomID):
-            analytics.trackCreatedRoom(isDM: true)
+            analytics.trackCreatedRoom(isDM: true, joinRule: .Invite)
             actionsSubject.send(.openDirectChat(roomID: roomID))
         case .failure:
             state.bindings.alertInfo = .init(id: .failedOpeningDirectChat)

@@ -155,7 +155,7 @@ class UserProfileScreenViewModel: UserProfileScreenViewModelType, UserProfileScr
         let parameters = userSession.userHooks.userProfileScreenHook.update(.directRoom(userID: userProfile.id))
         switch await userSession.clientProxy.createRoom(parameters) {
         case .success(let roomID):
-            analytics.trackCreatedRoom(isDM: true)
+            analytics.trackCreatedRoom(isDM: true, joinRule: .Invite)
             actionsSubject.send(.openDirectChat(roomID: roomID))
         case .failure:
             state.bindings.alertInfo = .init(id: .failedOpeningDirectChat)

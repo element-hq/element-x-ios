@@ -362,34 +362,34 @@ nonisolated class AnalyticsServiceMock: AnalyticsServiceProtocol, @unchecked Sen
     }
     //MARK: - trackCreatedRoom
 
-    private let trackCreatedRoomIsDMCallsCountLock = NSLock()
-    private nonisolated(unsafe) var trackCreatedRoomIsDMUnderlyingCallsCount = 0
-    var trackCreatedRoomIsDMCallsCount: Int {
-        get { trackCreatedRoomIsDMCallsCountLock.withLock { trackCreatedRoomIsDMUnderlyingCallsCount } }
-        set { trackCreatedRoomIsDMCallsCountLock.withLock { trackCreatedRoomIsDMUnderlyingCallsCount = newValue } }
+    private let trackCreatedRoomIsDMJoinRuleCallsCountLock = NSLock()
+    private nonisolated(unsafe) var trackCreatedRoomIsDMJoinRuleUnderlyingCallsCount = 0
+    var trackCreatedRoomIsDMJoinRuleCallsCount: Int {
+        get { trackCreatedRoomIsDMJoinRuleCallsCountLock.withLock { trackCreatedRoomIsDMJoinRuleUnderlyingCallsCount } }
+        set { trackCreatedRoomIsDMJoinRuleCallsCountLock.withLock { trackCreatedRoomIsDMJoinRuleUnderlyingCallsCount = newValue } }
     }
-    var trackCreatedRoomIsDMCalled: Bool {
-        return trackCreatedRoomIsDMCallsCount > 0
+    var trackCreatedRoomIsDMJoinRuleCalled: Bool {
+        return trackCreatedRoomIsDMJoinRuleCallsCount > 0
     }
-    private let trackCreatedRoomIsDMReceivedIsDMLock = NSLock()
-    private nonisolated(unsafe) var trackCreatedRoomIsDMUnderlyingReceivedIsDM: Bool?
-    var trackCreatedRoomIsDMReceivedIsDM: Bool? {
-        get { trackCreatedRoomIsDMReceivedIsDMLock.withLock { trackCreatedRoomIsDMUnderlyingReceivedIsDM } }
-        set { trackCreatedRoomIsDMReceivedIsDMLock.withLock { trackCreatedRoomIsDMUnderlyingReceivedIsDM = newValue } }
+    private let trackCreatedRoomIsDMJoinRuleReceivedArgumentsLock = NSLock()
+    private nonisolated(unsafe) var trackCreatedRoomIsDMJoinRuleUnderlyingReceivedArguments: (isDM: Bool, joinRule: AnalyticsEvent.CreatedRoom.JoinRule)?
+    var trackCreatedRoomIsDMJoinRuleReceivedArguments: (isDM: Bool, joinRule: AnalyticsEvent.CreatedRoom.JoinRule)? {
+        get { trackCreatedRoomIsDMJoinRuleReceivedArgumentsLock.withLock { trackCreatedRoomIsDMJoinRuleUnderlyingReceivedArguments } }
+        set { trackCreatedRoomIsDMJoinRuleReceivedArgumentsLock.withLock { trackCreatedRoomIsDMJoinRuleUnderlyingReceivedArguments = newValue } }
     }
-    private let trackCreatedRoomIsDMReceivedInvocationsLock = NSLock()
-    private nonisolated(unsafe) var trackCreatedRoomIsDMUnderlyingReceivedInvocations: [Bool] = []
-    var trackCreatedRoomIsDMReceivedInvocations: [Bool] {
-        get { trackCreatedRoomIsDMReceivedInvocationsLock.withLock { trackCreatedRoomIsDMUnderlyingReceivedInvocations } }
-        set { trackCreatedRoomIsDMReceivedInvocationsLock.withLock { trackCreatedRoomIsDMUnderlyingReceivedInvocations = newValue } }
+    private let trackCreatedRoomIsDMJoinRuleReceivedInvocationsLock = NSLock()
+    private nonisolated(unsafe) var trackCreatedRoomIsDMJoinRuleUnderlyingReceivedInvocations: [(isDM: Bool, joinRule: AnalyticsEvent.CreatedRoom.JoinRule)] = []
+    var trackCreatedRoomIsDMJoinRuleReceivedInvocations: [(isDM: Bool, joinRule: AnalyticsEvent.CreatedRoom.JoinRule)] {
+        get { trackCreatedRoomIsDMJoinRuleReceivedInvocationsLock.withLock { trackCreatedRoomIsDMJoinRuleUnderlyingReceivedInvocations } }
+        set { trackCreatedRoomIsDMJoinRuleReceivedInvocationsLock.withLock { trackCreatedRoomIsDMJoinRuleUnderlyingReceivedInvocations = newValue } }
     }
-    nonisolated(unsafe) var trackCreatedRoomIsDMClosure: ((Bool) -> Void)?
+    nonisolated(unsafe) var trackCreatedRoomIsDMJoinRuleClosure: ((Bool, AnalyticsEvent.CreatedRoom.JoinRule) -> Void)?
 
-    func trackCreatedRoom(isDM: Bool) {
-        trackCreatedRoomIsDMCallsCountLock.withLock { trackCreatedRoomIsDMUnderlyingCallsCount += 1 }
-        trackCreatedRoomIsDMReceivedIsDM = isDM
-        trackCreatedRoomIsDMReceivedInvocationsLock.withLock { trackCreatedRoomIsDMUnderlyingReceivedInvocations.append(isDM) }
-        trackCreatedRoomIsDMClosure?(isDM)
+    func trackCreatedRoom(isDM: Bool, joinRule: AnalyticsEvent.CreatedRoom.JoinRule) {
+        trackCreatedRoomIsDMJoinRuleCallsCountLock.withLock { trackCreatedRoomIsDMJoinRuleUnderlyingCallsCount += 1 }
+        trackCreatedRoomIsDMJoinRuleReceivedArguments = (isDM: isDM, joinRule: joinRule)
+        trackCreatedRoomIsDMJoinRuleReceivedInvocationsLock.withLock { trackCreatedRoomIsDMJoinRuleUnderlyingReceivedInvocations.append((isDM: isDM, joinRule: joinRule)) }
+        trackCreatedRoomIsDMJoinRuleClosure?(isDM, joinRule)
     }
     //MARK: - trackComposer
 
