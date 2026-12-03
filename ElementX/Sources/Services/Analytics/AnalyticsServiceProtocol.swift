@@ -67,8 +67,10 @@ protocol AnalyticsServiceProtocol: AnyObject {
                     wasVisibleToUser: Bool?)
     
     /// Track the creation of a room.
-    /// - Parameter isDM: `true` if the created room is a direct message, `false` otherwise.
-    func trackCreatedRoom(isDM: Bool)
+    /// - Parameters:
+    ///   - isDM: `true` if the created room is a direct message, `false` otherwise.
+    ///   - joinRule: The join rule of the created room.
+    func trackCreatedRoom(isDM: Bool, joinRule: AnalyticsEvent.CreatedRoom.JoinRule)
     
     /// Track the composer.
     /// - Parameters:

@@ -1,5 +1,5 @@
 {
-  "originHash" : "45e29d6bc10239716be8baf92db4e330502df197fd292cb61b577398e58feb65",
+  "originHash" : "a9e0b6d6d851fff764fd2609c3708f9dde3d5f9ba7ff9358f098cb7a93eef13a",
   "pins" : [
     {
       "identity" : "compound-design-tokens",
@@ -69,8 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/element-hq/element-call-swift",
       "state" : {
-        "revision" : "abb0619fa3260262c72b8c8a2949e525632d43b1",
-        "version" : "0.28.2"
+        "revision" : "5ef5e5651a79220fc8a8e415afb48e30abe9488d",
+        "version" : "0.29.0"
       }
     },
     {
@@ -104,8 +104,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/onevcat/Kingfisher",
       "state" : {
-        "revision" : "80e7d020ea0a76b65431ebba839046cea2e7ea8e",
-        "version" : "8.15.0"
+        "revision" : "21caad71af5d1cb34ab174786e75c864fd2417bd",
+        "version" : "8.16.0"
       }
     },
     {
@@ -149,8 +149,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/maplibre/maplibre-gl-native-distribution",
       "state" : {
-        "revision" : "c2e6e6bd24efa037a8ab13463d8ad047b929eb9f",
-        "version" : "7.0.0"
+        "revision" : "51a47dd173ffa4218826e1631b560bb1143f528a",
+        "version" : "7.1.0"
       }
     },
     {
@@ -158,8 +158,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matrix-org/matrix-analytics-events",
       "state" : {
-        "revision" : "7d668b3e4be493843805b8a1ff4e13b261a19965",
-        "version" : "0.38.0"
+        "revision" : "dee54df7808930407cd65bcdc0ec3b4258d5bb04",
+        "version" : "0.39.0"
       }
     },
     {
@@ -212,8 +212,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/PostHog/posthog-ios",
       "state" : {
-        "revision" : "d237d54a4a411966d99f95e54d7149e0d9ba1932",
-        "version" : "3.94.3"
+        "revision" : "a4deb7222130189d7cab89682fd3475ee0ed6e2d",
+        "version" : "3.98.2"
       }
     },
     {
@@ -221,8 +221,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/getsentry/sentry-apple-binaries",
       "state" : {
-        "revision" : "d25405c4f0d1327017f85407a91464a13e5e5a85",
-        "version" : "9.33.0"
+        "revision" : "9c878c9f292022e8f06890890e367572046216f6",
+        "version" : "9.36.0"
       }
     },
     {
@@ -311,8 +311,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/scinfu/SwiftSoup.git",
       "state" : {
-        "revision" : "e7f85f4d3dd91ca9a1e94d3328aa1ed5120a8c0f",
-        "version" : "2.14.3"
+        "revision" : "8397a860c6955924b584c50c5265c6aac0970015",
+        "version" : "2.14.4"
       }
     },
     {

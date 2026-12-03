@@ -130,8 +130,8 @@ extension AnalyticsService {
                                             wasVisibleToUser: wasVisibleToUser))
     }
     
-    func trackCreatedRoom(isDM: Bool) {
-        capture(event: AnalyticsEvent.CreatedRoom(isDM: isDM))
+    func trackCreatedRoom(isDM: Bool, joinRule: AnalyticsEvent.CreatedRoom.JoinRule) {
+        capture(event: AnalyticsEvent.CreatedRoom(isDM: isDM, joinRule: joinRule))
     }
     
     func trackComposer(inThread: Bool,
