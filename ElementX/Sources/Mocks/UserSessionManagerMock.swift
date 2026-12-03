@@ -19,6 +19,7 @@ extension UserSessionManagerMock {
         
         userSessionForSessionDirectoriesPassphraseReturnValue = .success(UserSessionMock(.init()))
         clientSessionDelegate = KeychainControllerMock()
+        userIDs = configuration.sessions.map(\.clientProxy.userID)
         activeSession = configuration.sessions.first
         sessionsPublisher = .init(configuration.sessions)
         callbacksPublisher = configuration.callbacksPublisher
