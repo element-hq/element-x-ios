@@ -40,7 +40,7 @@ nonisolated enum MediaInfo {
     var mimeType: String? {
         switch self {
         case .image(_, _, let imageInfo):
-            return imageInfo.mimetype
+            return imageInfo.mimeType
         case .video(_, _, let videoInfo):
             return videoInfo.mimetype
         case .audio(_, let audioInfo):
@@ -73,7 +73,7 @@ nonisolated enum MediaInfo {
     var galleryItemInfo: GalleryItemInfo {
         switch self {
         case let .image(imageURL, thumbnailURL, imageInfo):
-            .image(imageInfo: imageInfo,
+            .image(imageInfo: imageInfo.rustValue,
                    source: .file(filename: imageURL.path(percentEncoded: false)),
                    caption: nil,
                    formattedCaption: nil,
@@ -293,19 +293,17 @@ nonisolated struct MediaUploadingPreprocessor {
             
             guard fileSize < maxUploadSize, thumbnailFileSize < maxUploadSize else { return .failure(.maxUploadSizeExceeded(limit: maxUploadSize)) }
             
-            let thumbnailInfo = ThumbnailInfo(height: UInt64(thumbnailResult.height),
-                                              width: UInt64(thumbnailResult.width),
-                                              mimetype: thumbnailResult.mimeType,
-                                              size: UInt64(thumbnailFileSize))
+            let thumbnailInfo = ThumbnailInfo(width: UInt64(thumbnailResult.width),
+                                              height: UInt64(thumbnailResult.height),
+                                              mimeType: thumbnailResult.mimeType,
+                                              fileSize: UInt64(thumbnailFileSize))
             
-            let imageInfo = ImageInfo(height: UInt64(imageSize.height),
-                                      width: UInt64(imageSize.width),
-                                      mimetype: mimeType,
-                                      size: UInt64(fileSize),
+            let imageInfo = ImageInfo(width: UInt64(imageSize.width),
+                                      height: UInt64(imageSize.height),
+                                      mimeType: mimeType,
+                                      fileSize: UInt64(fileSize),
                                       thumbnailInfo: thumbnailInfo,
-                                      thumbnailSource: nil,
-                                      blurhash: thumbnailResult.blurhash,
-                                      isAnimated: nil)
+                                      blurhash: thumbnailResult.blurhash)
             
             let mediaInfo = MediaInfo.image(imageURL: url, thumbnailURL: thumbnailResult.url, imageInfo: imageInfo)
             
@@ -333,10 +331,10 @@ nonisolated struct MediaUploadingPreprocessor {
             
             guard videoSize < maxUploadSize, thumbnailSize < maxUploadSize else { return .failure(.maxUploadSizeExceeded(limit: maxUploadSize)) }
             
-            let thumbnailInfo = ThumbnailInfo(height: UInt64(thumbnailResult.height),
-                                              width: UInt64(thumbnailResult.width),
-                                              mimetype: thumbnailResult.mimeType,
-                                              size: UInt64(thumbnailSize))
+            let thumbnailInfo = MatrixRustSDK.ThumbnailInfo(height: UInt64(thumbnailResult.height),
+                                                            width: UInt64(thumbnailResult.width),
+                                                            mimetype: thumbnailResult.mimeType,
+                                                            size: UInt64(thumbnailSize))
             
             let videoInfo = VideoInfo(duration: result.duration,
                                       height: UInt64(result.height),

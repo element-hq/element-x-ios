@@ -171,15 +171,15 @@ final class MediaUploadingPreprocessorTests {
         try compare(originalImageAt: url, toConvertedImageAt: convertedImageURL, withThumbnailAt: thumbnailURL)
         
         // Check resulting image info
-        #expect(imageInfo.mimetype == "image/jpeg")
+        #expect(imageInfo.mimeType == "image/jpeg")
         #expect(imageInfo.blurhash == "K%I#.NofkC_4ayayxujsWB")
-        #expect(isEqual(imageInfo.size ?? 0, 3_305_795, within: 100))
+        #expect(isEqual(imageInfo.fileSize ?? 0, 3_305_795, within: 100))
         #expect(imageInfo.width == 6103)
         #expect(imageInfo.height == 2621)
         
         #expect(imageInfo.thumbnailInfo != nil)
-        #expect(imageInfo.thumbnailInfo?.mimetype == "image/jpeg")
-        #expect(isEqual(imageInfo.thumbnailInfo?.size ?? 0, 87733, within: 100))
+        #expect(imageInfo.thumbnailInfo?.mimeType == "image/jpeg")
+        #expect(isEqual(imageInfo.thumbnailInfo?.fileSize ?? 0, 87733, within: 100))
         #expect(imageInfo.thumbnailInfo?.width == 800)
         #expect(imageInfo.thumbnailInfo?.height == 344)
         
@@ -195,9 +195,9 @@ final class MediaUploadingPreprocessorTests {
         try compare(originalImageAt: url, toConvertedImageAt: optimizedImageURL, withThumbnailAt: thumbnailURL)
         
         // Check optimised image info
-        #expect(optimizedImageInfo.mimetype == "image/jpeg")
+        #expect(optimizedImageInfo.mimeType == "image/jpeg")
         #expect(optimizedImageInfo.blurhash == "K%I#.NofkC_4ayaxxujsWB")
-        #expect(isEqual(optimizedImageInfo.size ?? 0, 523_809, within: 100))
+        #expect(isEqual(optimizedImageInfo.fileSize ?? 0, 523_809, within: 100))
         #expect(optimizedImageInfo.width == 2048)
         #expect(optimizedImageInfo.height == 879)
     }
@@ -215,15 +215,15 @@ final class MediaUploadingPreprocessorTests {
         try compare(originalImageAt: url, toConvertedImageAt: convertedImageURL, withThumbnailAt: thumbnailURL)
         
         // Check resulting image info
-        #expect(imageInfo.mimetype == "image/jpeg")
+        #expect(imageInfo.mimeType == "image/jpeg")
         #expect(imageInfo.blurhash == "KdE|0Ls+RP^-n*RP%OWAV@")
-        #expect(isEqual(imageInfo.size ?? 0, 4_414_666, within: 100))
+        #expect(isEqual(imageInfo.fileSize ?? 0, 4_414_666, within: 100))
         #expect(imageInfo.width == 3024)
         #expect(imageInfo.height == 4032)
         
         #expect(imageInfo.thumbnailInfo != nil)
-        #expect(imageInfo.thumbnailInfo?.mimetype == "image/jpeg")
-        #expect(isEqual(imageInfo.thumbnailInfo?.size ?? 0, 258_914, within: 100))
+        #expect(imageInfo.thumbnailInfo?.mimeType == "image/jpeg")
+        #expect(isEqual(imageInfo.thumbnailInfo?.fileSize ?? 0, 258_914, within: 100))
         #expect(imageInfo.thumbnailInfo?.width == 600)
         #expect(imageInfo.thumbnailInfo?.height == 800)
         
@@ -239,9 +239,9 @@ final class MediaUploadingPreprocessorTests {
         try compare(originalImageAt: url, toConvertedImageAt: optimizedImageURL, withThumbnailAt: thumbnailURL)
         
         // Check optimised image info
-        #expect(optimizedImageInfo.mimetype == "image/jpeg")
+        #expect(optimizedImageInfo.mimeType == "image/jpeg")
         #expect(optimizedImageInfo.blurhash == "KdE|0Ls+RP^-n*RP%OWAV@")
-        #expect(isEqual(optimizedImageInfo.size ?? 0, 1_466_366, within: 100))
+        #expect(isEqual(optimizedImageInfo.fileSize ?? 0, 1_466_366, within: 100))
         #expect(optimizedImageInfo.width == 1536)
         #expect(optimizedImageInfo.height == 2048)
     }
@@ -261,15 +261,15 @@ final class MediaUploadingPreprocessorTests {
         #expect(convertedImageURL.pathExtension == "png", "The file extension should match the MIME type.")
         
         // Check resulting image info
-        #expect(imageInfo.mimetype == "image/png")
+        #expect(imageInfo.mimeType == "image/png")
         #expect(imageInfo.blurhash == "K0TSUA~qfQ~qj[fQfQfQfQ")
-        #expect(isEqual(imageInfo.size ?? 0, 4868, within: 100))
+        #expect(isEqual(imageInfo.fileSize ?? 0, 4868, within: 100))
         #expect(imageInfo.width == 240)
         #expect(imageInfo.height == 240)
         
         #expect(imageInfo.thumbnailInfo != nil)
-        #expect(imageInfo.thumbnailInfo?.mimetype == "image/jpeg")
-        #expect(isEqual(imageInfo.thumbnailInfo?.size ?? 0, 1725, within: 100))
+        #expect(imageInfo.thumbnailInfo?.mimeType == "image/jpeg")
+        #expect(isEqual(imageInfo.thumbnailInfo?.fileSize ?? 0, 1725, within: 100))
         #expect(imageInfo.thumbnailInfo?.width == 240)
         #expect(imageInfo.thumbnailInfo?.height == 240)
         
@@ -287,9 +287,9 @@ final class MediaUploadingPreprocessorTests {
         #expect(optimizedImageURL.pathExtension == "png", "The file extension should match the MIME type.")
         
         // Check optimised image info
-        #expect(optimizedImageInfo.mimetype == "image/png")
+        #expect(optimizedImageInfo.mimeType == "image/png")
         #expect(optimizedImageInfo.blurhash == "K0TSUA~qfQ~qj[fQfQfQfQ")
-        #expect(isEqual(optimizedImageInfo.size ?? 0, 8199, within: 100))
+        #expect(isEqual(optimizedImageInfo.fileSize ?? 0, 8199, within: 100))
         // Assert that resizing didn't upscale to the maxPixelSize.
         #expect(optimizedImageInfo.width == 240)
         #expect(optimizedImageInfo.height == 240)
@@ -312,15 +312,15 @@ final class MediaUploadingPreprocessorTests {
         #expect(convertedImageURL.pathExtension == "heic", "The file extension should match the MIME type.")
         
         // Check resulting image info
-        #expect(imageInfo.mimetype == "image/heic")
+        #expect(imageInfo.mimeType == "image/heic")
         #expect(imageInfo.blurhash == "KGD]3ns:T00$kWxFXmt6xv")
-        #expect(isEqual(imageInfo.size ?? 0, 1_848_525, within: 100))
+        #expect(isEqual(imageInfo.fileSize ?? 0, 1_848_525, within: 100))
         #expect(imageInfo.width == 3024)
         #expect(imageInfo.height == 4032)
         
         #expect(imageInfo.thumbnailInfo != nil)
-        #expect(imageInfo.thumbnailInfo?.mimetype == "image/jpeg")
-        #expect(isEqual(imageInfo.thumbnailInfo?.size ?? 0, 218_108, within: 100))
+        #expect(imageInfo.thumbnailInfo?.mimeType == "image/jpeg")
+        #expect(isEqual(imageInfo.thumbnailInfo?.fileSize ?? 0, 218_108, within: 100))
         #expect(imageInfo.thumbnailInfo?.width == 600)
         #expect(imageInfo.thumbnailInfo?.height == 800)
         
@@ -340,9 +340,9 @@ final class MediaUploadingPreprocessorTests {
         #expect(optimizedImageURL.pathExtension == "jpeg", "The file extension should match the MIME type.")
         
         // Check optimised image info
-        #expect(optimizedImageInfo.mimetype == "image/jpeg")
+        #expect(optimizedImageInfo.mimeType == "image/jpeg")
         #expect(optimizedImageInfo.blurhash == "KGD]3ns:T00#kWxFXms:xv")
-        #expect(isEqual(optimizedImageInfo.size ?? 0, 1_063_370, within: 100))
+        #expect(isEqual(optimizedImageInfo.fileSize ?? 0, 1_063_370, within: 100))
         #expect(optimizedImageInfo.width == 1536)
         #expect(optimizedImageInfo.height == 2048)
     }
@@ -474,15 +474,15 @@ final class MediaUploadingPreprocessorTests {
         #expect(convertedImageURL.pathExtension == "gif", "The file extension should match the MIME type.")
         
         // Check resulting image info
-        #expect(imageInfo.mimetype == "image/gif")
+        #expect(imageInfo.mimeType == "image/gif")
         #expect(imageInfo.blurhash == "KpRMPTj[_NxuaeRj%MofMx")
-        #expect(isEqual(imageInfo.size ?? 0, originalSize, within: 100))
+        #expect(isEqual(imageInfo.fileSize ?? 0, originalSize, within: 100))
         #expect(imageInfo.width == 331)
         #expect(imageInfo.height == 472)
         
         #expect(imageInfo.thumbnailInfo != nil)
-        #expect(imageInfo.thumbnailInfo?.mimetype == "image/jpeg")
-        #expect(isEqual(imageInfo.thumbnailInfo?.size ?? 0, 34215, within: 100))
+        #expect(imageInfo.thumbnailInfo?.mimeType == "image/jpeg")
+        #expect(isEqual(imageInfo.thumbnailInfo?.fileSize ?? 0, 34215, within: 100))
         #expect(imageInfo.thumbnailInfo?.width == 331)
         #expect(imageInfo.thumbnailInfo?.height == 472)
         
@@ -500,9 +500,9 @@ final class MediaUploadingPreprocessorTests {
         #expect(optimizedImageURL.pathExtension == "gif", "The file extension should match the MIME type.")
         
         // Ensure optimised image is still the same as the original image.
-        #expect(optimizedImageInfo.mimetype == "image/gif")
+        #expect(optimizedImageInfo.mimeType == "image/gif")
         #expect(optimizedImageInfo.blurhash == "KpRMPTj[_NxuaeRj%MofMx")
-        #expect(isEqual(optimizedImageInfo.size ?? 0, originalSize, within: 100))
+        #expect(isEqual(optimizedImageInfo.fileSize ?? 0, originalSize, within: 100))
         #expect(optimizedImageInfo.width == 331)
         #expect(optimizedImageInfo.height == 472)
     }
@@ -538,7 +538,7 @@ final class MediaUploadingPreprocessorTests {
         try compare(originalImageAt: url, toConvertedImageAt: convertedImageURL, withThumbnailAt: thumbnailURL)
         
         // Check resulting image info
-        #expect(imageInfo.mimetype == "image/jpeg")
+        #expect(imageInfo.mimeType == "image/jpeg")
         #expect(imageInfo.width == 2848)
         #expect(imageInfo.height == 4272)
         
@@ -558,7 +558,7 @@ final class MediaUploadingPreprocessorTests {
         try compare(originalImageAt: url, toConvertedImageAt: optimizedImageURL, withThumbnailAt: thumbnailURL)
         
         // Check optimised image info
-        #expect(optimizedImageInfo.mimetype == "image/jpeg")
+        #expect(optimizedImageInfo.mimeType == "image/jpeg")
         #expect(optimizedImageInfo.width == 1365)
         #expect(optimizedImageInfo.height == 2048)
     }

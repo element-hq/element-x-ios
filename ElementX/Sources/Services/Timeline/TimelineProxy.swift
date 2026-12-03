@@ -354,7 +354,7 @@ final class TimelineProxy: TimelineProxyProtocol {
                                                               mentions: nil,
                                                               inReplyTo: nil),
                                                 thumbnailSource: .file(filename: thumbnailURL.path(percentEncoded: false)),
-                                                imageInfo: imageInfo)
+                                                imageInfo: imageInfo.rustValue)
             
             requestHandle(handle)
             
@@ -566,7 +566,7 @@ final class TimelineProxy: TimelineProxyProtocol {
         MXLog.info("Sending sticker")
         
         do {
-            _ = try await timeline.sendSticker(body: image.body, url: image.mediaSource.url.absoluteString, info: image.info)
+            _ = try await timeline.sendSticker(body: image.body, url: image.mediaSource.url.absoluteString, info: image.info?.rustValue)
             MXLog.info("Finished sending sticker")
             return .success(())
         } catch {

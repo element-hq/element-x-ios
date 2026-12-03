@@ -22,17 +22,6 @@ struct ImagePack: Identifiable, Hashable {
         let mediaSource: MediaSourceProxy
         /// Metadata about the image, sent along with it as a sticker.
         var info: ImageInfo?
-        
-        // `ImageInfo` isn't `Hashable`, and only describes the media anyway.
-        static func == (lhs: Image, rhs: Image) -> Bool {
-            lhs.shortcode == rhs.shortcode && lhs.body == rhs.body && lhs.mediaSource == rhs.mediaSource
-        }
-        
-        func hash(into hasher: inout Hasher) {
-            hasher.combine(shortcode)
-            hasher.combine(body)
-            hasher.combine(mediaSource)
-        }
     }
     
     let id: String
@@ -58,7 +47,7 @@ extension ImagePack {
                   let mediaSource = try? MediaSourceProxy(url: url, mimeType: image.info?.mimetype) else {
                 return nil
             }
-            return Image(shortcode: image.shortcode, body: image.body, mediaSource: mediaSource, info: image.info)
+            return Image(shortcode: image.shortcode, body: image.body, mediaSource: mediaSource, info: image.info.map(ImageInfo.init))
         }
         avatar = rustValue.avatarUrl.flatMap { URL(string: $0) }.flatMap { try? MediaSourceProxy(url: $0, mimeType: nil) }
     }
