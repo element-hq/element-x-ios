@@ -139,14 +139,6 @@ extension AccessibilityTests {
         try await performAccessibilityAudit(named: "EditRoomAddressScreen_Previews")
     }
 
-    func testEmojiPickerScreenHeaderView() async throws {
-        try await performAccessibilityAudit(named: "EmojiPickerScreenHeaderView_Previews")
-    }
-
-    func testEmojiPickerScreen() async throws {
-        try await performAccessibilityAudit(named: "EmojiPickerScreen_Previews")
-    }
-
     func testEmoteRoomTimelineView() async throws {
         try await performAccessibilityAudit(named: "EmoteRoomTimelineView_Previews")
     }
@@ -165,6 +157,14 @@ extension AccessibilityTests {
 
     func testEstimatedWaveformView() async throws {
         try await performAccessibilityAudit(named: "EstimatedWaveformView_Previews")
+    }
+
+    func testExpressionPickerScreenHeaderView() async throws {
+        try await performAccessibilityAudit(named: "ExpressionPickerScreenHeaderView_Previews")
+    }
+
+    func testExpressionPickerScreen() async throws {
+        try await performAccessibilityAudit(named: "ExpressionPickerScreen_Previews")
     }
 
     func testFileMediaEventsTimelineView() async throws {

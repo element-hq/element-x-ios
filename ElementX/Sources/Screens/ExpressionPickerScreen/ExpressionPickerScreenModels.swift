@@ -8,16 +8,16 @@
 
 import Foundation
 
-typealias EmojiPickerScreenContinuation = AsyncStream<EmojiPickerItem>.Continuation
-enum EmojiPickerScreenMode { case reaction, userStatus, sticker }
+typealias ExpressionPickerScreenContinuation = AsyncStream<ExpressionPickerItem>.Continuation
+enum ExpressionPickerScreenMode { case reaction, userStatus, sticker }
 
-enum EmojiPickerScreenViewModelAction {
+enum ExpressionPickerScreenViewModelAction {
     case dismiss
 }
 
-struct EmojiPickerScreenViewState: BindableState {
-    let mode: EmojiPickerScreenMode
-    var categories: [EmojiPickerEmojiCategoryViewData]
+struct ExpressionPickerScreenViewState: BindableState {
+    let mode: ExpressionPickerScreenMode
+    var categories: [ExpressionPickerEmojiCategoryViewData]
     var selectedEmojis: Set<String>
     
     var title: String {
@@ -29,15 +29,15 @@ struct EmojiPickerScreenViewState: BindableState {
     }
 }
 
-enum EmojiPickerScreenViewAction {
+enum ExpressionPickerScreenViewAction {
     case search(searchString: String)
-    case emojiTapped(emoji: EmojiPickerEmojiViewData)
+    case emojiTapped(emoji: ExpressionPickerEmojiViewData)
     case dismiss
 }
 
-struct EmojiPickerEmojiCategoryViewData: Identifiable {
+struct ExpressionPickerEmojiCategoryViewData: Identifiable {
     let id: String
-    let emojis: [EmojiPickerEmojiViewData]
+    let emojis: [ExpressionPickerEmojiViewData]
     /// The name of the category when it isn't one of the built-in ones (e.g. a custom image pack).
     var customName: String?
     /// Shown below the name, e.g. the attribution of a custom image pack.
@@ -74,12 +74,12 @@ struct EmojiPickerEmojiCategoryViewData: Identifiable {
     }
 }
 
-struct EmojiPickerEmojiViewData: Identifiable {
+struct ExpressionPickerEmojiViewData: Identifiable {
     var id: String
-    let item: EmojiPickerItem
+    let item: ExpressionPickerItem
 }
 
-enum EmojiPickerItem: Hashable {
+enum ExpressionPickerItem: Hashable {
     case emoji(String)
     case customImage(ImagePack.Image)
     

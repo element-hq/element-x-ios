@@ -56,7 +56,7 @@ extension RoomFlowCoordinator {
         case inviteUsersScreen(flow: InviteUsersFlow, previousState: State)
         case mediaUploadPicker(mode: MediaPickerScreenMode, caption: NSAttributedString, previousState: State)
         case mediaUploadPreview(mediaURLs: [URL], caption: NSAttributedString?, previousState: State)
-        case emojiPicker(selectedEmojis: Set<String>, previousState: State)
+        case expressionPicker(selectedEmojis: Set<String>, previousState: State)
         case mapNavigator(previousState: State)
         case messageForwarding(forwardingPayload: MessageForwardingPayload, previousState: State)
         case reportContent(itemID: TimelineItemIdentifier, senderID: String, previousState: State)
@@ -92,8 +92,8 @@ extension RoomFlowCoordinator {
         var timelineController: TimelineControllerProtocol?
         var spaceRoomListProxy: SpaceRoomListProxyProtocol?
         var authorizedSpacesSelection: AuthorizedSpacesSelection?
-        var emojiPickerContinuation: EmojiPickerScreenContinuation?
-        var emojiPickerMode: EmojiPickerScreenMode?
+        var expressionPickerContinuation: ExpressionPickerScreenContinuation?
+        var expressionPickerMode: ExpressionPickerScreenMode?
     }
     
     enum Event: EventType {
@@ -137,8 +137,8 @@ extension RoomFlowCoordinator {
         case presentMediaUploadPreview(mediaURLs: [URL], caption: NSAttributedString?)
         case dismissMediaUploadPreview
         
-        case presentEmojiPicker(selectedEmojis: Set<String>)
-        case dismissEmojiPicker
+        case presentExpressionPicker(selectedEmojis: Set<String>)
+        case dismissExpressionPicker
         
         case presentMapNavigator(interactionMode: LocationSharingInteractionMode)
         case dismissMapNavigator
@@ -213,8 +213,8 @@ extension RoomFlowCoordinator {
             case (.room, .presentMediaUploadPreview(let mediaURLs, let caption)):
                 return .mediaUploadPreview(mediaURLs: mediaURLs, caption: caption, previousState: fromState)
                 
-            case (.room, .presentEmojiPicker(let selectedEmojis)):
-                return .emojiPicker(selectedEmojis: selectedEmojis, previousState: fromState)
+            case (.room, .presentExpressionPicker(let selectedEmojis)):
+                return .expressionPicker(selectedEmojis: selectedEmojis, previousState: fromState)
                 
             case (.room, .presentMessageForwarding(let forwardingPayload)):
                 return .messageForwarding(forwardingPayload: forwardingPayload, previousState: fromState)
@@ -262,8 +262,8 @@ extension RoomFlowCoordinator {
             case (.thread, .presentMediaUploadPreview(let mediaURLs, let caption)):
                 return .mediaUploadPreview(mediaURLs: mediaURLs, caption: caption, previousState: fromState)
                 
-            case (.thread, .presentEmojiPicker(let selectedEmojis)):
-                return .emojiPicker(selectedEmojis: selectedEmojis, previousState: fromState)
+            case (.thread, .presentExpressionPicker(let selectedEmojis)):
+                return .expressionPicker(selectedEmojis: selectedEmojis, previousState: fromState)
                 
             case (.thread, .presentMessageForwarding(let forwardingPayload)):
                 return .messageForwarding(forwardingPayload: forwardingPayload, previousState: fromState)
@@ -282,7 +282,7 @@ extension RoomFlowCoordinator {
             case (.mediaUploadPicker(_, _, let previousState), .dismissMediaUploadPicker):
                 return previousState
                 
-            case (.emojiPicker(_, let previouState), .dismissEmojiPicker):
+            case (.expressionPicker(_, let previouState), .dismissExpressionPicker):
                 return previouState
                 
             case (.reportContent(_, _, let previousState), .dismissReportContent):

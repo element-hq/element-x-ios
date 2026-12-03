@@ -9,8 +9,8 @@
 import Compound
 import SwiftUI
 
-struct EmojiPickerScreen: View {
-    let context: EmojiPickerScreenViewModel.Context
+struct ExpressionPickerScreen: View {
+    let context: ExpressionPickerScreenViewModel.Context
     
     @State var searchString = ""
     @State private var isSearching = false
@@ -58,7 +58,7 @@ struct EmojiPickerScreen: View {
                                 .accessibilityLabel(accessibilityLabel(for: emoji.item))
                             }
                         } header: {
-                            EmojiPickerScreenHeaderView(title: category.name, subtitle: category.subtitle)
+                            ExpressionPickerScreenHeaderView(title: category.name, subtitle: category.subtitle)
                                 .padding(.horizontal, 13)
                                 .padding(.top, 10)
                         }
@@ -82,7 +82,7 @@ struct EmojiPickerScreen: View {
         }
     }
     
-    private func accessibilityLabel(for item: EmojiPickerItem) -> String {
+    private func accessibilityLabel(for item: ExpressionPickerItem) -> String {
         let name = switch item {
         case .emoji(let emoji): emoji
         case .customImage(let image): image.body
@@ -127,21 +127,21 @@ struct EmojiPickerScreen: View {
 // MARK: - Previews
 
 @available(iOS 26.0, *)
-struct EmojiPickerScreen_Previews: PreviewProvider, TestablePreview {
-    static let viewModel = EmojiPickerScreenViewModel(selectedEmojis: ["😀", "😄"],
-                                                      emojiProvider: EmojiProvider(userSettings: .mock()),
-                                                      continuation: AsyncStream<EmojiPickerItem>.makeStream().continuation)
+struct ExpressionPickerScreen_Previews: PreviewProvider, TestablePreview {
+    static let viewModel = ExpressionPickerScreenViewModel(selectedEmojis: ["😀", "😄"],
+                                                           emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                           continuation: AsyncStream<ExpressionPickerItem>.makeStream().continuation)
     
     static let emoticonsViewModel = {
         let emoticons = (1...5).map { ImagePack.Image(shortcode: "windmill\($0)", body: "Windmill \($0)", mediaSource: TimelineImageInfo.mockImage.source) }
         let imagePackProvider = ImagePackProviderMock()
         imagePackProvider.imagePacksReturnValue = .success([ImagePack(id: "windmills", displayName: "Windmills",
                                                                       isEmoticonPack: true, isStickerPack: false, images: emoticons)])
-        return EmojiPickerScreenViewModel(selectedEmojis: [],
-                                          emojiProvider: EmojiProvider(userSettings: .mock()),
-                                          imagePackProvider: imagePackProvider,
-                                          mediaProvider: MediaProviderMock(.init()),
-                                          continuation: AsyncStream<EmojiPickerItem>.makeStream().continuation)
+        return ExpressionPickerScreenViewModel(selectedEmojis: [],
+                                               emojiProvider: EmojiProvider(userSettings: .mock()),
+                                               imagePackProvider: imagePackProvider,
+                                               mediaProvider: MediaProviderMock(.init()),
+                                               continuation: AsyncStream<ExpressionPickerItem>.makeStream().continuation)
     }()
     
     static let stickersViewModel = {
@@ -149,38 +149,38 @@ struct EmojiPickerScreen_Previews: PreviewProvider, TestablePreview {
         let imagePackProvider = ImagePackProviderMock()
         imagePackProvider.imagePacksReturnValue = .success([ImagePack(id: "windmills", displayName: "Windmills", attribution: "Photos by the Element team",
                                                                       isEmoticonPack: false, isStickerPack: true, images: stickers)])
-        return EmojiPickerScreenViewModel(mode: .sticker,
-                                          selectedEmojis: [],
-                                          emojiProvider: EmojiProvider(userSettings: .mock()),
-                                          imagePackProvider: imagePackProvider,
-                                          mediaProvider: MediaProviderMock(.init()),
-                                          continuation: AsyncStream<EmojiPickerItem>.makeStream().continuation)
+        return ExpressionPickerScreenViewModel(mode: .sticker,
+                                               selectedEmojis: [],
+                                               emojiProvider: EmojiProvider(userSettings: .mock()),
+                                               imagePackProvider: imagePackProvider,
+                                               mediaProvider: MediaProviderMock(.init()),
+                                               continuation: AsyncStream<ExpressionPickerItem>.makeStream().continuation)
     }()
     
     static var previews: some View {
-        EmojiPickerScreen(context: viewModel.context)
+        ExpressionPickerScreen(context: viewModel.context)
             .previewDisplayName("Screen")
             .snapshotPreferences(expect: viewModel.context.observe(\.viewState.categories).map { !$0.isEmpty })
         
-        EmojiPickerScreen(context: emoticonsViewModel.context)
+        ExpressionPickerScreen(context: emoticonsViewModel.context)
             .previewDisplayName("Emoticons")
             .snapshotPreferences(expect: emoticonsViewModel.context.observe(\.viewState.categories).map { $0.first?.id == "windmills" })
         
-        EmojiPickerScreen(context: stickersViewModel.context)
+        ExpressionPickerScreen(context: stickersViewModel.context)
             .previewDisplayName("Stickers")
             .snapshotPreferences(expect: stickersViewModel.context.observe(\.viewState.categories).map { !$0.isEmpty })
     }
 }
 
-struct EmojiPickerScreenSheet_Previews: PreviewProvider {
-    static let viewModel = EmojiPickerScreenViewModel(selectedEmojis: ["😀", "😄"],
-                                                      emojiProvider: EmojiProvider(userSettings: .mock()),
-                                                      continuation: AsyncStream<EmojiPickerItem>.makeStream().continuation)
+struct ExpressionPickerScreenSheet_Previews: PreviewProvider {
+    static let viewModel = ExpressionPickerScreenViewModel(selectedEmojis: ["😀", "😄"],
+                                                           emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                           continuation: AsyncStream<ExpressionPickerItem>.makeStream().continuation)
     
     static var previews: some View {
         Text("Timeline view")
             .sheet(isPresented: .constant(true)) {
-                EmojiPickerScreen(context: viewModel.context)
+                ExpressionPickerScreen(context: viewModel.context)
             }
             .previewDisplayName("Sheet")
     }

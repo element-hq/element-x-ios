@@ -12,7 +12,7 @@ enum SettingsScreenViewModelAction {
     case close
     
     case userDetails
-    case userStatusEmojiPicker(EmojiPickerScreenContinuation)
+    case userStatusExpressionPicker(ExpressionPickerScreenContinuation)
     
     case addAccount
     case switchAccount(userID: String)

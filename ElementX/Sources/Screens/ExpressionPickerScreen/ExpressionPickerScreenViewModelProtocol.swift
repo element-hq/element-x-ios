@@ -8,9 +8,9 @@
 
 import Combine
 
-protocol EmojiPickerScreenViewModelProtocol {
-    var actions: AnyPublisher<EmojiPickerScreenViewModelAction, Never> { get }
-    var context: EmojiPickerScreenViewModelType.Context { get }
+protocol ExpressionPickerScreenViewModelProtocol {
+    var actions: AnyPublisher<ExpressionPickerScreenViewModelAction, Never> { get }
+    var context: ExpressionPickerScreenViewModelType.Context { get }
     
     func stop()
 }

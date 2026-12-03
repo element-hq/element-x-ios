@@ -214,8 +214,8 @@ class TimelineViewModel: TimelineViewModelType, TimelineViewModelProtocol {
             forwardSelection()
         case .tappedOnSenderDetails(let sender):
             handleTappedOnSenderDetails(sender: sender)
-        case .displayEmojiPicker(let itemID):
-            timelineInteractionHandler.displayEmojiPicker(for: itemID)
+        case .displayExpressionPicker(let itemID):
+            timelineInteractionHandler.displayExpressionPicker(for: itemID)
         case .displayReactionSummary(let itemID, let key):
             displayReactionSummary(for: itemID, selectedKey: key)
         case .displayReadReceipts(let itemID):
@@ -535,8 +535,8 @@ class TimelineViewModel: TimelineViewModelType, TimelineViewModelProtocol {
                     displayAlert(.audioRecodingPermissionError)
                 case .displayErrorToast(let title):
                     displayErrorToast(title)
-                case .displayEmojiPicker(let selectedEmojis, let continuation):
-                    actionsSubject.send(.displayEmojiPicker(mode: .reaction, selectedEmojis: selectedEmojis, continuation: continuation))
+                case .displayExpressionPicker(let selectedEmojis, let continuation):
+                    actionsSubject.send(.displayExpressionPicker(mode: .reaction, selectedEmojis: selectedEmojis, continuation: continuation))
                 case .willAddReaction(let key, let itemID):
                     prepareReactionEffect(for: key, on: itemID)
                 case .displayMessageForwarding(let itemID):
@@ -1213,8 +1213,8 @@ extension TimelineViewModel {
 
 private extension TimelineViewModel {
     func displayStickerPicker() {
-        let (stream, continuation) = AsyncStream<EmojiPickerItem>.makeStream()
-        actionsSubject.send(.displayEmojiPicker(mode: .sticker, selectedEmojis: [], continuation: continuation))
+        let (stream, continuation) = AsyncStream<ExpressionPickerItem>.makeStream()
+        actionsSubject.send(.displayExpressionPicker(mode: .sticker, selectedEmojis: [], continuation: continuation))
         
         Task { [weak self, timelineController] in
             for await item in stream {

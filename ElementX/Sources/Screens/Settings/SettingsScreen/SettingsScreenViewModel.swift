@@ -165,8 +165,8 @@ class SettingsScreenViewModel: SettingsScreenViewModelType, SettingsScreenViewMo
     
     private var pickCustomEmojiCancellable: AnyCancellable?
     private func pickCustomEmoji() {
-        let (stream, continuation) = AsyncStream<EmojiPickerItem>.makeStream()
-        actionsSubject.send(.userStatusEmojiPicker(continuation))
+        let (stream, continuation) = AsyncStream<ExpressionPickerItem>.makeStream()
+        actionsSubject.send(.userStatusExpressionPicker(continuation))
         
         pickCustomEmojiCancellable = Task { [weak self] in
             for await case let .emoji(emoji) in stream {

@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct EmojiPickerScreenHeaderView: View {
+struct ExpressionPickerScreenHeaderView: View {
     let title: String
     var subtitle: String?
     
@@ -28,8 +28,8 @@ struct EmojiPickerScreenHeaderView: View {
     }
 }
 
-struct EmojiPickerScreenHeaderView_Previews: PreviewProvider, TestablePreview {
+struct ExpressionPickerScreenHeaderView_Previews: PreviewProvider, TestablePreview {
     static var previews: some View {
-        EmojiPickerScreenHeaderView(title: "Title")
+        ExpressionPickerScreenHeaderView(title: "Title")
     }
 }

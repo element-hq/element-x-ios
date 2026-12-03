@@ -38,7 +38,7 @@ enum RoomScreenCoordinatorAction {
     case presentPollForm(mode: PollFormMode)
     case presentLocationViewer(StaticLocationData)
     case presentLiveLocationViewer(sender: TimelineItemSender?, initialLiveLocationShare: LiveLocationShare?)
-    case presentEmojiPicker(mode: EmojiPickerScreenMode, selectedEmojis: Set<String>, continuation: EmojiPickerScreenContinuation)
+    case presentExpressionPicker(mode: ExpressionPickerScreenMode, selectedEmojis: Set<String>, continuation: ExpressionPickerScreenContinuation)
     case presentRoomMemberDetails(userID: String)
     case presentMessageForwarding(forwardingPayload: MessageForwardingPayload)
     case presentPinnedEventsTimeline
@@ -113,8 +113,8 @@ final class RoomScreenCoordinator: CoordinatorProtocol {
                 guard let self else { return }
                 
                 switch action {
-                case .displayEmojiPicker(let mode, let selectedEmojis, let continuation):
-                    actionsSubject.send(.presentEmojiPicker(mode: mode, selectedEmojis: selectedEmojis, continuation: continuation))
+                case .displayExpressionPicker(let mode, let selectedEmojis, let continuation):
+                    actionsSubject.send(.presentExpressionPicker(mode: mode, selectedEmojis: selectedEmojis, continuation: continuation))
                 case .displayReportContent(let itemID, let senderID):
                     actionsSubject.send(.presentReportContent(itemID: itemID, senderID: senderID))
                 case .displayCameraPicker:

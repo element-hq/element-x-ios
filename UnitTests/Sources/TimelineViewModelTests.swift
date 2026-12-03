@@ -918,11 +918,11 @@ final class TimelineViewModelTests {
         let viewModel = makeViewModel(timelineController: timelineController)
         
         let deferred = deferFulfillment(viewModel.actions) { action in
-            guard case .displayEmojiPicker(mode: .sticker, _, _) = action else { return false }
+            guard case .displayExpressionPicker(mode: .sticker, _, _) = action else { return false }
             return true
         }
         viewModel.process(composerAction: .attach(.sticker))
-        guard case let .displayEmojiPicker(_, _, continuation) = try await deferred.fulfill() else { return }
+        guard case let .displayExpressionPicker(_, _, continuation) = try await deferred.fulfill() else { return }
         
         await waitForConfirmation("The sticker is sent") { confirmation in
             timelineController.sendStickerClosure = { image in

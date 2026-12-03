@@ -9,8 +9,8 @@
 import Combine
 import SwiftUI
 
-struct EmojiPickerScreenCoordinatorParameters {
-    let mode: EmojiPickerScreenMode
+struct ExpressionPickerScreenCoordinatorParameters {
+    let mode: ExpressionPickerScreenMode
     /// Any emojis that should be displayed as already selected.
     let selectedEmojis: Set<String>
     let emojiProvider: EmojiProviderProtocol
@@ -18,30 +18,30 @@ struct EmojiPickerScreenCoordinatorParameters {
     var imagePackProvider: ImagePackProviderProtocol?
     var mediaProvider: MediaProviderProtocol?
     /// A continuation that yields the selected emoji.
-    let continuation: EmojiPickerScreenContinuation
+    let continuation: ExpressionPickerScreenContinuation
 }
 
-enum EmojiPickerScreenCoordinatorAction {
+enum ExpressionPickerScreenCoordinatorAction {
     case dismiss
 }
 
-final class EmojiPickerScreenCoordinator: CoordinatorProtocol {
-    private var viewModel: EmojiPickerScreenViewModelProtocol
+final class ExpressionPickerScreenCoordinator: CoordinatorProtocol {
+    private var viewModel: ExpressionPickerScreenViewModelProtocol
     
-    private let actionsSubject: PassthroughSubject<EmojiPickerScreenCoordinatorAction, Never> = .init()
+    private let actionsSubject: PassthroughSubject<ExpressionPickerScreenCoordinatorAction, Never> = .init()
     private var cancellables = Set<AnyCancellable>()
     
-    var actions: AnyPublisher<EmojiPickerScreenCoordinatorAction, Never> {
+    var actions: AnyPublisher<ExpressionPickerScreenCoordinatorAction, Never> {
         actionsSubject.eraseToAnyPublisher()
     }
     
-    init(parameters: EmojiPickerScreenCoordinatorParameters) {
-        viewModel = EmojiPickerScreenViewModel(mode: parameters.mode,
-                                               selectedEmojis: parameters.selectedEmojis,
-                                               emojiProvider: parameters.emojiProvider,
-                                               imagePackProvider: parameters.imagePackProvider,
-                                               mediaProvider: parameters.mediaProvider,
-                                               continuation: parameters.continuation)
+    init(parameters: ExpressionPickerScreenCoordinatorParameters) {
+        viewModel = ExpressionPickerScreenViewModel(mode: parameters.mode,
+                                                    selectedEmojis: parameters.selectedEmojis,
+                                                    emojiProvider: parameters.emojiProvider,
+                                                    imagePackProvider: parameters.imagePackProvider,
+                                                    mediaProvider: parameters.mediaProvider,
+                                                    continuation: parameters.continuation)
     }
     
     func start() {
@@ -62,6 +62,6 @@ final class EmojiPickerScreenCoordinator: CoordinatorProtocol {
     }
     
     func toPresentable() -> AnyView {
-        AnyView(EmojiPickerScreen(context: viewModel.context))
+        AnyView(ExpressionPickerScreen(context: viewModel.context))
     }
 }

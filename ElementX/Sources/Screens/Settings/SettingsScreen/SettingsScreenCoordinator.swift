@@ -20,7 +20,7 @@ enum SettingsScreenCoordinatorAction {
     case dismiss
     
     case userDetails
-    case userStatusEmojiPicker(EmojiPickerScreenContinuation)
+    case userStatusExpressionPicker(ExpressionPickerScreenContinuation)
     
     case addAccount
     case switchAccount(userID: String)
@@ -73,8 +73,8 @@ final class SettingsScreenCoordinator: CoordinatorProtocol {
                     
                 case .userDetails:
                     actionsSubject.send(.userDetails)
-                case let .userStatusEmojiPicker(continuation):
-                    actionsSubject.send(.userStatusEmojiPicker(continuation))
+                case let .userStatusExpressionPicker(continuation):
+                    actionsSubject.send(.userStatusExpressionPicker(continuation))
                     
                 case .addAccount:
                     actionsSubject.send(.addAccount)
