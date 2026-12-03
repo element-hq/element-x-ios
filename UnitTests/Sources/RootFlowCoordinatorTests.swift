@@ -12,52 +12,24 @@ import Testing
 
 struct RootFlowCoordinatorTests {
     private let navigationRootCoordinator = NavigationRootCoordinator()
-    private let userSessionManager: UserSessionManagerMock
+    private var userSessionManager: UserSessionManagerMock!
     private let userSessionManagerCallbacks = PassthroughSubject<UserSessionManagerCallback, Never>()
     private let targetContext = Target.Context.mock
     private let userIndicatorController = UserIndicatorControllerMock()
-    private let clientProxy: ClientProxyMock
-    private let elementCallManager: ElementCallManagerMock
+    private var clientProxy: ClientProxyMock!
+    private var elementCallManager: ElementCallManagerMock!
     private let callManagerActions = PassthroughSubject<ElementCallManagerAction, Never>()
     private let sessionVerificationActions = PassthroughSubject<SessionVerificationManagerAction, Never>()
     private let roomID = "1"
     private let inviteRoomID = "someAwesomeRoomId1"
     
-    private let rootFlowCoordinator: RootFlowCoordinator
-    
-    init() {
-        clientProxy = ClientProxyMock(.init(userID: "@alice:matrix.org",
-                                            deviceID: "alice-device-id",
-                                            roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded([RoomSummary].mockRooms + .mockInvites)))))
-        clientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock.invited())
-        
-        let userSession = UserSessionMock(.init(clientProxy: clientProxy))
-        userSessionManager = UserSessionManagerMock(.init(sessions: [userSession],
-                                                          callbacksPublisher: userSessionManagerCallbacks.eraseToAnyPublisher()))
-        userSessionManager.sessionForClosure = { userID in userID == "@alice:matrix.org" ? userSession : nil }
-        
-        elementCallManager = ElementCallManagerMock(.init(actionsPublisher: callManagerActions.eraseToAnyPublisher()))
-        let appMediator = AppMediatorMock(.init())
-        (appMediator.windowManager as? WindowManagerMock)?.mainWindow = UIWindow()
-        
-        rootFlowCoordinator = RootFlowCoordinator(navigationRootCoordinator: navigationRootCoordinator,
-                                                  userSessionManager: userSessionManager,
-                                                  elementCallManager: elementCallManager,
-                                                  sessionVerificationManager: SessionVerificationManagerMock(.init(actionsPublisher: sessionVerificationActions.eraseToAnyPublisher())),
-                                                  appLockService: AppLockServiceMock(),
-                                                  bugReportService: BugReportServiceMock(.init()),
-                                                  appMediator: appMediator,
-                                                  appSettings: .volatile(),
-                                                  appHooks: AppHooks(),
-                                                  analyticsService: AnalyticsServiceMock(.init()),
-                                                  userIndicatorController: userIndicatorController,
-                                                  targetContext: targetContext)
-    }
+    private var rootFlowCoordinator: RootFlowCoordinator!
     
     // MARK: Pending routes
     
     @Test("A route received before the user session flow starts is opened once it does")
-    func pendingRoute() async throws {
+    mutating func pendingRoute() async throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@alice:matrix.org", awaitsRoom: false, animated: false)
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         
@@ -68,7 +40,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("A pending invite only waits for its room to sync once the user session flow starts")
-    func pendingInvite() {
+    mutating func pendingInvite() {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.room(roomID: inviteRoomID, via: []), userID: "@alice:matrix.org", awaitsRoom: true, animated: false)
         #expect(clientProxy.roomsToAwait.isEmpty)
         
@@ -79,11 +52,10 @@ struct RootFlowCoordinatorTests {
     // MARK: Routes for another account
     
     @Test("A route for another signed-in account switches to that account, then opens there")
-    func routeForOtherAccount() async throws {
+    mutating func routeForOtherAccount() async throws {
+        setupCoordinator(withBob: true)
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
-        _ = addBob()
-        switchAccountsOnSelection()
         
         rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
         
@@ -96,10 +68,9 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("A route for another account waits for its room on that account")
-    func inviteForOtherAccount() throws {
+    mutating func inviteForOtherAccount() throws {
+        setupCoordinator(withBob: true)
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
-        _ = addBob()
-        switchAccountsOnSelection()
         let bobClientProxy = try #require(userSessionManager.session(for: "@bob:matrix.org")?.clientProxy as? ClientProxyMock)
         
         rootFlowCoordinator.handleAppRoute(.room(roomID: inviteRoomID, via: []), userID: "@bob:matrix.org", awaitsRoom: true, animated: false)
@@ -109,11 +80,10 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("A route for another account switches to that account beneath a verification in progress, without opening there")
-    func otherAccountRouteDuringVerification() async throws {
+    mutating func otherAccountRouteDuringVerification() async throws {
+        setupCoordinator(withBob: true)
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
-        _ = addBob()
-        switchAccountsOnSelection()
         sessionVerificationActions.send(.mockDevice)
         let verificationScreen = try #require(sessionVerificationScreenCoordinator)
         
@@ -130,7 +100,8 @@ struct RootFlowCoordinatorTests {
     // MARK: Routes while a flow is shown
     
     @Test("A route that needs a session is ignored when not signed in")
-    func routeDuringAuthentication() async throws {
+    mutating func routeDuringAuthentication() async throws {
+        setupCoordinator()
         #expect(navigationRootCoordinator.rootCoordinator == nil)
         #expect(targetContext.statePublisher.value.authenticationHomeserver == nil)
         
@@ -149,21 +120,24 @@ struct RootFlowCoordinatorTests {
     // MARK: Session restoration
     
     @Test("Restoring the active account's session shows its flow")
-    func activeSessionRestoration() {
+    mutating func activeSessionRestoration() {
+        setupCoordinator()
         userSessionManagerCallbacks.send(.didRestoreSession(userID: "@alice:matrix.org"))
         
         #expect(navigationRootCoordinator.rootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
     }
     
     @Test("Restoring an account that isn't active shows nothing")
-    func inactiveSessionRestoration() {
+    mutating func inactiveSessionRestoration() {
+        setupCoordinator()
         userSessionManagerCallbacks.send(.didRestoreSession(userID: "@bob:matrix.org"))
         
         #expect(navigationRootCoordinator.rootCoordinator == nil)
     }
     
     @Test("A failed restore at launch shows a toast and waits for the other accounts to restore")
-    func failedRestoration() {
+    mutating func failedRestoration() {
+        setupCoordinator()
         // Given an account that's still restoring.
         userSessionManager.activeSession = nil
         userSessionManager.userIDs = ["@bob:matrix.org"]
@@ -177,7 +151,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Authentication is shown once every account has failed to restore at launch")
-    func lastFailedRestoration() {
+    mutating func lastFailedRestoration() {
+        setupCoordinator()
         // Given no accounts left to restore.
         userSessionManager.activeSession = nil
         userSessionManager.userIDs = []
@@ -193,7 +168,8 @@ struct RootFlowCoordinatorTests {
     // MARK: Account removal
     
     @Test("Removing the shown account switches to the next account's flow")
-    func shownAccountRemoval() async throws {
+    mutating func shownAccountRemoval() async throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
         
@@ -213,7 +189,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("The server logging out the shown account tells the user, while waiting for another account to restore")
-    func shownAccountRemoteLogoutWhileRestoring() {
+    mutating func shownAccountRemoteLogoutWhileRestoring() {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
         
@@ -226,7 +203,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("The server logging out an account that isn't shown tells the user, leaving the shown account in place")
-    func backgroundAccountRemoteLogout() {
+    mutating func backgroundAccountRemoteLogout() {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         let rootCoordinator = navigationRootCoordinator.rootCoordinator
         
@@ -239,7 +217,8 @@ struct RootFlowCoordinatorTests {
     // MARK: Authentication
     
     @Test("Starting authentication from a user session flow closes its secondary windows")
-    func authenticationFromUserSession() async throws {
+    mutating func authenticationFromUserSession() async throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         #expect(navigationRootCoordinator.rootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
         
@@ -256,7 +235,8 @@ struct RootFlowCoordinatorTests {
     // MARK: Account selection
     
     @Test("Selecting an account during authentication leaves it in place")
-    func accountSelectionDuringAuthentication() {
+    mutating func accountSelectionDuringAuthentication() {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.authentication, animated: false)
         let authenticationRootCoordinator = navigationRootCoordinator.rootCoordinator
         #expect(authenticationRootCoordinator is NavigationStackCoordinator)
@@ -269,7 +249,8 @@ struct RootFlowCoordinatorTests {
     // MARK: Calls
     
     @Test("The call route asks for the call as the route's account, when it's signed in")
-    func callRoute() {
+    mutating func callRoute() {
+        setupCoordinator()
         userSessionManager.userIDs = ["@alice:matrix.org", "@bob:matrix.org"]
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         
@@ -281,9 +262,10 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Another account's call shows above the shown account's screens, with its own session")
-    func callForAnotherAccount() async {
+    mutating func callForAnotherAccount() async throws {
+        setupCoordinator(withBob: true)
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
-        let bobCallService = addBob()
+        let bobCallService = try #require(userSessionManager.session(for: "@bob:matrix.org")?.elementCallService as? ElementCallServiceMock)
         
         await waitForConfirmation { confirmation in
             bobCallService.setupCallSessionRoomIDRoomDisplayNameIsVideoKindClosure = { _, _, _, _ in confirmation() }
@@ -295,10 +277,10 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("A call stays on screen when the shown account changes")
-    func callDuringAccountChange() throws {
+    mutating func callDuringAccountChange() throws {
+        setupCoordinator(withBob: true)
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
-        _ = addBob()
         presentWebCall(userID: "@bob:matrix.org", roomID: roomID)
         let callScreen = try #require(navigationRootCoordinator.overlayCoordinator as? CallScreenCoordinator)
         
@@ -310,7 +292,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Presenting another call replaces the call screen, whose call hangs up")
-    func replaceCall() throws {
+    mutating func replaceCall() throws {
+        setupCoordinator()
         let aliceCallService = try #require(userSessionManager.session(for: "@alice:matrix.org")?.elementCallService as? ElementCallServiceMock)
         presentWebCall(userID: "@alice:matrix.org", roomID: "1")
         let firstCallScreen = try #require(navigationRootCoordinator.overlayCoordinator as? CallScreenCoordinator)
@@ -323,7 +306,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Dismissing the call, or minimising it without picture in picture, takes its screen off the overlay", arguments: [false, true])
-    func callScreenRemoval(isMinimizing: Bool) {
+    mutating func callScreenRemoval(isMinimizing: Bool) {
+        setupCoordinator()
         presentWebCall(userID: "@alice:matrix.org", roomID: roomID)
         #expect(navigationRootCoordinator.overlayCoordinator is CallScreenCoordinator)
         
@@ -333,7 +317,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("A room covered by a full screen call doesn't count as displayed")
-    func roomScreenBehindCall() async throws {
+    mutating func roomScreenBehindCall() async throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@alice:matrix.org", awaitsRoom: false, animated: false)
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         let splitCoordinator = try #require(chatsSplitCoordinator)
@@ -349,7 +334,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("A route handed to the shown account's screens minimises a full screen call")
-    func routeDuringCall() throws {
+    mutating func routeDuringCall() throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         let aliceCallService = try #require(userSessionManager.session(for: "@alice:matrix.org")?.elementCallService as? ElementCallServiceMock)
         presentWebCall(userID: "@alice:matrix.org", roomID: roomID)
@@ -364,7 +350,8 @@ struct RootFlowCoordinatorTests {
     // MARK: Sharing
     
     @Test("Sharing without a room asks which room to share to, above the shown account's screens")
-    func shareWithoutRoom() throws {
+    mutating func shareWithoutRoom() throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         rootFlowCoordinator.handleAppRoute(.share(.text(roomID: nil, text: "Important text")), animated: false)
         
@@ -374,7 +361,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Sharing while Settings is open closes Settings and shows the share sheet")
-    func shareWhileSettingsOpen() throws {
+    mutating func shareWhileSettingsOpen() throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         rootFlowCoordinator.handleAppRoute(.settings, animated: false)
         let tabCoordinator = try #require(navigationRootCoordinator.rootCoordinator as? NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
@@ -388,7 +376,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Sharing with a room open closes the room and shows the share sheet")
-    func shareWithRoomOpen() async throws {
+    mutating func shareWithRoomOpen() async throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@alice:matrix.org", awaitsRoom: false, animated: false)
         let splitCoordinator = try #require(chatsSplitCoordinator)
@@ -404,7 +393,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("The share sheet stays open as long as there are accounts to select rooms from")
-    func selectAccountWithShareSheet() throws {
+    mutating func selectAccountWithShareSheet() throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         rootFlowCoordinator.handleAppRoute(.share(.text(roomID: nil, text: "Important text")), animated: false)
         let shareSheet = try #require(navigationRootCoordinator.sheetCoordinator)
@@ -415,7 +405,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("The share sheet closes once there are no accounts left")
-    func removeAccountWithShareSheet() {
+    mutating func removeAccountWithShareSheet() {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         rootFlowCoordinator.handleAppRoute(.share(.text(roomID: nil, text: "Important text")), animated: false)
         #expect(navigationRootCoordinator.sheetCoordinator != nil)
@@ -429,7 +420,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("A route handed to the shown account's screens closes the share sheet")
-    func routeClosesShareSheet() async throws {
+    mutating func routeClosesShareSheet() async throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         rootFlowCoordinator.handleAppRoute(.share(.text(roomID: nil, text: "Important text")), animated: false)
         #expect(navigationRootCoordinator.sheetCoordinator != nil)
@@ -444,7 +436,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Sharing again beneath a remote logout replaces the share sheet")
-    func shareAgainBeneathRemoteLogout() throws {
+    mutating func shareAgainBeneathRemoteLogout() throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         rootFlowCoordinator.handleAppRoute(.share(.text(roomID: nil, text: "Important text")), animated: false)
         let shareSheet = try #require(navigationRootCoordinator.sheetCoordinator)
@@ -461,7 +454,8 @@ struct RootFlowCoordinatorTests {
     // MARK: Session verification
     
     @Test("A route is dropped while a verification is in progress")
-    func routeDuringVerification() throws {
+    mutating func routeDuringVerification() throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         sessionVerificationActions.send(.mockDevice)
         let verificationScreen = try #require(sessionVerificationScreenCoordinator)
@@ -472,7 +466,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Routes are handled again once the verification sheet is gone")
-    func routeAfterVerification() throws {
+    mutating func routeAfterVerification() throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         sessionVerificationActions.send(.mockDevice)
         #expect(sessionVerificationScreenCoordinator != nil)
@@ -487,7 +482,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Removing the account being verified closes its verification")
-    func removeVerifyingAccount() {
+    mutating func removeVerifyingAccount() {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         let rootCoordinator = navigationRootCoordinator.rootCoordinator
         sessionVerificationActions.send(.mockDevice)
@@ -500,7 +496,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Removing the shown account keeps another account's verification open")
-    func removeShownAccountDuringVerification() throws {
+    mutating func removeShownAccountDuringVerification() throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         sessionVerificationActions.send(.mockDevice)
         let verificationScreen = try #require(sessionVerificationScreenCoordinator)
@@ -514,7 +511,8 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("A route is dropped while a verification is in progress beneath a remote logout")
-    func routeDuringVerificationBeneathRemoteLogout() throws {
+    mutating func routeDuringVerificationBeneathRemoteLogout() throws {
+        setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
         sessionVerificationActions.send(.mockDevice)
         let verificationScreen = try #require(sessionVerificationScreenCoordinator)
@@ -528,15 +526,15 @@ struct RootFlowCoordinatorTests {
     
     // MARK: - Helpers
     
-    /// Signs Bob in alongside Alice, with the same rooms, returning his call service.
-    private func addBob() -> ElementCallServiceMock {
-        let bobClientProxy = ClientProxyMock(.init(userID: "@bob:matrix.org",
-                                                   deviceID: "bob-device-id",
-                                                   roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded([RoomSummary].mockRooms + .mockInvites)))))
-        bobClientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock.invited())
-        let bobCallService = ElementCallServiceMock(.init(userID: "@bob:matrix.org"))
-        let bob = UserSessionMock(.init(clientProxy: bobClientProxy, elementCallService: bobCallService))
-        let alice = userSessionManager.session(for: "@alice:matrix.org")
+    /// Sets up the coordinator with Alice signed in, and Bob alongside her when asked, both with the same rooms.
+    private mutating func setupCoordinator(withBob: Bool = false) {
+        clientProxy = makeClientProxy(userID: "@alice:matrix.org", deviceID: "alice-device-id")
+        let alice = UserSessionMock(.init(clientProxy: clientProxy))
+        let bob = withBob ? UserSessionMock(.init(clientProxy: makeClientProxy(userID: "@bob:matrix.org", deviceID: "bob-device-id"),
+                                                  elementCallService: ElementCallServiceMock(.init(userID: "@bob:matrix.org")))) : nil
+        
+        let userSessionManager = UserSessionManagerMock(.init(sessions: [alice],
+                                                              callbacksPublisher: userSessionManagerCallbacks.eraseToAnyPublisher()))
         userSessionManager.sessionForClosure = { userID in
             switch userID {
             case "@alice:matrix.org": alice
@@ -544,16 +542,38 @@ struct RootFlowCoordinatorTests {
             default: nil
             }
         }
-        return bobCallService
-    }
-    
-    /// Makes selecting an account switch the active session and tell the root about it, like the real manager does.
-    private func switchAccountsOnSelection() {
-        userSessionManager.selectAccountUserIDClosure = { [userSessionManager, userSessionManagerCallbacks] userID in
+        // Selecting an account switches the active session and tells the root about it, like the real manager does.
+        userSessionManager.selectAccountUserIDClosure = { [userSessionManagerCallbacks] userID in
             guard userID != userSessionManager.activeSession?.clientProxy.userID else { return }
             userSessionManager.activeSession = userSessionManager.session(for: userID)
             userSessionManagerCallbacks.send(.didSelectAccount(userID: userID))
         }
+        self.userSessionManager = userSessionManager
+        
+        elementCallManager = ElementCallManagerMock(.init(actionsPublisher: callManagerActions.eraseToAnyPublisher()))
+        let appMediator = AppMediatorMock(.init())
+        (appMediator.windowManager as? WindowManagerMock)?.mainWindow = UIWindow()
+        
+        rootFlowCoordinator = RootFlowCoordinator(navigationRootCoordinator: navigationRootCoordinator,
+                                                  userSessionManager: userSessionManager,
+                                                  elementCallManager: elementCallManager,
+                                                  sessionVerificationManager: SessionVerificationManagerMock(.init(actionsPublisher: sessionVerificationActions.eraseToAnyPublisher())),
+                                                  appLockService: AppLockServiceMock(),
+                                                  bugReportService: BugReportServiceMock(.init()),
+                                                  appMediator: appMediator,
+                                                  appSettings: .volatile(),
+                                                  appHooks: AppHooks(),
+                                                  analyticsService: AnalyticsServiceMock(.init()),
+                                                  userIndicatorController: userIndicatorController,
+                                                  targetContext: targetContext)
+    }
+    
+    private func makeClientProxy(userID: String, deviceID: String) -> ClientProxyMock {
+        let clientProxy = ClientProxyMock(.init(userID: userID,
+                                                deviceID: deviceID,
+                                                roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded([RoomSummary].mockRooms + .mockInvites)))))
+        clientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock.invited())
+        return clientProxy
     }
     
     private func presentWebCall(userID: String, roomID: String) {
