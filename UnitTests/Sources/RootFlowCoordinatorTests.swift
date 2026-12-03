@@ -115,6 +115,47 @@ struct RootFlowCoordinatorTests {
         try await deferred.fulfill()
     }
     
+    @Test("A route for an account that's still restoring switches to it once it restores")
+    mutating func routeForRestoringAccount() async throws {
+        // Given Alice's flow is shown, with Bob still restoring.
+        setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"], restoringUserIDs: ["@bob:matrix.org"])
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
+        
+        // When a route for Bob is received.
+        rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
+        
+        // Then Alice's flow stays while waiting for him.
+        #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
+        #expect(navigationRootCoordinator.rootCoordinator === aliceRootCoordinator)
+        
+        // When Bob restores.
+        simulateRestoredSession(userID: "@bob:matrix.org")
+        
+        // Then Bob is selected and his flow opens the route.
+        #expect(userSessionManager.activeSession?.clientProxy.userID == "@bob:matrix.org")
+        #expect(navigationRootCoordinator.rootCoordinator !== aliceRootCoordinator)
+        let splitCoordinator = try #require(chatsSplitCoordinator)
+        let deferred = deferFulfillment(splitCoordinator.observe(\.detailRootCoordinatorID)) { $0 != nil }
+        try await deferred.fulfill()
+        #expect((splitCoordinator.detailCoordinator as? NavigationStackCoordinator)?.rootCoordinator is RoomScreenCoordinator)
+    }
+    
+    @Test("A route for an account that isn't signed in is ignored")
+    mutating func routeForUnknownAccount() {
+        // Given Alice's flow is shown.
+        setupCoordinator()
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
+        
+        // When a route for Carol, who isn't signed in, is received.
+        rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@carol:matrix.org", awaitsRoom: false, animated: false)
+        
+        // Then it's ignored, leaving Alice's flow in place.
+        #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
+        #expect(navigationRootCoordinator.rootCoordinator === aliceRootCoordinator)
+    }
+    
     // MARK: Routes while a flow is shown
     
     @Test("A route that needs a session is ignored when not signed in")
@@ -179,6 +220,61 @@ struct RootFlowCoordinatorTests {
         // Then authentication is shown along with the failure.
         #expect(navigationRootCoordinator.rootCoordinator is NavigationStackCoordinator)
         #expect(userIndicatorController.submitIndicatorDelayReceivedArguments?.indicator.title == "Failed logging in")
+    }
+    
+    @Test("Launching with a route for another account waits for that account to restore, then shows it with the route")
+    mutating func launchRouteForAnotherAccount() async throws {
+        // Given a route for Bob received at launch.
+        setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"], restoringUserIDs: ["@bob:matrix.org"])
+        rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
+        
+        // When Alice, the active account, restores first.
+        userSessionManagerCallbacks.send(.didRestoreSession(userID: "@alice:matrix.org"))
+        
+        // Then her flow isn't shown.
+        #expect(navigationRootCoordinator.rootCoordinator == nil)
+        
+        // When Bob restores.
+        simulateRestoredSession(userID: "@bob:matrix.org")
+        
+        // Then Bob is selected and his flow opens the route.
+        #expect(userSessionManager.activeSession?.clientProxy.userID == "@bob:matrix.org")
+        let splitCoordinator = try #require(chatsSplitCoordinator)
+        let deferred = deferFulfillment(splitCoordinator.observe(\.detailRootCoordinatorID)) { $0 != nil }
+        try await deferred.fulfill()
+        #expect((splitCoordinator.detailCoordinator as? NavigationStackCoordinator)?.rootCoordinator is RoomScreenCoordinator)
+    }
+    
+    @Test("A route at launch for an account that isn't signed in doesn't hold up the active account's flow")
+    mutating func launchRouteForUnknownAccount() {
+        // Given a route at launch for Carol, who isn't signed in.
+        setupCoordinator()
+        rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@carol:matrix.org", awaitsRoom: false, animated: false)
+        #expect(navigationRootCoordinator.rootCoordinator == nil)
+        
+        // When Alice, the active account, restores.
+        userSessionManagerCallbacks.send(.didRestoreSession(userID: "@alice:matrix.org"))
+        
+        // Then her flow is shown without switching accounts.
+        #expect(navigationRootCoordinator.rootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
+        #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
+    }
+    
+    @Test("Launch falls back to the active account when the pending route's account fails to restore")
+    mutating func launchRouteAccountFailedRestoration() {
+        // Given a route for Bob at launch, with Alice restored.
+        setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"], restoringUserIDs: ["@bob:matrix.org"])
+        rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
+        userSessionManagerCallbacks.send(.didRestoreSession(userID: "@alice:matrix.org"))
+        #expect(navigationRootCoordinator.rootCoordinator == nil)
+        
+        // When Bob fails to restore.
+        userSessionManager.userIDs = ["@alice:matrix.org"]
+        userSessionManagerCallbacks.send(.didRemoveAccount(userID: "@bob:matrix.org", error: .failedRestoringSession))
+        
+        // Then Alice's flow is shown.
+        #expect(navigationRootCoordinator.rootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
+        #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
     }
     
     // MARK: Account removal
@@ -586,6 +682,18 @@ struct RootFlowCoordinatorTests {
                                                 roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded([RoomSummary].mockRooms + .mockInvites)))))
         clientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock.invited())
         return UserSessionMock(.init(clientProxy: clientProxy))
+    }
+    
+    /// Gives a restoring account a live session, then reports it restored like the manager does.
+    private func simulateRestoredSession(userID: String) {
+        let userSession = makeUserSession(userID: userID)
+        let sessionFor = userSessionManager.sessionForClosure
+        userSessionManager.sessionForClosure = { $0 == userID ? userSession : sessionFor?($0) }
+        if userSessionManager.userIDs.first == userID {
+            userSessionManager.activeSession = userSession
+        }
+        
+        userSessionManagerCallbacks.send(.didRestoreSession(userID: userID))
     }
 }
 
