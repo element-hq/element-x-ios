@@ -117,25 +117,27 @@ struct RoomSelectionScreenViewModelTests {
         #expect(bob.roomSummaryProvider.setFilterCallsCount == setFilterCallsCount)
     }
     
-    @Test("The error state shows when the chosen account's session goes away")
+    @Test("The active account takes over when the chosen account's session goes away")
     mutating func chosenAccountGoesAway() {
-        setupViewModel(accounts: [alice, bob])
-        context.send(viewAction: .selectAccount(userID: bob.userID))
+        let carol = TestAccount(userID: "@carol:matrix.org")
+        setupViewModel(accounts: [alice, bob, carol])
+        context.send(viewAction: .selectAccount(userID: carol.userID))
         context.send(viewAction: .toggleRoom(roomID: "1"))
-        #expect(!context.viewState.hasRoomListError)
+        context.isAccountSwitcherExpanded = true
+        #expect(context.viewState.selectedAccount.userID == carol.userID)
+        #expect(context.viewState.selectedRooms.map(\.id) == ["1"])
         
-        sessionsSubject.send([alice.userSession])
+        sessionsSubject.send([bob.userSession, alice.userSession])
         
-        #expect(context.viewState.hasRoomListError)
-        #expect(context.viewState.selectedAccount.userID == bob.userID)
+        #expect(context.viewState.selectedAccount.userID == bob.userID, "The sessions come most recently active first.")
         #expect(context.viewState.otherAccounts.map(\.userID) == [alice.userID])
         #expect(context.viewState.selectedRooms.isEmpty)
-        
-        context.send(viewAction: .selectAccount(userID: alice.userID))
-        
+        #expect(!context.isAccountSwitcherExpanded)
         #expect(!context.viewState.hasRoomListError)
-        #expect(context.viewState.selectedAccount.userID == alice.userID)
-        #expect(!context.viewState.showsAccountSwitcher, "The account switcher shouldn't show with a single account.")
+        
+        sessionsSubject.send([])
+        
+        #expect(context.viewState.hasRoomListError, "There are no chats to list without any account left.")
     }
     
     @Test("Chats that never loaded while offline show the error state, an account with no chats doesn't")

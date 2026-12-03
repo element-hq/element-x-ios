@@ -18,7 +18,7 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
     private let userIndicatorController: UserIndicatorControllerProtocol
     private let shareSender = RoomSelectionScreenShareSender()
     
-    /// The chosen account's session, `nil` once it went away.
+    /// The chosen account's session, `nil` once no signed in account is left.
     private var userSession: UserSessionProtocol?
     private var roomSummaryProviderCancellables = Set<AnyCancellable>()
     private var isSharing = false
@@ -57,7 +57,7 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         appMediator.networkMonitor.reachabilityPublisher
             .removeDuplicates()
             .sink { [weak self] _ in
-                self?.updateRoomListError()
+                self?.showRoomListErrorIfNeeded()
             }
             .store(in: &cancellables)
         
@@ -183,13 +183,17 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         }
     }
     
-    /// Lists the chosen account's chats instead, forgetting the picked chats as they belong to the previous account.
     private func selectAccount(userID: String) {
-        guard !isSharing, let newUserSession = sessionsPublisher.value.first(where: { $0.clientProxy.userID == userID }) else { return }
+        guard let newUserSession = sessionsPublisher.value.first(where: { $0.clientProxy.userID == userID }) else { return }
         
         MXLog.info("The share sheet switched to \(userID).")
-        
-        // This is a shared provider so we should reset the filtering when we are done with it.
+        switchAccount(to: newUserSession)
+        updateAccounts(with: sessionsPublisher.value)
+    }
+    
+    /// Lists the account's chats instead, forgetting the picked chats as they belong to the previous account.
+    private func switchAccount(to newUserSession: UserSessionProtocol) {
+        // This is a shared provider so reset the filtering before switching accounts.
         roomSummaryProvider?.setFilter(.all(filters: []))
         
         userSession = newUserSession
@@ -199,26 +203,28 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         
         observeRoomSummaryProvider()
         applySearchFilter(state.bindings.searchQuery)
-        updateAccounts(with: sessionsPublisher.value)
     }
     
-    /// Updates the accounts from the signed in sessions, keeping the chosen account's details when its session went away.
+    /// Updates the accounts from the signed in sessions, switching to the active account when the chosen account's session went away.
     private func updateAccounts(with sessions: [UserSessionProtocol]) {
-        let selectedUserID = state.selectedAccount.userID
-        
-        if let selectedSession = sessions.first(where: { $0.clientProxy.userID == selectedUserID }) {
+        if let selectedSession = sessions.first(where: { $0.clientProxy.userID == state.selectedAccount.userID }) {
             state.selectedAccount = UserSessionDetails(userSession: selectedSession)
+        } else if let activeSession = sessions.first {
+            // The sessions come most recently active first.
+            MXLog.info("The share sheet's account \(state.selectedAccount.userID) went away, switching to \(activeSession.clientProxy.userID).")
+            switchAccount(to: activeSession)
         } else if userSession != nil {
-            MXLog.info("The share sheet's account \(selectedUserID) went away.")
+            MXLog.info("The share sheet's last account \(state.selectedAccount.userID) went away.")
             userSession = nil
             observeRoomSummaryProvider()
         }
         
+        let selectedUserID = state.selectedAccount.userID
         state.otherAccounts = sessions
             .filter { $0.clientProxy.userID != selectedUserID }
             .map(UserSessionDetails.init)
         
-        updateRoomListError()
+        showRoomListErrorIfNeeded()
     }
     
     /// Observes the chosen account's chats, replacing the previous account's observations.
@@ -236,13 +242,13 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
             roomSummaryProvider.statePublisher
                 .receive(on: DispatchQueue.main)
                 .sink { [weak self] _ in
-                    self?.updateRoomListError()
+                    self?.showRoomListErrorIfNeeded()
                 }
                 .store(in: &roomSummaryProviderCancellables)
         }
         
         updateRooms()
-        updateRoomListError()
+        showRoomListErrorIfNeeded()
     }
     
     private func applySearchFilter(_ searchQuery: String) {
@@ -253,9 +259,9 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         }
     }
     
-    /// Shows the error when the chosen account's session went away, or its chats never loaded while offline.
+    /// Shows the error when the chosen account's chats never loaded while offline, or no signed in account is left.
     /// A loaded list without any chats isn't an error, nor is one that's still loading while online.
-    private func updateRoomListError() {
+    private func showRoomListErrorIfNeeded() {
         let hasRoomListError = if let roomSummaryProvider {
             !roomSummaryProvider.statePublisher.value.isLoaded && appMediator.networkMonitor.reachabilityPublisher.value != .reachable
         } else {

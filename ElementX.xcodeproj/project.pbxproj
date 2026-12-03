@@ -1055,6 +1055,7 @@
 		992F5E750F5030C4BA2D0D03 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 01C4C7DB37597D7D8379511A /* Assets.xcassets */; };
 		99C463F12F89C99C77D02077 /* DeactivateAccountScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D03D7ECAC68C2FFB8CF01BCB /* DeactivateAccountScreen.swift */; };
 		99ED42B8F8D6BFB1DBCF4C45 /* AnalyticsEvents in Frameworks */ = {isa = PBXBuildFile; productRef = D661CAB418C075A94306A792 /* AnalyticsEvents */; };
+		99EEAC0DA2FB3D27BE26445C /* CurrentAccountRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26AFD3D1618842BB4C5EE715 /* CurrentAccountRow.swift */; };
 		99EF079C3B63AB494DBEBA6D /* RemoteLogoutScreenCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1C3DBD5F32CEEC2A6D43FF /* RemoteLogoutScreenCoordinator.swift */; };
 		9A0326D2375075871D2AB537 /* ResolveVerifiedUserSendFailureScreenViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 574CB70E82D7EAEA538E4135 /* ResolveVerifiedUserSendFailureScreenViewModel.swift */; };
 		9A3B0CDF097E3838FB1B9595 /* Bundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6E89E530A8E92EC44301CA1 /* Bundle.swift */; };
@@ -2123,6 +2124,7 @@
 		260DF6B62C93B0079E2596A7 /* ImagePackProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePackProvider.swift; sourceTree = "<group>"; };
 		263F643EC7B5897E431F369E /* RootFlowCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootFlowCoordinatorTests.swift; sourceTree = "<group>"; };
 		267BB1D5B08A9511F894CB57 /* PreviewTests.xctestplan */ = {isa = PBXFileReference; path = PreviewTests.xctestplan; sourceTree = "<group>"; };
+		26AFD3D1618842BB4C5EE715 /* CurrentAccountRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentAccountRow.swift; sourceTree = "<group>"; };
 		26B0A96B8FE4849227945067 /* VoiceMessageRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceMessageRecorder.swift; sourceTree = "<group>"; };
 		26EAAB54C6CE91D64B69A9F8 /* AppLockServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLockServiceProtocol.swift; sourceTree = "<group>"; };
 		2711E5996016ABD6EAAEB58A /* LogLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogLevel.swift; sourceTree = "<group>"; };
@@ -7679,6 +7681,7 @@
 			isa = PBXGroup;
 			children = (
 				4860D5CF8768953F6349EFCD /* AccountSwitcherView.swift */,
+				26AFD3D1618842BB4C5EE715 /* CurrentAccountRow.swift */,
 				8D58EE4B56C845947FFD2954 /* OtherAccountRow.swift */,
 				AB59BE9B1D9E10C81F113C9F /* SwitchAccountsRow.swift */,
 			);
@@ -9279,6 +9282,7 @@
 				A7DB75E090542331F6668A23 /* CreateRoomScreenViewModel.swift in Sources */,
 				DB01FDD050A43B72C5425549 /* CreateRoomScreenViewModelProtocol.swift in Sources */,
 				C14A3E4BC334D2605C49ADE1 /* CreateRoomSpaceSelectionSheet.swift in Sources */,
+				99EEAC0DA2FB3D27BE26445C /* CurrentAccountRow.swift in Sources */,
 				565868808A1DA565707394ED /* CurrentValuePublisher.swift in Sources */,
 				A722F426FD81FC67706BB1E0 /* CustomLayoutLabelStyle.swift in Sources */,
 				12C867E85E6D12EEDFD0B127 /* CustomStringConvertible.swift in Sources */,

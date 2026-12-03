@@ -27,7 +27,7 @@ struct RoomSelectionScreenViewState: BindableState {
     var selectedAccount: UserSessionDetails
     /// The other signed in accounts that can be chosen instead.
     var otherAccounts: [UserSessionDetails] = []
-    /// Whether the chosen account's chats can't be listed, e.g. its session went away or they never loaded while offline.
+    /// Whether the chosen account's chats can't be listed, e.g. they never loaded while offline.
     var hasRoomListError = false
     var rooms: [RoomSelectionRoom] = []
     /// The picked rooms, in the order they were picked.

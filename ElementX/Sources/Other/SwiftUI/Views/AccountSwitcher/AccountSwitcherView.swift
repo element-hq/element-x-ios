@@ -10,6 +10,8 @@ import SwiftUI
 
 /// A card showing the chosen account with a collapsible list of the other accounts to choose instead.
 struct AccountSwitcherView: View {
+    @Environment(\.pixelLength) private var pixelLength
+    
     let currentAccount: UserSessionDetails
     let otherAccounts: [UserSessionDetails]
     @Binding var isExpanded: Bool
@@ -20,7 +22,7 @@ struct AccountSwitcherView: View {
     
     var body: some View {
         VStack(spacing: 4) {
-            currentAccountRow
+            CurrentAccountRow(profile: currentAccount.userProfile, mediaProvider: currentAccount.mediaProvider)
                 .background(.compound.bgCanvasDefaultLevel1)
                 .clipShape(cardShape(isTop: true))
             
@@ -52,41 +54,9 @@ struct AccountSwitcherView: View {
         ListRowPadding.horizontal + otherAccountAvatarSize + ListRowPadding.labelIconSpacing
     }
     
-    private var currentAccountRow: some View {
-        let profile = currentAccount.userProfile
-        
-        return ListRow(kind: .custom {
-            HStack(spacing: 12) {
-                LoadableAvatarImage(url: profile.avatarURL,
-                                    name: profile.displayName,
-                                    contentID: profile.id,
-                                    avatarSize: .user(on: .settings),
-                                    mediaProvider: currentAccount.mediaProvider)
-                    .accessibilityHidden(true)
-                
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(profile.displayName ?? profile.id)
-                        .font(.compound.headingMD)
-                        .foregroundStyle(.compound.textPrimary)
-                    
-                    if profile.displayName != nil {
-                        Text(profile.id)
-                            .font(.compound.bodySM)
-                            .foregroundStyle(.compound.textSecondary)
-                    }
-                }
-                
-                Spacer()
-            }
-            .padding(.horizontal, ListRowPadding.horizontal)
-            .padding(.vertical, 8)
-            .accessibilityElement(children: .combine)
-        })
-    }
-    
     private func separator(leadingInset: CGFloat) -> some View {
         ListRowColor.separatorTint
-            .frame(height: 1)
+            .frame(height: pixelLength)
             .padding(.leading, leadingInset)
     }
     

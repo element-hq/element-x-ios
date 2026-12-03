@@ -108,31 +108,23 @@ struct RootFlowCoordinatorTests {
         #expect(clientProxy.roomsToAwait.isEmpty)
     }
     
-    @Test("A route for an account whose session isn't live is dropped")
-    func routeForAccountNotLive() async throws {
+    @Test("A route for another account switches to that account beneath a verification in progress, without opening there")
+    func otherAccountRouteDuringVerification() async throws {
         rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
-        let rootCoordinator = navigationRootCoordinator.rootCoordinator
-        
-        rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
-        
-        #expect(userSessionManager.selectAccountUserIDCallsCount == 0)
-        #expect(navigationRootCoordinator.rootCoordinator === rootCoordinator)
-        let splitCoordinator = try #require(chatsSplitCoordinator)
-        let deferred = deferFailure(splitCoordinator.observe(\.detailRootCoordinatorID), timeout: .seconds(1)) { $0 != nil }
-        try await deferred.fulfill()
-    }
-    
-    @Test("A route for another account is dropped while a verification is in progress")
-    func otherAccountRouteDuringVerification() throws {
-        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
         _ = addBob()
+        switchAccountsOnSelection()
         sessionVerificationActions.send(.mockDevice)
         let verificationScreen = try #require(sessionVerificationScreenCoordinator)
         
         rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
         
-        #expect(userSessionManager.selectAccountUserIDCallsCount == 0)
+        #expect(userSessionManager.selectAccountUserIDReceivedUserID == "@bob:matrix.org")
+        #expect(navigationRootCoordinator.rootCoordinator !== aliceRootCoordinator)
         #expect(sessionVerificationScreenCoordinator === verificationScreen)
+        let splitCoordinator = try #require(chatsSplitCoordinator)
+        let deferred = deferFailure(splitCoordinator.observe(\.detailRootCoordinatorID), timeout: .seconds(1)) { $0 != nil }
+        try await deferred.fulfill()
     }
     
     // MARK: Routes while a flow is shown

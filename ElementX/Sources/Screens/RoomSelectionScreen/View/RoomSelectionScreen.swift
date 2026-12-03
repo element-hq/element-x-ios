@@ -55,7 +55,7 @@ struct RoomSelectionScreen: View {
     
     /// The picked rooms, pinned above the rooms as they scroll, sliding and fading in when the first room is picked.
     private var selectedRooms: some View {
-        VStack(spacing: 0) {
+        ZStack {
             if !context.viewState.selectedRooms.isEmpty {
                 SelectedItemsCarousel(rooms: context.viewState.selectedRooms, mediaProvider: context.viewState.selectedAccount.mediaProvider) { room in
                     context.send(viewAction: .removeRoom(roomID: room.id))
@@ -187,6 +187,7 @@ struct RoomSelectionScreen: View {
 
 private struct RoomSelectionListRow: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.pixelLength) private var pixelLength
     
     let room: RoomSelectionRoom
     let isSelected: Bool
@@ -205,7 +206,7 @@ private struct RoomSelectionListRow: View {
             .overlay(alignment: .bottom) {
                 if showsSeparator {
                     ListRowColor.separatorTint
-                        .frame(height: 1)
+                        .frame(height: pixelLength)
                         .padding(.leading, separatorInset)
                 }
             }
