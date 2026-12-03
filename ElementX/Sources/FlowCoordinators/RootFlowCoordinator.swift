@@ -366,7 +366,8 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 logout(userID: userID)
             case (.userSessionFlow, .startUserSession, .userSessionFlow):
                 stopUserSessionFlow()
-                startUserSessionFlow(isNewLogin: false, animated: false) // Don't animate account switching (the toolbar does a weird transition).
+                let animated = (context.userInfo as? EventUserInfo)?.animated ?? true
+                startUserSessionFlow(isNewLogin: false, animated: animated)
             case (.clearingCache, .startAuthentication(let isAddingAccount), .authenticationFlow),
                  (.loggingOut, .startAuthentication(let isAddingAccount), .authenticationFlow):
                 hideLoadingIndicator()
@@ -444,8 +445,8 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 switch callback {
                 case .didRestoreSession(let userID):
                     handleRestoredSession(userID: userID)
-                case .didSelectAccount(let userID):
-                    handleSelectedAccount(userID: userID)
+                case .didSelectAccount(let userID, let animated):
+                    handleSelectedAccount(userID: userID, animated: animated)
                 case .didRemoveAccount(let userID, let error):
                     handleRemovedAccount(userID: userID, error: error)
                 }
@@ -486,12 +487,12 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
     }
     
-    private func handleSelectedAccount(userID: String) {
+    private func handleSelectedAccount(userID: String, animated: Bool) {
         guard case .userSessionFlow = stateMachine.state else {
             return // Wait for the next user session flow, which will show the selected account.
         }
         
-        stateMachine.tryEvent(.startUserSession(userID: userID))
+        stateMachine.tryEvent(.startUserSession(userID: userID), userInfo: EventUserInfo(animated: animated))
     }
     
     private func handleRemovedAccount(userID: String, error: UserSessionManagerError?) {
@@ -639,8 +640,8 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 switch action {
                 case .addAccount:
                     stateMachine.tryEvent(.startAuthentication(isAddingAccount: true))
-                case .switchAccount(let userID):
-                    userSessionManager.selectAccount(userID: userID)
+                case .switchAccount(let userID, let animated):
+                    userSessionManager.selectAccount(userID: userID, animated: animated)
                 case .verifyUser(let userID):
                     guard !stateMachine.state.isPresenting(.sessionVerification) else {
                         MXLog.info("Ignoring the session verification, another verification is in progress.")

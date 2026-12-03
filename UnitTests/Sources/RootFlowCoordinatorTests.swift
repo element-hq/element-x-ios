@@ -210,7 +210,7 @@ struct RootFlowCoordinatorTests {
         let authenticationRootCoordinator = navigationRootCoordinator.rootCoordinator
         #expect(authenticationRootCoordinator is NavigationStackCoordinator)
         
-        userSessionManagerCallbacks.send(.didSelectAccount(userID: "@alice:matrix.org"))
+        userSessionManagerCallbacks.send(.didSelectAccount(userID: "@alice:matrix.org", animated: false))
         
         #expect(navigationRootCoordinator.rootCoordinator === authenticationRootCoordinator)
     }
@@ -358,7 +358,7 @@ struct RootFlowCoordinatorTests {
         rootFlowCoordinator.handleAppRoute(.share(.text(roomID: nil, text: "Important text")), animated: false)
         let shareSheet = try #require(navigationRootCoordinator.sheetCoordinator)
         
-        userSessionManagerCallbacks.send(.didSelectAccount(userID: "@alice:matrix.org"))
+        userSessionManagerCallbacks.send(.didSelectAccount(userID: "@alice:matrix.org", animated: false))
         
         #expect(navigationRootCoordinator.sheetCoordinator === shareSheet)
     }

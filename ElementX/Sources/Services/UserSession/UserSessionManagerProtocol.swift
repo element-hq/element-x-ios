@@ -13,7 +13,7 @@ enum UserSessionManagerCallback: Equatable {
     /// An account's session was restored and is now live.
     case didRestoreSession(userID: String)
     /// An account with a live session was selected and is now the active one.
-    case didSelectAccount(userID: String)
+    case didSelectAccount(userID: String, animated: Bool)
     /// An account was removed along with all of its data, with an error when the user didn't ask for it.
     case didRemoveAccount(userID: String, error: UserSessionManagerError?)
 }
@@ -61,7 +61,7 @@ protocol UserSessionManagerProtocol: AnyObject {
     /// Makes an account with a live session the active one, reported with `didSelectAccount`.
     ///
     /// Callers must check the account has a live session first, wait for `didRestoreSession` when it doesn't.
-    func selectAccount(userID: String)
+    func selectAccount(userID: String, animated: Bool)
     /// Logs an account out of the server, then removes it.
     func logout(userID: String) async
     /// Logs out every account.

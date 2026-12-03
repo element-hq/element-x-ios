@@ -258,8 +258,8 @@ struct UserSessionManagerTests {
         #expect((manager.activeSession as? UserSessionMock) === alice)
         #expect(bob.userSettings.account.lastSelectedDate == nil)
         
-        let deferred = deferFulfillment(manager.callbacksPublisher) { $0 == .didSelectAccount(userID: "@bob:matrix.org") }
-        manager.selectAccount(userID: "@bob:matrix.org")
+        let deferred = deferFulfillment(manager.callbacksPublisher) { $0 == .didSelectAccount(userID: "@bob:matrix.org", animated: true) }
+        manager.selectAccount(userID: "@bob:matrix.org", animated: true)
         try await deferred.fulfill()
         
         #expect(manager.userIDs == ["@bob:matrix.org", "@alice:matrix.org"])
@@ -277,7 +277,7 @@ struct UserSessionManagerTests {
         #expect(alice.userSettings.account.lastSelectedDate == nil)
         
         let deferred = deferFailure(manager.callbacksPublisher, timeout: .seconds(1)) { _ in true }
-        manager.selectAccount(userID: "@alice:matrix.org")
+        manager.selectAccount(userID: "@alice:matrix.org", animated: true)
         try await deferred.fulfill()
         
         #expect(alice.userSettings.account.lastSelectedDate != nil)
