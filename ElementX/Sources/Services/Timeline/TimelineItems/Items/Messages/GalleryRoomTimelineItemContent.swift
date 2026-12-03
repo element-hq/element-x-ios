@@ -191,23 +191,23 @@ nonisolated extension GalleryItemID {
 nonisolated extension GalleryItem {
     static func mockImage(index: Int = 0,
                           filename: String = "image.jpg",
-                          source: MediaSourceProxy = ImageInfoProxy.mockImage.source,
-                          thumbnailSource: MediaSourceProxy? = ImageInfoProxy.mockThumbnail.source,
+                          source: MediaSourceProxy = TimelineImageInfo.mockImage.source,
+                          thumbnailSource: MediaSourceProxy? = TimelineImageInfo.mockThumbnail.source,
                           blurhash: String? = "L%KUc%kqS$RP?Ks,WEf8OlrqaekW",
                           contentType: UTType? = .jpeg) -> GalleryItem {
-        let imageInfo = ImageInfoProxy(source: source, width: 1920, height: 1080, mimeType: nil, fileSize: nil)
-        let thumbnailInfo = thumbnailSource.map { ImageInfoProxy(source: $0, width: 1920, height: 1080, mimeType: nil, fileSize: nil) }
+        let imageInfo = TimelineImageInfo(source: source, width: 1920, height: 1080, mimeType: nil, fileSize: nil)
+        let thumbnailInfo = thumbnailSource.map { TimelineImageInfo(source: $0, width: 1920, height: 1080, mimeType: nil, fileSize: nil) }
         return .image(id: .mock(index),
                       .init(filename: filename, imageInfo: imageInfo, thumbnailInfo: thumbnailInfo, blurhash: blurhash, contentType: contentType))
     }
     
     static func mockVideo(index: Int = 0,
                           filename: String = "clip.mp4",
-                          thumbnailSource: MediaSourceProxy? = ImageInfoProxy.mockVideoThumbnail.source,
+                          thumbnailSource: MediaSourceProxy? = TimelineImageInfo.mockVideoThumbnail.source,
                           duration: TimeInterval = 42,
                           blurhash: String? = "L%KUc%kqS$RP?Ks,WEf8OlrqaekW",
                           contentType: UTType? = .mpeg4Movie) -> GalleryItem {
-        let thumbnailInfo = thumbnailSource.map { ImageInfoProxy(source: $0, width: 1920, height: 1080, mimeType: nil, fileSize: nil) }
+        let thumbnailInfo = thumbnailSource.map { TimelineImageInfo(source: $0, width: 1920, height: 1080, mimeType: nil, fileSize: nil) }
         return .video(id: .mock(index),
                       .init(filename: filename, videoInfo: .mockVideo(duration: duration), thumbnailInfo: thumbnailInfo, blurhash: blurhash, contentType: contentType))
     }

@@ -565,7 +565,7 @@ private struct SearchScreenMediaPreviewView: View {
                         in: RoundedRectangle(cornerRadius: 4, style: .continuous))
     }
     
-    private func thumbnailView(_ thumbnail: ImageInfoProxy?, blurhash: String?, isVideo: Bool) -> some View {
+    private func thumbnailView(_ thumbnail: TimelineImageInfo?, blurhash: String?, isVideo: Bool) -> some View {
         Color.compound.bgSubtlePrimary // Let the image aspect fill in place
             .overlay {
                 if let thumbnail {
