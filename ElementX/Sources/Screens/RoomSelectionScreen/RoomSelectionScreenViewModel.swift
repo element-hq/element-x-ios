@@ -199,7 +199,7 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         userSession = newUserSession
         state.selectedAccount = UserSessionDetails(userSession: newUserSession)
         state.selectedRooms = []
-        state.bindings.isAccountSwitcherExpanded = false
+        state.bindings.isAccountPickerExpanded = false
         
         observeRoomSummaryProvider()
         applySearchFilter(state.bindings.searchQuery)

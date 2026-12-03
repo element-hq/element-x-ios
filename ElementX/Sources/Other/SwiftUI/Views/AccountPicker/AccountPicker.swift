@@ -8,8 +8,8 @@
 import Compound
 import SwiftUI
 
-/// A card showing the chosen account with a collapsible list of the other accounts to choose instead.
-struct AccountSwitcherView: View {
+/// The chosen account with a collapsible list of the other accounts to choose instead.
+struct AccountPicker: View {
     @Environment(\.pixelLength) private var pixelLength
     
     let currentAccount: UserSessionDetails
@@ -24,10 +24,10 @@ struct AccountSwitcherView: View {
         VStack(spacing: 4) {
             CurrentAccountRow(profile: currentAccount.userProfile, mediaProvider: currentAccount.mediaProvider)
                 .background(.compound.bgCanvasDefaultLevel1)
-                .clipShape(cardShape(isTop: true))
+                .clipShape(partShape(isTop: true))
             
             VStack(spacing: 0) {
-                SwitchAccountsRow(otherAccounts: otherAccounts, isExpanded: isExpanded) {
+                HeaderRow(otherAccounts: otherAccounts, isExpanded: isExpanded) {
                     withAnimation {
                         isExpanded.toggle()
                     }
@@ -37,14 +37,14 @@ struct AccountSwitcherView: View {
                     ForEach(otherAccounts, id: \.userID) { account in
                         separator(leadingInset: account.userID == otherAccounts.first?.userID ? 0 : otherAccountTextInset)
                         
-                        OtherAccountRow(account: account) {
+                        AccountRow(account: account) {
                             selectAction(account.userID)
                         }
                     }
                 }
             }
             .background(.compound.bgCanvasDefaultLevel1)
-            .clipShape(cardShape(isTop: false))
+            .clipShape(partShape(isTop: false))
         }
         // List rows otherwise grow to fill the height they're offered outside of a list.
         .fixedSize(horizontal: false, vertical: true)
@@ -60,8 +60,8 @@ struct AccountSwitcherView: View {
             .padding(.leading, leadingInset)
     }
     
-    /// The shape of the card's top or bottom part, rounded on the outer corners only.
-    private func cardShape(isTop: Bool) -> AnyShape {
+    /// The shape of the picker's top or bottom part, rounded on the outer corners only.
+    private func partShape(isTop: Bool) -> AnyShape {
         if #available(iOS 26, *) {
             let rounded = Edge.Corner.Style.concentric(minimum: 26)
             return AnyShape(ConcentricRectangle(uniformTopCorners: isTop ? rounded : .fixed(0),
@@ -78,7 +78,7 @@ struct AccountSwitcherView: View {
 
 // MARK: - Previews
 
-struct AccountSwitcherView_Previews: PreviewProvider, TestablePreview {
+struct AccountPicker_Previews: PreviewProvider, TestablePreview {
     static let currentAccount = account(userID: "@alice:example.com", displayName: "Alice Liddell", status: .mockFocussing)
     static let twoOtherAccounts = [account(userID: "@bob:matrix.org", displayName: "Bob", unreadCount: 5, status: .mockHoliday),
                                    account(userID: "@charlie:element.io", unreadCount: 12)]
@@ -87,20 +87,20 @@ struct AccountSwitcherView_Previews: PreviewProvider, TestablePreview {
                                                        account(userID: "@frank:example.org", displayName: "Frank")]
     
     static var previews: some View {
-        card(otherAccounts: twoOtherAccounts, isExpanded: false)
+        picker(otherAccounts: twoOtherAccounts, isExpanded: false)
             .previewDisplayName("Collapsed")
         
-        card(otherAccounts: twoOtherAccounts, isExpanded: true)
+        picker(otherAccounts: twoOtherAccounts, isExpanded: true)
             .previewDisplayName("Expanded")
         
-        card(otherAccounts: fiveOtherAccounts, isExpanded: false)
+        picker(otherAccounts: fiveOtherAccounts, isExpanded: false)
             .previewDisplayName("Many accounts")
     }
     
-    private static func card(otherAccounts: [UserSessionDetails], isExpanded: Bool) -> some View {
-        AccountSwitcherView(currentAccount: currentAccount,
-                            otherAccounts: otherAccounts,
-                            isExpanded: .constant(isExpanded)) { _ in }
+    private static func picker(otherAccounts: [UserSessionDetails], isExpanded: Bool) -> some View {
+        AccountPicker(currentAccount: currentAccount,
+                      otherAccounts: otherAccounts,
+                      isExpanded: .constant(isExpanded)) { _ in }
             .padding(16)
             .frame(maxHeight: .infinity, alignment: .top)
             .background(.compound.bgSubtleSecondaryLevel0)

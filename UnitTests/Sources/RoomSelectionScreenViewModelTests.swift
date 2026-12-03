@@ -79,12 +79,12 @@ struct RoomSelectionScreenViewModelTests {
     mutating func selectAccount() {
         let bob = TestAccount(userID: "@bob:matrix.org", roomsState: .loaded([.mock(id: "b1", name: "Foundation for Bob")]))
         setupViewModel(accounts: [alice, bob])
-        #expect(context.viewState.showsAccountSwitcher)
+        #expect(context.viewState.showsAccountPicker)
         
         context.send(viewAction: .toggleRoom(roomID: "1"))
         context.searchQuery = "Foundation"
-        #expect(!context.viewState.showsAccountSwitcher, "The account switcher shouldn't show while searching.")
-        context.isAccountSwitcherExpanded = true
+        #expect(!context.viewState.showsAccountPicker, "The account picker shouldn't show while searching.")
+        context.isAccountPickerExpanded = true
         
         context.send(viewAction: .selectAccount(userID: bob.userID))
         
@@ -93,17 +93,17 @@ struct RoomSelectionScreenViewModelTests {
         #expect(context.viewState.rooms.map(\.id) == ["b1"])
         #expect(context.viewState.selectedRooms.isEmpty)
         #expect(context.searchQuery == "Foundation")
-        #expect(!context.isAccountSwitcherExpanded)
+        #expect(!context.isAccountPickerExpanded)
         #expect(alice.roomSummaryProvider.setFilterReceivedFilter == .all(filters: []))
         #expect(bob.roomSummaryProvider.setFilterReceivedFilter == .search(query: "Foundation"))
     }
     
-    @Test("The accounts are republished without losing the chosen account, the picked chats, the switcher or the search")
+    @Test("The accounts are republished without losing the chosen account, the picked chats, the picker or the search")
     mutating func republishedAccounts() {
         setupViewModel(accounts: [alice, bob])
         context.send(viewAction: .selectAccount(userID: bob.userID))
         context.send(viewAction: .toggleRoom(roomID: "1"))
-        context.isAccountSwitcherExpanded = true
+        context.isAccountPickerExpanded = true
         context.searchQuery = "Foundation"
         let setFilterCallsCount = bob.roomSummaryProvider.setFilterCallsCount
         
@@ -112,7 +112,7 @@ struct RoomSelectionScreenViewModelTests {
         #expect(context.viewState.selectedAccount.userID == bob.userID)
         #expect(context.viewState.otherAccounts.map(\.userID) == [alice.userID])
         #expect(context.viewState.selectedRooms.map(\.id) == ["1"])
-        #expect(context.isAccountSwitcherExpanded)
+        #expect(context.isAccountPickerExpanded)
         #expect(context.searchQuery == "Foundation")
         #expect(bob.roomSummaryProvider.setFilterCallsCount == setFilterCallsCount)
     }
@@ -123,7 +123,7 @@ struct RoomSelectionScreenViewModelTests {
         setupViewModel(accounts: [alice, bob, carol])
         context.send(viewAction: .selectAccount(userID: carol.userID))
         context.send(viewAction: .toggleRoom(roomID: "1"))
-        context.isAccountSwitcherExpanded = true
+        context.isAccountPickerExpanded = true
         #expect(context.viewState.selectedAccount.userID == carol.userID)
         #expect(context.viewState.selectedRooms.map(\.id) == ["1"])
         
@@ -132,7 +132,7 @@ struct RoomSelectionScreenViewModelTests {
         #expect(context.viewState.selectedAccount.userID == bob.userID, "The sessions come most recently active first.")
         #expect(context.viewState.otherAccounts.map(\.userID) == [alice.userID])
         #expect(context.viewState.selectedRooms.isEmpty)
-        #expect(!context.isAccountSwitcherExpanded)
+        #expect(!context.isAccountPickerExpanded)
         #expect(!context.viewState.hasRoomListError)
         
         sessionsSubject.send([])

@@ -15,8 +15,8 @@ struct RoomSelectionScreen: View {
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 0, pinnedViews: .sectionHeaders) {
-                if context.viewState.showsAccountSwitcher {
-                    accountSwitcher
+                if context.viewState.showsAccountPicker {
+                    accountPicker
                 }
                 
                 Section {
@@ -39,11 +39,11 @@ struct RoomSelectionScreen: View {
         .disableAutocorrection(true)
     }
     
-    /// The account switcher, which scrolls away with the rooms.
-    private var accountSwitcher: some View {
-        AccountSwitcherView(currentAccount: context.viewState.selectedAccount,
-                            otherAccounts: context.viewState.otherAccounts,
-                            isExpanded: $context.isAccountSwitcherExpanded) { userID in
+    /// The account picker, which scrolls away with the rooms.
+    private var accountPicker: some View {
+        AccountPicker(currentAccount: context.viewState.selectedAccount,
+                      otherAccounts: context.viewState.otherAccounts,
+                      isExpanded: $context.isAccountPickerExpanded) { userID in
             withAnimation {
                 context.send(viewAction: .selectAccount(userID: userID))
             }
@@ -257,7 +257,7 @@ struct RoomSelectionScreen_Previews: PreviewProvider, TestablePreview {
     static let resultsViewModel = makeViewModel(searchQuery: "Foundation and")
     static let noResultsViewModel = makeViewModel(searchQuery: "Nothing matches this")
     static let accountsViewModel = makeViewModel(hasOtherAccounts: true)
-    static let accountsExpandedViewModel = makeViewModel(hasOtherAccounts: true, isAccountSwitcherExpanded: true)
+    static let accountsExpandedViewModel = makeViewModel(hasOtherAccounts: true, isAccountPickerExpanded: true)
     static let accountsSelectedViewModel = makeViewModel(selectedRoomIDs: ["2", "3"], hasOtherAccounts: true)
     static let errorViewModel = makeViewModel(hasOtherAccounts: true, isOffline: true)
     
@@ -315,7 +315,7 @@ struct RoomSelectionScreen_Previews: PreviewProvider, TestablePreview {
     static func makeViewModel(selectedRoomIDs: [String] = [],
                               searchQuery: String? = nil,
                               hasOtherAccounts: Bool = false,
-                              isAccountSwitcherExpanded: Bool = false,
+                              isAccountPickerExpanded: Bool = false,
                               isOffline: Bool = false) -> RoomSelectionScreenViewModel {
         let userSession = makeUserSession(userID: "@alice:example.com", displayName: "Alice", isLoaded: !isOffline)
         var sessions = [userSession]
@@ -339,7 +339,7 @@ struct RoomSelectionScreen_Previews: PreviewProvider, TestablePreview {
             viewModel.context.searchQuery = searchQuery
         }
         
-        viewModel.context.isAccountSwitcherExpanded = isAccountSwitcherExpanded
+        viewModel.context.isAccountPickerExpanded = isAccountPickerExpanded
         
         return viewModel
     }

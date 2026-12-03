@@ -43,7 +43,7 @@ struct SettingsScreen: View {
     
     private var userSection: some View {
         Section {
-            CurrentAccountRow(profile: context.viewState.userProfile, mediaProvider: context.mediaProvider) {
+            AccountPicker.CurrentAccountRow(profile: context.viewState.userProfile, mediaProvider: context.mediaProvider) {
                 context.send(viewAction: .userDetails)
             }
             
@@ -60,8 +60,8 @@ struct SettingsScreen: View {
             if context.viewState.otherAccounts.isEmpty {
                 addAccountRow
             } else {
-                SwitchAccountsRow(otherAccounts: context.viewState.otherAccounts,
-                                  isExpanded: context.hasExpandedAccountPicker) {
+                AccountPicker.HeaderRow(otherAccounts: context.viewState.otherAccounts,
+                                        isExpanded: context.hasExpandedAccountPicker) {
                     withAnimation {
                         context.hasExpandedAccountPicker.toggle()
                     }
@@ -69,7 +69,7 @@ struct SettingsScreen: View {
                 
                 if context.hasExpandedAccountPicker {
                     ForEach(context.viewState.otherAccounts, id: \.userID) { account in
-                        OtherAccountRow(account: account) {
+                        AccountPicker.AccountRow(account: account) {
                             context.send(viewAction: .switchAccount(userID: account.userID))
                         }
                         .accessibilityIdentifier(A11yIdentifiers.settingsScreen.otherAccount(account.userID))

@@ -47,14 +47,14 @@ struct RoomSelectionScreenViewState: BindableState {
         isSearching && rooms.isEmpty && !hasRoomListError
     }
     
-    var showsAccountSwitcher: Bool {
+    var showsAccountPicker: Bool {
         !otherAccounts.isEmpty && !isSearching
     }
 }
 
 struct RoomSelectionScreenViewStateBindings {
     var searchQuery = ""
-    var isAccountSwitcherExpanded = false
+    var isAccountPickerExpanded = false
 }
 
 enum RoomSelectionScreenViewAction {

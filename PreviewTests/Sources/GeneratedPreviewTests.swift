@@ -19,8 +19,8 @@ extension PreviewTests {
     }
 
     @Test
-    func accountSwitcherView() async throws {
-        for (index, preview) in AccountSwitcherView_Previews._allPreviews.enumerated() {
+    func accountPicker() async throws {
+        for (index, preview) in AccountPicker_Previews._allPreviews.enumerated() {
             try await assertSnapshots(matching: preview, step: index)
         }
     }
