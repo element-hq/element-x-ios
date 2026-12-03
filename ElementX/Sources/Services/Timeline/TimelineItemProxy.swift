@@ -266,7 +266,7 @@ nonisolated struct SendHandleProxy: Hashable {
     }
 }
 
-nonisolated struct VideoInfoProxy: Hashable {
+nonisolated struct TimelineVideoInfo: Hashable {
     let source: MediaSourceProxy
     private(set) var duration: TimeInterval
     // periphery:ignore - used via the synthesized Hashable conformance
@@ -299,7 +299,7 @@ nonisolated struct VideoInfoProxy: Hashable {
         self.fileSize = fileSize
     }
     
-    static var mockVideo: VideoInfoProxy {
+    static var mockVideo: TimelineVideoInfo {
         guard let mediaSource = try? MediaSourceProxy(url: .mockMXCVideo, mimeType: nil) else {
             fatalError("Invalid mock media source URL")
         }
@@ -312,7 +312,7 @@ nonisolated struct VideoInfoProxy: Hashable {
                      fileSize: 45_167_000)
     }
     
-    static func mockVideo(duration: TimeInterval) -> VideoInfoProxy {
+    static func mockVideo(duration: TimeInterval) -> TimelineVideoInfo {
         .init(source: mockVideo.source,
               duration: duration,
               size: .init(width: 1920, height: 1080),
@@ -322,7 +322,7 @@ nonisolated struct VideoInfoProxy: Hashable {
     }
 }
 
-nonisolated struct ImageInfoProxy: Hashable {
+nonisolated struct TimelineImageInfo: Hashable {
     let source: MediaSourceProxy
     private(set) var size: CGSize?
     private(set) var aspectRatio: CGFloat?
@@ -362,7 +362,7 @@ nonisolated struct ImageInfoProxy: Hashable {
         self.fileSize = fileSize
     }
     
-    static var mockImage: ImageInfoProxy {
+    static var mockImage: TimelineImageInfo {
         guard let mediaSource = try? MediaSourceProxy(url: .mockMXCImage, mimeType: "image/jpg") else {
             fatalError("Invalid mock media source URL")
         }
@@ -370,7 +370,7 @@ nonisolated struct ImageInfoProxy: Hashable {
         return .init(source: mediaSource, size: .init(width: 2730, height: 2048), aspectRatio: 4 / 3, fileSize: 717_000)
     }
     
-    static var mockThumbnail: ImageInfoProxy {
+    static var mockThumbnail: TimelineImageInfo {
         guard let mediaSource = try? MediaSourceProxy(url: .mockMXCImage, mimeType: "image/jpg") else {
             fatalError("Invalid mock media source URL")
         }
@@ -378,7 +378,7 @@ nonisolated struct ImageInfoProxy: Hashable {
         return .init(source: mediaSource, size: .init(width: 800, height: 600), aspectRatio: 4 / 3, fileSize: 84000)
     }
     
-    static var mockVideoThumbnail: ImageInfoProxy {
+    static var mockVideoThumbnail: TimelineImageInfo {
         guard let mediaSource = try? MediaSourceProxy(url: .mockMXCVideo, mimeType: "image/jpg") else {
             fatalError("Invalid mock media source URL")
         }

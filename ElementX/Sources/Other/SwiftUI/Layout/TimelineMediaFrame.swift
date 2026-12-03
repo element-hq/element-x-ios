@@ -22,7 +22,7 @@ enum TimelineMediaFrame {
 extension View {
     /// Constrains the max height of a media item in the timeline, whilst preserving its aspect ratio.
     @ViewBuilder
-    func timelineMediaFrame(imageInfo: ImageInfoProxy?) -> some View {
+    func timelineMediaFrame(imageInfo: TimelineImageInfo?) -> some View {
         if let contentHeight = imageInfo?.size?.height, contentHeight < TimelineMediaFrame.minMediaHeight { // Special case very small images
             aspectRatio(imageInfo?.aspectRatio, contentMode: .fit)
                 .frame(minHeight: TimelineMediaFrame.minMediaHeight, maxHeight: TimelineMediaFrame.minMediaHeight)
@@ -38,7 +38,7 @@ extension View {
         }
     }
     
-    func mediaGalleryTimelineAspectRatio(imageInfo: ImageInfoProxy?) -> some View {
+    func mediaGalleryTimelineAspectRatio(imageInfo: TimelineImageInfo?) -> some View {
         aspectRatio(imageInfo?.aspectRatio, contentMode: .fill)
     }
 }

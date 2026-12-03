@@ -466,7 +466,7 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
                                           _ info: MatrixRustSDK.ImageInfo,
                                           _ mediaSource: MediaSource,
                                           _ isOutgoing: Bool) -> RoomTimelineItemProtocol {
-        let imageInfo = ImageInfoProxy(source: mediaSource, width: info.width, height: info.height, mimeType: info.mimetype, fileSize: info.size.map(UInt.init))
+        let imageInfo = TimelineImageInfo(source: mediaSource, width: info.width, height: info.height, mimeType: info.mimetype, fileSize: info.size.map(UInt.init))
         
         return StickerRoomTimelineItem(id: eventItemProxy.id,
                                        body: body,
@@ -670,17 +670,17 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
         let htmlCaption = messageContent.formattedCaption?.format == .html ? messageContent.formattedCaption?.body : nil
         let formattedCaption = htmlCaption != nil ? attributedStringBuilder.fromHTML(htmlCaption) : attributedStringBuilder.fromPlain(messageContent.caption)
         
-        let thumbnailInfo = ImageInfoProxy(source: messageContent.info?.thumbnailSource,
-                                           width: messageContent.info?.thumbnailInfo?.width,
-                                           height: messageContent.info?.thumbnailInfo?.height,
-                                           mimeType: messageContent.info?.thumbnailInfo?.mimetype,
-                                           fileSize: messageContent.info?.size.map(UInt.init))
+        let thumbnailInfo = TimelineImageInfo(source: messageContent.info?.thumbnailSource,
+                                              width: messageContent.info?.thumbnailInfo?.width,
+                                              height: messageContent.info?.thumbnailInfo?.height,
+                                              mimeType: messageContent.info?.thumbnailInfo?.mimetype,
+                                              fileSize: messageContent.info?.size.map(UInt.init))
         
-        let imageInfo = ImageInfoProxy(source: messageContent.source,
-                                       width: messageContent.info?.width,
-                                       height: messageContent.info?.height,
-                                       mimeType: messageContent.info?.mimetype,
-                                       fileSize: messageContent.info?.size.map(UInt.init))
+        let imageInfo = TimelineImageInfo(source: messageContent.source,
+                                          width: messageContent.info?.width,
+                                          height: messageContent.info?.height,
+                                          mimeType: messageContent.info?.mimetype,
+                                          fileSize: messageContent.info?.size.map(UInt.init))
         
         return .init(filename: messageContent.filename,
                      caption: messageContent.caption,
@@ -696,18 +696,18 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
         let htmlCaption = messageContent.formattedCaption?.format == .html ? messageContent.formattedCaption?.body : nil
         let formattedCaption = htmlCaption != nil ? attributedStringBuilder.fromHTML(htmlCaption) : attributedStringBuilder.fromPlain(messageContent.caption)
         
-        let thumbnailInfo = ImageInfoProxy(source: messageContent.info?.thumbnailSource,
-                                           width: messageContent.info?.thumbnailInfo?.width,
-                                           height: messageContent.info?.thumbnailInfo?.height,
-                                           mimeType: messageContent.info?.thumbnailInfo?.mimetype,
-                                           fileSize: messageContent.info?.size.map(UInt.init))
+        let thumbnailInfo = TimelineImageInfo(source: messageContent.info?.thumbnailSource,
+                                              width: messageContent.info?.thumbnailInfo?.width,
+                                              height: messageContent.info?.thumbnailInfo?.height,
+                                              mimeType: messageContent.info?.thumbnailInfo?.mimetype,
+                                              fileSize: messageContent.info?.size.map(UInt.init))
         
-        let videoInfo = VideoInfoProxy(source: messageContent.source,
-                                       duration: messageContent.info?.duration ?? 0,
-                                       width: messageContent.info?.width,
-                                       height: messageContent.info?.height,
-                                       mimeType: messageContent.info?.mimetype,
-                                       fileSize: messageContent.info?.size.map(UInt.init))
+        let videoInfo = TimelineVideoInfo(source: messageContent.source,
+                                          duration: messageContent.info?.duration ?? 0,
+                                          width: messageContent.info?.width,
+                                          height: messageContent.info?.height,
+                                          mimeType: messageContent.info?.mimetype,
+                                          fileSize: messageContent.info?.size.map(UInt.init))
         
         return .init(filename: messageContent.filename,
                      caption: messageContent.caption,

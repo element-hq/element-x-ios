@@ -199,8 +199,8 @@ struct SearchScreenMediaPreview: Equatable {
     enum Kind: Equatable {
         case file
         case audio
-        case image(thumbnail: ImageInfoProxy?, blurhash: String?)
-        case video(thumbnail: ImageInfoProxy?, blurhash: String?)
+        case image(thumbnail: TimelineImageInfo?, blurhash: String?)
+        case video(thumbnail: TimelineImageInfo?, blurhash: String?)
     }
     
     let title: String
