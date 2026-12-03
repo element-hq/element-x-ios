@@ -79,7 +79,7 @@ final class ElementCallService: ElementCallServiceProtocol {
         self.nativeCallPermissions = nativeCallPermissions
         self.nativeCallAnalytics = nativeCallAnalytics
         
-        userSettings.app.labsNativeCallsEnabledPublisher
+        userSettings.app.nativeCallEnabledPublisher
             .sink { [weak self] _ in
                 self?.updateNativeCallStack()
             }
@@ -105,7 +105,7 @@ final class ElementCallService: ElementCallServiceProtocol {
     
     @discardableResult
     func handleNativeCallRequest(roomProxy: JoinedRoomProxyProtocol, isVoiceCall: Bool, answeredFromCallKit: Bool) -> Bool {
-        guard userSettings.app.labsNativeCallsEnabled else {
+        guard userSettings.app.nativeCallEnabled else {
             return false
         }
         
@@ -215,7 +215,7 @@ final class ElementCallService: ElementCallServiceProtocol {
     
     /// Builds or releases the call stack to match the setting.
     private func updateNativeCallStack() {
-        guard userSettings.app.labsNativeCallsEnabled else {
+        guard userSettings.app.nativeCallEnabled else {
             stopNativeCallStack()
             return
         }

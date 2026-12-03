@@ -38,7 +38,7 @@ protocol LabsOptionsProtocol: AnyObject {
     var threadsEnabled: Bool { get set }
     var galleryEnabled: Bool { get set }
     var knockingEnabled: Bool { get set }
-    var labsNativeCallsEnabled: Bool { get set }
+    var nativeCallEnabled: Bool { get set }
 }
 
 extension AppSettings: LabsOptionsProtocol { }

@@ -402,9 +402,8 @@ final nonisolated class AppSettings: @unchecked Sendable {
     var hideQuietNotificationAlerts: Bool
     
     /// Runs calls through the native matrix-rust-rtc stack instead of the Element Call web view.
-    /// A Labs option; it was a developer option first (see ``migrateDeveloperNativeCallsOption()``).
     @UserPreference(defaultValue: false)
-    var labsNativeCallsEnabled: Bool
+    var nativeCallEnabled: Bool
     
     @UserPreference(defaultValue: false)
     var multiAccountEnabled: Bool
@@ -415,20 +414,6 @@ final nonisolated class AppSettings: @unchecked Sendable {
     
     init(store: UserDefaultsProtocol) {
         self.store = store
-        migrateDeveloperNativeCallsOption()
-    }
-    
-    /// Native calls were a developer option before they were a Labs one, under this key. Someone
-    /// who had it on finds the Labs option on. The old key is removed once read, so that turning the
-    /// Labs option off stays off: run at every launch rather than from a version migration, it does
-    /// nothing after the first.
-    private func migrateDeveloperNativeCallsOption() {
-        let developerOptionKey = "nativeCallEnabled"
-        guard let wasEnabled: Bool = store[developerOptionKey] else { return }
-        if wasEnabled {
-            labsNativeCallsEnabled = true
-        }
-        store.removeObject(forKey: developerOptionKey)
     }
     
     func userSettings(for userID: String) -> UserSettings {

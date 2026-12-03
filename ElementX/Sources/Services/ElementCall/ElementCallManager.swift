@@ -666,7 +666,7 @@ final class ElementCallManager: NSObject, ElementCallManagerProtocol, PKPushRegi
         // Consequence: The call will be presented to the user as a video call in CallKit UI,
         // but once Element Call is launched it will correctly route to a voice-only call.
         // TODO: A native voice call answered on the lock screen at cold launch has no scene to start its call from, so the watchdog ends it.
-        update.hasVideo = appSettings.labsNativeCallsEnabled ? !push.isVoiceCall : true
+        update.hasVideo = appSettings.nativeCallEnabled ? !push.isVoiceCall : true
         update.localizedCallerName = push.roomDisplayName
         // https://stackoverflow.com/a/41230020/730924
         update.remoteHandle = .init(type: .generic, value: push.roomID)
@@ -764,7 +764,7 @@ final class ElementCallManager: NSObject, ElementCallManagerProtocol, PKPushRegi
         configureNativeCallAudioSession()
         action.fulfill()
         
-        if appSettings.labsNativeCallsEnabled {
+        if appSettings.nativeCallEnabled {
             // The native stack owns media in this process, so the CallKit call stays up: the
             // controller attaches to it in `setupCallSession`.
             endUnansweredCallTask?.cancel()
@@ -879,7 +879,7 @@ final class ElementCallManager: NSObject, ElementCallManagerProtocol, PKPushRegi
     /// Must run before a CallKit action is fulfilled: the system activates the session with whatever
     /// category it has then, and an answered call reaches the controller only after that.
     private func configureNativeCallAudioSession() {
-        guard appSettings.labsNativeCallsEnabled else { return }
+        guard appSettings.nativeCallEnabled else { return }
         
         do {
             try CallAudioSessionConfigurator.configure()

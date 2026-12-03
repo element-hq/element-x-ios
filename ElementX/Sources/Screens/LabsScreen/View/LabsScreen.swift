@@ -55,7 +55,7 @@ struct LabsScreen: View {
             ListRow(label: .default(title: UntranslatedL10n.screenLabsEnableNativeCalls,
                                     description: UntranslatedL10n.screenLabsEnableNativeCallsDescription,
                                     icon: \.videoCall),
-                    kind: .toggle($context.labsNativeCallsEnabled))
+                    kind: .toggle($context.nativeCallEnabled))
         }
     }
     

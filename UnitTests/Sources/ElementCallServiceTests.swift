@@ -212,7 +212,7 @@ final class ElementCallServiceTests {
     
     @Test("The native call stack follows the native calls setting")
     func nativeCallsSetting() {
-        appSettings.labsNativeCallsEnabled = true
+        appSettings.nativeCallEnabled = true
         let service = makeNativeCallService()
         #expect(service.nativeCallController != nil, "Built with the service, nothing has to enable it")
         
@@ -224,12 +224,12 @@ final class ElementCallServiceTests {
         }
         defer { cancellable.cancel() }
         
-        appSettings.labsNativeCallsEnabled = false
+        appSettings.nativeCallEnabled = false
         #expect(service.nativeCallController == nil)
         #expect(presentations == [.dismiss])
         
         // The backend is built on demand, so the setting takes effect without an app restart.
-        appSettings.labsNativeCallsEnabled = true
+        appSettings.nativeCallEnabled = true
         #expect(service.nativeCallController != nil)
     }
     
@@ -240,7 +240,7 @@ final class ElementCallServiceTests {
         
         #expect(!service.handleNativeCallRequest(roomProxy: roomProxy, isVoiceCall: false, answeredFromCallKit: false))
         
-        appSettings.labsNativeCallsEnabled = true
+        appSettings.nativeCallEnabled = true
         
         #expect(service.handleNativeCallRequest(roomProxy: roomProxy, isVoiceCall: false, answeredFromCallKit: false))
     }
