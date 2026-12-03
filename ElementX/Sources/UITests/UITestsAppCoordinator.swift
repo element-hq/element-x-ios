@@ -681,10 +681,10 @@ class MockScreen: Identifiable {
             userSessionManager.sessionForClosure = { userID in
                 userSessionManager.sessionsPublisher.value.first { $0.clientProxy.userID == userID }
             }
-            userSessionManager.selectAccountUserIDClosure = { userID in
+            userSessionManager.selectAccountUserIDAnimatedClosure = { userID, animated in
                 guard let selectedSession = userSessionManager.session(for: userID) else { return }
                 setSessions([selectedSession] + sessions(excluding: userID))
-                userSessionManagerCallbacks.send(.didSelectAccount(userID: userID))
+                userSessionManagerCallbacks.send(.didSelectAccount(userID: userID, animated: animated))
             }
             userSessionManager.logoutUserIDClosure = { @MainActor userID in
                 setSessions(sessions(excluding: userID))

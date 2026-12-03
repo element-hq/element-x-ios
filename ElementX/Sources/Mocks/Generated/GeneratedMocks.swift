@@ -15985,34 +15985,34 @@ nonisolated class UserSessionManagerMock: UserSessionManagerProtocol, @unchecked
     }
     //MARK: - selectAccount
 
-    private let selectAccountUserIDCallsCountLock = NSLock()
-    private nonisolated(unsafe) var selectAccountUserIDUnderlyingCallsCount = 0
-    var selectAccountUserIDCallsCount: Int {
-        get { selectAccountUserIDCallsCountLock.withLock { selectAccountUserIDUnderlyingCallsCount } }
-        set { selectAccountUserIDCallsCountLock.withLock { selectAccountUserIDUnderlyingCallsCount = newValue } }
+    private let selectAccountUserIDAnimatedCallsCountLock = NSLock()
+    private nonisolated(unsafe) var selectAccountUserIDAnimatedUnderlyingCallsCount = 0
+    var selectAccountUserIDAnimatedCallsCount: Int {
+        get { selectAccountUserIDAnimatedCallsCountLock.withLock { selectAccountUserIDAnimatedUnderlyingCallsCount } }
+        set { selectAccountUserIDAnimatedCallsCountLock.withLock { selectAccountUserIDAnimatedUnderlyingCallsCount = newValue } }
     }
-    var selectAccountUserIDCalled: Bool {
-        return selectAccountUserIDCallsCount > 0
+    var selectAccountUserIDAnimatedCalled: Bool {
+        return selectAccountUserIDAnimatedCallsCount > 0
     }
-    private let selectAccountUserIDReceivedUserIDLock = NSLock()
-    private nonisolated(unsafe) var selectAccountUserIDUnderlyingReceivedUserID: String?
-    var selectAccountUserIDReceivedUserID: String? {
-        get { selectAccountUserIDReceivedUserIDLock.withLock { selectAccountUserIDUnderlyingReceivedUserID } }
-        set { selectAccountUserIDReceivedUserIDLock.withLock { selectAccountUserIDUnderlyingReceivedUserID = newValue } }
+    private let selectAccountUserIDAnimatedReceivedArgumentsLock = NSLock()
+    private nonisolated(unsafe) var selectAccountUserIDAnimatedUnderlyingReceivedArguments: (userID: String, animated: Bool)?
+    var selectAccountUserIDAnimatedReceivedArguments: (userID: String, animated: Bool)? {
+        get { selectAccountUserIDAnimatedReceivedArgumentsLock.withLock { selectAccountUserIDAnimatedUnderlyingReceivedArguments } }
+        set { selectAccountUserIDAnimatedReceivedArgumentsLock.withLock { selectAccountUserIDAnimatedUnderlyingReceivedArguments = newValue } }
     }
-    private let selectAccountUserIDReceivedInvocationsLock = NSLock()
-    private nonisolated(unsafe) var selectAccountUserIDUnderlyingReceivedInvocations: [String] = []
-    var selectAccountUserIDReceivedInvocations: [String] {
-        get { selectAccountUserIDReceivedInvocationsLock.withLock { selectAccountUserIDUnderlyingReceivedInvocations } }
-        set { selectAccountUserIDReceivedInvocationsLock.withLock { selectAccountUserIDUnderlyingReceivedInvocations = newValue } }
+    private let selectAccountUserIDAnimatedReceivedInvocationsLock = NSLock()
+    private nonisolated(unsafe) var selectAccountUserIDAnimatedUnderlyingReceivedInvocations: [(userID: String, animated: Bool)] = []
+    var selectAccountUserIDAnimatedReceivedInvocations: [(userID: String, animated: Bool)] {
+        get { selectAccountUserIDAnimatedReceivedInvocationsLock.withLock { selectAccountUserIDAnimatedUnderlyingReceivedInvocations } }
+        set { selectAccountUserIDAnimatedReceivedInvocationsLock.withLock { selectAccountUserIDAnimatedUnderlyingReceivedInvocations = newValue } }
     }
-    nonisolated(unsafe) var selectAccountUserIDClosure: ((String) -> Void)?
+    nonisolated(unsafe) var selectAccountUserIDAnimatedClosure: ((String, Bool) -> Void)?
 
-    func selectAccount(userID: String) {
-        selectAccountUserIDCallsCountLock.withLock { selectAccountUserIDUnderlyingCallsCount += 1 }
-        selectAccountUserIDReceivedUserID = userID
-        selectAccountUserIDReceivedInvocationsLock.withLock { selectAccountUserIDUnderlyingReceivedInvocations.append(userID) }
-        selectAccountUserIDClosure?(userID)
+    func selectAccount(userID: String, animated: Bool) {
+        selectAccountUserIDAnimatedCallsCountLock.withLock { selectAccountUserIDAnimatedUnderlyingCallsCount += 1 }
+        selectAccountUserIDAnimatedReceivedArguments = (userID: userID, animated: animated)
+        selectAccountUserIDAnimatedReceivedInvocationsLock.withLock { selectAccountUserIDAnimatedUnderlyingReceivedInvocations.append((userID: userID, animated: animated)) }
+        selectAccountUserIDAnimatedClosure?(userID, animated)
     }
     //MARK: - logout
 

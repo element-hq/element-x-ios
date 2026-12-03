@@ -196,7 +196,7 @@ final class UserSessionManager: UserSessionManagerProtocol {
         }
     }
     
-    func selectAccount(userID: String) {
+    func selectAccount(userID: String, animated: Bool) {
         guard let userSession = session(for: userID) else {
             fatalError("Tried to select \(userID), which doesn't have a live session.")
         }
@@ -211,7 +211,7 @@ final class UserSessionManager: UserSessionManagerProtocol {
         accounts.updateValue(userSession, forKey: userID, insertingAt: 0)
         self.accounts = accounts
         
-        callbacksSubject.send(.didSelectAccount(userID: userID))
+        callbacksSubject.send(.didSelectAccount(userID: userID, animated: animated))
     }
     
     func logout(userID: String) async {
