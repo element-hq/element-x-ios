@@ -166,6 +166,10 @@ internal nonisolated enum L10n {
   }
   /// Send files
   internal static var a11ySendFiles: String { return L10n.tr("Localizable", "a11y_send_files") }
+  /// Send sticker: %1$@
+  internal static func a11ySendSticker(_ p1: Any) -> String {
+    return L10n.tr("Localizable", "a11y_send_sticker", String(describing: p1))
+  }
   /// Sender location
   internal static var a11ySenderLocation: String { return L10n.tr("Localizable", "a11y_sender_location") }
   /// Time limited action required, you have one minute to verify
@@ -870,6 +874,8 @@ internal nonisolated enum L10n {
   internal static var commonStartingChat: String { return L10n.tr("Localizable", "common_starting_chat") }
   /// Sticker
   internal static var commonSticker: String { return L10n.tr("Localizable", "common_sticker") }
+  /// Stickers
+  internal static var commonStickers: String { return L10n.tr("Localizable", "common_stickers") }
   /// Success
   internal static var commonSuccess: String { return L10n.tr("Localizable", "common_success") }
   /// Suggested
