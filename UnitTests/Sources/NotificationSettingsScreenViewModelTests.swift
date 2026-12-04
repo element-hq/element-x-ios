@@ -11,7 +11,6 @@ import Foundation
 import MatrixRustSDK
 import Testing
 
-@MainActor
 struct NotificationSettingsScreenViewModelTests {
     private var viewModel: NotificationSettingsScreenViewModelProtocol
     private var context: NotificationSettingsScreenViewModelType.Context
@@ -40,21 +39,21 @@ struct NotificationSettingsScreenViewModelTests {
         context = viewModel.context
     }
     
-    @Test
+    @Test("Turning notifications on enables them in the account settings")
     func enableNotifications() {
         userSettings.account.enableNotifications = false
-        context.send(viewAction: .changedEnableNotifications)
+        context.send(viewAction: .notificationsToggleChanged(true))
         #expect(userSettings.account.enableNotifications)
     }
     
-    @Test
+    @Test("Turning notifications off disables them in the account settings")
     func disableNotifications() {
         userSettings.account.enableNotifications = true
-        context.send(viewAction: .changedEnableNotifications)
+        context.send(viewAction: .notificationsToggleChanged(false))
         #expect(!userSettings.account.enableNotifications)
     }
     
-    @Test
+    @Test("The default modes and push rules are fetched when the settings change")
     func fetchSettings() async throws {
         notificationSettingsProxy.getDefaultRoomNotificationModeIsEncryptedIsOneToOneClosure = { isEncrypted, isOneToOne in
             switch (isEncrypted, isOneToOne) {
@@ -81,7 +80,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(context.viewState.bindings.alertInfo == nil)
     }
     
-    @Test
+    @Test("Mismatched encrypted and unencrypted group chat modes are reported as inconsistent")
     func inconsistentGroupChatsSettings() async throws {
         notificationSettingsProxy.getDefaultRoomNotificationModeIsEncryptedIsOneToOneClosure = { isEncrypted, isOneToOne in
             switch (isEncrypted, isOneToOne) {
@@ -104,7 +103,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(context.viewState.settings?.inconsistentSettings == [.init(chatType: .groupChat, isEncrypted: false)])
     }
     
-    @Test
+    @Test("Mismatched encrypted and unencrypted direct chat modes are reported as inconsistent")
     func inconsistentDirectChatsSettings() async throws {
         notificationSettingsProxy.getDefaultRoomNotificationModeIsEncryptedIsOneToOneClosure = { isEncrypted, isOneToOne in
             switch (isEncrypted, isOneToOne) {
@@ -127,7 +126,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(context.viewState.settings?.inconsistentSettings == [.init(chatType: .oneToOneChat, isEncrypted: false)])
     }
     
-    @Test
+    @Test("Fixing a mismatch only updates the inconsistent setting")
     func fixInconsistentSettings() async throws {
         // Initialize with a configuration mismatch where encrypted one-to-one chats is `.allMessages` and unencrypted one-to-one chats is `.mentionsAndKeywordsOnly`
         notificationSettingsProxy.getDefaultRoomNotificationModeIsEncryptedIsOneToOneClosure = { isEncrypted, isOneToOne in
@@ -165,7 +164,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(callArguments?.mode == .allMessages)
     }
     
-    @Test
+    @Test("Fixing mismatches updates every inconsistent setting")
     func fixAllInconsistentSettings() async throws {
         // Initialize with a configuration mismatch where
         // - encrypted one-to-one chats is `.allMessages` and unencrypted one-to-one chats is `.mentionsAndKeywordsOnly`
@@ -211,7 +210,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(callArguments[1].mode == .allMessages)
     }
     
-    @Test
+    @Test("Turning @room mentions off updates the push rule")
     func toggleRoomMentionOff() async throws {
         notificationSettingsProxy.isRoomMentionEnabledReturnValue = true
         
@@ -235,7 +234,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(notificationSettingsProxy.setRoomMentionEnabledEnabledReceivedEnabled == false)
     }
     
-    @Test
+    @Test("Turning @room mentions on updates the push rule")
     func toggleRoomMentionOn() async throws {
         notificationSettingsProxy.isRoomMentionEnabledReturnValue = false
         
@@ -258,7 +257,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(notificationSettingsProxy.setRoomMentionEnabledEnabledReceivedEnabled == true)
     }
     
-    @Test
+    @Test("Failing to update @room mentions shows an alert")
     func toggleRoomMentionFailure() async throws {
         notificationSettingsProxy.setRoomMentionEnabledEnabledThrowableError = NotificationSettingsError.Generic(msg: "error")
         notificationSettingsProxy.isRoomMentionEnabledReturnValue = false
@@ -284,7 +283,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(context.alertInfo != nil)
     }
     
-    @Test
+    @Test("Turning calls off updates the push rule")
     func toggleCallsOff() async throws {
         notificationSettingsProxy.isCallEnabledReturnValue = true
         
@@ -307,7 +306,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(notificationSettingsProxy.setCallEnabledEnabledReceivedEnabled == false)
     }
     
-    @Test
+    @Test("Turning calls on updates the push rule")
     func toggleCallsOn() async throws {
         notificationSettingsProxy.isCallEnabledReturnValue = false
         
@@ -331,7 +330,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(notificationSettingsProxy.setCallEnabledEnabledReceivedEnabled == true)
     }
     
-    @Test
+    @Test("Failing to update calls shows an alert")
     func toggleCallsFailure() async throws {
         notificationSettingsProxy.setCallEnabledEnabledThrowableError = NotificationSettingsError.Generic(msg: "error")
         notificationSettingsProxy.isCallEnabledReturnValue = false
@@ -357,7 +356,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(context.alertInfo != nil)
     }
     
-    @Test
+    @Test("Turning invitations off updates the push rule")
     func toggleInvitationsOff() async throws {
         notificationSettingsProxy.isInviteForMeEnabledReturnValue = true
         
@@ -380,7 +379,7 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(notificationSettingsProxy.setInviteForMeEnabledEnabledReceivedEnabled == false)
     }
     
-    @Test
+    @Test("Turning invitations on updates the push rule")
     func toggleInvitationsOn() async throws {
         notificationSettingsProxy.isInviteForMeEnabledReturnValue = false
         
@@ -406,8 +405,8 @@ struct NotificationSettingsScreenViewModelTests {
     
     // MARK: - Alert Tones
     
-    @Test
-    func selectingAlertTonePersistsSelection() {
+    @Test("Selecting an alert tone saves it in the account settings")
+    func selectAlertTone() {
         // Given a tone and a manager that persists the selection to app settings
         let tone = NotificationTone.createBundledSound(label: "Test", filename: "test.caf")
         toneManager.setSelectedToneClosure = { [userSettings] selectedTone in
@@ -422,8 +421,8 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(userSettings.account.selectedNotificationTone == tone)
     }
     
-    @Test
-    func deletingActiveToneResetsSelection() {
+    @Test("Deleting the selected tone resets the selection to the default")
+    func deleteSelectedTone() {
         // Given the active tone is a custom tone
         let customTone = NotificationTone.createCustomUserSound(filename: "custom.caf")
         userSettings.account.selectedNotificationTone = customTone
@@ -436,8 +435,8 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(userSettings.account.selectedNotificationTone == nil)
     }
     
-    @Test
-    func deletingNonActiveTonePreservesSelection() {
+    @Test("Deleting another tone keeps the selection")
+    func deleteUnselectedTone() {
         // Given a custom tone is active and a different custom tone also exists
         let activeTone = NotificationTone.createCustomUserSound(filename: "active.caf")
         let otherTone = NotificationTone.createCustomUserSound(filename: "other.caf")
@@ -451,8 +450,8 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(userSettings.account.selectedNotificationTone == activeTone)
     }
     
-    @Test
-    func deletingToneUpdatesCustomList() {
+    @Test("Deleting a tone refreshes the available custom tones")
+    func deleteTone() {
         // Given a manager that initially returns one custom tone
         let customTone = NotificationTone.createCustomUserSound(filename: "custom.caf")
         var remainingTones = [customTone]
@@ -472,8 +471,8 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(localVM.context.viewState.availableCustomTones.isEmpty)
     }
     
-    @Test
-    func deleteCustomToneFailurePreservesSelection() {
+    @Test("Failing to delete a tone keeps the selection")
+    func deleteToneFailure() {
         // Given the active tone is a custom tone and deletion will fail
         let customTone = NotificationTone.createCustomUserSound(filename: "custom.caf")
         userSettings.account.selectedNotificationTone = customTone
@@ -487,8 +486,8 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(userSettings.account.selectedNotificationTone == customTone)
     }
     
-    @Test
-    func importingCustomToneRefreshesAvailableList() async throws {
+    @Test("Importing a tone refreshes the available custom tones")
+    func importCustomTone() async throws {
         // Given a tone file ready to import
         let importedTone = NotificationTone.createCustomUserSound(filename: "imported.caf")
         let location = URL.customTonesDirectory.appending(component: importedTone.filename)
@@ -504,8 +503,8 @@ struct NotificationSettingsScreenViewModelTests {
         #expect(context.viewState.availableCustomTones == [importedTone])
     }
     
-    @Test
-    func toggleInvitesFailure() async throws {
+    @Test("Failing to update invitations shows an alert and restores the toggle")
+    func toggleInvitationsFailure() async throws {
         notificationSettingsProxy.setInviteForMeEnabledEnabledThrowableError = NotificationSettingsError.Generic(msg: "error")
         notificationSettingsProxy.isInviteForMeEnabledReturnValue = false
         

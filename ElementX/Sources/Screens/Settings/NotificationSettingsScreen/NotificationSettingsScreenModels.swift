@@ -18,13 +18,20 @@ struct NotificationSettingsScreenViewState: BindableState {
     var bindings: NotificationSettingsScreenViewStateBindings
     var strings = NotificationSettingsScreenStrings()
     let isModallyPresented: Bool
-    var isUserPermissionGranted: Bool?
+    var systemPermission: NotificationSettingsScreenSystemPermission?
     var fixingConfigurationMismatch = false
     /// Hide calls settings until calls are available in El-X
     let showCallsSettings = false
     
-    var showSystemNotificationsAlert: Bool {
-        bindings.enableNotifications && isUserPermissionGranted == false
+    var isSystemPermissionDenied: Bool {
+        systemPermission == .denied
+    }
+    
+    var isNotificationsToggleOn: Bool {
+        switch systemPermission {
+        case .authorized: bindings.enableNotifications
+        case .notDetermined, .denied, nil: false
+        }
     }
     
     var settings: NotificationSettingsScreenSettings?
@@ -33,6 +40,13 @@ struct NotificationSettingsScreenViewState: BindableState {
     var availableCustomTones: [NotificationTone]
     
     let customToneSelectionEnabled: Bool
+}
+
+/// Whether the system allows the app to show notifications.
+enum NotificationSettingsScreenSystemPermission {
+    case notDetermined
+    case denied
+    case authorized
 }
 
 struct NotificationSettingsScreenViewStateBindings {
@@ -88,7 +102,7 @@ struct NotificationSettingsScreenStrings {
 }
 
 enum NotificationSettingsScreenViewAction {
-    case changedEnableNotifications
+    case notificationsToggleChanged(Bool)
     case groupChatsTapped
     case directChatsTapped
     case roomMentionChanged
