@@ -20,6 +20,11 @@ struct RootFlowCoordinatorTests {
     private let roomID = "1"
     private let inviteRoomID = "someAwesomeRoomId1"
     
+    private var authenticationStartScreenCoordinator: AuthenticationStartScreenCoordinator? {
+        let stackCoordinator = navigationRootCoordinator.rootCoordinator as? NavigationStackCoordinator
+        return stackCoordinator?.rootCoordinator as? AuthenticationStartScreenCoordinator
+    }
+    
     private var chatsSplitCoordinator: NavigationSplitCoordinator? {
         let tabCoordinator = navigationRootCoordinator.rootCoordinator as? NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>
         return tabCoordinator?.tabCoordinators.first as? NavigationSplitCoordinator
@@ -223,7 +228,7 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Launching with a route for another account waits for that account to restore, then shows it with the route")
-    mutating func launchRouteForAnotherAccount() async throws {
+    mutating func launchWithRouteForAnotherAccount() async throws {
         // Given a route for Bob received at launch.
         setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"], restoringUserIDs: ["@bob:matrix.org"])
         rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
@@ -246,7 +251,7 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("A route at launch for an account that isn't signed in doesn't hold up the active account's flow")
-    mutating func launchRouteForUnknownAccount() {
+    mutating func launchWithRouteForUnknownAccount() {
         // Given a route at launch for Carol, who isn't signed in.
         setupCoordinator()
         rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@carol:matrix.org", awaitsRoom: false, animated: false)
@@ -261,7 +266,7 @@ struct RootFlowCoordinatorTests {
     }
     
     @Test("Launch falls back to the active account when the pending route's account fails to restore")
-    mutating func launchRouteAccountFailedRestoration() {
+    mutating func launchWithRouteForFailedRestoration() {
         // Given a route for Bob at launch, with Alice restored.
         setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"], restoringUserIDs: ["@bob:matrix.org"])
         rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
@@ -342,6 +347,91 @@ struct RootFlowCoordinatorTests {
         try await deferred.fulfill()
         
         #expect(navigationRootCoordinator.rootCoordinator is NavigationStackCoordinator)
+    }
+    
+    // MARK: Account provisioning links
+    
+    @Test("A provisioning link adds an account when one already exists", arguments: [nil, "mxid:@carol:matrix.org", "carol@example.com"])
+    mutating func provisioningLinkForNewAccount(loginHint: String?) {
+        // Given a flow showing Alice's session, with a session for Bob also available.
+        setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"])
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        #expect(navigationRootCoordinator.rootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
+        
+        // When a provisioning link is received that doesn't match either account.
+        rootFlowCoordinator.handleAppRoute(.mockProvisioningLink(loginHint: loginHint), animated: false)
+        
+        // Then the authentication flow is shown to add an account.
+        #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
+        #expect(authenticationStartScreenCoordinator != nil)
+    }
+    
+    @Test("Launching with a provisioning link adds an account once the active account restores")
+    mutating func launchWithProvisioningLinkForNewAccount() {
+        // Given a flow with a provisioning link for Carol and a session for Alice.
+        setupCoordinator()
+        rootFlowCoordinator.handleAppRoute(.mockProvisioningLink(loginHint: "mxid:@carol:matrix.org"), animated: false)
+        #expect(navigationRootCoordinator.rootCoordinator == nil)
+        
+        // When Alice restores.
+        userSessionManagerCallbacks.send(.didRestoreSession(userID: "@alice:matrix.org"))
+        
+        // Then the authentication flow is shown to add an account.
+        #expect(authenticationStartScreenCoordinator != nil)
+        #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
+    }
+    
+    @Test("A provisioning link for the shown account leaves it in place")
+    mutating func provisioningLinkForShownAccount() {
+        // Given a flow showing Alice's session, with a session for Bob also available.
+        setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"])
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
+        #expect(aliceRootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
+        
+        // When a provisioning link for Alice is received.
+        rootFlowCoordinator.handleAppRoute(.mockProvisioningLink(loginHint: "mxid:@alice:matrix.org"), animated: false)
+        
+        // Then Alice's session is still shown.
+        #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
+        #expect(navigationRootCoordinator.rootCoordinator === aliceRootCoordinator)
+    }
+    
+    @Test("A provisioning link for another existing account switches to it", arguments: ["mxid:@bob:matrix.org", "@bob:matrix.org"])
+    mutating func provisioningLinkForOtherAccount(loginHint: String) {
+        // Given a flow showing Alice's session, with a session for Bob also available.
+        setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"])
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
+        #expect(aliceRootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
+        
+        // When a provisioning link for Bob is received.
+        rootFlowCoordinator.handleAppRoute(.mockProvisioningLink(loginHint: loginHint), animated: false)
+        
+        // Then Bob's session is shown.
+        #expect(userSessionManager.activeSession?.clientProxy.userID == "@bob:matrix.org")
+        #expect(navigationRootCoordinator.rootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
+        #expect(navigationRootCoordinator.rootCoordinator !== aliceRootCoordinator)
+    }
+    
+    @Test("Launching with a provisioning link for another existing account shows that account once it restores")
+    mutating func launchWithProvisioningLinkForOtherAccount() {
+        // Given a flow with a provisioning link for Bob, a session for Alice and Bob's session still restoring.
+        setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"], restoringUserIDs: ["@bob:matrix.org"])
+        rootFlowCoordinator.handleAppRoute(.mockProvisioningLink(loginHint: "mxid:@bob:matrix.org"), animated: false)
+        
+        // When Alice restores.
+        userSessionManagerCallbacks.send(.didRestoreSession(userID: "@alice:matrix.org"))
+        
+        // Then Alice's session isn't shown.
+        #expect(navigationRootCoordinator.rootCoordinator == nil)
+        
+        // When Bob restores.
+        simulateRestoredSession(userID: "@bob:matrix.org")
+        
+        // Then Bob's session is shown.
+        #expect(userSessionManager.activeSession?.clientProxy.userID == "@bob:matrix.org")
+        #expect(navigationRootCoordinator.rootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
     }
     
     // MARK: Account selection
@@ -661,6 +751,8 @@ struct RootFlowCoordinatorTests {
         elementCallManager = ElementCallManagerMock(.init(actionsPublisher: callManagerActions.eraseToAnyPublisher()))
         let appMediator = AppMediatorMock(.init())
         (appMediator.windowManager as? WindowManagerMock)?.mainWindow = UIWindow()
+        let appSettings = AppSettings.volatile()
+        appSettings.multiAccountEnabled = true
         
         rootFlowCoordinator = RootFlowCoordinator(navigationRootCoordinator: navigationRootCoordinator,
                                                   userSessionManager: userSessionManager,
@@ -669,7 +761,7 @@ struct RootFlowCoordinatorTests {
                                                   appLockService: AppLockServiceMock(),
                                                   bugReportService: BugReportServiceMock(.init()),
                                                   appMediator: appMediator,
-                                                  appSettings: .volatile(),
+                                                  appSettings: appSettings,
                                                   appHooks: AppHooks(),
                                                   analyticsService: AnalyticsServiceMock(.init()),
                                                   userIndicatorController: userIndicatorController,
@@ -694,6 +786,13 @@ struct RootFlowCoordinatorTests {
         }
         
         userSessionManagerCallbacks.send(.didRestoreSession(userID: userID))
+    }
+}
+
+private extension AppRoute {
+    /// A provisioning link for matrix.org with the given login hint.
+    static func mockProvisioningLink(loginHint: String?) -> Self {
+        .accountProvisioningLink(.init(accountProvider: "matrix.org", loginHint: loginHint))
     }
 }
 
