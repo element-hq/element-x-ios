@@ -133,7 +133,7 @@ struct ExpressionPickerScreen_Previews: PreviewProvider, TestablePreview {
                                                            continuation: AsyncStream<ExpressionPickerItem>.makeStream().continuation)
     
     static let emoticonsViewModel = {
-        let emoticons = (1...5).map { ImagePack.Image(shortcode: "windmill\($0)", body: "Windmill \($0)", mediaSource: TimelineImageInfo.mockImage.source) }
+        let emoticons = (1...5).map { ImagePack.Image(shortcode: "windmill\($0)", body: "Windmill \($0)", mediaSource: .mockImage) }
         let imagePackProvider = ImagePackProviderMock()
         imagePackProvider.imagePacksReturnValue = .success([ImagePack(id: "windmills", displayName: "Windmills",
                                                                       isEmoticonPack: true, isStickerPack: false, images: emoticons)])
@@ -145,7 +145,7 @@ struct ExpressionPickerScreen_Previews: PreviewProvider, TestablePreview {
     }()
     
     static let stickersViewModel = {
-        let stickers = (1...5).map { ImagePack.Image(shortcode: "windmill\($0)", body: "Windmill \($0)", mediaSource: TimelineImageInfo.mockImage.source) }
+        let stickers = (1...5).map { ImagePack.Image(shortcode: "windmill\($0)", body: "Windmill \($0)", mediaSource: .mockImage) }
         let imagePackProvider = ImagePackProviderMock()
         imagePackProvider.imagePacksReturnValue = .success([ImagePack(id: "windmills", displayName: "Windmills", attribution: "Photos by the Element team",
                                                                       isEmoticonPack: false, isStickerPack: true, images: stickers)])

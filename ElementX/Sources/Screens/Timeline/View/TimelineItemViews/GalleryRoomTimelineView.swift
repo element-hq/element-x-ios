@@ -72,7 +72,7 @@ struct GalleryRoomTimelineView_Previews: PreviewProvider, TestablePreview {
     static let viewModel = TimelineViewModel.mock
     
     // Fixed sources keyed by the mock scanner below. Safe is loadable (real thumbnail); others just need a distinct URL.
-    nonisolated static let safeSource = TimelineImageInfo.mockImage.source
+    nonisolated static let safeSource = MediaSourceProxy.mockImage
     // swiftlint:disable force_try
     nonisolated static let unsafeSource = try! MediaSourceProxy(url: .mockMXCUnsafe, mimeType: "image/jpeg")
     nonisolated static let scanningSource = try! MediaSourceProxy(url: .mockMXCScanning, mimeType: "image/jpeg")
