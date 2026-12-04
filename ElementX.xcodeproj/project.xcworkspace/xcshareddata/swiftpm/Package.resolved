@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/element-hq/element-call-ios",
       "state" : {
-        "revision" : "495e902264fec33c1d7bf93e2c23f9bc312cfbb4",
-        "version" : "0.3.0"
+        "revision" : "aa68b6b4a65e6bd47a23f1ea519201042e1e66ad",
+        "version" : "0.3.1"
       }
     },
     {
