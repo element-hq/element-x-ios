@@ -71,7 +71,7 @@ struct LinkPreviewView: View {
             Image(uiImage: icon)
                 .resizable()
                 .scaledToFill()
-                .frame(width: 24, height: 24)
+                .scaledFrame(size: 24)
                 .clipShape(RoundedRectangle(cornerRadius: 6))
         }
     }
@@ -84,7 +84,7 @@ struct LinkPreviewView_Previews: PreviewProvider, TestablePreview {
     
     static var previews: some View {
         VStack(spacing: 16) {
-            LinkPreviewView(url: url, metadata: .init(siteName: "Lunch Club", title: "Lunch club", description: description, image: image, icon: image))
+            LinkPreviewView(url: url, metadata: .init(siteName: "Lunch Club", title: "New Friday Club!", description: description, image: image, icon: image))
             LinkPreviewView(url: url, metadata: .init(title: "Lunch club", image: nil, icon: image))
             LinkPreviewView(url: url, metadata: .init(title: nil, image: nil))
             LinkPreviewView(url: url, metadata: nil)
