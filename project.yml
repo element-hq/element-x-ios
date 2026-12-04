@@ -75,7 +75,7 @@ packages:
   # Element/Matrix dependencies
   MatrixRustSDK:
     url: https://github.com/element-hq/matrix-rust-components-swift
-    exactVersion: 26.12.02
+    exactVersion: 26.12.04
     # path: ../matrix-rust-sdk
   Compound:
     path: compound-ios

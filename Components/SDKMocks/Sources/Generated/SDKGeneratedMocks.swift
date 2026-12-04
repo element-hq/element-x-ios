@@ -384,6 +384,72 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
         }
     }
 
+    //MARK: - checkQrGrantLoginSupport
+
+    open var checkQrGrantLoginSupportThrowableError: Error?
+    private let checkQrGrantLoginSupportCallsCountLock = NSLock()
+    private var checkQrGrantLoginSupportUnderlyingCallsCount = 0
+    open var checkQrGrantLoginSupportCallsCount: Int {
+        get { checkQrGrantLoginSupportCallsCountLock.withLock { checkQrGrantLoginSupportUnderlyingCallsCount } }
+        set { checkQrGrantLoginSupportCallsCountLock.withLock { checkQrGrantLoginSupportUnderlyingCallsCount = newValue } }
+    }
+    open var checkQrGrantLoginSupportCalled: Bool {
+        return checkQrGrantLoginSupportCallsCount > 0
+    }
+
+    private let checkQrGrantLoginSupportReturnValueLock = NSLock()
+    open var checkQrGrantLoginSupportUnderlyingReturnValue: QrCodeLoginSupport!
+    open var checkQrGrantLoginSupportReturnValue: QrCodeLoginSupport! {
+        get { checkQrGrantLoginSupportReturnValueLock.withLock { checkQrGrantLoginSupportUnderlyingReturnValue } }
+        set { checkQrGrantLoginSupportReturnValueLock.withLock { checkQrGrantLoginSupportUnderlyingReturnValue = newValue } }
+    }
+    open var checkQrGrantLoginSupportClosure: (() async throws -> QrCodeLoginSupport)?
+
+    open override func checkQrGrantLoginSupport() async throws -> QrCodeLoginSupport {
+        if let error = checkQrGrantLoginSupportThrowableError {
+            throw error
+        }
+        checkQrGrantLoginSupportCallsCountLock.withLock { checkQrGrantLoginSupportUnderlyingCallsCount += 1 }
+        if let checkQrGrantLoginSupportClosure = checkQrGrantLoginSupportClosure {
+            return try await checkQrGrantLoginSupportClosure()
+        } else {
+            return checkQrGrantLoginSupportReturnValue
+        }
+    }
+
+    //MARK: - checkQrLoginSupport
+
+    open var checkQrLoginSupportThrowableError: Error?
+    private let checkQrLoginSupportCallsCountLock = NSLock()
+    private var checkQrLoginSupportUnderlyingCallsCount = 0
+    open var checkQrLoginSupportCallsCount: Int {
+        get { checkQrLoginSupportCallsCountLock.withLock { checkQrLoginSupportUnderlyingCallsCount } }
+        set { checkQrLoginSupportCallsCountLock.withLock { checkQrLoginSupportUnderlyingCallsCount = newValue } }
+    }
+    open var checkQrLoginSupportCalled: Bool {
+        return checkQrLoginSupportCallsCount > 0
+    }
+
+    private let checkQrLoginSupportReturnValueLock = NSLock()
+    open var checkQrLoginSupportUnderlyingReturnValue: QrCodeLoginSupport!
+    open var checkQrLoginSupportReturnValue: QrCodeLoginSupport! {
+        get { checkQrLoginSupportReturnValueLock.withLock { checkQrLoginSupportUnderlyingReturnValue } }
+        set { checkQrLoginSupportReturnValueLock.withLock { checkQrLoginSupportUnderlyingReturnValue = newValue } }
+    }
+    open var checkQrLoginSupportClosure: (() async throws -> QrCodeLoginSupport)?
+
+    open override func checkQrLoginSupport() async throws -> QrCodeLoginSupport {
+        if let error = checkQrLoginSupportThrowableError {
+            throw error
+        }
+        checkQrLoginSupportCallsCountLock.withLock { checkQrLoginSupportUnderlyingCallsCount += 1 }
+        if let checkQrLoginSupportClosure = checkQrLoginSupportClosure {
+            return try await checkQrLoginSupportClosure()
+        } else {
+            return checkQrLoginSupportReturnValue
+        }
+    }
+
     //MARK: - clearCaches
 
     open var clearCachesSyncServiceThrowableError: Error?
@@ -1284,95 +1350,95 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
 
     //MARK: - getMediaContent
 
-    open var getMediaContentMediaSourceThrowableError: Error?
-    private let getMediaContentMediaSourceCallsCountLock = NSLock()
-    private var getMediaContentMediaSourceUnderlyingCallsCount = 0
-    open var getMediaContentMediaSourceCallsCount: Int {
-        get { getMediaContentMediaSourceCallsCountLock.withLock { getMediaContentMediaSourceUnderlyingCallsCount } }
-        set { getMediaContentMediaSourceCallsCountLock.withLock { getMediaContentMediaSourceUnderlyingCallsCount = newValue } }
+    open var getMediaContentMediaSourceProgressWatcherThrowableError: Error?
+    private let getMediaContentMediaSourceProgressWatcherCallsCountLock = NSLock()
+    private var getMediaContentMediaSourceProgressWatcherUnderlyingCallsCount = 0
+    open var getMediaContentMediaSourceProgressWatcherCallsCount: Int {
+        get { getMediaContentMediaSourceProgressWatcherCallsCountLock.withLock { getMediaContentMediaSourceProgressWatcherUnderlyingCallsCount } }
+        set { getMediaContentMediaSourceProgressWatcherCallsCountLock.withLock { getMediaContentMediaSourceProgressWatcherUnderlyingCallsCount = newValue } }
     }
-    open var getMediaContentMediaSourceCalled: Bool {
-        return getMediaContentMediaSourceCallsCount > 0
+    open var getMediaContentMediaSourceProgressWatcherCalled: Bool {
+        return getMediaContentMediaSourceProgressWatcherCallsCount > 0
     }
-    private let getMediaContentMediaSourceReceivedMediaSourceLock = NSLock()
-    private var getMediaContentMediaSourceUnderlyingReceivedMediaSource: MediaSource?
-    open var getMediaContentMediaSourceReceivedMediaSource: MediaSource? {
-        get { getMediaContentMediaSourceReceivedMediaSourceLock.withLock { getMediaContentMediaSourceUnderlyingReceivedMediaSource } }
-        set { getMediaContentMediaSourceReceivedMediaSourceLock.withLock { getMediaContentMediaSourceUnderlyingReceivedMediaSource = newValue } }
+    private let getMediaContentMediaSourceProgressWatcherReceivedArgumentsLock = NSLock()
+    private var getMediaContentMediaSourceProgressWatcherUnderlyingReceivedArguments: (mediaSource: MediaSource, progressWatcher: ProgressWatcher?)?
+    open var getMediaContentMediaSourceProgressWatcherReceivedArguments: (mediaSource: MediaSource, progressWatcher: ProgressWatcher?)? {
+        get { getMediaContentMediaSourceProgressWatcherReceivedArgumentsLock.withLock { getMediaContentMediaSourceProgressWatcherUnderlyingReceivedArguments } }
+        set { getMediaContentMediaSourceProgressWatcherReceivedArgumentsLock.withLock { getMediaContentMediaSourceProgressWatcherUnderlyingReceivedArguments = newValue } }
     }
-    private let getMediaContentMediaSourceReceivedInvocationsLock = NSLock()
-    private var getMediaContentMediaSourceUnderlyingReceivedInvocations: [MediaSource] = []
-    open var getMediaContentMediaSourceReceivedInvocations: [MediaSource] {
-        get { getMediaContentMediaSourceReceivedInvocationsLock.withLock { getMediaContentMediaSourceUnderlyingReceivedInvocations } }
-        set { getMediaContentMediaSourceReceivedInvocationsLock.withLock { getMediaContentMediaSourceUnderlyingReceivedInvocations = newValue } }
+    private let getMediaContentMediaSourceProgressWatcherReceivedInvocationsLock = NSLock()
+    private var getMediaContentMediaSourceProgressWatcherUnderlyingReceivedInvocations: [(mediaSource: MediaSource, progressWatcher: ProgressWatcher?)] = []
+    open var getMediaContentMediaSourceProgressWatcherReceivedInvocations: [(mediaSource: MediaSource, progressWatcher: ProgressWatcher?)] {
+        get { getMediaContentMediaSourceProgressWatcherReceivedInvocationsLock.withLock { getMediaContentMediaSourceProgressWatcherUnderlyingReceivedInvocations } }
+        set { getMediaContentMediaSourceProgressWatcherReceivedInvocationsLock.withLock { getMediaContentMediaSourceProgressWatcherUnderlyingReceivedInvocations = newValue } }
     }
 
-    private let getMediaContentMediaSourceReturnValueLock = NSLock()
-    open var getMediaContentMediaSourceUnderlyingReturnValue: Data!
-    open var getMediaContentMediaSourceReturnValue: Data! {
-        get { getMediaContentMediaSourceReturnValueLock.withLock { getMediaContentMediaSourceUnderlyingReturnValue } }
-        set { getMediaContentMediaSourceReturnValueLock.withLock { getMediaContentMediaSourceUnderlyingReturnValue = newValue } }
+    private let getMediaContentMediaSourceProgressWatcherReturnValueLock = NSLock()
+    open var getMediaContentMediaSourceProgressWatcherUnderlyingReturnValue: Data!
+    open var getMediaContentMediaSourceProgressWatcherReturnValue: Data! {
+        get { getMediaContentMediaSourceProgressWatcherReturnValueLock.withLock { getMediaContentMediaSourceProgressWatcherUnderlyingReturnValue } }
+        set { getMediaContentMediaSourceProgressWatcherReturnValueLock.withLock { getMediaContentMediaSourceProgressWatcherUnderlyingReturnValue = newValue } }
     }
-    open var getMediaContentMediaSourceClosure: ((MediaSource) async throws -> Data)?
+    open var getMediaContentMediaSourceProgressWatcherClosure: ((MediaSource, ProgressWatcher?) async throws -> Data)?
 
-    open override func getMediaContent(mediaSource: MediaSource) async throws -> Data {
-        if let error = getMediaContentMediaSourceThrowableError {
+    open override func getMediaContent(mediaSource: MediaSource, progressWatcher: ProgressWatcher?) async throws -> Data {
+        if let error = getMediaContentMediaSourceProgressWatcherThrowableError {
             throw error
         }
-        getMediaContentMediaSourceCallsCountLock.withLock { getMediaContentMediaSourceUnderlyingCallsCount += 1 }
-        getMediaContentMediaSourceReceivedMediaSource = mediaSource
-        getMediaContentMediaSourceReceivedInvocationsLock.withLock { getMediaContentMediaSourceUnderlyingReceivedInvocations.append(mediaSource) }
-        if let getMediaContentMediaSourceClosure = getMediaContentMediaSourceClosure {
-            return try await getMediaContentMediaSourceClosure(mediaSource)
+        getMediaContentMediaSourceProgressWatcherCallsCountLock.withLock { getMediaContentMediaSourceProgressWatcherUnderlyingCallsCount += 1 }
+        getMediaContentMediaSourceProgressWatcherReceivedArguments = (mediaSource: mediaSource, progressWatcher: progressWatcher)
+        getMediaContentMediaSourceProgressWatcherReceivedInvocationsLock.withLock { getMediaContentMediaSourceProgressWatcherUnderlyingReceivedInvocations.append((mediaSource: mediaSource, progressWatcher: progressWatcher)) }
+        if let getMediaContentMediaSourceProgressWatcherClosure = getMediaContentMediaSourceProgressWatcherClosure {
+            return try await getMediaContentMediaSourceProgressWatcherClosure(mediaSource, progressWatcher)
         } else {
-            return getMediaContentMediaSourceReturnValue
+            return getMediaContentMediaSourceProgressWatcherReturnValue
         }
     }
 
     //MARK: - getMediaFile
 
-    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirThrowableError: Error?
-    private let getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirCallsCountLock = NSLock()
-    private var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingCallsCount = 0
-    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirCallsCount: Int {
-        get { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirCallsCountLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingCallsCount } }
-        set { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirCallsCountLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingCallsCount = newValue } }
+    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherThrowableError: Error?
+    private let getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherCallsCountLock = NSLock()
+    private var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingCallsCount = 0
+    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherCallsCount: Int {
+        get { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherCallsCountLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingCallsCount } }
+        set { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherCallsCountLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingCallsCount = newValue } }
     }
-    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirCalled: Bool {
-        return getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirCallsCount > 0
+    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherCalled: Bool {
+        return getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherCallsCount > 0
     }
-    private let getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReceivedArgumentsLock = NSLock()
-    private var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingReceivedArguments: (mediaSource: MediaSource, filename: String?, mimeType: String, useCache: Bool, tempDir: String?)?
-    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReceivedArguments: (mediaSource: MediaSource, filename: String?, mimeType: String, useCache: Bool, tempDir: String?)? {
-        get { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReceivedArgumentsLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingReceivedArguments } }
-        set { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReceivedArgumentsLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingReceivedArguments = newValue } }
+    private let getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReceivedArgumentsLock = NSLock()
+    private var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingReceivedArguments: (mediaSource: MediaSource, filename: String?, mimeType: String, useCache: Bool, tempDir: String?, progressWatcher: ProgressWatcher?)?
+    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReceivedArguments: (mediaSource: MediaSource, filename: String?, mimeType: String, useCache: Bool, tempDir: String?, progressWatcher: ProgressWatcher?)? {
+        get { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReceivedArgumentsLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingReceivedArguments } }
+        set { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReceivedArgumentsLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingReceivedArguments = newValue } }
     }
-    private let getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReceivedInvocationsLock = NSLock()
-    private var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingReceivedInvocations: [(mediaSource: MediaSource, filename: String?, mimeType: String, useCache: Bool, tempDir: String?)] = []
-    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReceivedInvocations: [(mediaSource: MediaSource, filename: String?, mimeType: String, useCache: Bool, tempDir: String?)] {
-        get { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReceivedInvocationsLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingReceivedInvocations } }
-        set { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReceivedInvocationsLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingReceivedInvocations = newValue } }
+    private let getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReceivedInvocationsLock = NSLock()
+    private var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingReceivedInvocations: [(mediaSource: MediaSource, filename: String?, mimeType: String, useCache: Bool, tempDir: String?, progressWatcher: ProgressWatcher?)] = []
+    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReceivedInvocations: [(mediaSource: MediaSource, filename: String?, mimeType: String, useCache: Bool, tempDir: String?, progressWatcher: ProgressWatcher?)] {
+        get { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReceivedInvocationsLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingReceivedInvocations } }
+        set { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReceivedInvocationsLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingReceivedInvocations = newValue } }
     }
 
-    private let getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReturnValueLock = NSLock()
-    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingReturnValue: MediaFileHandle!
-    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReturnValue: MediaFileHandle! {
-        get { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReturnValueLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingReturnValue } }
-        set { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReturnValueLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingReturnValue = newValue } }
+    private let getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReturnValueLock = NSLock()
+    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingReturnValue: MediaFileHandle!
+    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReturnValue: MediaFileHandle! {
+        get { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReturnValueLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingReturnValue } }
+        set { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReturnValueLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingReturnValue = newValue } }
     }
-    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirClosure: ((MediaSource, String?, String, Bool, String?) async throws -> MediaFileHandle)?
+    open var getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherClosure: ((MediaSource, String?, String, Bool, String?, ProgressWatcher?) async throws -> MediaFileHandle)?
 
-    open override func getMediaFile(mediaSource: MediaSource, filename: String?, mimeType: String, useCache: Bool, tempDir: String?) async throws -> MediaFileHandle {
-        if let error = getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirThrowableError {
+    open override func getMediaFile(mediaSource: MediaSource, filename: String?, mimeType: String, useCache: Bool, tempDir: String?, progressWatcher: ProgressWatcher?) async throws -> MediaFileHandle {
+        if let error = getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherThrowableError {
             throw error
         }
-        getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirCallsCountLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingCallsCount += 1 }
-        getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReceivedArguments = (mediaSource: mediaSource, filename: filename, mimeType: mimeType, useCache: useCache, tempDir: tempDir)
-        getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReceivedInvocationsLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirUnderlyingReceivedInvocations.append((mediaSource: mediaSource, filename: filename, mimeType: mimeType, useCache: useCache, tempDir: tempDir)) }
-        if let getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirClosure = getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirClosure {
-            return try await getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirClosure(mediaSource, filename, mimeType, useCache, tempDir)
+        getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherCallsCountLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingCallsCount += 1 }
+        getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReceivedArguments = (mediaSource: mediaSource, filename: filename, mimeType: mimeType, useCache: useCache, tempDir: tempDir, progressWatcher: progressWatcher)
+        getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReceivedInvocationsLock.withLock { getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherUnderlyingReceivedInvocations.append((mediaSource: mediaSource, filename: filename, mimeType: mimeType, useCache: useCache, tempDir: tempDir, progressWatcher: progressWatcher)) }
+        if let getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherClosure = getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherClosure {
+            return try await getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherClosure(mediaSource, filename, mimeType, useCache, tempDir, progressWatcher)
         } else {
-            return getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirReturnValue
+            return getMediaFileMediaSourceFilenameMimeTypeUseCacheTempDirProgressWatcherReturnValue
         }
     }
 
@@ -2081,39 +2147,6 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
             return try await isLivekitRtcSupportedClosure()
         } else {
             return isLivekitRtcSupportedReturnValue
-        }
-    }
-
-    //MARK: - isLoginWithQrCodeSupported
-
-    open var isLoginWithQrCodeSupportedThrowableError: Error?
-    private let isLoginWithQrCodeSupportedCallsCountLock = NSLock()
-    private var isLoginWithQrCodeSupportedUnderlyingCallsCount = 0
-    open var isLoginWithQrCodeSupportedCallsCount: Int {
-        get { isLoginWithQrCodeSupportedCallsCountLock.withLock { isLoginWithQrCodeSupportedUnderlyingCallsCount } }
-        set { isLoginWithQrCodeSupportedCallsCountLock.withLock { isLoginWithQrCodeSupportedUnderlyingCallsCount = newValue } }
-    }
-    open var isLoginWithQrCodeSupportedCalled: Bool {
-        return isLoginWithQrCodeSupportedCallsCount > 0
-    }
-
-    private let isLoginWithQrCodeSupportedReturnValueLock = NSLock()
-    open var isLoginWithQrCodeSupportedUnderlyingReturnValue: Bool!
-    open var isLoginWithQrCodeSupportedReturnValue: Bool! {
-        get { isLoginWithQrCodeSupportedReturnValueLock.withLock { isLoginWithQrCodeSupportedUnderlyingReturnValue } }
-        set { isLoginWithQrCodeSupportedReturnValueLock.withLock { isLoginWithQrCodeSupportedUnderlyingReturnValue = newValue } }
-    }
-    open var isLoginWithQrCodeSupportedClosure: (() async throws -> Bool)?
-
-    open override func isLoginWithQrCodeSupported() async throws -> Bool {
-        if let error = isLoginWithQrCodeSupportedThrowableError {
-            throw error
-        }
-        isLoginWithQrCodeSupportedCallsCountLock.withLock { isLoginWithQrCodeSupportedUnderlyingCallsCount += 1 }
-        if let isLoginWithQrCodeSupportedClosure = isLoginWithQrCodeSupportedClosure {
-            return try await isLoginWithQrCodeSupportedClosure()
-        } else {
-            return isLoginWithQrCodeSupportedReturnValue
         }
     }
 
@@ -5238,6 +5271,39 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
             return try userIdServerNameClosure()
         } else {
             return userIdServerNameReturnValue
+        }
+    }
+
+    //MARK: - isLoginWithQrCodeSupported
+
+    open var isLoginWithQrCodeSupportedThrowableError: Error?
+    private let isLoginWithQrCodeSupportedCallsCountLock = NSLock()
+    private var isLoginWithQrCodeSupportedUnderlyingCallsCount = 0
+    open var isLoginWithQrCodeSupportedCallsCount: Int {
+        get { isLoginWithQrCodeSupportedCallsCountLock.withLock { isLoginWithQrCodeSupportedUnderlyingCallsCount } }
+        set { isLoginWithQrCodeSupportedCallsCountLock.withLock { isLoginWithQrCodeSupportedUnderlyingCallsCount = newValue } }
+    }
+    open var isLoginWithQrCodeSupportedCalled: Bool {
+        return isLoginWithQrCodeSupportedCallsCount > 0
+    }
+
+    private let isLoginWithQrCodeSupportedReturnValueLock = NSLock()
+    open var isLoginWithQrCodeSupportedUnderlyingReturnValue: Bool!
+    open var isLoginWithQrCodeSupportedReturnValue: Bool! {
+        get { isLoginWithQrCodeSupportedReturnValueLock.withLock { isLoginWithQrCodeSupportedUnderlyingReturnValue } }
+        set { isLoginWithQrCodeSupportedReturnValueLock.withLock { isLoginWithQrCodeSupportedUnderlyingReturnValue = newValue } }
+    }
+    open var isLoginWithQrCodeSupportedClosure: (() async throws -> Bool)?
+
+    open override func isLoginWithQrCodeSupported() async throws -> Bool {
+        if let error = isLoginWithQrCodeSupportedThrowableError {
+            throw error
+        }
+        isLoginWithQrCodeSupportedCallsCountLock.withLock { isLoginWithQrCodeSupportedUnderlyingCallsCount += 1 }
+        if let isLoginWithQrCodeSupportedClosure = isLoginWithQrCodeSupportedClosure {
+            return try await isLoginWithQrCodeSupportedClosure()
+        } else {
+            return isLoginWithQrCodeSupportedReturnValue
         }
     }
 

@@ -32,7 +32,7 @@ actor MediaLoader: MediaLoaderProtocol {
     func loadMediaContentForSource(_ source: MediaSourceProxy) async throws -> Data {
         try await enqueueLoadMediaRequest(forSource: source) { [weak client] in
             guard let client else { throw MediaLoaderError.missingClient }
-            return try await client.getMediaContent(mediaSource: source.underlyingSource)
+            return try await client.getMediaContent(mediaSource: source.underlyingSource, progressWatcher: nil)
         }
     }
     
@@ -54,7 +54,8 @@ actor MediaLoader: MediaLoaderProtocol {
                                                    filename: filename,
                                                    mimeType: source.mimeType ?? "application/octet-stream",
                                                    useCache: true,
-                                                   tempDir: nil)
+                                                   tempDir: nil,
+                                                   progressWatcher: nil)
         
         return MediaFileHandleProxy(handle: result)
     }
