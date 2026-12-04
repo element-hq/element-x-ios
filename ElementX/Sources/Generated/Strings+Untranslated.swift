@@ -10,10 +10,6 @@ import Foundation
 // swiftlint:disable explicit_type_interface function_parameter_count identifier_name line_length
 // swiftlint:disable nesting type_body_length type_name vertical_whitespace_opening_braces
 internal nonisolated enum UntranslatedL10n {
-  /// Enable native Element Call
-  internal static var screenLabsEnableNativeCalls: String { return UntranslatedL10n.tr("Untranslated", "screen_labs_enable_native_calls") }
-  /// Get the latest calling features and an updated interface developed specifically for iOS.
-  internal static var screenLabsEnableNativeCallsDescription: String { return UntranslatedL10n.tr("Untranslated", "screen_labs_enable_native_calls_description") }
   /// Untranslated
   internal static var untranslated: String { return UntranslatedL10n.tr("Untranslated", "untranslated") }
   /// Plural format key: "%#@VARIABLE@"

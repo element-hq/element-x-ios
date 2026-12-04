@@ -2216,6 +2216,10 @@ internal nonisolated enum L10n {
   internal static var screenLabsEnableKnocking: String { return L10n.tr("Localizable", "screen_labs_enable_knocking") }
   /// Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.
   internal static var screenLabsEnableKnockingDescription: String { return L10n.tr("Localizable", "screen_labs_enable_knocking_description") }
+  /// Enable native Element Call
+  internal static var screenLabsEnableNativeCalls: String { return L10n.tr("Localizable", "screen_labs_enable_native_calls") }
+  /// Get the latest calling features and an updated interface developed specifically for iOS.
+  internal static var screenLabsEnableNativeCallsDescriptionIos: String { return L10n.tr("Localizable", "screen_labs_enable_native_calls_description_ios") }
   /// Enable thread replies
   internal static var screenLabsEnableThreads: String { return L10n.tr("Localizable", "screen_labs_enable_threads") }
   /// The app will restart to apply this change.

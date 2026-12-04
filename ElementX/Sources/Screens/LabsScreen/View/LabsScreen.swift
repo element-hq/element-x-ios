@@ -49,11 +49,10 @@ struct LabsScreen: View {
         }
     }
     
-    // The copy is untranslated until it is in Localazy.
     private var nativeCallsSection: some View {
         Section {
-            ListRow(label: .default(title: UntranslatedL10n.screenLabsEnableNativeCalls,
-                                    description: UntranslatedL10n.screenLabsEnableNativeCallsDescription,
+            ListRow(label: .default(title: L10n.screenLabsEnableNativeCalls,
+                                    description: L10n.screenLabsEnableNativeCallsDescriptionIos,
                                     icon: \.videoCall),
                     kind: .toggle($context.nativeCallEnabled))
         }
