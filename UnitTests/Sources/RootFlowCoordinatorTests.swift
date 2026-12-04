@@ -59,7 +59,7 @@ struct RootFlowCoordinatorTests {
         
         rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
         
-        #expect(userSessionManager.selectAccountUserIDReceivedUserID == "@bob:matrix.org")
+        #expect(userSessionManager.selectAccountUserIDAnimatedReceivedArguments?.userID == "@bob:matrix.org")
         #expect(navigationRootCoordinator.rootCoordinator !== aliceRootCoordinator)
         let splitCoordinator = try #require(chatsSplitCoordinator)
         let deferred = deferFulfillment(splitCoordinator.observe(\.detailRootCoordinatorID)) { $0 != nil }
@@ -89,7 +89,7 @@ struct RootFlowCoordinatorTests {
         
         rootFlowCoordinator.handleAppRoute(.room(roomID: roomID, via: []), userID: "@bob:matrix.org", awaitsRoom: false, animated: false)
         
-        #expect(userSessionManager.selectAccountUserIDReceivedUserID == "@bob:matrix.org")
+        #expect(userSessionManager.selectAccountUserIDAnimatedReceivedArguments?.userID == "@bob:matrix.org")
         #expect(navigationRootCoordinator.rootCoordinator !== aliceRootCoordinator)
         #expect(sessionVerificationScreenCoordinator === verificationScreen)
         let splitCoordinator = try #require(chatsSplitCoordinator)
@@ -543,10 +543,10 @@ struct RootFlowCoordinatorTests {
             }
         }
         // Selecting an account switches the active session and tells the root about it, like the real manager does.
-        userSessionManager.selectAccountUserIDClosure = { [userSessionManagerCallbacks] userID in
+        userSessionManager.selectAccountUserIDAnimatedClosure = { [userSessionManagerCallbacks] userID, animated in
             guard userID != userSessionManager.activeSession?.clientProxy.userID else { return }
             userSessionManager.activeSession = userSessionManager.session(for: userID)
-            userSessionManagerCallbacks.send(.didSelectAccount(userID: userID))
+            userSessionManagerCallbacks.send(.didSelectAccount(userID: userID, animated: animated))
         }
         self.userSessionManager = userSessionManager
         

@@ -689,7 +689,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             // The new account's flow replays the route once it starts.
             MXLog.info("Switching to \(userID) for an app route.")
             pendingAppRoute = .init(appRoute: appRoute, userID: userID, awaitsRoom: awaitsRoom)
-            userSessionManager.selectAccount(userID: userID)
+            userSessionManager.selectAccount(userID: userID, animated: animated)
             return
         }
         
