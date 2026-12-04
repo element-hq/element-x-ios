@@ -215,8 +215,8 @@ struct TimelineMediaPreviewDetailsView_Previews: PreviewProvider, TestablePrevie
                                                        displayName: "Alice",
                                                        avatarURL: .mockMXCUserAvatar),
                                          content: .init(filename: "Amazing Image.jpeg",
-                                                        imageInfo: .mockImage,
-                                                        thumbnailInfo: .mockThumbnail,
+                                                        source: .mockImage,
+                                                        imageInfo: .mockImage(),
                                                         contentType: contentType))
         
         let timelineKind = TimelineKind.media(isPresentedOnRoomScreen ? .roomScreenLive : .mediaFilesScreen)

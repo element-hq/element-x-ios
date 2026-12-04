@@ -57,7 +57,7 @@ struct TimelineReplyView: View {
         switch message {
         case .audio(let content): return content.source
         case .file(let content): return content.source
-        case .image(let content): return content.imageInfo.source
+        case .image(let content): return content.source
         case .video(let content): return content.videoInfo.source
         case .voice(let content): return content.source
         // Only the first item is scanned as it's the only one the reply previews.
@@ -75,8 +75,8 @@ struct TimelineReplyView: View {
         
         switch message {
         case .file(let content): return content.thumbnailSource
-        case .image(let content): return content.thumbnailInfo?.source
-        case .video(let content): return content.thumbnailInfo?.source
+        case .image(let content): return content.imageInfo.thumbnailSource
+        case .video(let content): return content.thumbnailSource
         case .gallery(let content): return content.items.first?.thumbnailSource
         default: return nil
         }
@@ -108,7 +108,7 @@ struct TimelineReplyView: View {
                         ReplyView(sender: sender,
                                   plainBody: content.caption ?? content.filename,
                                   formattedBody: content.formattedCaption,
-                                  icon: .init(kind: .mediaSource(content.thumbnailInfo?.source ?? content.imageInfo.source)))
+                                  icon: .init(kind: .mediaSource(content.imageInfo.thumbnailSource ?? content.source)))
                     case .notice(let content):
                         ReplyView(sender: sender,
                                   plainBody: content.body,
@@ -121,7 +121,7 @@ struct TimelineReplyView: View {
                         ReplyView(sender: sender,
                                   plainBody: content.caption ?? content.filename,
                                   formattedBody: content.formattedCaption,
-                                  icon: content.thumbnailInfo.map { .init(kind: .mediaSource($0.source)) })
+                                  icon: content.thumbnailSource.map { .init(kind: .mediaSource($0)) })
                     case .voice:
                         ReplyView(sender: sender,
                                   plainBody: L10n.commonVoiceMessage,
@@ -183,8 +183,8 @@ struct TimelineReplyView: View {
             guard let item = content.items.first else { return nil }
             
             return switch item {
-            case .image(_, let itemContent): .init(kind: .mediaSource(itemContent.thumbnailInfo?.source ?? itemContent.imageInfo.source))
-            case .video(_, let itemContent): itemContent.thumbnailInfo.map { .init(kind: .mediaSource($0.source)) }
+            case .image(_, let itemContent): .init(kind: .mediaSource(itemContent.imageInfo.thumbnailSource ?? itemContent.source))
+            case .video(_, let itemContent): itemContent.thumbnailSource.map { .init(kind: .mediaSource($0)) }
             case .audio: .init(kind: .icon(\.audio))
             case .file, .other: .init(kind: .icon(\.attachment))
             }
@@ -387,8 +387,8 @@ struct TimelineReplyView_Previews: PreviewProvider, TestablePreview {
                                                                 eventID: "123",
                                                                 eventContent: .message(.image(.init(filename: "image.jpg",
                                                                                                     caption: "Some image",
-                                                                                                    imageInfo: .mockImage,
-                                                                                                    thumbnailInfo: .mockThumbnail))))),
+                                                                                                    source: .mockImage,
+                                                                                                    imageInfo: .mockImage()))))),
             
             TimelineReplyView(placement: .timeline,
                               timelineItemReplyDetails: .loaded(sender: .init(id: "", displayName: "Alice"),
@@ -396,6 +396,7 @@ struct TimelineReplyView_Previews: PreviewProvider, TestablePreview {
                                                                 eventContent: .message(.video(.init(filename: "video.mp4",
                                                                                                     caption: "Some video",
                                                                                                     videoInfo: .mockVideo,
+                                                                                                    thumbnailSource: .mockVideoThumbnail,
                                                                                                     thumbnailInfo: .mockVideoThumbnail))))),
             TimelineReplyView(placement: .timeline,
                               timelineItemReplyDetails: .loaded(sender: .init(id: "", displayName: "Alice"),
@@ -499,7 +500,7 @@ struct TimelineReplyView_Previews: PreviewProvider, TestablePreview {
                                                             eventID: "123",
                                                             eventContent: .message(.image(.init(filename: "image.jpg",
                                                                                                 caption: "Some image",
-                                                                                                imageInfo: .mockImage,
-                                                                                                thumbnailInfo: .mockThumbnail)))))
+                                                                                                source: .mockImage,
+                                                                                                imageInfo: .mockImage())))))
     }
 }

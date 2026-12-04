@@ -175,12 +175,14 @@ struct SearchScreenMessage: Identifiable, Equatable {
                          kind: .audio)
         case .image(let content):
             return .init(title: content.caption ?? content.filename,
-                         details: mediaDetails(filename: content.filename, fileSize: content.imageInfo.fileSize),
-                         kind: .image(thumbnail: content.thumbnailInfo ?? content.imageInfo, blurhash: content.blurhash))
+                         details: mediaDetails(filename: content.filename, fileSize: content.imageInfo.fileSize.map(UInt.init)),
+                         kind: .image(thumbnail: content.imageInfo.thumbnailSource ?? content.source,
+                                      size: content.imageInfo.thumbnailInfo?.size ?? content.imageInfo.size,
+                                      blurhash: content.imageInfo.blurhash))
         case .video(let content):
             return .init(title: content.caption ?? content.filename,
                          details: mediaDetails(filename: content.filename, fileSize: content.videoInfo.fileSize),
-                         kind: .video(thumbnail: content.thumbnailInfo, blurhash: content.blurhash))
+                         kind: .video(thumbnail: content.thumbnailSource, size: content.thumbnailInfo?.size, blurhash: content.blurhash))
         case .text, .notice, .emote, .voice, .location, .gallery:
             return nil
         }
@@ -199,8 +201,8 @@ struct SearchScreenMediaPreview: Equatable {
     enum Kind: Equatable {
         case file
         case audio
-        case image(thumbnail: TimelineImageInfo?, blurhash: String?)
-        case video(thumbnail: TimelineImageInfo?, blurhash: String?)
+        case image(thumbnail: MediaSourceProxy, size: CGSize?, blurhash: String?)
+        case video(thumbnail: MediaSourceProxy?, size: CGSize?, blurhash: String?)
     }
     
     let title: String

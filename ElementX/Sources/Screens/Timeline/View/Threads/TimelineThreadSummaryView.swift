@@ -252,8 +252,8 @@ struct TimelineThreadSummaryView_Previews: PreviewProvider, TestablePreview {
                                                              sender: .init(id: "@alice:matrix.org", displayName: "Alice"),
                                                              latestEventContent: .message(.image(.init(filename: "image.jpg",
                                                                                                        caption: "Some image",
-                                                                                                       imageInfo: .mockImage,
-                                                                                                       thumbnailInfo: .mockThumbnail))),
+                                                                                                       source: .mockImage,
+                                                                                                       imageInfo: .mockImage()))),
                                                              numberOfReplies: 42)),
             
             TimelineThreadSummaryView(threadSummary: .loaded(senderID: "@alice:matrix.org",
@@ -261,6 +261,7 @@ struct TimelineThreadSummaryView_Previews: PreviewProvider, TestablePreview {
                                                              latestEventContent: .message(.video(.init(filename: "video.mp4",
                                                                                                        caption: "Some video",
                                                                                                        videoInfo: .mockVideo,
+                                                                                                       thumbnailSource: .mockVideoThumbnail,
                                                                                                        thumbnailInfo: .mockVideoThumbnail))),
                                                              numberOfReplies: 42)),
             TimelineThreadSummaryView(threadSummary: .loaded(senderID: "@alice:matrix.org",

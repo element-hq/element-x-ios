@@ -25,9 +25,9 @@ struct VideoRoomTimelineView: View {
             VStack(alignment: .leading, spacing: contentScanningFailure == nil ? 4 : 8) {
                 ContentScanningView(contentScannerService: context?.contentScannerService,
                                     mediaSource: timelineItem.content.videoInfo.source,
-                                    thumbnailSource: timelineItem.content.thumbnailInfo?.source) {
+                                    thumbnailSource: timelineItem.content.thumbnailSource) {
                     thumbnail
-                        .timelineMediaFrame(imageInfo: timelineItem.content.thumbnailInfo)
+                        .timelineMediaFrame(size: timelineItem.content.thumbnailInfo?.size)
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(L10n.commonVideo)
                         // This clip shape is distinct from the one in the styler as that one
@@ -39,7 +39,7 @@ struct VideoRoomTimelineView: View {
                 } scanningContent: {
                     placeholder
                         .overlay { ProgressView() }
-                        .timelineMediaFrame(imageInfo: timelineItem.content.thumbnailInfo)
+                        .timelineMediaFrame(size: timelineItem.content.thumbnailInfo?.size)
                 } unsafeContent: { failure in
                     ContentScanningFailureView(failure: failure)
                 }
@@ -60,7 +60,7 @@ struct VideoRoomTimelineView: View {
     
     @ViewBuilder
     var thumbnail: some View {
-        if let thumbnailSource = timelineItem.content.thumbnailInfo?.source {
+        if let thumbnailSource = timelineItem.content.thumbnailSource {
             LoadableImage(mediaSource: thumbnailSource,
                           mediaType: .timelineItem(uniqueID: timelineItem.id.uniqueID),
                           blurhash: timelineItem.content.blurhash,
@@ -140,6 +140,7 @@ struct VideoRoomTimelineView_Previews: PreviewProvider, TestablePreview {
                               content: .init(filename: "video.mp4",
                                              caption: caption,
                                              videoInfo: .mockVideo,
+                                             thumbnailSource: .mockVideoThumbnail,
                                              thumbnailInfo: .mockVideoThumbnail,
                                              blurhash: "L%KUc%kqS$RP?Ks,WEf8OlrqaekW"),
                               properties: .init(isEdited: isEdited))

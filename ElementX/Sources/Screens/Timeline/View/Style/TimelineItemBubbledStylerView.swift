@@ -616,8 +616,8 @@ struct TimelineItemBubbledStylerView_Previews: PreviewProvider, TestablePreview 
                                                                              properties: .init(replyDetails: .loaded(sender: .init(id: "", displayName: "Alice"),
                                                                                                                      eventID: "123",
                                                                                                                      eventContent: .message(.image(.init(filename: "amazing.jpeg",
-                                                                                                                                                         imageInfo: .mockImage,
-                                                                                                                                                         thumbnailInfo: .mockThumbnail)))))),
+                                                                                                                                                         source: .mockImage,
+                                                                                                                                                         imageInfo: .mockImage())))))),
                                                   groupStyle: .single))
                 .environmentObject(unsafeViewModel.context)
                 .environment(\.timelineContext, unsafeViewModel.context)
@@ -639,8 +639,8 @@ struct TimelineItemBubbledStylerView_Previews: PreviewProvider, TestablePreview 
                                                                              properties: .init(replyDetails: .loaded(sender: .init(id: "", displayName: "Alice"),
                                                                                                                      eventID: "123",
                                                                                                                      eventContent: .message(.image(.init(filename: "amazing.jpeg",
-                                                                                                                                                         imageInfo: .mockImage,
-                                                                                                                                                         thumbnailInfo: .mockThumbnail)))))),
+                                                                                                                                                         source: .mockImage,
+                                                                                                                                                         imageInfo: .mockImage())))))),
                                                   groupStyle: .single))
                 .environmentObject(unsafeViewModel.context)
                 .environment(\.timelineContext, unsafeViewModel.context)
@@ -728,8 +728,8 @@ struct TimelineItemBubbledStylerView_Previews: PreviewProvider, TestablePreview 
                                                                       canBeRepliedTo: true,
                                                                       sender: .init(id: "Bob"),
                                                                       content: .init(filename: "other.png",
-                                                                                     imageInfo: .mockImage,
-                                                                                     thumbnailInfo: nil),
+                                                                                     source: .mockImage,
+                                                                                     imageInfo: .mockImage(withThumbnail: false)),
                                                                       
                                                                       properties: RoomTimelineItemProperties(encryptionAuthenticity: .notGuaranteed(color: .gray))))
             
@@ -805,8 +805,8 @@ struct TimelineItemBubbledStylerView_Previews: PreviewProvider, TestablePreview 
                                                                       canBeRepliedTo: true,
                                                                       sender: .init(id: "Bob"),
                                                                       content: .init(filename: "other.png",
-                                                                                     imageInfo: .mockImage,
-                                                                                     thumbnailInfo: nil),
+                                                                                     source: .mockImage,
+                                                                                     imageInfo: .mockImage(withThumbnail: false)),
                                                                       properties: RoomTimelineItemProperties(encryptionForwarder: .test)))
             
             VoiceMessageRoomTimelineView(timelineItem: .init(id: .randomEvent,
@@ -890,8 +890,8 @@ private struct MockTimelineContent: View {
                                                   canBeRepliedTo: true,
                                                   sender: .init(id: ""),
                                                   content: .init(filename: "image.jpg",
-                                                                 imageInfo: .mockImage,
-                                                                 thumbnailInfo: nil),
+                                                                 source: .mockImage,
+                                                                 imageInfo: .mockImage(withThumbnail: false)),
                                                   properties: .init(replyDetails: replyDetails,
                                                                     isThreaded: isThreaded,
                                                                     threadSummary: threadSummary)))

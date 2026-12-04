@@ -16,7 +16,7 @@ struct VideoMediaEventsTimelineView: View {
     var body: some View {
         ContentScanningView(contentScannerService: context?.contentScannerService,
                             mediaSource: timelineItem.content.videoInfo.source,
-                            thumbnailSource: timelineItem.content.thumbnailInfo?.source) {
+                            thumbnailSource: timelineItem.content.thumbnailSource) {
             Color.clear // Let the image aspect fill in place
                 .aspectRatio(1, contentMode: .fill)
                 .overlay {
@@ -35,7 +35,7 @@ struct VideoMediaEventsTimelineView: View {
     
     @ViewBuilder
     var thumbnail: some View {
-        if let thumbnailSource = timelineItem.content.thumbnailInfo?.source {
+        if let thumbnailSource = timelineItem.content.thumbnailSource {
             LoadableImage(mediaSource: thumbnailSource,
                           mediaType: .timelineItem(uniqueID: timelineItem.id.uniqueID),
                           blurhash: timelineItem.content.blurhash,
@@ -43,7 +43,7 @@ struct VideoMediaEventsTimelineView: View {
                           mediaProvider: context?.mediaProvider) {
                 placeholder
             }
-            .mediaGalleryTimelineAspectRatio(imageInfo: timelineItem.content.thumbnailInfo)
+            .mediaGalleryTimelineAspectRatio(size: timelineItem.content.thumbnailInfo?.size)
         } else {
             overlay
         }
@@ -94,6 +94,7 @@ struct VideoMediaEventsTimelineView_Previews: PreviewProvider, TestablePreview {
                               sender: .init(id: "Bob"),
                               content: .init(filename: "video.mp4",
                                              videoInfo: .mockVideo,
+                                             thumbnailSource: .mockVideoThumbnail,
                                              thumbnailInfo: .mockVideoThumbnail))
     }
 }

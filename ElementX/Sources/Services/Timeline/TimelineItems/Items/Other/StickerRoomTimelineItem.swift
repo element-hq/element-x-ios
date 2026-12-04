@@ -18,9 +18,8 @@ nonisolated struct StickerRoomTimelineItem: EventBasedTimelineItemProtocol, Equa
     
     let sender: TimelineItemSender
     
-    let imageInfo: TimelineImageInfo
-    
-    var blurhash: String?
+    let source: MediaSourceProxy
+    let imageInfo: ImageInfo
     
     var properties = RoomTimelineItemProperties()
 }

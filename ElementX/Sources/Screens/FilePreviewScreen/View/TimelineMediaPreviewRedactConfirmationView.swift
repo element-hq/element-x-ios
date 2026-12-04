@@ -142,8 +142,8 @@ struct TimelineMediaPreviewRedactConfirmationView_Previews: PreviewProvider, Tes
                                                        displayName: "Alice",
                                                        avatarURL: .mockMXCUserAvatar),
                                          content: .init(filename: "Amazing Image.jpeg",
-                                                        imageInfo: .mockImage,
-                                                        thumbnailInfo: .mockThumbnail,
+                                                        source: .mockImage,
+                                                        imageInfo: .mockImage(),
                                                         contentType: contentType))
         
         let timelineController = TimelineControllerMock(.init(timelineKind: .media(.mediaFilesScreen), timelineItems: [item]))

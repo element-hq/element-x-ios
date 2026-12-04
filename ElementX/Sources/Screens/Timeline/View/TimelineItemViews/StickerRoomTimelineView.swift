@@ -16,15 +16,15 @@ struct StickerRoomTimelineView: View {
     var body: some View {
         TimelineStyler(timelineItem: timelineItem) {
             ContentScanningView(contentScannerService: context?.contentScannerService,
-                                mediaSource: timelineItem.imageInfo.source) {
-                LoadableImage(mediaSource: timelineItem.imageInfo.source,
+                                mediaSource: timelineItem.source) {
+                LoadableImage(mediaSource: timelineItem.source,
                               mediaType: .timelineItem(uniqueID: timelineItem.id.uniqueID),
-                              blurhash: timelineItem.blurhash,
+                              blurhash: timelineItem.imageInfo.blurhash,
                               size: timelineItem.imageInfo.size,
                               mediaProvider: context?.mediaProvider) {
                     placeholder
                 }
-                .timelineMediaFrame(imageInfo: timelineItem.imageInfo)
+                .timelineMediaFrame(size: timelineItem.imageInfo.size)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(L10n.commonSticker), \(timelineItem.body)")
                 .onTapGesture {
@@ -33,7 +33,7 @@ struct StickerRoomTimelineView: View {
             } scanningContent: {
                 placeholder
                     .overlay { ProgressView() }
-                    .timelineMediaFrame(imageInfo: timelineItem.imageInfo)
+                    .timelineMediaFrame(size: timelineItem.imageInfo.size)
             } unsafeContent: { failure in
                 ContentScanningFailureView(failure: failure)
             }
@@ -83,7 +83,7 @@ struct StickerRoomTimelineView_Previews: PreviewProvider, TestablePreview {
                                 isEditable: false,
                                 canBeRepliedTo: true,
                                 sender: .init(id: "Bob"),
-                                imageInfo: .mockImage,
-                                blurhash: blurhash)
+                                source: .mockImage,
+                                imageInfo: .mockImage(withThumbnail: false, blurhash: blurhash))
     }
 }

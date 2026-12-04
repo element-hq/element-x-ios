@@ -17,7 +17,8 @@ nonisolated struct VideoRoomTimelineItemContent: Hashable {
     var formattedCaptionHTMLString: String?
     
     let videoInfo: TimelineVideoInfo
-    let thumbnailInfo: TimelineImageInfo?
+    let thumbnailSource: MediaSourceProxy?
+    let thumbnailInfo: ThumbnailInfo?
     
     var blurhash: String?
     var contentType: UTType?
