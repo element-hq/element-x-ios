@@ -101,7 +101,7 @@ nonisolated enum GalleryItem: Hashable, Identifiable {
     
     var mediaSource: MediaSourceProxy? {
         switch self {
-        case .image(_, let content): content.imageInfo.source
+        case .image(_, let content): content.source
         case .video(_, let content): content.videoInfo.source
         case .audio(_, let content): content.source
         case .file(_, let content): content.source
@@ -111,8 +111,8 @@ nonisolated enum GalleryItem: Hashable, Identifiable {
     
     var thumbnailSource: MediaSourceProxy? {
         switch self {
-        case .image(_, let content): content.thumbnailInfo?.source
-        case .video(_, let content): content.thumbnailInfo?.source
+        case .image(_, let content): content.imageInfo.thumbnailSource
+        case .video(_, let content): content.thumbnailSource
         case .file(_, let content): content.thumbnailSource
         case .audio, .other: nil
         }
@@ -128,7 +128,7 @@ nonisolated enum GalleryItem: Hashable, Identifiable {
     
     var fileSize: UInt? {
         switch self {
-        case .image(_, let content): content.imageInfo.fileSize
+        case .image(_, let content): content.imageInfo.fileSize.map(UInt.init)
         case .video(_, let content): content.videoInfo.fileSize
         case .audio(_, let content): content.fileSize
         case .file(_, let content): content.fileSize
@@ -138,7 +138,7 @@ nonisolated enum GalleryItem: Hashable, Identifiable {
     
     var blurhash: String? {
         switch self {
-        case .image(_, let content): content.blurhash
+        case .image(_, let content): content.imageInfo.blurhash
         case .video(_, let content): content.blurhash
         case .audio, .file, .other: nil
         }
@@ -191,25 +191,30 @@ nonisolated extension GalleryItemID {
 nonisolated extension GalleryItem {
     static func mockImage(index: Int = 0,
                           filename: String = "image.jpg",
-                          source: MediaSourceProxy = TimelineImageInfo.mockImage.source,
-                          thumbnailSource: MediaSourceProxy? = TimelineImageInfo.mockThumbnail.source,
+                          source: MediaSourceProxy = .mockImage,
+                          thumbnailSource: MediaSourceProxy? = .mockImage,
                           blurhash: String? = "L%KUc%kqS$RP?Ks,WEf8OlrqaekW",
                           contentType: UTType? = .jpeg) -> GalleryItem {
-        let imageInfo = TimelineImageInfo(source: source, width: 1920, height: 1080, mimeType: nil, fileSize: nil)
-        let thumbnailInfo = thumbnailSource.map { TimelineImageInfo(source: $0, width: 1920, height: 1080, mimeType: nil, fileSize: nil) }
+        let thumbnailInfo = thumbnailSource.map { _ in ThumbnailInfo(width: 1920, height: 1080) }
+        let imageInfo = ImageInfo(width: 1920, height: 1080, thumbnailInfo: thumbnailInfo, thumbnailSource: thumbnailSource, blurhash: blurhash)
         return .image(id: .mock(index),
-                      .init(filename: filename, imageInfo: imageInfo, thumbnailInfo: thumbnailInfo, blurhash: blurhash, contentType: contentType))
+                      .init(filename: filename, source: source, imageInfo: imageInfo, contentType: contentType))
     }
     
     static func mockVideo(index: Int = 0,
                           filename: String = "clip.mp4",
-                          thumbnailSource: MediaSourceProxy? = TimelineImageInfo.mockVideoThumbnail.source,
+                          thumbnailSource: MediaSourceProxy? = .mockVideoThumbnail,
                           duration: TimeInterval = 42,
                           blurhash: String? = "L%KUc%kqS$RP?Ks,WEf8OlrqaekW",
                           contentType: UTType? = .mpeg4Movie) -> GalleryItem {
-        let thumbnailInfo = thumbnailSource.map { TimelineImageInfo(source: $0, width: 1920, height: 1080, mimeType: nil, fileSize: nil) }
+        let thumbnailInfo = thumbnailSource.map { _ in ThumbnailInfo(width: 1920, height: 1080) }
         return .video(id: .mock(index),
-                      .init(filename: filename, videoInfo: .mockVideo(duration: duration), thumbnailInfo: thumbnailInfo, blurhash: blurhash, contentType: contentType))
+                      .init(filename: filename,
+                            videoInfo: .mockVideo(duration: duration),
+                            thumbnailSource: thumbnailSource,
+                            thumbnailInfo: thumbnailInfo,
+                            blurhash: blurhash,
+                            contentType: contentType))
     }
     
     static func mockFile(index: Int = 0,

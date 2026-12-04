@@ -15,8 +15,8 @@ struct ImageMediaEventsTimelineView: View {
     
     var body: some View {
         ContentScanningView(contentScannerService: context?.contentScannerService,
-                            mediaSource: timelineItem.content.imageInfo.source,
-                            thumbnailSource: timelineItem.content.thumbnailInfo?.source) {
+                            mediaSource: timelineItem.content.source,
+                            thumbnailSource: timelineItem.content.imageInfo.thumbnailSource) {
             Color.clear // Let the image aspect fill in place
                 .aspectRatio(1, contentMode: .fill)
                 .overlay {
@@ -35,23 +35,23 @@ struct ImageMediaEventsTimelineView: View {
     @ViewBuilder
     private var loadableImage: some View {
         if timelineItem.content.contentType == .gif {
-            LoadableImage(mediaSource: timelineItem.content.imageInfo.source,
+            LoadableImage(mediaSource: timelineItem.content.source,
                           mediaType: .timelineItem(uniqueID: timelineItem.id.uniqueID),
-                          blurhash: timelineItem.content.blurhash,
+                          blurhash: timelineItem.content.imageInfo.blurhash,
                           size: timelineItem.content.imageInfo.size,
                           mediaProvider: context?.mediaProvider) {
                 placeholder
             }
-            .mediaGalleryTimelineAspectRatio(imageInfo: timelineItem.content.imageInfo)
+            .mediaGalleryTimelineAspectRatio(size: timelineItem.content.imageInfo.size)
         } else {
-            LoadableImage(mediaSource: timelineItem.content.thumbnailInfo?.source ?? timelineItem.content.imageInfo.source,
+            LoadableImage(mediaSource: timelineItem.content.imageInfo.thumbnailSource ?? timelineItem.content.source,
                           mediaType: .timelineItem(uniqueID: timelineItem.id.uniqueID),
-                          blurhash: timelineItem.content.blurhash,
-                          size: timelineItem.content.thumbnailInfo?.size ?? timelineItem.content.imageInfo.size,
+                          blurhash: timelineItem.content.imageInfo.blurhash,
+                          size: timelineItem.content.imageInfo.thumbnailInfo?.size ?? timelineItem.content.imageInfo.size,
                           mediaProvider: context?.mediaProvider) {
                 placeholder
             }
-            .mediaGalleryTimelineAspectRatio(imageInfo: timelineItem.content.thumbnailInfo ?? timelineItem.content.imageInfo)
+            .mediaGalleryTimelineAspectRatio(size: timelineItem.content.imageInfo.thumbnailInfo?.size ?? timelineItem.content.imageInfo.size)
         }
     }
     
@@ -99,8 +99,8 @@ struct ImageMediaEventsTimelineView_Previews: PreviewProvider, TestablePreview {
                               canBeRepliedTo: true,
                               sender: .init(id: "Bob"),
                               content: .init(filename: "image.jpg",
-                                             imageInfo: .mockImage,
-                                             thumbnailInfo: .mockThumbnail,
+                                             source: .mockImage,
+                                             imageInfo: .mockImage(),
                                              contentType: .jpeg))
     }
 }

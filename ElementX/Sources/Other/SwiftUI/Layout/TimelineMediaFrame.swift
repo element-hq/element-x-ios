@@ -22,14 +22,14 @@ enum TimelineMediaFrame {
 extension View {
     /// Constrains the max height of a media item in the timeline, whilst preserving its aspect ratio.
     @ViewBuilder
-    func timelineMediaFrame(imageInfo: TimelineImageInfo?) -> some View {
-        if let contentHeight = imageInfo?.size?.height, contentHeight < TimelineMediaFrame.minMediaHeight { // Special case very small images
-            aspectRatio(imageInfo?.aspectRatio, contentMode: .fit)
+    func timelineMediaFrame(size: CGSize?) -> some View {
+        if let contentHeight = size?.height, contentHeight < TimelineMediaFrame.minMediaHeight { // Special case very small images
+            aspectRatio(size?.aspectRatio, contentMode: .fit)
                 .frame(minHeight: TimelineMediaFrame.minMediaHeight, maxHeight: TimelineMediaFrame.minMediaHeight)
         } else {
-            if let contentAspectRatio = imageInfo?.aspectRatio {
+            if let contentAspectRatio = size?.aspectRatio {
                 aspectRatio(contentAspectRatio, contentMode: .fit)
-                    .frame(maxHeight: min(TimelineMediaFrame.maxMediaHeight, max(TimelineMediaFrame.minMediaHeight, imageInfo?.size?.height ?? .infinity)))
+                    .frame(maxHeight: min(TimelineMediaFrame.maxMediaHeight, max(TimelineMediaFrame.minMediaHeight, size?.height ?? .infinity)))
                     // Required to prevent the reply details to get higher priority in rendering the width of the view.
                     .aspectRatio(contentAspectRatio, contentMode: .fit)
             } else { // Otherwise force the image to be `defaultSize` x `defaultSize`
@@ -38,7 +38,13 @@ extension View {
         }
     }
     
-    func mediaGalleryTimelineAspectRatio(imageInfo: TimelineImageInfo?) -> some View {
-        aspectRatio(imageInfo?.aspectRatio, contentMode: .fill)
+    func mediaGalleryTimelineAspectRatio(size: CGSize?) -> some View {
+        aspectRatio(size?.aspectRatio, contentMode: .fill)
+    }
+}
+
+private extension CGSize {
+    var aspectRatio: CGFloat? {
+        width > 0 && height > 0 ? width / height : nil
     }
 }

@@ -145,8 +145,8 @@ final class LoggingTests {
                                                  sender: .init(id: "sender"),
                                                  content: .init(filename: "ImageString",
                                                                 caption: "ImageString",
-                                                                imageInfo: .mockImage,
-                                                                thumbnailInfo: nil))
+                                                                source: .mockImage,
+                                                                imageInfo: .mockImage(withThumbnail: false)))
         let videoMessage = VideoRoomTimelineItem(id: .randomEvent,
                                                  timestamp: .mock,
                                                  isOutgoing: false,
@@ -156,6 +156,7 @@ final class LoggingTests {
                                                  content: .init(filename: "VideoString",
                                                                 caption: "VideoString",
                                                                 videoInfo: .mockVideo,
+                                                                thumbnailSource: nil,
                                                                 thumbnailInfo: nil))
         let fileMessage = FileRoomTimelineItem(id: .randomEvent,
                                                timestamp: .mock,

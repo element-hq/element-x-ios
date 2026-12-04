@@ -550,10 +550,10 @@ private struct SearchScreenMediaPreviewView: View {
             icon(\.attachment)
         case .audio:
             icon(\.audio)
-        case .image(let thumbnail, let blurhash):
-            thumbnailView(thumbnail, blurhash: blurhash, isVideo: false)
-        case .video(let thumbnail, let blurhash):
-            thumbnailView(thumbnail, blurhash: blurhash, isVideo: true)
+        case .image(let thumbnail, let size, let blurhash):
+            thumbnailView(thumbnail, size: size, blurhash: blurhash, isVideo: false)
+        case .video(let thumbnail, let size, let blurhash):
+            thumbnailView(thumbnail, size: size, blurhash: blurhash, isVideo: true)
         }
     }
     
@@ -565,17 +565,17 @@ private struct SearchScreenMediaPreviewView: View {
                         in: RoundedRectangle(cornerRadius: 4, style: .continuous))
     }
     
-    private func thumbnailView(_ thumbnail: TimelineImageInfo?, blurhash: String?, isVideo: Bool) -> some View {
+    private func thumbnailView(_ thumbnail: MediaSourceProxy?, size: CGSize?, blurhash: String?, isVideo: Bool) -> some View {
         Color.compound.bgSubtlePrimary // Let the image aspect fill in place
             .overlay {
                 if let thumbnail {
-                    LoadableImage(mediaSource: thumbnail.source,
+                    LoadableImage(mediaSource: thumbnail,
                                   blurhash: blurhash,
-                                  size: thumbnail.size,
+                                  size: size,
                                   mediaProvider: mediaProvider) {
                         Color.compound.bgSubtlePrimary
                     }
-                    .mediaGalleryTimelineAspectRatio(imageInfo: thumbnail)
+                    .mediaGalleryTimelineAspectRatio(size: size)
                 }
             }
             .overlay {
@@ -767,9 +767,8 @@ private extension [SearchServiceResult] {
                                 sender: .init(id: "@office:matrix.org", displayName: "Office"),
                                 content: .message(.image(.init(filename: "Foundation.jpg",
                                                                caption: nil,
-                                                               imageInfo: .mockImage,
-                                                               thumbnailInfo: .mockThumbnail,
-                                                               blurhash: nil,
+                                                               source: .mockImage,
+                                                               imageInfo: .mockImage(),
                                                                contentType: nil))),
                                 timestamp: .now),
             SearchServiceResult(roomID: "!room6:matrix.org",
@@ -778,6 +777,7 @@ private extension [SearchServiceResult] {
                                 content: .message(.video(.init(filename: "Foundation.mp4",
                                                                caption: nil,
                                                                videoInfo: .mockVideo,
+                                                               thumbnailSource: .mockImage,
                                                                thumbnailInfo: .mockThumbnail,
                                                                blurhash: nil,
                                                                contentType: nil))),

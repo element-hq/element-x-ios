@@ -386,9 +386,8 @@ private extension ImageRoomTimelineItem {
                   sender: .init(id: isOutgoing ? "@alice:matrix.org" : "@bob:matrix.org"),
                   content: .init(filename: "image.jpg",
                                  caption: caption,
-                                 imageInfo: .mockImage,
-                                 thumbnailInfo: nil,
-                                 blurhash: "KpE4oyayR5|GbHb];3j@of"))
+                                 source: .mockImage,
+                                 imageInfo: .mockImage(withThumbnail: false, blurhash: "KpE4oyayR5|GbHb];3j@of")))
     }
 }
 
@@ -403,6 +402,7 @@ private extension VideoRoomTimelineItem {
                   content: .init(filename: "video.mp4",
                                  caption: caption,
                                  videoInfo: .mockVideo,
+                                 thumbnailSource: .mockVideoThumbnail,
                                  thumbnailInfo: .mockVideoThumbnail,
                                  blurhash: "KtI~70X5V?yss9oyrYs:t6"))
     }

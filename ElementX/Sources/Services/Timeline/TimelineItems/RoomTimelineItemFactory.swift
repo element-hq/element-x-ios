@@ -466,25 +466,23 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
                                           _ info: MatrixRustSDK.ImageInfo,
                                           _ mediaSource: MediaSource,
                                           _ isOutgoing: Bool) -> RoomTimelineItemProtocol {
-        let imageInfo = TimelineImageInfo(source: mediaSource, width: info.width, height: info.height, mimeType: info.mimetype, fileSize: info.size.map(UInt.init))
-        
-        return StickerRoomTimelineItem(id: eventItemProxy.id,
-                                       body: body,
-                                       timestamp: eventItemProxy.timestamp,
-                                       isOutgoing: isOutgoing,
-                                       isEditable: eventItemProxy.isEditable,
-                                       canBeRepliedTo: eventItemProxy.canBeRepliedTo,
-                                       sender: eventItemProxy.sender,
-                                       imageInfo: imageInfo,
-                                       blurhash: info.blurhash,
-                                       properties: .init(replyDetails: buildTimelineItemReplyDetails(messageLikeContent.inReplyTo),
-                                                         isThreaded: messageLikeContent.threadRoot != nil,
-                                                         threadSummary: buildTimelineItemThreadSummary(messageLikeContent.threadSummary),
-                                                         reactions: buildAggregatedReactions(eventItemProxy.reactions),
-                                                         deliveryStatus: eventItemProxy.deliveryStatus,
-                                                         orderedReadReceipts: buildOrderedReadReceipts(eventItemProxy.readReceipts),
-                                                         encryptionAuthenticity: buildEncryptionAuthenticity(eventItemProxy.shieldState),
-                                                         encryptionForwarder: eventItemProxy.forwarder))
+        StickerRoomTimelineItem(id: eventItemProxy.id,
+                                body: body,
+                                timestamp: eventItemProxy.timestamp,
+                                isOutgoing: isOutgoing,
+                                isEditable: eventItemProxy.isEditable,
+                                canBeRepliedTo: eventItemProxy.canBeRepliedTo,
+                                sender: eventItemProxy.sender,
+                                source: MediaSourceProxy(source: mediaSource, mimeType: info.mimetype),
+                                imageInfo: ImageInfo(rustValue: info),
+                                properties: .init(replyDetails: buildTimelineItemReplyDetails(messageLikeContent.inReplyTo),
+                                                  isThreaded: messageLikeContent.threadRoot != nil,
+                                                  threadSummary: buildTimelineItemThreadSummary(messageLikeContent.threadSummary),
+                                                  reactions: buildAggregatedReactions(eventItemProxy.reactions),
+                                                  deliveryStatus: eventItemProxy.deliveryStatus,
+                                                  orderedReadReceipts: buildOrderedReadReceipts(eventItemProxy.readReceipts),
+                                                  encryptionAuthenticity: buildEncryptionAuthenticity(eventItemProxy.shieldState),
+                                                  encryptionForwarder: eventItemProxy.forwarder))
     }
     
     private func buildPollTimelineItem(_ eventItemProxy: EventTimelineItemProxy,
@@ -670,37 +668,18 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
         let htmlCaption = messageContent.formattedCaption?.format == .html ? messageContent.formattedCaption?.body : nil
         let formattedCaption = htmlCaption != nil ? attributedStringBuilder.fromHTML(htmlCaption) : attributedStringBuilder.fromPlain(messageContent.caption)
         
-        let thumbnailInfo = TimelineImageInfo(source: messageContent.info?.thumbnailSource,
-                                              width: messageContent.info?.thumbnailInfo?.width,
-                                              height: messageContent.info?.thumbnailInfo?.height,
-                                              mimeType: messageContent.info?.thumbnailInfo?.mimetype,
-                                              fileSize: messageContent.info?.size.map(UInt.init))
-        
-        let imageInfo = TimelineImageInfo(source: messageContent.source,
-                                          width: messageContent.info?.width,
-                                          height: messageContent.info?.height,
-                                          mimeType: messageContent.info?.mimetype,
-                                          fileSize: messageContent.info?.size.map(UInt.init))
-        
         return .init(filename: messageContent.filename,
                      caption: messageContent.caption,
                      formattedCaption: formattedCaption,
                      formattedCaptionHTMLString: htmlCaption,
-                     imageInfo: imageInfo,
-                     thumbnailInfo: thumbnailInfo,
-                     blurhash: messageContent.info?.blurhash,
+                     source: MediaSourceProxy(source: messageContent.source, mimeType: messageContent.info?.mimetype),
+                     imageInfo: messageContent.info.map(ImageInfo.init) ?? ImageInfo(),
                      contentType: UTType(mimeType: messageContent.info?.mimetype, fallbackFilename: messageContent.filename))
     }
     
     private func buildVideoTimelineItemContent(_ messageContent: VideoMessageContent) -> VideoRoomTimelineItemContent {
         let htmlCaption = messageContent.formattedCaption?.format == .html ? messageContent.formattedCaption?.body : nil
         let formattedCaption = htmlCaption != nil ? attributedStringBuilder.fromHTML(htmlCaption) : attributedStringBuilder.fromPlain(messageContent.caption)
-        
-        let thumbnailInfo = TimelineImageInfo(source: messageContent.info?.thumbnailSource,
-                                              width: messageContent.info?.thumbnailInfo?.width,
-                                              height: messageContent.info?.thumbnailInfo?.height,
-                                              mimeType: messageContent.info?.thumbnailInfo?.mimetype,
-                                              fileSize: messageContent.info?.size.map(UInt.init))
         
         let videoInfo = TimelineVideoInfo(source: messageContent.source,
                                           duration: messageContent.info?.duration ?? 0,
@@ -714,7 +693,8 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
                      formattedCaption: formattedCaption,
                      formattedCaptionHTMLString: htmlCaption,
                      videoInfo: videoInfo,
-                     thumbnailInfo: thumbnailInfo,
+                     thumbnailSource: messageContent.info?.thumbnailSource.map { MediaSourceProxy(source: $0, mimeType: messageContent.info?.thumbnailInfo?.mimetype) },
+                     thumbnailInfo: messageContent.info?.thumbnailInfo.map(ThumbnailInfo.init),
                      blurhash: messageContent.info?.blurhash,
                      contentType: UTType(mimeType: messageContent.info?.mimetype, fallbackFilename: messageContent.filename))
     }

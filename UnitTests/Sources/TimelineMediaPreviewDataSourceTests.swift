@@ -39,7 +39,7 @@ struct TimelineMediaPreviewDataSourceTests {
                                           isEditable: false,
                                           canBeRepliedTo: true,
                                           sender: .init(id: "Bob"),
-                                          content: .init(filename: "image.jpg", imageInfo: .mockImage, thumbnailInfo: nil, blurhash: nil))
+                                          content: .init(filename: "image.jpg", source: .mockImage, imageInfo: .mockImage(withThumbnail: false)))
         let firstGalleryItems: [GalleryItem] = [.mockImage(index: 0), .mockVideo(index: 1)]
         let secondGalleryItems: [GalleryItem] = [.mockImage(index: 0), .mockFile(index: 1), .mockImage(index: 2)]
         let timelineItems: [RoomTimelineItemProtocol] = [image,
@@ -354,7 +354,7 @@ struct TimelineMediaPreviewDataSourceTests {
                                   isEditable: false,
                                   canBeRepliedTo: false,
                                   sender: .init(id: "Alice"),
-                                  content: .init(filename: "upload.jpg", imageInfo: .mockImage, thumbnailInfo: nil, blurhash: nil))
+                                  content: .init(filename: "upload.jpg", source: .mockImage, imageInfo: .mockImage(withThumbnail: false)))
         }
         let localEcho = makeUpload(id: .transactionID("t1"))
         var items = newChunk()

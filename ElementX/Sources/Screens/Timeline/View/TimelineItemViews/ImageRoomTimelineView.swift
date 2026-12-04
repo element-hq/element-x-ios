@@ -24,8 +24,8 @@ struct ImageRoomTimelineView: View {
             // The caption sits 8pts below the content scanner failure placeholder, 4pts below the media.
             VStack(alignment: .leading, spacing: contentScanningFailure == nil ? 4 : 8) {
                 ContentScanningView(contentScannerService: context?.contentScannerService,
-                                    mediaSource: timelineItem.content.imageInfo.source,
-                                    thumbnailSource: timelineItem.content.thumbnailInfo?.source) {
+                                    mediaSource: timelineItem.content.source,
+                                    thumbnailSource: timelineItem.content.imageInfo.thumbnailSource) {
                     loadableImage
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(L10n.commonImage)
@@ -38,7 +38,7 @@ struct ImageRoomTimelineView: View {
                 } scanningContent: {
                     placeholder
                         .overlay { ProgressView() }
-                        .timelineMediaFrame(imageInfo: timelineItem.content.thumbnailInfo ?? timelineItem.content.imageInfo)
+                        .timelineMediaFrame(size: timelineItem.content.imageInfo.thumbnailInfo?.size ?? timelineItem.content.imageInfo.size)
                 } unsafeContent: { failure in
                     ContentScanningFailureView(failure: failure)
                 }
@@ -65,23 +65,23 @@ struct ImageRoomTimelineView: View {
     @ViewBuilder
     private var loadableImage: some View {
         if timelineItem.content.contentType == .gif {
-            LoadableImage(mediaSource: timelineItem.content.imageInfo.source,
+            LoadableImage(mediaSource: timelineItem.content.source,
                           mediaType: .timelineItem(uniqueID: timelineItem.id.uniqueID),
-                          blurhash: timelineItem.content.blurhash,
+                          blurhash: timelineItem.content.imageInfo.blurhash,
                           size: timelineItem.content.imageInfo.size,
                           mediaProvider: context?.mediaProvider) {
                 placeholder
             }
-            .timelineMediaFrame(imageInfo: timelineItem.content.imageInfo)
+            .timelineMediaFrame(size: timelineItem.content.imageInfo.size)
         } else {
-            LoadableImage(mediaSource: timelineItem.content.thumbnailInfo?.source ?? timelineItem.content.imageInfo.source,
+            LoadableImage(mediaSource: timelineItem.content.imageInfo.thumbnailSource ?? timelineItem.content.source,
                           mediaType: .timelineItem(uniqueID: timelineItem.id.uniqueID),
-                          blurhash: timelineItem.content.blurhash,
-                          size: timelineItem.content.thumbnailInfo?.size ?? timelineItem.content.imageInfo.size,
+                          blurhash: timelineItem.content.imageInfo.blurhash,
+                          size: timelineItem.content.imageInfo.thumbnailInfo?.size ?? timelineItem.content.imageInfo.size,
                           mediaProvider: context?.mediaProvider) {
                 placeholder
             }
-            .timelineMediaFrame(imageInfo: timelineItem.content.thumbnailInfo ?? timelineItem.content.imageInfo)
+            .timelineMediaFrame(size: timelineItem.content.imageInfo.thumbnailInfo?.size ?? timelineItem.content.imageInfo.size)
         }
     }
     
@@ -136,9 +136,8 @@ struct ImageRoomTimelineView_Previews: PreviewProvider, TestablePreview {
                               sender: .init(id: "Bob"),
                               content: .init(filename: "image.jpg",
                                              caption: caption,
-                                             imageInfo: .mockImage,
-                                             thumbnailInfo: .mockThumbnail,
-                                             blurhash: "L%KUc%kqS$RP?Ks,WEf8OlrqaekW",
+                                             source: .mockImage,
+                                             imageInfo: .mockImage(blurhash: "L%KUc%kqS$RP?Ks,WEf8OlrqaekW"),
                                              contentType: .jpeg),
                               properties: .init(isEdited: isEdited))
     }

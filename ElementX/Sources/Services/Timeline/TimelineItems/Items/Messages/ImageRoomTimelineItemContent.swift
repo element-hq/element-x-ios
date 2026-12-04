@@ -16,9 +16,8 @@ nonisolated struct ImageRoomTimelineItemContent: Hashable {
     /// The original textual representation of the formatted caption directly from the event (usually HTML code)
     var formattedCaptionHTMLString: String?
     
-    let imageInfo: TimelineImageInfo
-    let thumbnailInfo: TimelineImageInfo?
+    let source: MediaSourceProxy
+    let imageInfo: ImageInfo
     
-    var blurhash: String?
     var contentType: UTType?
 }

@@ -382,9 +382,8 @@ struct MediaEventsTimelineScreen_Previews: PreviewProvider, TestablePreview {
                                      canBeRepliedTo: true,
                                      sender: .init(id: "@bob:matrix.org"),
                                      content: .init(filename: "image.jpg",
-                                                    imageInfo: .init(source: mediaSource, width: 2730, height: 2048, mimeType: "image/jpg", fileSize: nil),
-                                                    thumbnailInfo: nil,
-                                                    blurhash: "KpE4oyayR5|GbHb];3j@of"))
+                                                    source: mediaSource,
+                                                    imageInfo: .init(width: 2730, height: 2048, mimeType: "image/jpg", blurhash: "KpE4oyayR5|GbHb];3j@of")))
     }
     
     private static func makeFileItem(url: URL) -> FileRoomTimelineItem {

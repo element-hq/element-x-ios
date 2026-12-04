@@ -345,7 +345,7 @@ enum TimelineMediaPreviewItem: Equatable {
                 switch timelineItem {
                 case let audioItem as AudioRoomTimelineItem: audioItem.content.source
                 case let fileItem as FileRoomTimelineItem: fileItem.content.source
-                case let imageItem as ImageRoomTimelineItem: imageItem.content.imageInfo.source
+                case let imageItem as ImageRoomTimelineItem: imageItem.content.source
                 case let videoItem as VideoRoomTimelineItem: videoItem.content.videoInfo.source
                 default: nil
                 }
@@ -359,8 +359,8 @@ enum TimelineMediaPreviewItem: Equatable {
             case .timelineItem(let timelineItem):
                 switch timelineItem {
                 case let fileItem as FileRoomTimelineItem: fileItem.content.thumbnailSource
-                case let imageItem as ImageRoomTimelineItem: imageItem.content.thumbnailInfo?.source
-                case let videoItem as VideoRoomTimelineItem: videoItem.content.thumbnailInfo?.source
+                case let imageItem as ImageRoomTimelineItem: imageItem.content.imageInfo.thumbnailSource
+                case let videoItem as VideoRoomTimelineItem: videoItem.content.thumbnailSource
                 default: nil
                 }
             }
@@ -393,7 +393,7 @@ enum TimelineMediaPreviewItem: Equatable {
                 switch timelineItem {
                 case let audioItem as AudioRoomTimelineItem: audioItem.content.fileSize
                 case let fileItem as FileRoomTimelineItem: fileItem.content.fileSize
-                case let imageItem as ImageRoomTimelineItem: imageItem.content.imageInfo.fileSize
+                case let imageItem as ImageRoomTimelineItem: imageItem.content.imageInfo.fileSize.map(UInt.init)
                 case let videoItem as VideoRoomTimelineItem: videoItem.content.videoInfo.fileSize
                 default: nil
                 }
@@ -434,7 +434,7 @@ enum TimelineMediaPreviewItem: Equatable {
                 item.blurhash
             case .timelineItem(let timelineItem):
                 switch timelineItem {
-                case let imageItem as ImageRoomTimelineItem: imageItem.content.blurhash
+                case let imageItem as ImageRoomTimelineItem: imageItem.content.imageInfo.blurhash
                 case let videoItem as VideoRoomTimelineItem: videoItem.content.blurhash
                 default: nil
                 }
