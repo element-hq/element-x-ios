@@ -15,6 +15,7 @@ struct LabsScreen: View {
     var body: some View {
         Form {
             header
+            nativeCallsSection
             threadsSection
             gallerySection
             knockingSection
@@ -48,14 +49,21 @@ struct LabsScreen: View {
         }
     }
     
+    private var nativeCallsSection: some View {
+        Section {
+            ListRow(label: .default(title: L10n.screenLabsEnableNativeCalls,
+                                    description: L10n.screenLabsEnableNativeCallsDescriptionIos,
+                                    icon: \.videoCall),
+                    kind: .toggle($context.nativeCallEnabled))
+        }
+    }
+    
     private var threadsSection: some View {
         Section {
             ListRow(label: .default(title: L10n.screenLabsEnableThreads,
+                                    description: L10n.screenLabsEnableThreadsDescription,
                                     icon: \.threads),
                     kind: .toggle($context.threadsEnabled))
-        } footer: {
-            Text(L10n.screenLabsEnableThreadsDescription)
-                .compoundListSectionFooter()
         }
         .onChange(of: context.threadsEnabled) { _, _ in
             context.send(viewAction: .clearCache)
@@ -65,22 +73,18 @@ struct LabsScreen: View {
     private var gallerySection: some View {
         Section {
             ListRow(label: .default(title: L10n.screenLabsEnableGallery,
+                                    description: L10n.screenLabsEnableGalleryDescription,
                                     icon: \.image),
                     kind: .toggle($context.galleryEnabled))
-        } footer: {
-            Text(L10n.screenLabsEnableGalleryDescription)
-                .compoundListSectionFooter()
         }
     }
     
     private var knockingSection: some View {
         Section {
             ListRow(label: .default(title: L10n.screenLabsEnableKnocking,
+                                    description: L10n.screenLabsEnableKnockingDescription,
                                     icon: \.askToJoin),
                     kind: .toggle($context.knockingEnabled))
-        } footer: {
-            Text(L10n.screenLabsEnableKnockingDescription)
-                .compoundListSectionFooter()
         }
     }
 }

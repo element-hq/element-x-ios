@@ -126,13 +126,10 @@ struct DeveloperOptionsScreen: View {
                             context.elementCallBaseURLOverride = url
                         }
                     }
-                Toggle(isOn: $context.nativeCallEnabled) {
-                    Text("Experimental native calls")
-                }
             } header: {
                 Text("Calls")
             } footer: {
-                Text("The URL override only applies to calls run in the Element Call web view, which native calls replace.")
+                Text("The URL override only applies to calls run in the Element Call web view, which native calls (in Labs) replace.")
             }
             
             Section("Notifications") {
