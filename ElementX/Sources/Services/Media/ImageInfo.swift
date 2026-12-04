@@ -31,7 +31,7 @@ nonisolated struct ImageInfo: Hashable {
     }
 }
 
-extension ImageInfo {
+nonisolated extension ImageInfo {
     init(rustValue: MatrixRustSDK.ImageInfo) {
         width = rustValue.width
         height = rustValue.height
@@ -41,6 +41,23 @@ extension ImageInfo {
         thumbnailSource = rustValue.thumbnailSource.map { MediaSourceProxy(source: $0, mimeType: rustValue.thumbnailInfo?.mimetype) }
         blurhash = rustValue.blurhash
         isAnimated = rustValue.isAnimated
+    }
+    
+    var size: CGSize? {
+        guard let width, let height else { return nil }
+        return CGSize(width: CGFloat(width), height: CGFloat(height))
+    }
+    
+    // MARK: - Mocks
+    
+    static func mockImage(withThumbnail: Bool = true, blurhash: String? = nil) -> ImageInfo {
+        .init(width: 2732,
+              height: 2049,
+              mimeType: "image/jpg",
+              fileSize: 717_000,
+              thumbnailInfo: withThumbnail ? .mockThumbnail : nil,
+              thumbnailSource: withThumbnail ? .mockImage : nil,
+              blurhash: blurhash)
     }
 }
 
@@ -56,11 +73,26 @@ nonisolated struct ThumbnailInfo: Hashable {
     }
 }
 
-extension ThumbnailInfo {
+nonisolated extension ThumbnailInfo {
     init(rustValue: MatrixRustSDK.ThumbnailInfo) {
         width = rustValue.width
         height = rustValue.height
         mimeType = rustValue.mimetype
         fileSize = rustValue.size
+    }
+    
+    var size: CGSize? {
+        guard let width, let height else { return nil }
+        return CGSize(width: CGFloat(width), height: CGFloat(height))
+    }
+    
+    // MARK: - Mocks
+    
+    static var mockThumbnail: ThumbnailInfo {
+        .init(width: 800, height: 600, mimeType: "image/jpg", fileSize: 84000)
+    }
+    
+    static var mockVideoThumbnail: ThumbnailInfo {
+        .init(width: 800, height: 450, mimeType: "image/jpg", fileSize: 98000)
     }
 }

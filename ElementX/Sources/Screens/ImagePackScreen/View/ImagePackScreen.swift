@@ -85,6 +85,6 @@ struct ImagePackScreen_Previews: PreviewProvider, TestablePreview {
 
 extension ImagePack.Image {
     static func mock(shortcode: String) -> ImagePack.Image {
-        .init(shortcode: shortcode, body: shortcode, mediaSource: TimelineImageInfo.mockImage.source)
+        .init(shortcode: shortcode, body: shortcode, mediaSource: .mockImage)
     }
 }

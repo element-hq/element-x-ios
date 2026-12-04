@@ -40,3 +40,21 @@ nonisolated struct MediaSourceProxy: Hashable {
         hasher.combine(url)
     }
 }
+
+nonisolated extension MediaSourceProxy {
+    // MARK: - Mocks
+    
+    static var mockImage: MediaSourceProxy {
+        guard let mediaSource = try? MediaSourceProxy(url: .mockMXCImage, mimeType: "image/jpg") else {
+            fatalError("Invalid mock media source URL")
+        }
+        return mediaSource
+    }
+    
+    static var mockVideoThumbnail: MediaSourceProxy {
+        guard let mediaSource = try? MediaSourceProxy(url: .mockMXCVideo, mimeType: "image/jpg") else {
+            fatalError("Invalid mock media source URL")
+        }
+        return mediaSource
+    }
+}
