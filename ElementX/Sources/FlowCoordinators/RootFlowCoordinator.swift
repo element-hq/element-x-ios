@@ -491,11 +491,11 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             stateMachine.tryEvent(.startUserSession(userID: userID))
         case .initial where pendingUserID == userID:
             // Start with the pending route's session (but it needs selecting first).
-            userSessionManager.selectAccount(userID: userID)
+            userSessionManager.selectAccount(userID: userID, animated: false)
             stateMachine.tryEvent(.startUserSession(userID: userID))
         case .userSessionFlow where pendingUserID == userID:
             // Automatically switch to the restored account when it has a pending route.
-            userSessionManager.selectAccount(userID: userID)
+            userSessionManager.selectAccount(userID: userID, animated: false)
         case .clearingCache(userID, _):
             // Restore the session's flow after clearing the cache.
             stateMachine.tryEvent(.startUserSession(userID: userID))
@@ -703,7 +703,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         if let userID, userID != userSession.clientProxy.userID {
-            handleOtherAccountRoute(appRoute, userID: userID, awaitsRoom: awaitsRoom)
+            handleOtherAccountRoute(appRoute, userID: userID, awaitsRoom: awaitsRoom, animated: animated)
             return
         }
         
@@ -735,7 +735,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     }
     
     /// Stores a route for another signed in account, then selects that account, once restored if needed.
-    private func handleOtherAccountRoute(_ appRoute: AppRoute, userID: String, awaitsRoom: Bool) {
+    private func handleOtherAccountRoute(_ appRoute: AppRoute, userID: String, awaitsRoom: Bool, animated: Bool) {
         guard userSessionManager.userIDs.contains(userID) else {
             MXLog.error("Received an app route for an unknown user: \(userID)")
             return
@@ -744,7 +744,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         pendingAppRoute = .init(appRoute: appRoute, userID: userID, awaitsRoom: awaitsRoom)
         
         if userSessionManager.session(for: userID) != nil {
-            userSessionManager.selectAccount(userID: userID)
+            userSessionManager.selectAccount(userID: userID, animated: animated)
         } else {
             MXLog.info("Waiting for \(userID) to restore before switching to it.")
         }
