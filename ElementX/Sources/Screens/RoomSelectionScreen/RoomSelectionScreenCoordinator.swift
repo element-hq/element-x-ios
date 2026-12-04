@@ -11,21 +11,24 @@ import SwiftUI
 
 struct RoomSelectionScreenCoordinatorParameters {
     let payload: ShareExtensionPayload
+    /// The account the share sheet starts on.
     let userSession: UserSessionProtocol
-    let roomSummaryProvider: RoomSummaryProviderProtocol
+    let sessionsPublisher: CurrentValuePublisher<[UserSessionProtocol], Never>
     let appMediator: AppMediatorProtocol
     let userIndicatorController: UserIndicatorControllerProtocol
 }
 
 enum RoomSelectionScreenCoordinatorAction {
     case dismiss
-    /// Opens the room with the shared text in its composer.
-    case openRoomWithPayload(roomID: String)
-    /// Previews the shared media, which the preview then sends to the picked rooms' timelines,
+    /// Opens the account's room with the shared text in its composer.
+    case openRoomWithPayload(roomID: String, userID: String)
+    /// Previews the shared media with the chosen account, which the preview then sends to the picked rooms' timelines,
     /// yielding how many rooms got at least one of the files.
-    case presentMediaUploadPreview(mediaURLs: [URL], mediaSenders: [MediaSenderProtocol], continuation: AsyncStream<Int>.Continuation)
-    /// Opens the only picked room once it got the shared media.
-    case openRoom(roomID: String)
+    case presentMediaUploadPreview(mediaURLs: [URL], mediaSenders: [MediaSenderProtocol], userSession: UserSessionProtocol, continuation: AsyncStream<Int>.Continuation)
+    /// Opens the account's only picked room once it got the shared media.
+    case openRoom(roomID: String, userID: String)
+    /// Shows the account's chats once a share to several rooms went out.
+    case openRoomList(userID: String)
 }
 
 final class RoomSelectionScreenCoordinator: CoordinatorProtocol {
@@ -40,7 +43,7 @@ final class RoomSelectionScreenCoordinator: CoordinatorProtocol {
     init(parameters: RoomSelectionScreenCoordinatorParameters) {
         viewModel = RoomSelectionScreenViewModel(payload: parameters.payload,
                                                  userSession: parameters.userSession,
-                                                 roomSummaryProvider: parameters.roomSummaryProvider,
+                                                 sessionsPublisher: parameters.sessionsPublisher,
                                                  appMediator: parameters.appMediator,
                                                  userIndicatorController: parameters.userIndicatorController)
     }
@@ -50,12 +53,14 @@ final class RoomSelectionScreenCoordinator: CoordinatorProtocol {
             switch action {
             case .dismiss:
                 self?.actionsSubject.send(.dismiss)
-            case .openRoomWithPayload(let roomID):
-                self?.actionsSubject.send(.openRoomWithPayload(roomID: roomID))
-            case .presentMediaUploadPreview(let mediaURLs, let mediaSenders, let continuation):
-                self?.actionsSubject.send(.presentMediaUploadPreview(mediaURLs: mediaURLs, mediaSenders: mediaSenders, continuation: continuation))
-            case .openRoom(let roomID):
-                self?.actionsSubject.send(.openRoom(roomID: roomID))
+            case .openRoomWithPayload(let roomID, let userID):
+                self?.actionsSubject.send(.openRoomWithPayload(roomID: roomID, userID: userID))
+            case .presentMediaUploadPreview(let mediaURLs, let mediaSenders, let userSession, let continuation):
+                self?.actionsSubject.send(.presentMediaUploadPreview(mediaURLs: mediaURLs, mediaSenders: mediaSenders, userSession: userSession, continuation: continuation))
+            case .openRoom(let roomID, let userID):
+                self?.actionsSubject.send(.openRoom(roomID: roomID, userID: userID))
+            case .openRoomList(let userID):
+                self?.actionsSubject.send(.openRoomList(userID: userID))
             }
         }
         .store(in: &cancellables)

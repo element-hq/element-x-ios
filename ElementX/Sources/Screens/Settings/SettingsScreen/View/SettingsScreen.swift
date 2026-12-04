@@ -13,8 +13,6 @@ import SwiftUI
 struct SettingsScreen: View {
     @Bindable var context: SettingsScreenViewModel.Context
     
-    private let stackedOtherAccountsLimit = 3
-    
     var body: some View {
         Form {
             userSection
@@ -45,36 +43,9 @@ struct SettingsScreen: View {
     
     private var userSection: some View {
         Section {
-            ListRow(kind: .custom {
-                Button {
-                    context.send(viewAction: .userDetails)
-                } label: {
-                    HStack(spacing: 12) {
-                        LoadableAvatarImage(url: context.viewState.userProfile.avatarURL,
-                                            name: context.viewState.userProfile.displayName,
-                                            contentID: context.viewState.userProfile.id,
-                                            avatarSize: .user(on: .settings),
-                                            mediaProvider: context.mediaProvider)
-                            .accessibilityHidden(true)
-                        
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(context.viewState.userProfile.displayName ?? "")
-                                .font(.compound.headingMD)
-                                .foregroundColor(.compound.textPrimary)
-                            
-                            Text(context.viewState.userProfile.id)
-                                .font(.compound.bodySM)
-                                .foregroundColor(.compound.textSecondary)
-                        }
-                        
-                        Spacer()
-                        
-                        ListRowAccessory.navigationLink
-                    }
-                    .padding(.horizontal, ListRowPadding.horizontal)
-                    .padding(.vertical, 8)
-                }
-            })
+            AccountPicker.CurrentAccountRow(profile: context.viewState.userProfile, mediaProvider: context.mediaProvider) {
+                context.send(viewAction: .userDetails)
+            }
             
             if context.viewState.showUserStatusInput {
                 SettingsScreenUserStatusRow(mode: context.viewState.userStatusRowMode) { action in
@@ -89,11 +60,19 @@ struct SettingsScreen: View {
             if context.viewState.otherAccounts.isEmpty {
                 addAccountRow
             } else {
-                switchAccountsHeader
+                AccountPicker.HeaderRow(otherAccounts: context.viewState.otherAccounts,
+                                        isExpanded: context.hasExpandedAccountPicker) {
+                    withAnimation {
+                        context.hasExpandedAccountPicker.toggle()
+                    }
+                }
                 
                 if context.hasExpandedAccountPicker {
                     ForEach(context.viewState.otherAccounts, id: \.userID) { account in
-                        otherAccountRow(account)
+                        AccountPicker.AccountRow(account: account) {
+                            context.send(viewAction: .switchAccount(userID: account.userID))
+                        }
+                        .accessibilityIdentifier(A11yIdentifiers.settingsScreen.otherAccount(account.userID))
                     }
                     
                     if context.viewState.showAddAccountRow {
@@ -104,54 +83,6 @@ struct SettingsScreen: View {
         }
     }
     
-    private var switchAccountsHeader: some View {
-        ListRow(label: .plain(title: L10n.commonSwitchAccounts),
-                details: .icon(switchAccountsHeaderAccessories),
-                kind: .button {
-                    withAnimation {
-                        context.hasExpandedAccountPicker.toggle()
-                    }
-                })
-                .accessibilityValue(context.hasExpandedAccountPicker ? L10n.a11yStateExpanded : L10n.a11yStateCollapsed)
-    }
-    
-    private var switchAccountsHeaderAccessories: some View {
-        HStack(spacing: 16) {
-            if !context.hasExpandedAccountPicker {
-                HStack(spacing: 4) {
-                    StackedAvatarsView(overlap: 8,
-                                       lineWidth: 2,
-                                       shouldStackFromLast: true,
-                                       avatars: context.viewState.otherAccounts.prefix(stackedOtherAccountsLimit).map { account in
-                                           .init(url: account.userProfile.avatarURL,
-                                                 name: account.userProfile.displayName,
-                                                 contentID: account.userID,
-                                                 mediaProvider: account.mediaProvider)
-                                       },
-                                       avatarSize: .user(on: .settingsOtherAccountsStack),
-                                       mediaProvider: context.mediaProvider)
-                    
-                    if context.viewState.otherAccounts.count > stackedOtherAccountsLimit {
-                        Text("+\(context.viewState.otherAccounts.count - stackedOtherAccountsLimit)")
-                            .font(.compound.bodySM)
-                            .foregroundStyle(.compound.textPrimary)
-                    }
-                }
-            }
-            
-            CompoundIcon(\.chevronDown, size: .small, relativeTo: .compound.bodyLG)
-                .foregroundStyle(.compound.iconPrimary)
-                .padding(2)
-                .background(.compound.bgCanvasDefault, in: .circle)
-                .overlay {
-                    Circle()
-                        .strokeBorder(.compound.borderInteractiveSecondary, lineWidth: 1)
-                }
-                .rotationEffect(.degrees(context.hasExpandedAccountPicker ? 180 : 0))
-        }
-        .accessibilityHidden(true)
-    }
-    
     private var addAccountRow: some View {
         ListRow(label: .default(title: L10n.commonAddAnotherAccount,
                                 icon: \.plus),
@@ -159,27 +90,6 @@ struct SettingsScreen: View {
                     context.send(viewAction: .addAccount)
                 })
                 .accessibilityIdentifier(A11yIdentifiers.settingsScreen.addAccount)
-    }
-    
-    private func otherAccountRow(_ account: UserSessionDetails) -> some View {
-        let profile = account.userProfile
-        var title = profile.displayName ?? profile.id
-        if let emoji = profile.status.displayed?.emoji {
-            title += " \(emoji)"
-        }
-        
-        return ListRow(label: .avatar(title: title,
-                                      description: profile.displayName != nil ? profile.id : nil,
-                                      icon: LoadableAvatarImage(url: profile.avatarURL,
-                                                                name: profile.displayName,
-                                                                contentID: profile.id,
-                                                                avatarSize: .user(on: .settingsOtherAccount),
-                                                                mediaProvider: account.mediaProvider)),
-                       details: account.unreadCount > 0 ? .icon(NotificationCountBadge(count: account.unreadCount)) : nil,
-                       kind: .button {
-                           context.send(viewAction: .switchAccount(userID: account.userID))
-                       })
-                       .accessibilityIdentifier(A11yIdentifiers.settingsScreen.otherAccount(account.userID))
     }
     
     private var accountSettingsSection: some View {
