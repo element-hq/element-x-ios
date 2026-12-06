@@ -6,7 +6,8 @@
 set -eEu
 
 install_xcode_cloud_brew_dependencies () {
-    brew update && brew install xcodegen pkl getsentry/tools/sentry-cli
+    brew update && brew tap getsentry/tools && brew trust --tap getsentry/tools
+    brew install xcodegen pkl sentry-cli@3
 }
 
 setup_github_actions_environment() {
