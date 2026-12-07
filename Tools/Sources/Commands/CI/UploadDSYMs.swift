@@ -3,7 +3,7 @@ import Foundation
 
 struct UploadDSYMs: AsyncParsableCommand {
     static let configuration = CommandConfiguration(commandName: "upload-dsyms",
-                                                    abstract: "Uploads dSYMs to Sentry using sentry-cli.",
+                                                    abstract: "Uploads dSYMs to Sentry using the Sentry CLI.",
                                                     discussion: "Requires the SENTRY_AUTH_TOKEN environment variable to be set.")
     
     @Option(help: "The path to the dSYMs directory or file to upload.")
@@ -28,11 +28,11 @@ struct UploadDSYMs: AsyncParsableCommand {
         }
         
         let command = """
-        sentry-cli --url "\(url)" dif upload \
-            --auth-token "\(authToken)" \
+        SENTRY_URL="\(url)" SENTRY_AUTH_TOKEN="\(authToken)" sentry debug-files upload \
             --org "\(orgSlug)" \
             --project "\(projectSlug)" \
             --log-level debug \
+            --no-wait \
             "\(dsymPath)"
         """
         
