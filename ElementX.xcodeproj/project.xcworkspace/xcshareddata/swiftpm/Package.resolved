@@ -69,8 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/element-hq/element-call-swift",
       "state" : {
-        "revision" : "5ef5e5651a79220fc8a8e415afb48e30abe9488d",
-        "version" : "0.29.0"
+        "revision" : "7dd750e6d82c854c2c9fbf876003fda14e67860c",
+        "version" : "0.30.1"
       }
     },
     {
