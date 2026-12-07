@@ -156,8 +156,7 @@ targets:
         SWIFT_VERSION: 6
         SWIFT_APPROACHABLE_CONCURRENCY: YES
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
-        OTHER_SWIFT_FLAGS:
-        - "-DIS_MAIN_APP"
+        OTHER_SWIFT_FLAGS: "-DIS_MAIN_APP"
 
     preBuildScripts:
     - name: 🛠 SwiftGen
