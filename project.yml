@@ -9,6 +9,7 @@ fileGroups:
 - app.yml
 
 options:
+  projectFileFormat: xcproj
   groupSortPosition: bottom
   createIntermediateGroups: true
   deploymentTarget:
