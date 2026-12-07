@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Премахване на реакция с %1$@";
 "a11y_remove_reaction_with" = "Remove reaction with %1$@";
 "a11y_send_files" = "Изпращане на файлове";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Sender location";
 "a11y_session_verification_time_limited_action_required" = "Time limited action required, you have one minute to verify";
 "a11y_settings_with_required_action" = "Settings, action required";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Докоснете за опции";
 "action_translate" = "Превеждане";
 "action_try_again" = "Повторен опит";
+"action_undo" = "Undo";
 "action_unpin" = "Откачване";
 "action_video_call" = "Video call";
 "action_view" = "View";
@@ -320,7 +322,7 @@
 "common_please_wait" = "Моля, изчакайте…";
 "common_poll_end_confirmation" = "Сигурни ли сте, че искате да приключите тази анкета?";
 "common_poll_summary" = "Анкета: %1$@";
-"common_poll_summary_prefix" = "Poll";
+"common_poll_summary_prefix" = "Анкета";
 "common_poll_total_votes" = "Общо гласове: %1$@";
 "common_poll_undisclosed_text" = "Резултатите ще се покажат след приключване на анкетата";
 "common_preparing" = "Подготвя се…";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Започване на чат…";
 "common_sticker" = "Стикер";
+"common_stickers" = "Stickers";
 "common_success" = "Успешно";
 "common_suggested" = "Suggested";
 "common_suggestions" = "Предложения";
@@ -751,7 +754,7 @@
 "screen_create_poll_question_desc" = "Въпрос или тема";
 "screen_create_poll_question_hint" = "За какво се отнася анкетата?";
 "screen_create_poll_remove_accessibility_label" = "Remove %1$@";
-"screen_create_poll_settings_section_title" = "Settings";
+"screen_create_poll_settings_section_title" = "Настройки";
 "screen_create_poll_title" = "Създаване на анкета";
 "screen_create_poll_votes_allowed_per_person" = "Votes allowed per person";
 "screen_create_room_action_create_room" = "Нова стая";
@@ -847,7 +850,7 @@
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_title" = "Can't confirm? You’ll need to reset your digital identity.";
-"screen_home_tab_chats" = "Чатове";
+"screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "Пространства";
 "screen_identity_confirmation_cannot_confirm" = "Не можете да потвърдите?";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Включване на отговори в нишка";
 "screen_labs_enable_threads_description" = "The app will restart to apply this change.";
 "screen_labs_header_description" = "Try out our latest ideas in development. These features are not finalised; they may be unstable, may change.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Uploaded on";
 "screen_media_picker_error_failed_selection" = "Неуспешен избор на мултимедия, моля, опитайте отново.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Captions might not be visible to people using older apps.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Докоснете, за да промените качеството на качване на видео";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Файлът не можа да бъде качен.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "Follow the instructions to enable your key storage";
 "screen_missing_key_backup_step_5" = "Come back to %1$@";
 "screen_missing_key_backup_title" = "Enable your key storage before proceeding to %1$@";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "Покани";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1459,7 +1470,7 @@
 "screen_roomlist_filter_unreads" = "Непрочетени";
 "screen_roomlist_filter_unreads_empty_state_title" = "Поздравления!\nНямате непрочетени съобщения!";
 "screen_roomlist_knock_event_sent_description" = "Request to join sent";
-"screen_roomlist_main_space_title" = "Чатове";
+"screen_roomlist_main_space_title" = "Chats";
 "screen_roomlist_mark_as_read" = "Отбелязване като прочетено";
 "screen_roomlist_mark_as_unread" = "Отбелязване като непрочетено";
 "screen_roomlist_tombstoned_room_description" = "This room has been upgraded";
@@ -1498,7 +1509,7 @@
 "screen_security_and_privacy_room_access_space_members_option_title" = "Space members";
 "screen_security_and_privacy_room_access_space_members_option_unavailable_description" = "Пространствата в момента не се поддържат";
 "screen_security_and_privacy_room_address_section_footer" = "You’ll need an address in order to make it visible in the public directory.";
-"screen_security_and_privacy_room_address_section_header" = "Address";
+"screen_security_and_privacy_room_address_section_header" = "Адрес";
 "screen_security_and_privacy_room_directory_visibility_section_footer" = "Allow for this room to be found by searching %1$@ public room directory";
 "screen_security_and_privacy_room_directory_visibility_toggle_description" = "Allow to be found by searching the public directory.";
 "screen_security_and_privacy_room_directory_visibility_toggle_title" = "Видима в обществената директория";

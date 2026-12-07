@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Usuń reakcję %1$@";
 "a11y_remove_reaction_with" = "Usuń reakcję z %1$@";
 "a11y_send_files" = "Wyślij pliki";
+"a11y_send_sticker" = "Wyślij naklejkę: %1$@";
 "a11y_sender_location" = "Lokalizacja nadawcy";
 "a11y_session_verification_time_limited_action_required" = "Wymagane jest działanie ograniczone czasowo, została jedna minuta";
 "a11y_settings_with_required_action" = "Ustawienia, wymagane działanie";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Dotknij, by wyświetlić opcje";
 "action_translate" = "Przetłumacz";
 "action_try_again" = "Spróbuj ponownie";
+"action_undo" = "Cofnij";
 "action_unpin" = "Odepnij";
 "action_video_call" = "Rozmowa wideo";
 "action_view" = "Wyświetl";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Rozpoczynanie czatu…";
 "common_sticker" = "Naklejka";
+"common_stickers" = "Naklejki";
 "common_success" = "Sukces";
 "common_suggested" = "Polecane";
 "common_suggestions" = "Sugestie";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Wysyłaj wiele obrazów lub filmów jednocześnie. Funkcja jest stabilna na urządzeniach mobilnych, lecz nie jest dostępna w przeglądarce.";
 "screen_labs_enable_knocking" = "Poproś o dołączenie";
 "screen_labs_enable_knocking_description" = "Użytkownicy mogą poprosić o dostęp do pokoju, który jest zamknięty dla wszystkich. Funkcja działa stabilnie na urządzeniach mobilnych, wersja internetowa istnieje, lecz jest eksperymentalna.";
+"screen_labs_enable_native_calls" = "Włącz natywny Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Uzyskaj najnowsze funkcje połączeń i zaktualizowany interfejs opracowany specjalnie dla systemu iOS.";
 "screen_labs_enable_threads" = "Włącz odpowiedzi w wątkach";
 "screen_labs_enable_threads_description" = "Aplikacja uruchomi się ponownie, aby zastosować tę zmianę.";
 "screen_labs_header_description" = "Wypróbuj nasze najnowsze pomysły w fazie rozwoju. Funkcje te nie są jeszcze sfinalizowane; mogą być niestabilne i ulec zmianie.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Przesłane w dniu";
 "screen_media_picker_error_failed_selection" = "Nie udało się wybrać multimediów. Spróbuj ponownie.";
 "screen_media_upload_preview_a11y_draw" = "Rysuj";
+"screen_media_upload_preview_a11y_markup_blur" = "Rozmycie";
+"screen_media_upload_preview_a11y_markup_color" = "Wybierz kolor";
+"screen_media_upload_preview_a11y_markup_open" = "Rysuj na obrazku";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Zwykły długopis";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Gruby długopis";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Cienki długopis";
 "screen_media_upload_preview_caption_warning" = "Opis może być niedostępny dla osób korzystających ze starszej wersji aplikacji.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Dotknij, aby zmienić jakość przesyłania wideo.";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Nie udało się przesłać pliku.";

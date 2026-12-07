@@ -38,7 +38,7 @@
 "a11y_pinned_location" = "Pinned location";
 "a11y_play" = "Reprodueix";
 "a11y_playback_speed" = "Playback speed";
-"a11y_poll" = "Votació";
+"a11y_poll" = "Poll";
 "a11y_poll_end" = "Votació finalitzada";
 "a11y_polls_will_remove_selection" = "Will remove previous selection";
 "a11y_polls_winning_answer" = "This is the winning answer";
@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Elimina la reacció: %1$@";
 "a11y_remove_reaction_with" = "Remove reaction with %1$@";
 "a11y_send_files" = "Envia fitxers";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Sender location";
 "a11y_session_verification_time_limited_action_required" = "Time limited action required, you have one minute to verify";
 "a11y_settings_with_required_action" = "Settings, action required";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Toca per veure opcions";
 "action_translate" = "Translate";
 "action_try_again" = "Torna-ho a intentar";
+"action_undo" = "Undo";
 "action_unpin" = "No fixis";
 "action_video_call" = "Video call";
 "action_view" = "View";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Iniciant xat…";
 "common_sticker" = "Adhesiu";
+"common_stickers" = "Stickers";
 "common_success" = "Correcte";
 "common_suggested" = "Suggested";
 "common_suggestions" = "Suggeriments";
@@ -540,7 +543,7 @@
 "notification_mentioned_you_body" = "T'ha mencionat: %1$@";
 "notification_reaction_body" = "Ha reaccionat amb %1$@";
 "notification_received_while_offline_ios" = "You received one or more notifications while offline.";
-"notification_room_action_mark_as_read" = "Marca com a llegit";
+"notification_room_action_mark_as_read" = "Mark as read";
 "notification_room_action_quick_reply" = "Resposta ràpida";
 "notification_room_invite_body" = "T'ha convidat a unir-te a la sala";
 "notification_room_invite_body_with_sender" = "%1$@ t'ha convidat a unir-te a la sala";
@@ -751,7 +754,7 @@
 "screen_create_poll_question_desc" = "Pregunta o tema";
 "screen_create_poll_question_hint" = "De què tracta la votació?";
 "screen_create_poll_remove_accessibility_label" = "Remove %1$@";
-"screen_create_poll_settings_section_title" = "Settings";
+"screen_create_poll_settings_section_title" = "Configuració";
 "screen_create_poll_title" = "Crea votació";
 "screen_create_poll_votes_allowed_per_person" = "Votes allowed per person";
 "screen_create_room_action_create_room" = "Sala nova";
@@ -778,7 +781,7 @@
 "screen_create_room_room_access_section_restricted_option_title" = "Standard";
 "screen_create_room_room_access_section_title" = "Who has access";
 "screen_create_room_room_address_section_footer" = "És necessària una adreça perquè sigui visible al directori públic.";
-"screen_create_room_room_address_section_title" = "Adreça";
+"screen_create_room_room_address_section_title" = "Address";
 "screen_create_room_room_visibility_section_title" = "Visibilitat de sala";
 "screen_create_room_space_selection_no_space_description" = "(no space)";
 "screen_create_room_space_selection_no_space_option" = "Do not add to a space";
@@ -847,7 +850,7 @@
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_title" = "Si no pots confirmar la teva identitat, hauràs de restablir-la.";
-"screen_home_tab_chats" = "Xats";
+"screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "Spaces";
 "screen_identity_confirmation_cannot_confirm" = "No pots confirmar-la?";
@@ -909,7 +912,7 @@
 "screen_join_room_subtitle_no_preview" = "Per poder veure l'historial de missatges has de ser un membre de la sala.";
 "screen_join_room_title_knock" = "Vols unir-te a aquesta sala?";
 "screen_join_room_title_no_preview" = "Vista prèvia no disponible";
-"screen_key_backup_disable_confirmation_action_turn_off" = "Suprimeix";
+"screen_key_backup_disable_confirmation_action_turn_off" = "Delete";
 "screen_key_backup_disable_confirmation_description" = "Perdràs l'historial de xat xifrat i hauràs de restablir la teva identitat digital si elimines tots els dispositius.";
 "screen_key_backup_disable_confirmation_title" = "Segur que vols suprimir l'emmagatzematge de les claus?";
 "screen_key_backup_disable_description" = "Si suprimeixes l'emmagatzematge de claus s'eliminarà la teva identitat digital i les claus de missatges del servidor i es desactivaran les funcions de seguretat següents:";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Enable thread replies";
 "screen_labs_enable_threads_description" = "The app will restart to apply this change.";
 "screen_labs_header_description" = "Try out our latest ideas in development. These features are not finalised; they may be unstable, may change.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Pujat el";
 "screen_media_picker_error_failed_selection" = "No s'ha pogut seleccionar el contingut. Torna-ho a provar.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "És possible que les llegendes no siguin visibles pels que utilitzin aplicacions antigues.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Tap to change the video upload quality";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "The file could not be uploaded.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "Follow the instructions to enable your key storage";
 "screen_missing_key_backup_step_5" = "Come back to %1$@";
 "screen_missing_key_backup_title" = "Enable your key storage before proceeding to %1$@";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "Invitacions";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1252,7 +1263,7 @@
 "screen_room_attachment_source_files" = "Fitxer adjunt";
 "screen_room_attachment_source_gallery" = "Galeria de fotos i vídeos";
 "screen_room_attachment_source_location" = "Comparteix la ubicació";
-"screen_room_attachment_source_poll" = "Votació";
+"screen_room_attachment_source_poll" = "Poll";
 "screen_room_attachment_text_formatting" = "Format de text";
 "screen_room_change_permissions_administrators" = "Només administradors";
 "screen_room_change_permissions_ban_people" = "Bandejar usuaris";
@@ -1459,8 +1470,8 @@
 "screen_roomlist_filter_unreads" = "No llegits";
 "screen_roomlist_filter_unreads_empty_state_title" = "Enhorabona!\nNo tens missatges sense llegir!";
 "screen_roomlist_knock_event_sent_description" = "Sol·licitud d'unió enviada";
-"screen_roomlist_main_space_title" = "Xats";
-"screen_roomlist_mark_as_read" = "Marca com a llegit";
+"screen_roomlist_main_space_title" = "Chats";
+"screen_roomlist_mark_as_read" = "Mark as read";
 "screen_roomlist_mark_as_unread" = "Marca com a no llegit";
 "screen_roomlist_tombstoned_room_description" = "La sala ha estat actualitzada";
 "screen_roomlist_your_spaces" = "Your spaces";
@@ -1498,7 +1509,7 @@
 "screen_security_and_privacy_room_access_space_members_option_title" = "Space members";
 "screen_security_and_privacy_room_access_space_members_option_unavailable_description" = "Actualment els espais no són compatibles";
 "screen_security_and_privacy_room_address_section_footer" = "És necessària una adreça perquè sigui visible al directori públic.";
-"screen_security_and_privacy_room_address_section_header" = "Adreça";
+"screen_security_and_privacy_room_address_section_header" = "Address";
 "screen_security_and_privacy_room_directory_visibility_section_footer" = "Permet trobar aquesta sala cercant %1$@ al directori públic de sales";
 "screen_security_and_privacy_room_directory_visibility_toggle_description" = "Allow to be found by searching the public directory.";
 "screen_security_and_privacy_room_directory_visibility_toggle_title" = "Visible al directori públic";

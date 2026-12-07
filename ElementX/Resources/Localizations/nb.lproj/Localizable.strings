@@ -38,7 +38,7 @@
 "a11y_pinned_location" = "Festet lokasjon";
 "a11y_play" = "Spill av";
 "a11y_playback_speed" = "Avspillingshastighet";
-"a11y_poll" = "Avstemning";
+"a11y_poll" = "Poll";
 "a11y_poll_end" = "Avsluttet avstemning";
 "a11y_polls_will_remove_selection" = "Vil fjerne forrige valg";
 "a11y_polls_winning_answer" = "Dette er vinnersvaret";
@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Fjern reaksjonen med %1$@";
 "a11y_remove_reaction_with" = "Fjern reaksjonen med %1$@";
 "a11y_send_files" = "Sende filer";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Avsenderens lokasjon";
 "a11y_session_verification_time_limited_action_required" = "Tidsbegrenset handling kreves, du har ett minutt på deg til å verifisere";
 "a11y_settings_with_required_action" = "Innstillinger, handling kreves";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Trykk for alternativer";
 "action_translate" = "Oversett";
 "action_try_again" = "Prøv igjen";
+"action_undo" = "Undo";
 "action_unpin" = "Løsne";
 "action_video_call" = "Videosamtale";
 "action_view" = "Vis";
@@ -320,7 +322,7 @@
 "common_please_wait" = "Vennligst vent...";
 "common_poll_end_confirmation" = "Er du sikker på at du vil avslutte denne avstemningen?";
 "common_poll_summary" = "Avstemning: %1$@";
-"common_poll_summary_prefix" = "Avstemning";
+"common_poll_summary_prefix" = "Poll";
 "common_poll_total_votes" = "Totalt antall stemmer: %1$@";
 "common_poll_undisclosed_text" = "Resultatene vises etter at avstemningen er avsluttet";
 "common_preparing" = "Forbereder…";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Starter chat...";
 "common_sticker" = "Klistremerke";
+"common_stickers" = "Stickers";
 "common_success" = "Suksess";
 "common_suggested" = "Foreslått";
 "common_suggestions" = "Forslag";
@@ -540,7 +543,7 @@
 "notification_mentioned_you_body" = "Nevnte deg: %1$@";
 "notification_reaction_body" = "Reagerte med %1$@";
 "notification_received_while_offline_ios" = "Du mottok ett eller flere varsler mens du var frakoblet.";
-"notification_room_action_mark_as_read" = "Marker som lest";
+"notification_room_action_mark_as_read" = "Merk som lest";
 "notification_room_action_quick_reply" = "Raskt svar";
 "notification_room_invite_body" = "Invitert deg til å bli med i rommet";
 "notification_room_invite_body_with_sender" = "%1$@ inviterte deg til å bli med i rommet";
@@ -847,7 +850,7 @@
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_title" = "Kan du ikke bekrefte? Du må tilbakestille den digitale identiteten din.";
-"screen_home_tab_chats" = "Chatter";
+"screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "Områder";
 "screen_identity_confirmation_cannot_confirm" = "Kan du ikke bekrefte?";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Aktiver trådsvar";
 "screen_labs_enable_threads_description" = "Appen vil starte på nytt for å implementere denne endringen.";
 "screen_labs_header_description" = "Prøv ut våre nyeste ideer under utvikling. Disse funksjonene er ikke ferdig utviklet; de kan være ustabile og kan endres.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Lastet opp den";
 "screen_media_picker_error_failed_selection" = "Kunne ikke velge medium, prøv igjen.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Teksting er kanskje ikke synlig for personer som bruker eldre apper.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Trykk for å endre kvaliteten på videoopplastingen";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Filen kunne ikke lastes opp.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "Følg instruksjonene for å aktivere nøkkellagringen din";
 "screen_missing_key_backup_step_5" = "Kom tilbake til %1$@";
 "screen_missing_key_backup_title" = "Aktiver nøkkellagringen din før du går videre til %1$@";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "Invitasjoner";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1252,7 +1263,7 @@
 "screen_room_attachment_source_files" = "Vedlegg";
 "screen_room_attachment_source_gallery" = "Foto- og videobibliotek";
 "screen_room_attachment_source_location" = "Del lokasjon";
-"screen_room_attachment_source_poll" = "Avstemning";
+"screen_room_attachment_source_poll" = "Poll";
 "screen_room_attachment_text_formatting" = "Tekstformatering";
 "screen_room_change_permissions_administrators" = "Admin";
 "screen_room_change_permissions_ban_people" = "Forby folk";
@@ -1459,8 +1470,8 @@
 "screen_roomlist_filter_unreads" = "Uleste";
 "screen_roomlist_filter_unreads_empty_state_title" = "Gratulerer!\nDu har ingen uleste meldinger!";
 "screen_roomlist_knock_event_sent_description" = "Forespørsel om å bli med sendt";
-"screen_roomlist_main_space_title" = "Chatter";
-"screen_roomlist_mark_as_read" = "Marker som lest";
+"screen_roomlist_main_space_title" = "Chats";
+"screen_roomlist_mark_as_read" = "Merk som lest";
 "screen_roomlist_mark_as_unread" = "Merk som ulest";
 "screen_roomlist_tombstoned_room_description" = "Dette rommet har blitt oppgradert";
 "screen_roomlist_your_spaces" = "Dine områder";

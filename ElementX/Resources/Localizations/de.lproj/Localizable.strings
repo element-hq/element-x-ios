@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Reaktion mit %1$@ entfernen";
 "a11y_remove_reaction_with" = "Entferne Reaktionen mit %1$@";
 "a11y_send_files" = "Dateien senden";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Standort des Absenders";
 "a11y_session_verification_time_limited_action_required" = "Zeitlich begrenzte Handlung erforderlich, du hast eine Minute Zeit zur Verifizierung";
 "a11y_settings_with_required_action" = "Einstellungen, Aktion erforderlich";
@@ -151,7 +152,7 @@
 "action_not_now" = "Später";
 "action_ok" = "Ok";
 "action_open_context_menu" = "Kontextmenü öffnen";
-"action_open_settings" = "Einstellungen öffnen";
+"action_open_settings" = "Einstellungen";
 "action_open_with" = "Öffnen mit";
 "action_pin" = "Fixieren";
 "action_quick_reply" = "Schnelle Antwort";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Für Optionen tippen";
 "action_translate" = "Übersetzen";
 "action_try_again" = "Erneut versuchen";
+"action_undo" = "Undo";
 "action_unpin" = "Lösen";
 "action_video_call" = "Videoanruf";
 "action_view" = "Ansicht";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Chat wird gestartet …";
 "common_sticker" = "Sticker";
+"common_stickers" = "Stickers";
 "common_success" = "Erfolg";
 "common_suggested" = "Empfohlen";
 "common_suggestions" = "Vorschläge";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Sende mehrere Bilder oder Videos auf einmal. Auf Mobilgeräten stabil, von der Web-Version aber noch nicht unterstützt.";
 "screen_labs_enable_knocking" = "Beitritt anfragen";
 "screen_labs_enable_knocking_description" = "Nutzer können Zugang zu einem Chat anfragen, der nicht öffentlich zugänglich ist. Auf Mobilgeräten stabil, die Web-Implementierung existiert, ist aber experimentell.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Thread-Antworten aktivieren";
 "screen_labs_enable_threads_description" = "Die App wird neu gestartet, um diese Änderung zu übernehmen.";
 "screen_labs_header_description" = "Probier unsere neuesten Ideen in der Entwicklung aus. Diese Funktionen sind noch nicht fertiggestellt; sie können instabil sein und sich noch ändern.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Hochgeladen am";
 "screen_media_picker_error_failed_selection" = "Medienauswahl fehlgeschlagen, bitte versuche es erneut.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Bildunterschriften sind für Nutzer älterer Apps möglicherweise nicht sichtbar.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Tippe, um die Qualität des Video-Uploads zu ändern";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Die Datei konnte nicht hochgeladen werden.";

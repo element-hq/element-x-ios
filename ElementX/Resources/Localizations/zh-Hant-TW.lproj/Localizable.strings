@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "移除 %1$@ 的反應";
 "a11y_remove_reaction_with" = "移除反應 %1$@";
 "a11y_send_files" = "傳送檔案";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "傳送者位置";
 "a11y_session_verification_time_limited_action_required" = "需要限時動作，您有一分鐘可以驗證";
 "a11y_settings_with_required_action" = "設定，需採取行動";
@@ -151,7 +152,7 @@
 "action_not_now" = "以後再說";
 "action_ok" = "OK";
 "action_open_context_menu" = "開啟情境選單";
-"action_open_settings" = "開啟設定";
+"action_open_settings" = "設定";
 "action_open_with" = "用其他方式開啟";
 "action_pin" = "釘選";
 "action_quick_reply" = "快速回覆";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "點擊以查看選項";
 "action_translate" = "翻譯";
 "action_try_again" = "再試一次";
+"action_undo" = "Undo";
 "action_unpin" = "取消釘選";
 "action_video_call" = "視訊通話";
 "action_view" = "檢視";
@@ -378,6 +380,7 @@
 "common_spoiler" = "防劇透";
 "common_starting_chat" = "開始聊天...";
 "common_sticker" = "貼圖";
+"common_stickers" = "Stickers";
 "common_success" = "成功";
 "common_suggested" = "已建議";
 "common_suggestions" = "建議";
@@ -540,7 +543,7 @@
 "notification_mentioned_you_body" = "提及您：%1$@";
 "notification_reaction_body" = "回應 %1$@";
 "notification_received_while_offline_ios" = "您在離線狀態下收到一則或多則通知。";
-"notification_room_action_mark_as_read" = "標為已讀";
+"notification_room_action_mark_as_read" = "標記為已讀";
 "notification_room_action_quick_reply" = "快速回覆";
 "notification_room_invite_body" = "邀請您加入聊天室";
 "notification_room_invite_body_with_sender" = "%1$@ 邀請您加入聊天室";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "一次傳送多張圖片或影片。在行動裝置上可穩定運作，但網頁端尚不支援。";
 "screen_labs_enable_knocking" = "要求加入";
 "screen_labs_enable_knocking_description" = "使用者可以申請加入尚未對所有人開放的聊天室。此功能在行動裝置上已穩定運作，網頁版雖已實作，但仍處於實驗階段。";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "啟用討論串回覆";
 "screen_labs_enable_threads_description" = "應用程式將會重新啟動以套用此變更。";
 "screen_labs_header_description" = "試試我們正在開發中的最新構想。這些功能可能尚未完成，可能不夠穩定，也可能隨時變動。";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "上傳於";
 "screen_media_picker_error_failed_selection" = "選取媒體失敗，請再試一次。";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "使用舊應用程式的使用者可能看不到標題。";
 "screen_media_upload_preview_change_video_quality_prompt" = "輕點即可變更影片上傳品質";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "無法上傳檔案。";
@@ -1460,7 +1471,7 @@
 "screen_roomlist_filter_unreads_empty_state_title" = "恭喜！\n您沒有任何未讀的訊息！";
 "screen_roomlist_knock_event_sent_description" = "已傳送加入請求";
 "screen_roomlist_main_space_title" = "聊天";
-"screen_roomlist_mark_as_read" = "標為已讀";
+"screen_roomlist_mark_as_read" = "標記為已讀";
 "screen_roomlist_mark_as_unread" = "標為未讀";
 "screen_roomlist_tombstoned_room_description" = "此聊天室已升級";
 "screen_roomlist_your_spaces" = "您的空間";

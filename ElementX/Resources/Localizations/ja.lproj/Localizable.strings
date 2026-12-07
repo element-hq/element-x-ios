@@ -38,7 +38,7 @@
 "a11y_pinned_location" = "ピン留めした位置情報";
 "a11y_play" = "再生";
 "a11y_playback_speed" = "再生速度";
-"a11y_poll" = "投票";
+"a11y_poll" = "Poll";
 "a11y_poll_end" = "投票終了";
 "a11y_polls_will_remove_selection" = "前の項目を削除します";
 "a11y_polls_winning_answer" = "投票の勝者はこちらです";
@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "%1$@ リアクションを削除";
 "a11y_remove_reaction_with" = "%1$@ リアクションを削除";
 "a11y_send_files" = "ファイルを送信";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "送信者の位置情報";
 "a11y_session_verification_time_limited_action_required" = "1分以内に検証を完了してください";
 "a11y_settings_with_required_action" = "処置が必要な設定";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "タップしてオプションを表示";
 "action_translate" = "翻訳";
 "action_try_again" = "もう一度やり直してください";
+"action_undo" = "Undo";
 "action_unpin" = "ピン留めを解除";
 "action_video_call" = "ビデオ通話";
 "action_view" = "表示";
@@ -320,7 +322,7 @@
 "common_please_wait" = "お待ちください...";
 "common_poll_end_confirmation" = "本当に投票を終了しますか？";
 "common_poll_summary" = "投票: %1$@";
-"common_poll_summary_prefix" = "投票";
+"common_poll_summary_prefix" = "Poll";
 "common_poll_total_votes" = "総投票数:%1$@";
 "common_poll_undisclosed_text" = "結果は投票終了後に表示されます";
 "common_preparing" = "準備中…";
@@ -378,6 +380,7 @@
 "common_spoiler" = "ネタバレ";
 "common_starting_chat" = "チャットを開始しています…";
 "common_sticker" = "ステッカー";
+"common_stickers" = "Stickers";
 "common_success" = "成功";
 "common_suggested" = "推奨される";
 "common_suggestions" = "提案";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "複数の画像や動画を一度に送信できます。モバイルアプリでは安定して動作しますが、web版では対応していません。";
 "screen_labs_enable_knocking" = "参加の申請";
 "screen_labs_enable_knocking_description" = "招待制のルームにおいて、参加したいユーザーが申請を送信できるようになります。モバイルアプリでは安定して動作しますが、web版では試験的にのみ実装されています。";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "スレッドへの返信を有効化";
 "screen_labs_enable_threads_description" = "変更を適用するためにアプリケーションは再起動します。";
 "screen_labs_header_description" = "開発段階の最新機能を試すことができます。未完成のため、変更や不安定な挙動が生じる可能性があります。";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "アップロード先";
 "screen_media_picker_error_failed_selection" = "ファイルの選択に失敗しました。再試行してください。";
 "screen_media_upload_preview_a11y_draw" = "描画";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "古いアプリケーションを使用しているユーザーはキャプションを見られない可能性があります。";
 "screen_media_upload_preview_change_video_quality_prompt" = "動画のアップロード画質を変更するにはタップしてください";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "ファイルをアップロードに失敗しました。";
@@ -1252,7 +1263,7 @@
 "screen_room_attachment_source_files" = "ファイルを添付";
 "screen_room_attachment_source_gallery" = "アルバムの写真と動画";
 "screen_room_attachment_source_location" = "場所を共有";
-"screen_room_attachment_source_poll" = "投票";
+"screen_room_attachment_source_poll" = "Poll";
 "screen_room_attachment_text_formatting" = "書式設定";
 "screen_room_change_permissions_administrators" = "管理者";
 "screen_room_change_permissions_ban_people" = "ユーザーの追放";

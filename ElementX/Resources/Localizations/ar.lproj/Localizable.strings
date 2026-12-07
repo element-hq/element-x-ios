@@ -38,7 +38,7 @@
 "a11y_pinned_location" = "موقع محدد";
 "a11y_play" = "تشغيل";
 "a11y_playback_speed" = "سرعة التشغيل";
-"a11y_poll" = "استفتاء";
+"a11y_poll" = "Poll";
 "a11y_poll_end" = "استفتاء منتهٍ";
 "a11y_polls_winning_answer" = "هذه هي الإجابة الفائزة";
 "a11y_position" = "الموضع: %1$@";
@@ -51,6 +51,7 @@
 "a11y_remove_reaction" = "أزِل التفاعل: %1$@";
 "a11y_remove_reaction_with" = "أزِل التفاعل بـ %1$@";
 "a11y_send_files" = "إرسال ملفات";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "موقع المرسل";
 "a11y_session_verification_time_limited_action_required" = "إجراء مقيد زمنياً، لديك دقيقة واحدة للتحقق ";
 "a11y_settings_with_required_action" = "الإعدادات، إجراء مطلوب";
@@ -194,6 +195,7 @@
 "action_tap_for_options" = "اضغط لعرض الخيارات";
 "action_translate" = "ترجمة";
 "action_try_again" = "حاول مرة أخرى";
+"action_undo" = "Undo";
 "action_unpin" = "إلغاء التثبيت";
 "action_video_call" = "مكالمة فيديو";
 "action_view" = "عرض";
@@ -319,7 +321,7 @@
 "common_please_wait" = "يرجى الانتظار…";
 "common_poll_end_confirmation" = "أمتأكد من رغبتك بإنهاء الاستفتاء؟";
 "common_poll_summary" = "استفتاء: %1$@";
-"common_poll_summary_prefix" = "استطلاع";
+"common_poll_summary_prefix" = "Poll";
 "common_poll_total_votes" = "مجموع الأصوات: %1$@";
 "common_poll_undisclosed_text" = "ستظهر النتائج في حين انتهاء الاستفتاء";
 "common_preparing" = "جارٍ التحضير…";
@@ -377,6 +379,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "يتم بدء المحادثة...";
 "common_sticker" = "مُلصَق";
+"common_stickers" = "Stickers";
 "common_success" = "تمت العملية بنجاح";
 "common_suggested" = "مقترح";
 "common_suggestions" = "اقتراحات";
@@ -846,7 +849,7 @@
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_title" = "لا يمكنك التأكيد؟ ستحتاج إلى إعادة تعيين هويتك الرقمية.";
-"screen_home_tab_chats" = "المحادثات";
+"screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "المساحات";
 "screen_identity_confirmation_cannot_confirm" = "لا يمكنك التأكيد؟";
@@ -944,6 +947,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "تفعيل الردود في السلاسل";
 "screen_labs_enable_threads_description" = "سيُعاد تشغيل التطبيق لتطبيق هذا التغيير.";
 "screen_labs_header_description" = "جرّب أحدث أفكارنا قيد التطوير. هذه الميزات ليست نهائية؛ قد تكون غير مستقرة وقد تتغير.";
@@ -1027,6 +1032,12 @@
 "screen_media_details_uploaded_on" = "تم الرفع في";
 "screen_media_picker_error_failed_selection" = "تعذّر اختيار الوسائط، يرجى المحاولة مجدداً.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "قد لا تكون التعليقات التوضيحية مرئية للأشخاص الذين يستخدمون تطبيقات أقدم.";
 "screen_media_upload_preview_change_video_quality_prompt" = "اضغط لتغيير جودة رفع الفيديو";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "تعذّر رفع الملف.";
@@ -1046,7 +1057,7 @@
 "screen_missing_key_backup_step_4" = "اتبع التعليمات لتفعيل تخزين مفاتيحك";
 "screen_missing_key_backup_step_5" = "عُد إلى %1$@";
 "screen_missing_key_backup_title" = "فعّل تخزين مفاتيحك قبل المتابعة إلى %1$@";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "الدعوات";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1251,7 +1262,7 @@
 "screen_room_attachment_source_files" = "مرفق";
 "screen_room_attachment_source_gallery" = "معرض الصور والفيديوهات";
 "screen_room_attachment_source_location" = "مشاركة الموقع الجغرافي";
-"screen_room_attachment_source_poll" = "استفتاء";
+"screen_room_attachment_source_poll" = "Poll";
 "screen_room_attachment_text_formatting" = "تنسيق النص";
 "screen_room_change_permissions_administrators" = "مسؤول";
 "screen_room_change_permissions_ban_people" = "حظر الأشخاص";
@@ -1458,7 +1469,7 @@
 "screen_roomlist_filter_unreads" = "غير المقروءة";
 "screen_roomlist_filter_unreads_empty_state_title" = "تهانينا!\nليست لديك أي رسائل غير مقروءة!";
 "screen_roomlist_knock_event_sent_description" = "تم إرسال طلب الانضمام";
-"screen_roomlist_main_space_title" = "المحادثات";
+"screen_roomlist_main_space_title" = "Chats";
 "screen_roomlist_mark_as_read" = "وضع علامة كمقروء";
 "screen_roomlist_mark_as_unread" = "وضع علامة كغير مقروء";
 "screen_roomlist_tombstoned_room_description" = "تمت ترقية هذه الغرفة";

@@ -38,7 +38,7 @@
 "a11y_pinned_location" = "Lokasi yang ditandai";
 "a11y_play" = "Putar";
 "a11y_playback_speed" = "Kecepatan pemutaran";
-"a11y_poll" = "Jajak pendapat";
+"a11y_poll" = "Pemungutan suara";
 "a11y_poll_end" = "Jajak pendapat berakhir";
 "a11y_polls_will_remove_selection" = "Akan menghapus pilihan";
 "a11y_polls_winning_answer" = "Ini adalah jawaban yang menang";
@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Hapus reaksi dengan %1$@";
 "a11y_remove_reaction_with" = "Hapus reaksi dengan %1$@";
 "a11y_send_files" = "Kirim berkas";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Lokasi pengirim";
 "a11y_session_verification_time_limited_action_required" = "Tindakan terbatas waktu diperlukan, Anda memiliki satu menit untuk memverifikasi";
 "a11y_settings_with_required_action" = "Pengaturan, tindakan yang diperlukan";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Ketuk untuk opsi";
 "action_translate" = "Terjemahkan";
 "action_try_again" = "Coba lagi";
+"action_undo" = "Undo";
 "action_unpin" = "Lepaskan sematan";
 "action_video_call" = "Panggilan video";
 "action_view" = "Lihat";
@@ -320,7 +322,7 @@
 "common_please_wait" = "Mohon tunggu…";
 "common_poll_end_confirmation" = "Apakah Anda yakin ingin mengakhiri jajak pendapat ini?";
 "common_poll_summary" = "Jajak pendapat: %1$@";
-"common_poll_summary_prefix" = "Polling";
+"common_poll_summary_prefix" = "Pemungutan suara";
 "common_poll_total_votes" = "Total suara: %1$@";
 "common_poll_undisclosed_text" = "Hasil akan terlihat setelah jajak pendapat berakhir.";
 "common_preparing" = "Menyiapkan…";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Bocoran";
 "common_starting_chat" = "Memulai obrolan...";
 "common_sticker" = "Stiker";
+"common_stickers" = "Stickers";
 "common_success" = "Berhasil";
 "common_suggested" = "Disarankan";
 "common_suggestions" = "Saran";
@@ -540,7 +543,7 @@
 "notification_mentioned_you_body" = "Menyebutkan Anda: %1$@";
 "notification_reaction_body" = "Menghapus dengan %1$@";
 "notification_received_while_offline_ios" = "Anda menerima satu atau lebih pemberitahuan saat sedang offline.";
-"notification_room_action_mark_as_read" = "Tandai sebagai dibaca";
+"notification_room_action_mark_as_read" = "Tandai sudah dibaca";
 "notification_room_action_quick_reply" = "Balas cepat";
 "notification_room_invite_body" = "Mengundang Anda untuk bergabung ke ruangan";
 "notification_room_invite_body_with_sender" = "%1$@ mengundang Anda untuk bergabung dengan ruangan";
@@ -778,7 +781,7 @@
 "screen_create_room_room_access_section_restricted_option_title" = "Standar";
 "screen_create_room_room_access_section_title" = "Yang memiliki akses";
 "screen_create_room_room_address_section_footer" = "Supaya ruangan ini terlihat di direktori ruangan publik, Anda memerlukan alamat ruangan.";
-"screen_create_room_room_address_section_title" = "Alamat ruangan";
+"screen_create_room_room_address_section_title" = "Alamat";
 "screen_create_room_room_visibility_section_title" = "Keterlihatan ruangan";
 "screen_create_room_space_selection_no_space_description" = "(ruang sudah penuh)";
 "screen_create_room_space_selection_no_space_option" = "Jangan menambahkan sesuatu ke ruang yang sudah ada.";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Kirim beberapa gambar atau video sekaligus. Stabil di perangkat seluler, namun belum didukung oleh versi web.";
 "screen_labs_enable_knocking" = "Ajukan permohonan untuk bergabung";
 "screen_labs_enable_knocking_description" = "Pengguna dapat meminta akses ke room obrolan yang tidak terbuka untuk siapa pun. Stabil di perangkat seluler, implementasi web tersedia namun masih dalam tahap percobaan.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Aktifkan balasan utas";
 "screen_labs_enable_threads_description" = "Aplikasi akan dimulai ulang untuk menerapkan perubahan ini.";
 "screen_labs_header_description" = "Cobalah ide-ide terbaru kami yang sedang dikembangkan. Fitur-fitur ini belum final; mungkin masih tidak stabil dan dapat berubah.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Diunggah pada";
 "screen_media_picker_error_failed_selection" = "Gagal memilih media, silakan coba lagi.";
 "screen_media_upload_preview_a11y_draw" = "Gambar";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Keterangan mungkin tidak terlihat oleh orang yang menggunakan aplikasi lama.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Ketuk untuk mengubah kualitas unggahan video";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Dokumen tidak dapat diunggah.";
@@ -1252,7 +1263,7 @@
 "screen_room_attachment_source_files" = "Lampiran";
 "screen_room_attachment_source_gallery" = "Pustaka Foto & Video";
 "screen_room_attachment_source_location" = "Membagi Lokasi";
-"screen_room_attachment_source_poll" = "Jajak pendapat";
+"screen_room_attachment_source_poll" = "Pemungutan suara";
 "screen_room_attachment_text_formatting" = "Pemformatan Teks";
 "screen_room_change_permissions_administrators" = "Hanya admin";
 "screen_room_change_permissions_ban_people" = "Cekal orang-orang";
@@ -1460,7 +1471,7 @@
 "screen_roomlist_filter_unreads_empty_state_title" = "Selamat!\nAnda tidak memiliki pesan yang belum dibaca!";
 "screen_roomlist_knock_event_sent_description" = "Permintaan untuk bergabung dikirim";
 "screen_roomlist_main_space_title" = "Obrolan";
-"screen_roomlist_mark_as_read" = "Tandai sebagai dibaca";
+"screen_roomlist_mark_as_read" = "Tandai sudah dibaca";
 "screen_roomlist_mark_as_unread" = "Tandai sebagai belum dibaca";
 "screen_roomlist_tombstoned_room_description" = "Ruangan ini telah ditingkatkan";
 "screen_roomlist_your_spaces" = "Ruang Anda";

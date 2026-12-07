@@ -38,7 +38,7 @@
 "a11y_pinned_location" = "Kiinnitetty sijainti";
 "a11y_play" = "Toista";
 "a11y_playback_speed" = "Toistonopeus";
-"a11y_poll" = "Kysely";
+"a11y_poll" = "Poll";
 "a11y_poll_end" = "Päättynyt kysely";
 "a11y_polls_will_remove_selection" = "Poistaa edellisen valinnan";
 "a11y_polls_winning_answer" = "Tämä on voittava vastaus";
@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Poista reaktio: %1$@";
 "a11y_remove_reaction_with" = "Poista reaktio: %1$@";
 "a11y_send_files" = "Lähetä tiedostoja";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Lähettäjän sijainti";
 "a11y_session_verification_time_limited_action_required" = "Aikarajoitettu toimenpide vaaditaan, sinulla on yksi minuutti aikaa vahvistaa";
 "a11y_settings_with_required_action" = "Asetukset, toimenpide vaaditaan";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Näytä vaihtoehdot napauttamalla";
 "action_translate" = "Käännä";
 "action_try_again" = "Yritä uudelleen";
+"action_undo" = "Undo";
 "action_unpin" = "Poista kiinnitys";
 "action_video_call" = "Videopuhelu";
 "action_view" = "Näytä";
@@ -320,7 +322,7 @@
 "common_please_wait" = "Odota hetki...";
 "common_poll_end_confirmation" = "Haluatko varmasti lopettaa tämän kyselyn?";
 "common_poll_summary" = "Kysely: %1$@";
-"common_poll_summary_prefix" = "Kysely";
+"common_poll_summary_prefix" = "Poll";
 "common_poll_total_votes" = "Ääniä yhteensä: %1$@";
 "common_poll_undisclosed_text" = "Tulokset näkyvät kyselyn päätyttyä";
 "common_preparing" = "Valmistellaan…";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Aloitetaan keskustelua...";
 "common_sticker" = "Tarra";
+"common_stickers" = "Stickers";
 "common_success" = "Onnistui";
 "common_suggested" = "Ehdotettu";
 "common_suggestions" = "Ehdotukset";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Lähetä useita kuvia tai videoita kerralla. Toimii mobiililaitteilla, mutta ei vielä tuettu selainversiossa.";
 "screen_labs_enable_knocking" = "Pyydä liittymistä";
 "screen_labs_enable_knocking_description" = "Käyttäjät voivat pyytää pääsyä huoneeseen, johon kuka tahansa ei voi liittyä. Toimii mobiililaitteilla. Selainversio on olemassa, mutta se on vielä kokeiluvaiheessa.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Ota käyttöön viestiketjuvastaukset";
 "screen_labs_enable_threads_description" = "Sovellus käynnistyy uudelleen muutoksen käyttöönottamiseksi.";
 "screen_labs_header_description" = "Kokeile uusimpia kehitteillä olevia ideoitamme. Nämä ominaisuudet eivät ole vielä valmiita; ne voivat olla epävakaita ja muuttua.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Lähetetty";
 "screen_media_picker_error_failed_selection" = "Median valinta epäonnistui, yritä uudelleen.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Kuvatekstit eivät välttämättä näy ihmisille, jotka käyttävät vanhempia sovelluksia.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Napauta muuttaaksesi videon lähetyslaatua";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Tiedostoa ei voitu lähettää.";
@@ -1252,7 +1263,7 @@
 "screen_room_attachment_source_files" = "Liite";
 "screen_room_attachment_source_gallery" = "Kuva- ja videokirjasto";
 "screen_room_attachment_source_location" = "Jaa sijainti";
-"screen_room_attachment_source_poll" = "Kysely";
+"screen_room_attachment_source_poll" = "Poll";
 "screen_room_attachment_text_formatting" = "Tekstin muotoilu";
 "screen_room_change_permissions_administrators" = "Ylläpitäjä";
 "screen_room_change_permissions_ban_people" = "Porttikieltojen antaminen";

@@ -596,6 +596,24 @@
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>
 	</dict>
+	<key>screen_room_select_sent_toast</key>
+	<dict>
+		<key>COUNT</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>few</key>
+			<string>Надіслано до %1$d бесід</string>
+			<key>many</key>
+			<string>Надіслано до %1$d бесід</string>
+			<key>one</key>
+			<string>Надіслано до %1$d бесіди</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@COUNT@</string>
+	</dict>
 	<key>screen_room_selection_count</key>
 	<dict>
 		<key>COUNT</key>

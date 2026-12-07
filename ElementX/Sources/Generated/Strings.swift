@@ -452,6 +452,8 @@ internal nonisolated enum L10n {
   internal static var actionTranslate: String { return L10n.tr("Localizable", "action_translate") }
   /// Try again
   internal static var actionTryAgain: String { return L10n.tr("Localizable", "action_try_again") }
+  /// Undo
+  internal static var actionUndo: String { return L10n.tr("Localizable", "action_undo") }
   /// Unpin
   internal static var actionUnpin: String { return L10n.tr("Localizable", "action_unpin") }
   /// Video call
@@ -2420,6 +2422,18 @@ internal nonisolated enum L10n {
   internal static var screenMediaPickerErrorFailedSelection: String { return L10n.tr("Localizable", "screen_media_picker_error_failed_selection") }
   /// Draw
   internal static var screenMediaUploadPreviewA11yDraw: String { return L10n.tr("Localizable", "screen_media_upload_preview_a11y_draw") }
+  /// Blur
+  internal static var screenMediaUploadPreviewA11yMarkupBlur: String { return L10n.tr("Localizable", "screen_media_upload_preview_a11y_markup_blur") }
+  /// Pick a colour
+  internal static var screenMediaUploadPreviewA11yMarkupColor: String { return L10n.tr("Localizable", "screen_media_upload_preview_a11y_markup_color") }
+  /// Draw on image
+  internal static var screenMediaUploadPreviewA11yMarkupOpen: String { return L10n.tr("Localizable", "screen_media_upload_preview_a11y_markup_open") }
+  /// Regular pen
+  internal static var screenMediaUploadPreviewA11yMarkupPenRegular: String { return L10n.tr("Localizable", "screen_media_upload_preview_a11y_markup_pen_regular") }
+  /// Thick pen
+  internal static var screenMediaUploadPreviewA11yMarkupPenThick: String { return L10n.tr("Localizable", "screen_media_upload_preview_a11y_markup_pen_thick") }
+  /// Thin pen
+  internal static var screenMediaUploadPreviewA11yMarkupPenThin: String { return L10n.tr("Localizable", "screen_media_upload_preview_a11y_markup_pen_thin") }
   /// Captions might not be visible to people using older apps.
   internal static var screenMediaUploadPreviewCaptionWarning: String { return L10n.tr("Localizable", "screen_media_upload_preview_caption_warning") }
   /// Tap to change the video upload quality

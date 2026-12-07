@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Supprimer la réaction avec %1$@";
 "a11y_remove_reaction_with" = "Supprimer la réaction avec %1$@";
 "a11y_send_files" = "Envoyer des fichiers";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Position de l'expéditeur";
 "a11y_session_verification_time_limited_action_required" = "Action limitée dans le temps requise, vous avez une minute pour effectuer la vérification";
 "a11y_settings_with_required_action" = "Paramètres, action requise";
@@ -151,7 +152,7 @@
 "action_not_now" = "Pas maintenant";
 "action_ok" = "OK";
 "action_open_context_menu" = "Ouvrir le menu contextuel";
-"action_open_settings" = "Ouvrir les paramètres";
+"action_open_settings" = "Paramètres";
 "action_open_with" = "Ouvrir avec";
 "action_pin" = "Épingler";
 "action_quick_reply" = "Réponse rapide";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Appuyez pour afficher les options";
 "action_translate" = "Traduire";
 "action_try_again" = "Essayer à nouveau";
+"action_undo" = "Undo";
 "action_unpin" = "Désépingler";
 "action_video_call" = "Appel vidéo";
 "action_view" = "Voir";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Création de la discussion…";
 "common_sticker" = "Autocollant";
+"common_stickers" = "Stickers";
 "common_success" = "Succès";
 "common_suggested" = "Recommandé";
 "common_suggestions" = "Suggestions";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Envoyez plusieurs images ou vidéos en un seul message. Fonctionne parfaitement sur mobile, mais pas encore supporté sur le web.";
 "screen_labs_enable_knocking" = "Demander à rejoindre";
 "screen_labs_enable_knocking_description" = "Les utilisateurs peuvent demander l'accès à un salon privé. Stable sur mobile, une version web existe mais est encore expérimentale.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Activez les fils de discussion.";
 "screen_labs_enable_threads_description" = "Un changement entraînera le redémarrage de l'application.";
 "screen_labs_header_description" = "Découvrez nos dernières idées en cours de développement. Ces fonctionnalités ne sont pas encore finalisées; elles peuvent être instables et évoluer.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Envoyé le";
 "screen_media_picker_error_failed_selection" = "Échec de la sélection du média, veuillez réessayer.";
 "screen_media_upload_preview_a11y_draw" = "Dessiner";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Les légendes peuvent ne pas être visibles pour les utilisateurs d'anciennes applications.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Cliquez pour modifier la qualité d'envoi de la vidéo";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Le fichier n'a pas pu être envoyé.";
@@ -1473,7 +1484,7 @@
 "screen_search_messages_no_results_title" = "Aucun résultat au cours des 3 derniers mois";
 "screen_search_no_results_message" = "Aucun résultat pour « %1$@ ». Essayez un autre terme de recherche.";
 "screen_search_recent_searches" = "Recherches récentes";
-"screen_search_tab_chats" = "Salons";
+"screen_search_tab_chats" = "Conversations";
 "screen_search_tab_messages" = "Messages";
 "screen_security_and_privacy_add_room_address_action" = "Ajouter une adresse";
 "screen_security_and_privacy_ask_to_join_multiple_spaces_members_option_description" = "Toute personne se trouvant dans un espace autorisé peut participer, mais toutes les autres doivent demander l'accès.";

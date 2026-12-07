@@ -38,7 +38,7 @@
 "a11y_pinned_location" = "Pinned location";
 "a11y_play" = "چلائیں";
 "a11y_playback_speed" = "Playback speed";
-"a11y_poll" = "رائے شماری";
+"a11y_poll" = "Poll";
 "a11y_poll_end" = "رائے شماری ختم کردی";
 "a11y_polls_will_remove_selection" = "Will remove previous selection";
 "a11y_polls_winning_answer" = "This is the winning answer";
@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "%1$@ کے ساتھ رد عمل ہٹائیں";
 "a11y_remove_reaction_with" = "Remove reaction with %1$@";
 "a11y_send_files" = "مسلیں بھیجیں";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Sender location";
 "a11y_session_verification_time_limited_action_required" = "Time limited action required, you have one minute to verify";
 "a11y_settings_with_required_action" = "Settings, action required";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "اختیارات کے لیے تھپتھپائیں";
 "action_translate" = "Translate";
 "action_try_again" = "دوبارہ کوشش کریں";
+"action_undo" = "Undo";
 "action_unpin" = "غیر تثبیت کریں";
 "action_video_call" = "Video call";
 "action_view" = "View";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "گفتگو شروع کر رہا ہے۔۔۔";
 "common_sticker" = "برچسب";
+"common_stickers" = "Stickers";
 "common_success" = "کامیابی";
 "common_suggested" = "Suggested";
 "common_suggestions" = "تجاویز";
@@ -540,7 +543,7 @@
 "notification_mentioned_you_body" = "آپ کا تذکرہ کیا: %1$@";
 "notification_reaction_body" = "%1$@ کے ساتھ ردعمل کیا";
 "notification_received_while_offline_ios" = "You received one or more notifications while offline.";
-"notification_room_action_mark_as_read" = "بطور مقروءہ نشانزد کریں";
+"notification_room_action_mark_as_read" = "Mark as read";
 "notification_room_action_quick_reply" = "فوری جواب";
 "notification_room_invite_body" = "آپ کو کمرے میں شامل ہونے کی دعوت دی";
 "notification_room_invite_body_with_sender" = "%1$@ نے آپ کو روم میں شامل ہونے کی دعوت دی";
@@ -751,7 +754,7 @@
 "screen_create_poll_question_desc" = "سوال یا موضوع";
 "screen_create_poll_question_hint" = "رائے شماری کس بارے میں ہے؟";
 "screen_create_poll_remove_accessibility_label" = "Remove %1$@";
-"screen_create_poll_settings_section_title" = "Settings";
+"screen_create_poll_settings_section_title" = "ترتیبات";
 "screen_create_poll_title" = "رائے شماری بنائیں";
 "screen_create_poll_votes_allowed_per_person" = "Votes allowed per person";
 "screen_create_room_action_create_room" = "نیا کمرہ";
@@ -778,7 +781,7 @@
 "screen_create_room_room_access_section_restricted_option_title" = "Standard";
 "screen_create_room_room_access_section_title" = "Who has access";
 "screen_create_room_room_address_section_footer" = "You’ll need an address in order to make it visible in the public directory.";
-"screen_create_room_room_address_section_title" = "Address";
+"screen_create_room_room_address_section_title" = "پتہ";
 "screen_create_room_room_visibility_section_title" = "Room visibility";
 "screen_create_room_space_selection_no_space_description" = "(no space)";
 "screen_create_room_space_selection_no_space_option" = "Do not add to a space";
@@ -847,7 +850,7 @@
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_title" = "تصدیق نہیں کر سکتے؟ آپ کو اپنی شناخت بحال کر دینے کی ضرورت ہوگی۔";
-"screen_home_tab_chats" = "گفتگوئیں";
+"screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "Spaces";
 "screen_identity_confirmation_cannot_confirm" = "تصدیق نہیں کر سکتے؟";
@@ -909,7 +912,7 @@
 "screen_join_room_subtitle_no_preview" = "پیغام کی سرگزشت دیکھنے کے لیے آپ کا اس کمرے کا رکن ہونا ضروری ہے۔";
 "screen_join_room_title_knock" = "اس کمرے میں شامل ہونا چاہتے ہیں؟";
 "screen_join_room_title_no_preview" = "پیش منظر دستیاب نہیں ہے";
-"screen_key_backup_disable_confirmation_action_turn_off" = "بند کریں";
+"screen_key_backup_disable_confirmation_action_turn_off" = "Delete";
 "screen_key_backup_disable_confirmation_description" = "آپ اپنے مرموز کردہ پیغامات کھو جائیں گے اگر آپ تمام آلات سے خارج ہو جائیں۔";
 "screen_key_backup_disable_confirmation_title" = "کیا آپ کو یقین ہے کہ آپ بپشتارہ بند کرنا چاہتے ہیں؟";
 "screen_key_backup_disable_description" = "کلید کے ذخیرہ کو حذف کرنے سے خادم سے آپ کی تشفیری شناخت اور پیغام کی کلیدیں ہٹ جائیں گی اور درج ذیل حفاظتی خصوصیات بند ہو جائیں گی:";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Enable thread replies";
 "screen_labs_enable_threads_description" = "The app will restart to apply this change.";
 "screen_labs_header_description" = "Try out our latest ideas in development. These features are not finalised; they may be unstable, may change.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Uploaded on";
 "screen_media_picker_error_failed_selection" = "وسائط منتخب کرنا ناکام، برائے مہربانی دوبارہ کوشش کریں۔";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Captions might not be visible to people using older apps.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Tap to change the video upload quality";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "The file could not be uploaded.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "Follow the instructions to enable your key storage";
 "screen_missing_key_backup_step_5" = "Come back to %1$@";
 "screen_missing_key_backup_title" = "Enable your key storage before proceeding to %1$@";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "دعوت نامے";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1252,7 +1263,7 @@
 "screen_room_attachment_source_files" = "منسلکہ";
 "screen_room_attachment_source_gallery" = "تصویر اور ویڈیو مکتب";
 "screen_room_attachment_source_location" = "مقام";
-"screen_room_attachment_source_poll" = "رائے شماری";
+"screen_room_attachment_source_poll" = "Poll";
 "screen_room_attachment_text_formatting" = "متن کی تنسیق";
 "screen_room_change_permissions_administrators" = "صرف منتظمین";
 "screen_room_change_permissions_ban_people" = "لوگوں کو محظور کریں";
@@ -1459,8 +1470,8 @@
 "screen_roomlist_filter_unreads" = "غیر مقروءہ";
 "screen_roomlist_filter_unreads_empty_state_title" = "مبارک ہو!\nآپ کے پاس کوئی غیر مقروءہ پیغامات نہیں!";
 "screen_roomlist_knock_event_sent_description" = "Request to join sent";
-"screen_roomlist_main_space_title" = "گفتگوئیں";
-"screen_roomlist_mark_as_read" = "بطور مقروءہ نشانزد کریں";
+"screen_roomlist_main_space_title" = "Chats";
+"screen_roomlist_mark_as_read" = "Mark as read";
 "screen_roomlist_mark_as_unread" = "بطور غیر مقروءہ نشانزد کریں";
 "screen_roomlist_tombstoned_room_description" = "This room has been upgraded";
 "screen_roomlist_your_spaces" = "Your spaces";
@@ -1498,7 +1509,7 @@
 "screen_security_and_privacy_room_access_space_members_option_title" = "Space members";
 "screen_security_and_privacy_room_access_space_members_option_unavailable_description" = "Spaces are not currently supported";
 "screen_security_and_privacy_room_address_section_footer" = "You’ll need an address in order to make it visible in the public directory.";
-"screen_security_and_privacy_room_address_section_header" = "Address";
+"screen_security_and_privacy_room_address_section_header" = "پتہ";
 "screen_security_and_privacy_room_directory_visibility_section_footer" = "Allow for this room to be found by searching %1$@ public room directory";
 "screen_security_and_privacy_room_directory_visibility_toggle_description" = "Allow to be found by searching the public directory.";
 "screen_security_and_privacy_room_directory_visibility_toggle_title" = "Visible in public directory";

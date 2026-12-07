@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Ta bort reaktionen med %1$@";
 "a11y_remove_reaction_with" = "Ta bort reaktion med %1$@";
 "a11y_send_files" = "Skicka filer";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Sender location";
 "a11y_session_verification_time_limited_action_required" = "Tidsbegränsad åtgärd krävs, du har en minut på dig att verifiera";
 "a11y_settings_with_required_action" = "Settings, action required";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Tryck för alternativ";
 "action_translate" = "Translate";
 "action_try_again" = "Försök igen";
+"action_undo" = "Undo";
 "action_unpin" = "Frigör";
 "action_video_call" = "Video call";
 "action_view" = "Visa";
@@ -320,7 +322,7 @@
 "common_please_wait" = "Vänligen vänta …";
 "common_poll_end_confirmation" = "Är du säker på att du vill avsluta den här omröstningen?";
 "common_poll_summary" = "Omröstning: %1$@";
-"common_poll_summary_prefix" = "Poll";
+"common_poll_summary_prefix" = "Omröstning";
 "common_poll_total_votes" = "Totalt antal röster: %1$@";
 "common_poll_undisclosed_text" = "Resultaten visas efter att omröstningen har avslutats";
 "common_preparing" = "Förbereder …";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Startar chatt …";
 "common_sticker" = "Dekal";
+"common_stickers" = "Stickers";
 "common_success" = "Lyckades";
 "common_suggested" = "Suggested";
 "common_suggestions" = "Förslag";
@@ -540,7 +543,7 @@
 "notification_mentioned_you_body" = "Nämnde dig: %1$@";
 "notification_reaction_body" = "Reagerade med %1$@";
 "notification_received_while_offline_ios" = "You received one or more notifications while offline.";
-"notification_room_action_mark_as_read" = "Markera som läst";
+"notification_room_action_mark_as_read" = "Mark as read";
 "notification_room_action_quick_reply" = "Snabbsvar";
 "notification_room_invite_body" = "Bjöd in dig att gå med i rummet";
 "notification_room_invite_body_with_sender" = "%1$@ bjöd in dig att gå med i rummet";
@@ -778,7 +781,7 @@
 "screen_create_room_room_access_section_restricted_option_title" = "Standard";
 "screen_create_room_room_access_section_title" = "Who has access";
 "screen_create_room_room_address_section_footer" = "Du behöver en adress för att den ska synas i den offentliga katalogen.";
-"screen_create_room_room_address_section_title" = "Adress";
+"screen_create_room_room_address_section_title" = "Address";
 "screen_create_room_room_visibility_section_title" = "Rumssynlighet";
 "screen_create_room_space_selection_no_space_description" = "(no space)";
 "screen_create_room_space_selection_no_space_option" = "Do not add to a space";
@@ -847,7 +850,7 @@
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_title" = "Återställ din identitet ifall du inte kan bekräfta på annat sätt";
-"screen_home_tab_chats" = "Chattar";
+"screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "Utrymmen";
 "screen_identity_confirmation_cannot_confirm" = "Kan du inte bekräfta?";
@@ -909,7 +912,7 @@
 "screen_join_room_subtitle_no_preview" = "Du måste vara medlem i det här rummet för att se meddelandehistoriken.";
 "screen_join_room_title_knock" = "Vill du gå med i det här rummet?";
 "screen_join_room_title_no_preview" = "Förhandsgranskning är inte tillgänglig";
-"screen_key_backup_disable_confirmation_action_turn_off" = "Stäng av";
+"screen_key_backup_disable_confirmation_action_turn_off" = "Delete";
 "screen_key_backup_disable_confirmation_description" = "Du kommer att förlora dina krypterade meddelanden om du loggas ut från alla enheter.";
 "screen_key_backup_disable_confirmation_title" = "Är du säker på att du vill stänga av säkerhetskopiering?";
 "screen_key_backup_disable_description" = "Om du stänger av säkerhetskopiering tas din nuvarande säkerhetskopiering av krypteringsnycklar bort och andra säkerhetsfunktioner stängs av. I det här fallet kommer du att:";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Enable thread replies";
 "screen_labs_enable_threads_description" = "The app will restart to apply this change.";
 "screen_labs_header_description" = "Try out our latest ideas in development. These features are not finalised; they may be unstable, may change.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Uppladdad på";
 "screen_media_picker_error_failed_selection" = "Misslyckades att välja media, vänligen pröva igen.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Bildtexter kanske inte är synliga för personer som använder äldre appar.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Tryck för att ändra videouppladdningskvaliteten";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Filen kunde inte laddas upp.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "Follow the instructions to enable your key storage";
 "screen_missing_key_backup_step_5" = "Come back to %1$@";
 "screen_missing_key_backup_title" = "Enable your key storage before proceeding to %1$@";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "Inbjudningar";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1459,8 +1470,8 @@
 "screen_roomlist_filter_unreads" = "Olästa";
 "screen_roomlist_filter_unreads_empty_state_title" = "Grattis!\nDu har inga olästa meddelanden!";
 "screen_roomlist_knock_event_sent_description" = "Begäran om att gå med skickad";
-"screen_roomlist_main_space_title" = "Chattar";
-"screen_roomlist_mark_as_read" = "Markera som läst";
+"screen_roomlist_main_space_title" = "Chats";
+"screen_roomlist_mark_as_read" = "Mark as read";
 "screen_roomlist_mark_as_unread" = "Markera som oläst";
 "screen_roomlist_tombstoned_room_description" = "Det här rummet har uppgraderats";
 "screen_roomlist_your_spaces" = "Your spaces";
@@ -1498,7 +1509,7 @@
 "screen_security_and_privacy_room_access_space_members_option_title" = "Space members";
 "screen_security_and_privacy_room_access_space_members_option_unavailable_description" = "Utrymmen stöds för närvarande inte";
 "screen_security_and_privacy_room_address_section_footer" = "Du behöver en adress för att göra den synlig i den offentliga katalogen.";
-"screen_security_and_privacy_room_address_section_header" = "Adress";
+"screen_security_and_privacy_room_address_section_header" = "Address";
 "screen_security_and_privacy_room_directory_visibility_section_footer" = "Tillåt att detta rum hittas genom att söka i den offentliga rumskatalogen på %1$@";
 "screen_security_and_privacy_room_directory_visibility_toggle_description" = "Allow to be found by searching the public directory.";
 "screen_security_and_privacy_room_directory_visibility_toggle_title" = "Synlig i offentliga katalogen";
