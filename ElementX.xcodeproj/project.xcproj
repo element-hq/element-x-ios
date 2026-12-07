@@ -4912,9 +4912,7 @@
           "$(inherited)",
           "-ObjC",
         ],
-        "OTHER_SWIFT_FLAGS": [
-          "-DIS_MAIN_APP",
-        ],
+        "OTHER_SWIFT_FLAGS": "-DIS_MAIN_APP",
         "PILLS_UT_TYPE_IDENTIFIER": "$(BASE_BUNDLE_IDENTIFIER).pills",
         "PRODUCT_BUNDLE_IDENTIFIER": "$(BASE_BUNDLE_IDENTIFIER)",
         "PRODUCT_NAME": "$(APP_NAME)",
@@ -4989,9 +4987,7 @@
           "@executable_path/../../Frameworks",
         ],
         "MARKETING_VERSION": "$(MARKETING_VERSION)",
-        "OTHER_SWIFT_FLAGS": [
-          "-DIS_NSE",
-        ],
+        "OTHER_SWIFT_FLAGS": "-DIS_NSE",
         "PRODUCT_BUNDLE_IDENTIFIER": "${BASE_BUNDLE_IDENTIFIER}.nse",
         "PRODUCT_DISPLAY_NAME": "$(APP_DISPLAY_NAME)",
         "PRODUCT_NAME": "NSE",
@@ -5229,12 +5225,8 @@
           "@executable_path/Frameworks",
           "@loader_path/Frameworks",
         ],
-        "OTHER_SWIFT_FLAGS[config=Debug]": [
-          "-DDEBUG",
-        ],
-        "OTHER_SWIFT_FLAGS[config=Release]": [
-          "-DRELEASE",
-        ],
+        "OTHER_SWIFT_FLAGS[config=Debug]": "-DDEBUG",
+        "OTHER_SWIFT_FLAGS[config=Release]": "-DRELEASE",
         "PRODUCT_BUNDLE_IDENTIFIER": "${BASE_BUNDLE_IDENTIFIER}.ui.tests",
         "PRODUCT_NAME": "UITests",
         "SDKROOT": "iphoneos",
@@ -5339,12 +5331,8 @@
           "@executable_path/Frameworks",
           "@loader_path/Frameworks",
         ],
-        "OTHER_SWIFT_FLAGS[config=Debug]": [
-          "-DDEBUG",
-        ],
-        "OTHER_SWIFT_FLAGS[config=Release]": [
-          "-DRELEASE",
-        ],
+        "OTHER_SWIFT_FLAGS[config=Debug]": "-DDEBUG",
+        "OTHER_SWIFT_FLAGS[config=Release]": "-DRELEASE",
         "PRODUCT_BUNDLE_IDENTIFIER": "${BASE_BUNDLE_IDENTIFIER}.accessibility.tests",
         "PRODUCT_NAME": "AccessibilityTests",
         "SDKROOT": "iphoneos",

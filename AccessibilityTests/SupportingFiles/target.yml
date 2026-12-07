@@ -42,9 +42,9 @@ targets:
       # This is required to remove the $(inherited) flags
       # which would prevent SnapshotTesting to be imported in UI Tests
         debug:
-          OTHER_SWIFT_FLAGS: ["-DDEBUG"]
+          OTHER_SWIFT_FLAGS: "-DDEBUG"
         release:
-          OTHER_SWIFT_FLAGS: ["-DRELEASE"]
+          OTHER_SWIFT_FLAGS: "-DRELEASE"
 
     sources:
     - path: ../Sources

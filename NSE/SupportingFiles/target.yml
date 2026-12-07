@@ -79,8 +79,7 @@ targets:
         SWIFT_OBJC_INTERFACE_HEADER_NAME: GeneratedInterface-Swift.h
         SWIFT_VERSION: 6
         SWIFT_APPROACHABLE_CONCURRENCY: YES
-        OTHER_SWIFT_FLAGS:
-        - "-DIS_NSE"
+        OTHER_SWIFT_FLAGS: "-DIS_NSE"
 
     sources:
     - path: ../Sources
