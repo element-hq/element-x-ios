@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Verwijder reactie met %1$@";
 "a11y_remove_reaction_with" = "Reactie met %1$@ verwijderen";
 "a11y_send_files" = "Bestanden verzenden";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Sender location";
 "a11y_session_verification_time_limited_action_required" = "Time limited action required, you have one minute to verify";
 "a11y_settings_with_required_action" = "Settings, action required";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Tik voor opties";
 "action_translate" = "Translate";
 "action_try_again" = "Probeer het opnieuw";
+"action_undo" = "Undo";
 "action_unpin" = "Losmaken";
 "action_video_call" = "Video call";
 "action_view" = "Bekijken";
@@ -320,7 +322,7 @@
 "common_please_wait" = "Even geduld...";
 "common_poll_end_confirmation" = "Weet je zeker dat je deze peiling wilt beëindigen?";
 "common_poll_summary" = "Peiling: %1$@";
-"common_poll_summary_prefix" = "Poll";
+"common_poll_summary_prefix" = "Peiling";
 "common_poll_total_votes" = "Totaal aantal stemmen: %1$@";
 "common_poll_undisclosed_text" = "Resultaten worden getoond nadat de peiling is afgelopen";
 "common_preparing" = "Preparing…";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Chat starten…";
 "common_sticker" = "Sticker";
+"common_stickers" = "Stickers";
 "common_success" = "Geslaagd";
 "common_suggested" = "Suggested";
 "common_suggestions" = "Suggesties";
@@ -540,7 +543,7 @@
 "notification_mentioned_you_body" = "Heeft je genoemd: %1$@";
 "notification_reaction_body" = "Reageerde met %1$@";
 "notification_received_while_offline_ios" = "You received one or more notifications while offline.";
-"notification_room_action_mark_as_read" = "Markeren als gelezen";
+"notification_room_action_mark_as_read" = "Mark as read";
 "notification_room_action_quick_reply" = "Snel antwoord";
 "notification_room_invite_body" = "Nodigde je uit om tot de kamer toe te treden";
 "notification_room_invite_body_with_sender" = "%1$@ nodigde je uit om tot de kamer toe te treden";
@@ -751,7 +754,7 @@
 "screen_create_poll_question_desc" = "Vraag of onderwerp";
 "screen_create_poll_question_hint" = "Waar gaat de peiling over?";
 "screen_create_poll_remove_accessibility_label" = "Remove %1$@";
-"screen_create_poll_settings_section_title" = "Settings";
+"screen_create_poll_settings_section_title" = "Instellingen";
 "screen_create_poll_title" = "Peiling maken";
 "screen_create_poll_votes_allowed_per_person" = "Votes allowed per person";
 "screen_create_room_action_create_room" = "Nieuwe kamer";
@@ -909,7 +912,7 @@
 "screen_join_room_subtitle_no_preview" = "Je moet lid zijn van deze kamer om de berichtgeschiedenis te bekijken.";
 "screen_join_room_title_knock" = "Wil je tot deze kamer toetreden?";
 "screen_join_room_title_no_preview" = "Voorbeeld is niet beschikbaar";
-"screen_key_backup_disable_confirmation_action_turn_off" = "Uitschakelen";
+"screen_key_backup_disable_confirmation_action_turn_off" = "Delete";
 "screen_key_backup_disable_confirmation_description" = "Je verliest je versleutelde berichten als je bent uitgelogd op alle apparaten.";
 "screen_key_backup_disable_confirmation_title" = "Weet je zeker dat je de back-up wilt uitschakelen?";
 "screen_key_backup_disable_description" = "Als je de back-up uitschakelt, verwijder je de back-up van je huidige versleuteling en schakel je andere beveiligingsfuncties uit. In dit geval zul je:";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Gesprek antwoorden inschakelen";
 "screen_labs_enable_threads_description" = "The app will restart to apply this change.";
 "screen_labs_header_description" = "Try out our latest ideas in development. These features are not finalised; they may be unstable, may change.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Uploaded on";
 "screen_media_picker_error_failed_selection" = "Het selecteren van media is mislukt. Probeer het opnieuw.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Captions might not be visible to people using older apps.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Tap to change the video upload quality";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "The file could not be uploaded.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "Follow the instructions to enable your key storage";
 "screen_missing_key_backup_step_5" = "Come back to %1$@";
 "screen_missing_key_backup_title" = "Enable your key storage before proceeding to %1$@";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "Uitnodigingen";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1460,7 +1471,7 @@
 "screen_roomlist_filter_unreads_empty_state_title" = "Gefeliciteerd!\nJe hebt geen ongelezen berichten!";
 "screen_roomlist_knock_event_sent_description" = "Verzoek om toe te treden verzonden";
 "screen_roomlist_main_space_title" = "Chats";
-"screen_roomlist_mark_as_read" = "Markeren als gelezen";
+"screen_roomlist_mark_as_read" = "Mark as read";
 "screen_roomlist_mark_as_unread" = "Markeren als ongelezen";
 "screen_roomlist_tombstoned_room_description" = "This room has been upgraded";
 "screen_roomlist_your_spaces" = "Your spaces";

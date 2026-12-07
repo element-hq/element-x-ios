@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Remover reação com %1$@";
 "a11y_remove_reaction_with" = "Remover reação com %1$@";
 "a11y_send_files" = "Enviar arquivos";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Sender location";
 "a11y_session_verification_time_limited_action_required" = "Ação de tempo limitado necessária, você tem um minuto para verificar";
 "a11y_settings_with_required_action" = "Settings, action required";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Toque para opções";
 "action_translate" = "Traduzir";
 "action_try_again" = "Tente novamente";
+"action_undo" = "Undo";
 "action_unpin" = "Desafixar";
 "action_video_call" = "Video call";
 "action_view" = "Visualizar";
@@ -320,7 +322,7 @@
 "common_please_wait" = "Por favor, aguarde...";
 "common_poll_end_confirmation" = "Tem certeza de que deseja encerrar esta enquete?";
 "common_poll_summary" = "Enquete: %1$@";
-"common_poll_summary_prefix" = "Poll";
+"common_poll_summary_prefix" = "Enquete";
 "common_poll_total_votes" = "Total de votos: %1$@";
 "common_poll_undisclosed_text" = "Os resultados serão exibidos após o término da enquete";
 "common_preparing" = "Preparando…";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Iniciando a conversa...";
 "common_sticker" = "Figurinha";
+"common_stickers" = "Stickers";
 "common_success" = "Sucesso";
 "common_suggested" = "Sugerido";
 "common_suggestions" = "Sugestões";
@@ -540,7 +543,7 @@
 "notification_mentioned_you_body" = "Mencionou você: %1$@";
 "notification_reaction_body" = "Reagiu com %1$@";
 "notification_received_while_offline_ios" = "You received one or more notifications while offline.";
-"notification_room_action_mark_as_read" = "Marcar como lida";
+"notification_room_action_mark_as_read" = "Mark as read";
 "notification_room_action_quick_reply" = "Resposta rápida";
 "notification_room_invite_body" = "Convidou você para entrar na sala";
 "notification_room_invite_body_with_sender" = "%1$@ te convidou para entrar na sala";
@@ -778,7 +781,7 @@
 "screen_create_room_room_access_section_restricted_option_title" = "Normal";
 "screen_create_room_room_access_section_title" = "Quem tem acesso";
 "screen_create_room_room_address_section_footer" = "Você precisará de um endereço para torná-la visível no diretório público.";
-"screen_create_room_room_address_section_title" = "Endereço";
+"screen_create_room_room_address_section_title" = "Address";
 "screen_create_room_room_visibility_section_title" = "Visibilidade da sala";
 "screen_create_room_space_selection_no_space_description" = "(sem espaço)";
 "screen_create_room_space_selection_no_space_option" = "Do not add to a space";
@@ -847,7 +850,7 @@
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_title" = "Não consegue confirmar? Você precisará redefinir sua identidade.";
-"screen_home_tab_chats" = "Conversas";
+"screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "Espaços";
 "screen_identity_confirmation_cannot_confirm" = "Não consegue confirmar?";
@@ -909,7 +912,7 @@
 "screen_join_room_subtitle_no_preview" = "Você deve ser um membro desta sala para visualizar o histórico de mensagens.";
 "screen_join_room_title_knock" = "Quer entrar nesta sala?";
 "screen_join_room_title_no_preview" = "A pré-visualização não está disponível";
-"screen_key_backup_disable_confirmation_action_turn_off" = "Apagar";
+"screen_key_backup_disable_confirmation_action_turn_off" = "Delete";
 "screen_key_backup_disable_confirmation_description" = "Você perderá o seu histórico de mensagens criptografadas e precisará reconfigurar sua identidade digital se remover todos os dispositivos.";
 "screen_key_backup_disable_confirmation_title" = "Tem certeza de que deseja apagar o armazenamento de chaves?";
 "screen_key_backup_disable_description" = "Ao apagar o armazenamento de chaves, a sua identidade digital e as chaves das mensagens serão apagadas do servidor e os seguintes recursos de segurança serão desativados:";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Ativar respostas de tópicos";
 "screen_labs_enable_threads_description" = "O app será reiniciado para aplicar esta mudança.";
 "screen_labs_header_description" = "Teste as nossas mais novas ideias em desenvolvimento. Esses recursos não estão finalizados; podem estar instáveis, e podem mudar.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Enviado em";
 "screen_media_picker_error_failed_selection" = "Falha ao selecionar a mídia, tente novamente.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "As legendas podem não ser visíveis para pessoas que usam apps mais antigos.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Toque para alterar a qualidade do envio do vídeo";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "O arquivo não pôde ser enviado.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "Follow the instructions to enable your key storage";
 "screen_missing_key_backup_step_5" = "Come back to %1$@";
 "screen_missing_key_backup_title" = "Enable your key storage before proceeding to %1$@";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "Convites";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1459,8 +1470,8 @@
 "screen_roomlist_filter_unreads" = "Não lidas";
 "screen_roomlist_filter_unreads_empty_state_title" = "Parabéns!\nVocê não tem nenhuma mensagem não lida!";
 "screen_roomlist_knock_event_sent_description" = "Pedido de entrada enviado";
-"screen_roomlist_main_space_title" = "Conversas";
-"screen_roomlist_mark_as_read" = "Marcar como lida";
+"screen_roomlist_main_space_title" = "Chats";
+"screen_roomlist_mark_as_read" = "Mark as read";
 "screen_roomlist_mark_as_unread" = "Marcar como não lida";
 "screen_roomlist_tombstoned_room_description" = "Esta sala foi atualizada";
 "screen_roomlist_your_spaces" = "Seus espaços";
@@ -1498,7 +1509,7 @@
 "screen_security_and_privacy_room_access_space_members_option_title" = "Space members";
 "screen_security_and_privacy_room_access_space_members_option_unavailable_description" = "No momento, não há suporte aos espaços";
 "screen_security_and_privacy_room_address_section_footer" = "Você precisará de um endereço para torná-la visível no diretório.";
-"screen_security_and_privacy_room_address_section_header" = "Endereço publicado";
+"screen_security_and_privacy_room_address_section_header" = "Address";
 "screen_security_and_privacy_room_directory_visibility_section_footer" = "Permitir que esta sala seja encontrada pesquisando diretório de salas públicas de %1$@";
 "screen_security_and_privacy_room_directory_visibility_toggle_description" = "Permite que seja encontrada ao buscar no diretório público.";
 "screen_security_and_privacy_room_directory_visibility_toggle_title" = "Visível no diretório público";

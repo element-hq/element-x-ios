@@ -38,7 +38,7 @@
 "a11y_pinned_location" = "Vị trí được ghim";
 "a11y_play" = "Phát";
 "a11y_playback_speed" = "Tốc độ phát";
-"a11y_poll" = "Bỏ phiếu";
+"a11y_poll" = "Poll";
 "a11y_poll_end" = "Đã kết thúc cuộc thăm dò";
 "a11y_polls_will_remove_selection" = "Xóa lựa chọn trước đó";
 "a11y_polls_winning_answer" = "Đây là câu trả lời chiến thắng";
@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Xóa phản ứng: %1$@";
 "a11y_remove_reaction_with" = "Loại bỏ phản ứng với %1$@";
 "a11y_send_files" = "Gửi tệp";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Vị trí người gửi";
 "a11y_session_verification_time_limited_action_required" = "Yêu cầu hành động có giới hạn thời gian, bạn có một phút để xác minh";
 "a11y_settings_with_required_action" = "Settings, action required";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Nhấn để hiện tùy chọn";
 "action_translate" = "Dịch";
 "action_try_again" = "Thử lại";
+"action_undo" = "Undo";
 "action_unpin" = "Bỏ ghim";
 "action_video_call" = "Video call";
 "action_view" = "Xem";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Đang bắt đầu cuộc trò chuyện…";
 "common_sticker" = "Sticker";
+"common_stickers" = "Stickers";
 "common_success" = "Thành công";
 "common_suggested" = "Gợi ý";
 "common_suggestions" = "Gợi ý";
@@ -540,7 +543,7 @@
 "notification_mentioned_you_body" = "Đã nhắc đến bạn: %1$@";
 "notification_reaction_body" = "Đã thả %1$@ vào tin nhắn";
 "notification_received_while_offline_ios" = "Bạn đã nhận được một hoặc nhiều thông báo khi đang ngoại tuyến.";
-"notification_room_action_mark_as_read" = "Đánh dấu đã đọc";
+"notification_room_action_mark_as_read" = "Mark as read";
 "notification_room_action_quick_reply" = "Trả lời nhanh";
 "notification_room_invite_body" = "Đã mời bạn tham gia phòng";
 "notification_room_invite_body_with_sender" = "%1$@ đã mời bạn tham gia phòng chat";
@@ -751,7 +754,7 @@
 "screen_create_poll_question_desc" = "Câu hỏi hoặc chủ đề";
 "screen_create_poll_question_hint" = "Cuộc thăm dò này về vấn đề gì?";
 "screen_create_poll_remove_accessibility_label" = "Remove %1$@";
-"screen_create_poll_settings_section_title" = "Settings";
+"screen_create_poll_settings_section_title" = "Cài đặt";
 "screen_create_poll_title" = "Tạo Cuộc thăm dò ý kiến";
 "screen_create_poll_votes_allowed_per_person" = "Votes allowed per person";
 "screen_create_room_action_create_room" = "Phòng mới";
@@ -778,7 +781,7 @@
 "screen_create_room_room_access_section_restricted_option_title" = "Standard";
 "screen_create_room_room_access_section_title" = "Who has access";
 "screen_create_room_room_address_section_footer" = "You’ll need an address in order to make it visible in the public directory.";
-"screen_create_room_room_address_section_title" = "Address";
+"screen_create_room_room_address_section_title" = "Địa chỉ";
 "screen_create_room_room_visibility_section_title" = "Room visibility";
 "screen_create_room_space_selection_no_space_description" = "(no space)";
 "screen_create_room_space_selection_no_space_option" = "Do not add to a space";
@@ -847,7 +850,7 @@
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_title" = "Không thể xác nhận? Bạn cần phải thiết lập lại danh tính kỹ thuật số của mình.";
-"screen_home_tab_chats" = "Cuộc trò chuyện";
+"screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "Spaces";
 "screen_identity_confirmation_cannot_confirm" = "Không thể xác nhận?";
@@ -909,7 +912,7 @@
 "screen_join_room_subtitle_no_preview" = "You must be a member of this room to view the message history.";
 "screen_join_room_title_knock" = "Want to join this room?";
 "screen_join_room_title_no_preview" = "Preview is not available";
-"screen_key_backup_disable_confirmation_action_turn_off" = "Xoá";
+"screen_key_backup_disable_confirmation_action_turn_off" = "Delete";
 "screen_key_backup_disable_confirmation_description" = "Bạn sẽ mất các tin nhắn đã mã hóa nếu bạn đăng xuất khỏi tất cả các thiết bị.";
 "screen_key_backup_disable_confirmation_title" = "Bạn có chắc muốn xóa lưu trữ khóa không?";
 "screen_key_backup_disable_description" = "Xóa lưu trữ khóa sẽ loại bỏ danh tính kỹ thuật số và khóa tin nhắn của bạn khỏi máy chủ, đồng thời tắt các tính năng bảo mật sau:";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Cho phép trả lời theo chủ đề";
 "screen_labs_enable_threads_description" = "Ứng dụng sẽ khởi động lại để áp dụng thay đổi này.";
 "screen_labs_header_description" = "Hãy thử các ý tưởng mới nhất đang được phát triển. Các tính năng này chưa hoàn thiện; có thể không ổn định và có thể thay đổi.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Uploaded on";
 "screen_media_picker_error_failed_selection" = "Không thể chọn tệp phương tiện. Vui lòng thử lại.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Captions might not be visible to people using older apps.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Tap to change the video upload quality";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "The file could not be uploaded.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "Follow the instructions to enable your key storage";
 "screen_missing_key_backup_step_5" = "Come back to %1$@";
 "screen_missing_key_backup_title" = "Enable your key storage before proceeding to %1$@";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "Lời mời";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1252,7 +1263,7 @@
 "screen_room_attachment_source_files" = "Tệp đính kèm";
 "screen_room_attachment_source_gallery" = "Thư viện ảnh và video";
 "screen_room_attachment_source_location" = "Chia sẻ vị trí";
-"screen_room_attachment_source_poll" = "Bỏ phiếu";
+"screen_room_attachment_source_poll" = "Poll";
 "screen_room_attachment_text_formatting" = "Định dạng văn bản";
 "screen_room_change_permissions_administrators" = "Quản trị viên";
 "screen_room_change_permissions_ban_people" = "Cấm người dùng";
@@ -1459,8 +1470,8 @@
 "screen_roomlist_filter_unreads" = "Chưa đọc";
 "screen_roomlist_filter_unreads_empty_state_title" = "Chúc mừng!\nBạn không còn tin nhắn nào chưa đọc nữa!";
 "screen_roomlist_knock_event_sent_description" = "Yêu cầu tham gia đã được gửi";
-"screen_roomlist_main_space_title" = "Cuộc trò chuyện";
-"screen_roomlist_mark_as_read" = "Đánh dấu đã đọc";
+"screen_roomlist_main_space_title" = "Chats";
+"screen_roomlist_mark_as_read" = "Mark as read";
 "screen_roomlist_mark_as_unread" = "Đánh dấu chưa đọc";
 "screen_roomlist_tombstoned_room_description" = "This room has been upgraded";
 "screen_roomlist_your_spaces" = "Your spaces";
@@ -1498,7 +1509,7 @@
 "screen_security_and_privacy_room_access_space_members_option_title" = "Thành viên không gian";
 "screen_security_and_privacy_room_access_space_members_option_unavailable_description" = "Spaces are not currently supported";
 "screen_security_and_privacy_room_address_section_footer" = "Bạn cần một địa chỉ để hiển thị trong danh bạ công khai.";
-"screen_security_and_privacy_room_address_section_header" = "Address";
+"screen_security_and_privacy_room_address_section_header" = "Địa chỉ";
 "screen_security_and_privacy_room_directory_visibility_section_footer" = "Allow for this room to be found by searching %1$@ public room directory";
 "screen_security_and_privacy_room_directory_visibility_toggle_description" = "Allow to be found by searching the public directory.";
 "screen_security_and_privacy_room_directory_visibility_toggle_title" = "Visible in public directory";

@@ -82,10 +82,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>few</key>
+			<string>Переслать %1$d сообщения</string>
+			<key>many</key>
+			<string>Переслать %1$d сообщений</string>
 			<key>one</key>
-			<string>Forward %1$d message</string>
-			<key>other</key>
-			<string>Forward %1$d messages</string>
+			<string>Переслать %1$d сообщение</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>
@@ -566,10 +568,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>few</key>
+			<string>%1$ сообщения пересланы</string>
+			<key>many</key>
+			<string>%1$ сообщений пересланы</string>
 			<key>one</key>
-			<string>%1$d message forwarded</string>
-			<key>other</key>
-			<string>%1$d messages forwarded</string>
+			<string>%1$d сообщение переслано</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>
@@ -588,6 +592,24 @@
 			<string>%1$@ +%2$d хотят присоединиться к этой комнате</string>
 			<key>one</key>
 			<string>%1$@ +%2$d хочет присоединиться к этой комнате</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@COUNT@</string>
+	</dict>
+	<key>screen_room_select_sent_toast</key>
+	<dict>
+		<key>COUNT</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>few</key>
+			<string>Отправлено в %1$d чата</string>
+			<key>many</key>
+			<string>Отправлено в %1$d чатов</string>
+			<key>one</key>
+			<string>Отправлено в %1$d чат</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>

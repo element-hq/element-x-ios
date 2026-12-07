@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "برداشتن واکنش با %1$@";
 "a11y_remove_reaction_with" = "برداشتن واکنش با %1$@";
 "a11y_send_files" = "ارسال پرونده‌ها";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "مکان فرستنده";
 "a11y_session_verification_time_limited_action_required" = "اقدام مورد نیاز با محدودیت زمانی، شما یک دقیقه برای تأیید فرصت دارید";
 "a11y_settings_with_required_action" = "تنظیمات، اقدام مورد نیاز";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "زدن برای گزینه‌ها";
 "action_translate" = "ترجمه";
 "action_try_again" = "تلاش دوباره";
+"action_undo" = "Undo";
 "action_unpin" = "سنجاق نکردن";
 "action_video_call" = "تماس تصویری";
 "action_view" = "نما";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "آغازیدن گپ…";
 "common_sticker" = "عکس برگردان";
+"common_stickers" = "Stickers";
 "common_success" = "موفّقیت";
 "common_suggested" = "پیشنهادی";
 "common_suggestions" = "پیشنهادها";
@@ -847,7 +850,7 @@
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_title" = "نمی‌توانید تأیید کنید؟ باید هویت دیجیتال خود را مجدداً تنظیم کنید.";
-"screen_home_tab_chats" = "گپ‌ها";
+"screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "فضاها";
 "screen_identity_confirmation_cannot_confirm" = "نمی‌توانید تأیید کنید؟";
@@ -909,7 +912,7 @@
 "screen_join_room_subtitle_no_preview" = "برای دیدن تاریخچهٔ پیام باید عضو این اتاق باشید.";
 "screen_join_room_title_knock" = "می‌خواهید به اتاق بپیوندید؟";
 "screen_join_room_title_no_preview" = "پیش‌نمایش موجود نیست";
-"screen_key_backup_disable_confirmation_action_turn_off" = "حذف";
+"screen_key_backup_disable_confirmation_action_turn_off" = "پاک‌کردن";
 "screen_key_backup_disable_confirmation_description" = "اگر از تمام دستگاه‌هایتان خارج شوید، تاریخچه چت رمزگذاری‌شده خود را از دست خواهید داد و باید هویت دیجیتال خود را مجدداً تنظیم کنید.";
 "screen_key_backup_disable_confirmation_title" = "آیا مطمئن هستید که می‌خواهید کلید ذخیره‌سازی را حذف کنید؟";
 "screen_key_backup_disable_description" = "حذف محل ذخیره‌سازی کلید، کلیدهای هویت دیجیتال و پیام شما را از سرور حذف کرده و ویژگی‌های امنیتی زیر را غیرفعال می‌کند:";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "فعال کردن پاسخ‌های تاپیک";
 "screen_labs_enable_threads_description" = "برنامه برای اعمال این تغییر مجدداً راه‌اندازی خواهد شد.";
 "screen_labs_header_description" = "آخرین ایده‌های در حال توسعه ما را امتحان کنید. این ویژگی‌ها هنوز نهایی نشده‌اند؛ ممکن است ناپایدار باشند، ممکن است تغییر کنند.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "بارگذاشته در";
 "screen_media_picker_error_failed_selection" = "گزینش رسانه شکست خورد. لطفاً دوباره تلاش کنید.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "ممکن است زیرنویس‌ها برای افرادی که از برنامه‌های قدیمی‌تر استفاده می‌کنند قابل مشاهده نباشند.";
 "screen_media_upload_preview_change_video_quality_prompt" = "برای تغییر کیفیت آپلود ویدیو، ضربه بزنید";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "فایل قابل آپلود نبود.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "برای فعال کردن فضای ذخیره‌سازی کلید، دستورالعمل‌ها را دنبال کنید";
 "screen_missing_key_backup_step_5" = "به %1$@ برگردید";
 "screen_missing_key_backup_title" = "قبل از ادامه به %1$@، فضای ذخیره‌سازی کلید خود را فعال کنید";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "دعوت‌ها";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1459,7 +1470,7 @@
 "screen_roomlist_filter_unreads" = "نخوانده‌ها";
 "screen_roomlist_filter_unreads_empty_state_title" = "تبریک!\nهیچ پیام نخوانده‌ای ندارید!";
 "screen_roomlist_knock_event_sent_description" = "درخواست پیوستن فرستاده شد";
-"screen_roomlist_main_space_title" = "گپ‌ها";
+"screen_roomlist_main_space_title" = "Chats";
 "screen_roomlist_mark_as_read" = "علامت‌گذاری به عنوان خوانده شده";
 "screen_roomlist_mark_as_unread" = "نشان به ناخوانده";
 "screen_roomlist_tombstoned_room_description" = "این اتاق ارتقا یافته";

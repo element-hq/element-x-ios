@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Ukloni reakciju: %1$@";
 "a11y_remove_reaction_with" = "Ukloni reakciju s %1$@";
 "a11y_send_files" = "Pošalji datoteke";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Lokacija pošiljatelja";
 "a11y_session_verification_time_limited_action_required" = "Potrebna je vremenski ograničena radnja, imate jednu minutu za potvrdu";
 "a11y_settings_with_required_action" = "Postavke, potrebna je radnja";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Dodirnite za mogućnosti";
 "action_translate" = "Prevedi";
 "action_try_again" = "Pokušajte ponovno";
+"action_undo" = "Undo";
 "action_unpin" = "Otkvači";
 "action_video_call" = "Videopoziv";
 "action_view" = "Prikaz";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spojler";
 "common_starting_chat" = "Započinjanje razgovora...";
 "common_sticker" = "Naljepnica";
+"common_stickers" = "Stickers";
 "common_success" = "Uspjeh";
 "common_suggested" = "Preporučeno";
 "common_suggestions" = "Prijedlozi";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Pošaljite više slika ili videozapisa odjednom. Stabilno na mobilnim uređajima, ali još nije podržano na webu.";
 "screen_labs_enable_knocking" = "Zatraži pridruživanje";
 "screen_labs_enable_knocking_description" = "Korisnici mogu zatražiti pristup sobi kojoj se nitko ne može pridružiti. Stabilno na mobilnim uređajima, web implementacija postoji, ali je eksperimentalna.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Omogući odgovore u nizu";
 "screen_labs_enable_threads_description" = "Aplikacija će se ponovno pokrenuti kako bi se primijenila ova promjena.";
 "screen_labs_header_description" = "Isprobajte naše najnovije ideje u razvoju. Ove značajke nisu finalizirane; mogu biti nestabilne i mijenjati se.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Preneseno na";
 "screen_media_picker_error_failed_selection" = "Odabir medija nije uspio, pokušajte ponovno.";
 "screen_media_upload_preview_a11y_draw" = "Crtanje";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Opisi možda neće biti vidljivi osobama koji se služe starijim aplikacijama.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Dodirnite za promjenu kvalitete prijenosa videozapisa";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Datoteka se nije mogla prenijeti.";

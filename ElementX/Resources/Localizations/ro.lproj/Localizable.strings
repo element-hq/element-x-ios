@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Îndepărtați reacția cu %1$@";
 "a11y_remove_reaction_with" = "Îndepărtați reacția: %1$@";
 "a11y_send_files" = "Trimiteți fișiere";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Locația expeditorului";
 "a11y_session_verification_time_limited_action_required" = "Acțiune limitată în timp necesară, aveți un minut pentru a verifica";
 "a11y_settings_with_required_action" = "Setări, acțiune necesară";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Atingeți pentru opțiuni";
 "action_translate" = "Traduceți";
 "action_try_again" = "Încercați din nou";
+"action_undo" = "Undo";
 "action_unpin" = "Anulați fixarea";
 "action_video_call" = "Apel video";
 "action_view" = "Vizualizați";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Se începe conversația…";
 "common_sticker" = "Sticker";
+"common_stickers" = "Stickers";
 "common_success" = "Succes";
 "common_suggested" = "Sugerat";
 "common_suggestions" = "Sugestii";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Trimiteți mai multe imagini sau videoclipuri simultan. Funcționează stabil pe dispozitivele mobile, dar nu este încă acceptat pe web.";
 "screen_labs_enable_knocking" = "Solicitați să vă alăturați";
 "screen_labs_enable_knocking_description" = "Utilizatorii pot solicita accesul la o cameră care nu este deschisă tuturor. Funcționează stabil pe dispozitive mobile; versiunea web există, dar este încă în stadiu experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Activați răspunsurile în fir";
 "screen_labs_enable_threads_description" = "Aplicația va reporni pentru a aplica această modificare.";
 "screen_labs_header_description" = "Încercați cele mai noi idei în curs de dezvoltare. Aceste funcții nu sunt finalizate; pot fi instabile și pot suferi modificări.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Încărcat la";
 "screen_media_picker_error_failed_selection" = "Nu s-au putut selecta fișierele media, încercați din nou.";
 "screen_media_upload_preview_a11y_draw" = "Desen";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Este posibil ca descrierile să nu fie vizibile pentru persoanele care folosesc aplicații mai vechi.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Atingeți pentru a modifica calitatea încărcării videoclipului";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Fișierul nu a putut fi încărcat.";

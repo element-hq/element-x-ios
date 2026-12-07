@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Reakció eltávolítása: %1$@";
 "a11y_remove_reaction_with" = "Reakció eltávolítása: %1$@";
 "a11y_send_files" = "Fájlküldés";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Felhasználó tartózkodási helye";
 "a11y_session_verification_time_limited_action_required" = "Időkorlátos művelet szükséges, egy perce van az ellenőrzésre";
 "a11y_settings_with_required_action" = "Beállítások, beavatkozás szükséges";
@@ -151,7 +152,7 @@
 "action_not_now" = "Most nem";
 "action_ok" = "Rendben";
 "action_open_context_menu" = "Helyi menü megnyitása";
-"action_open_settings" = "Beállítások megnyitása";
+"action_open_settings" = "Beállítások";
 "action_open_with" = "Megnyitás a következővel";
 "action_pin" = "Kitűzés";
 "action_quick_reply" = "Gyors válasz";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Koppintson a beállításokért";
 "action_translate" = "Fordítás";
 "action_try_again" = "Próbálja újra";
+"action_undo" = "Undo";
 "action_unpin" = "Kitűzés feloldása";
 "action_video_call" = "Videóhívás";
 "action_view" = "Megtekintés";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Rejtett szöveg";
 "common_starting_chat" = "Csevegés megkezdése…";
 "common_sticker" = "Matrica";
+"common_stickers" = "Stickers";
 "common_success" = "Sikeres";
 "common_suggested" = "Javaslat";
 "common_suggestions" = "Javaslatok";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Több kép vagy videó küldése egyszerre. Mobilon stabil, de weben még nem támogatott.";
 "screen_labs_enable_knocking" = "Csatlakozási kérés";
 "screen_labs_enable_knocking_description" = "A felhasználók hozzáférést kérhetnek olyan szobákhoz, amelyek nem állnak mindenki számára nyitva. Mobil eszközökön stabilan működik, webes megvalósítás is létezik, de még kísérleti stádiumban van.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Üzenetszál válaszok engedélyezése";
 "screen_labs_enable_threads_description" = "Az alkalmazás újraindul, hogy a változás érvénybe lépjen.";
 "screen_labs_header_description" = "Próbálja ki legújabb fejlesztéseinket. Ezek a funkciók még nem véglegesek, instabilak lehetnek és változhatnak.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Feltöltve:";
 "screen_media_picker_error_failed_selection" = "Nem sikerült kiválasztani a médiát, próbálja újra.";
 "screen_media_upload_preview_a11y_draw" = "Rajzolás";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Előfordulhat, hogy a feliratok nem láthatók a régebbi alkalmazásokat használók számára.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Koppintson a feltöltött videók minőségének módosításához";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "A fájl nem tölthető fel.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "Kövesse az utasításokat a kulcstároló engedélyezéséhez";
 "screen_missing_key_backup_step_5" = "Térjen vissza ide: %1$@";
 "screen_missing_key_backup_title" = "Engedélyezze a kulcstárolást a folytatás előtt ide: %1$@";
-"screen_moderation_and_safety_invites_heading" = "Meghívók";
+"screen_moderation_and_safety_invites_heading" = "Meghívások";
 "screen_moderation_and_safety_other_users_heading" = "Más felhasználók";
 "screen_moderation_and_safety_share_presence_heading" = "A megjelenése";
 "screen_multi_account_announcement_action" = "Fiók hozzáadása";

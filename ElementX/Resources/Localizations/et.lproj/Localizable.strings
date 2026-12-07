@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Eemalda reageerimine %1$@ emotikoniga";
 "a11y_remove_reaction_with" = "Eemalda reageerimine: %1$@";
 "a11y_send_files" = "Saada faile";
+"a11y_send_sticker" = "Saada kleeps: %1$@";
 "a11y_sender_location" = "Saatja asukoht";
 "a11y_session_verification_time_limited_action_required" = "Palun tee see ajapiiranguga toiming, sul on aega üks minut";
 "a11y_settings_with_required_action" = "Seaded, vajalik on tegevus";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Valikuteks klõpsa";
 "action_translate" = "Tõlgi";
 "action_try_again" = "Proovi uuesti";
+"action_undo" = "Võta tegevus tagasi";
 "action_unpin" = "Eemalda esiletõstmine";
 "action_video_call" = "Videokõne";
 "action_view" = "Vaata";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Alustame vestlust…";
 "common_sticker" = "Kleeps";
+"common_stickers" = "Kleepsud";
 "common_success" = "Õnnestus";
 "common_suggested" = "Soovitatud";
 "common_suggestions" = "Soovitused";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Saada korraga mitu pilti või videot. Töötab stabiilselt nutiseadmes, kuid veebirakenduses pole see veel toetatud.";
 "screen_labs_enable_knocking" = "Küsi võimalust liitumiseks";
 "screen_labs_enable_knocking_description" = "Kasutajad saavad paluda ligipääsu jututoale, mis ei ole kõigile liitumiseks avatud. Töötab stabiilselt nutiseadmes, katseline variant on olemas ka veebirakenduse jaoks.";
+"screen_labs_enable_native_calls" = "Kasuta Element Calli liidestust";
+"screen_labs_enable_native_calls_description_ios" = "Saad kasutada just iOS-i jaoks loodud viimaseid helistamise võimalusi ja uuendatud kasutajaliidest.";
 "screen_labs_enable_threads" = "Võta kasutusele vastamine jutulõngas";
 "screen_labs_enable_threads_description" = "Selle muudatuse jõustamiseks käivitub rakendus uuesti.";
 "screen_labs_header_description" = "Katseta meie uusimaid arendusideid. Need funktsionaalsused pole veel lõplikud, nad ei pruugi toimida parimal viisil ning võivad veel muutuda.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Üleslaaditud";
 "screen_media_picker_error_failed_selection" = "Meediafaili valimine ei õnnestunud. Palun proovi uuesti.";
 "screen_media_upload_preview_a11y_draw" = "Joonista";
+"screen_media_upload_preview_a11y_markup_blur" = "Hägusta";
+"screen_media_upload_preview_a11y_markup_color" = "Vali värv";
+"screen_media_upload_preview_a11y_markup_open" = "Joonista pildile";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Tavaline pliiats";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Paks pliiats";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Peenike pliiats";
 "screen_media_upload_preview_caption_warning" = "Selgitused ja alapealkirjad ei pruugi olla nähtavad vanemate rakenduste kasutajatele.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Klõpsa üleslaaditava video kvaliteedi muutmiseks";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Faili üleslaadimine ei õnnestunud.";
@@ -1337,9 +1348,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Kasutaja andmete laadimine ei õnnestunud";
 "screen_room_grouped_state_events_expand" = "Näita rohkem";
 "screen_room_grouped_state_events_reduce" = "Näita vähem";
-"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_title" = "Emoji ja kleepsud";
 "screen_room_image_packs_usage_emoji" = "Emoji";
-"screen_room_image_packs_usage_stickers" = "Stickers";
+"screen_room_image_packs_usage_stickers" = "Kleepsud";
 "screen_room_invite_again_alert_message" = "Kas sa sooviksid neid tagasi kutsuda?";
 "screen_room_invite_again_alert_title" = "Sa oled selles vestluses üksinda";
 "screen_room_live_location_banner" = "Asukoht on jagamisel reaalajas";
@@ -1411,7 +1422,7 @@
 "screen_room_roles_and_permissions_space_details" = "Kogukonna üksikasjad";
 "screen_room_roles_and_permissions_title" = "Rollid ja õigused";
 "screen_room_select_error_cannot_load_rooms" = "Selle kasutajakontoga seotud jututubade loendi laadimine ei õnnestu.";
-"screen_room_select_search_placeholder" = "Search chats…";
+"screen_room_select_search_placeholder" = "Otsi vestlusi…";
 "screen_room_single_knock_request_accept_button_title" = "Nõustu";
 "screen_room_single_knock_request_title" = "%1$@ soovib selle jututoaga liituda";
 "screen_room_single_knock_request_view_button_title" = "Vaata";
@@ -1554,7 +1565,7 @@
 "screen_settings_user_status_away" = "Eemal";
 "screen_settings_user_status_be_right_back" = "Tulen kohe tagasi";
 "screen_settings_user_status_custom" = "Kohandatud…";
-"screen_settings_user_status_custom_hint" = "Kohandatud olek…";
+"screen_settings_user_status_custom_hint" = "Olek võrgus (nõutav)";
 "screen_settings_user_status_focus_time" = "Keskendumisaeg";
 "screen_settings_user_status_in_a_meeting" = "Koosolekul";
 "screen_settings_user_status_on_the_road" = "Olen liikumises";

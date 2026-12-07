@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "%1$@ რეაქციის წაშლა";
 "a11y_remove_reaction_with" = "Remove reaction with %1$@";
 "a11y_send_files" = "ფაილების გაგზავნა";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Sender location";
 "a11y_session_verification_time_limited_action_required" = "Time limited action required, you have one minute to verify";
 "a11y_settings_with_required_action" = "Settings, action required";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "შეეხეთ ვარიანტების სანახავად";
 "action_translate" = "Translate";
 "action_try_again" = "ხელახლა ცდა";
+"action_undo" = "Undo";
 "action_unpin" = "Unpin";
 "action_video_call" = "Video call";
 "action_view" = "View";
@@ -320,7 +322,7 @@
 "common_please_wait" = "Please wait…";
 "common_poll_end_confirmation" = "დარწმუნებული ხართ, რომ გსურთ ამ გამოკითხვის დასრულება?";
 "common_poll_summary" = "გამოკითხვა: %1$@";
-"common_poll_summary_prefix" = "Poll";
+"common_poll_summary_prefix" = "გამოკითხვა";
 "common_poll_total_votes" = "სულ ხმები: %1$@";
 "common_poll_undisclosed_text" = "შედეგები გამოკითხვის დასრულების შემდეგ გამოჩნდება";
 "common_preparing" = "Preparing…";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "ჩატის დაწყება...";
 "common_sticker" = "სტიკერი";
+"common_stickers" = "Stickers";
 "common_success" = "წარმატება";
 "common_suggested" = "Suggested";
 "common_suggestions" = "შეთავაზებები";
@@ -540,7 +543,7 @@
 "notification_mentioned_you_body" = "მოგახსენათ: %1$@";
 "notification_reaction_body" = "რეაგირება მოხდა: %1$@";
 "notification_received_while_offline_ios" = "You received one or more notifications while offline.";
-"notification_room_action_mark_as_read" = "წაკითხულად მონიშვნა";
+"notification_room_action_mark_as_read" = "Mark as read";
 "notification_room_action_quick_reply" = "Სწრაფი პასუხი";
 "notification_room_invite_body" = "მოგიწვიათ ოთახში";
 "notification_room_invite_body_with_sender" = "%1$@ invited you to join the room";
@@ -751,7 +754,7 @@
 "screen_create_poll_question_desc" = "კითხვა ან თემა";
 "screen_create_poll_question_hint" = "რას ეხება გამოკითხვა?";
 "screen_create_poll_remove_accessibility_label" = "Remove %1$@";
-"screen_create_poll_settings_section_title" = "Settings";
+"screen_create_poll_settings_section_title" = "პარამეტრები";
 "screen_create_poll_title" = "გამოკითხვის შექმნა";
 "screen_create_poll_votes_allowed_per_person" = "Votes allowed per person";
 "screen_create_room_action_create_room" = "ახალი ოთახი";
@@ -847,7 +850,7 @@
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_title" = "Can't confirm? You’ll need to reset your digital identity.";
-"screen_home_tab_chats" = "ჩატები";
+"screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "Spaces";
 "screen_identity_confirmation_cannot_confirm" = "Can't confirm?";
@@ -909,7 +912,7 @@
 "screen_join_room_subtitle_no_preview" = "You must be a member of this room to view the message history.";
 "screen_join_room_title_knock" = "Want to join this room?";
 "screen_join_room_title_no_preview" = "Preview is not available";
-"screen_key_backup_disable_confirmation_action_turn_off" = "გამორთვა";
+"screen_key_backup_disable_confirmation_action_turn_off" = "Delete";
 "screen_key_backup_disable_confirmation_description" = "თქვენ დაკარგავთ დაშიფრულ შეტყობინებებს, თუ ყველა მოწყობილობიდან გამოხვალთ.";
 "screen_key_backup_disable_confirmation_title" = "დარწმუნებული ხართ, რომ გსურთ გამორთოთ სარეზერვო ასლი?";
 "screen_key_backup_disable_description" = "სარეზერვო ასლის გამორთვა წაშლის თქვენი მიმდინარე დაშიფვრის გასაღების სარეზერვო ასლს და გამორთავს უსაფრთხოების სხვა ფუნქციებს. ამ შემთხვევაში, თქვენ:";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Send multiple images or videos in one go. Stable on mobile, but not yet supported by web.";
 "screen_labs_enable_knocking" = "Ask to join";
 "screen_labs_enable_knocking_description" = "Users can request access to a room that is not open for anyone to join. Stable on mobile, web implementation exists but is experimental.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Enable thread replies";
 "screen_labs_enable_threads_description" = "The app will restart to apply this change.";
 "screen_labs_header_description" = "Try out our latest ideas in development. These features are not finalised; they may be unstable, may change.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Uploaded on";
 "screen_media_picker_error_failed_selection" = "მედიის შერჩევა ვერ მოხერხდა, გთხოვთ, სცადოთ ხელახლა.";
 "screen_media_upload_preview_a11y_draw" = "Draw";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Captions might not be visible to people using older apps.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Tap to change the video upload quality";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "The file could not be uploaded.";
@@ -1047,7 +1058,7 @@
 "screen_missing_key_backup_step_4" = "Follow the instructions to enable your key storage";
 "screen_missing_key_backup_step_5" = "Come back to %1$@";
 "screen_missing_key_backup_title" = "Enable your key storage before proceeding to %1$@";
-"screen_moderation_and_safety_invites_heading" = "Invites";
+"screen_moderation_and_safety_invites_heading" = "მოწვევები";
 "screen_moderation_and_safety_other_users_heading" = "Other users";
 "screen_moderation_and_safety_share_presence_heading" = "Your appearance";
 "screen_multi_account_announcement_action" = "Add account";
@@ -1459,8 +1470,8 @@
 "screen_roomlist_filter_unreads" = "წაუკითხავი";
 "screen_roomlist_filter_unreads_empty_state_title" = "გილოცავთ!\nთქვენ არ გაქვთ წაუკითხავი შეტყობინებები!";
 "screen_roomlist_knock_event_sent_description" = "Request to join sent";
-"screen_roomlist_main_space_title" = "ჩატები";
-"screen_roomlist_mark_as_read" = "წაკითხულად მონიშვნა";
+"screen_roomlist_main_space_title" = "Chats";
+"screen_roomlist_mark_as_read" = "Mark as read";
 "screen_roomlist_mark_as_unread" = "წაუკითხავად მონიშვნა";
 "screen_roomlist_tombstoned_room_description" = "This room has been upgraded";
 "screen_roomlist_your_spaces" = "Your spaces";

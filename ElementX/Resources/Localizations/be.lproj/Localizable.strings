@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Выдаліць рэакцыю з %1$@";
 "a11y_remove_reaction_with" = "Выдаліць рэакцыю %1$@";
 "a11y_send_files" = "Адправіць файлы";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "Месцазнаходжанне адпраўніка";
 "a11y_session_verification_time_limited_action_required" = "Патрабуецца дзеянне з абмежаваным часам: у вас ёсць адна хвіліна на праверку";
 "a11y_settings_with_required_action" = "Налады, патрабуецца дзеянне";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Дакраніцеся, каб убачыць параметры";
 "action_translate" = "Перакласці";
 "action_try_again" = "Паўтарыць спробу";
+"action_undo" = "Undo";
 "action_unpin" = "Адмацаваць";
 "action_video_call" = "Відэавыклік";
 "action_view" = "Прагляд";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Спойлер";
 "common_starting_chat" = "Пачатак чата…";
 "common_sticker" = "Стыкер";
+"common_stickers" = "Stickers";
 "common_success" = "Поспех";
 "common_suggested" = "Рэкамендаваныя";
 "common_suggestions" = "Прапановы";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Адпраўляйце некалькі відарысаў або відэа за адзін раз. Стабільна працуе на мабільных прыладах, але пакуль не падтрымліваецца ў вэб-версіі.";
 "screen_labs_enable_knocking" = "Запыт на далучэнне";
 "screen_labs_enable_knocking_description" = "Карыстальнікі могуць запытваць доступ да пакоя, у які не можа далучыцца любы ахвочы. Стабільна працуе на мабільных прыладах, вэб-рэалізацыя існуе, але з'яўляецца эксперыментальнай.";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "Уключыць адказы ў ланцужках";
 "screen_labs_enable_threads_description" = "Праграма перазапусціцца, каб прымяніць гэтую змену.";
 "screen_labs_header_description" = "Паспрабуйце нашы найноўшыя ідэі, якія яшчэ ў распрацоўцы. Гэтыя функцыі не завершаныя: яны могуць працаваць нестабільна і змяняцца.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Дата запампоўкі";
 "screen_media_picker_error_failed_selection" = "Не ўдалося выбраць носьбіт, паўтарыце спробу.";
 "screen_media_upload_preview_a11y_draw" = "Маляваць";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "Подпісы могуць быць нябачныя для людзей, якія карыстаюцца старымі версіямі праграм.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Націсніце, каб змяніць якасць запампоўкі відэа";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Не ўдалося запампаваць файл.";

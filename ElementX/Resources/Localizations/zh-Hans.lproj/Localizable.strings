@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "移除反应：%1$@";
 "a11y_remove_reaction_with" = "移除反应：%1$@";
 "a11y_send_files" = "发送文件";
+"a11y_send_sticker" = "Send sticker: %1$@";
 "a11y_sender_location" = "发送方位置";
 "a11y_session_verification_time_limited_action_required" = "请求的操作有时间限制，你有 1 分钟的时间来验证";
 "a11y_settings_with_required_action" = "设置，需要操作";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "点按查看选项";
 "action_translate" = "翻译";
 "action_try_again" = "重试";
+"action_undo" = "Undo";
 "action_unpin" = "取消置顶";
 "action_video_call" = "视频通话";
 "action_view" = "查看";
@@ -378,6 +380,7 @@
 "common_spoiler" = "剧透";
 "common_starting_chat" = "开始聊天…";
 "common_sticker" = "贴纸";
+"common_stickers" = "Stickers";
 "common_success" = "成功";
 "common_suggested" = "建议";
 "common_suggestions" = "建议";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "一次性发送多个图像或视频。此功能已在移动客户端稳定运行，但 Web 客户端尚未支持。";
 "screen_labs_enable_knocking" = "申请加入";
 "screen_labs_enable_knocking_description" = "用户可以申请加入一个不对任何人开放的房间。此功能已在移动客户端稳定运行，在 Web 客户端也已推出，但尚处于实验阶段。";
+"screen_labs_enable_native_calls" = "Enable native Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
 "screen_labs_enable_threads" = "启用消息列中的回复";
 "screen_labs_enable_threads_description" = "App 将重启以应用此更改。";
 "screen_labs_header_description" = "尝试我们最新的开发理念。这些功能尚未最终确定，可能不稳定，也可能会发生变化。";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "上传于";
 "screen_media_picker_error_failed_selection" = "选择媒体失败，请重试。";
 "screen_media_upload_preview_a11y_draw" = "绘画";
+"screen_media_upload_preview_a11y_markup_blur" = "Blur";
+"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
+"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
 "screen_media_upload_preview_caption_warning" = "使用旧版应用程序的用户可能无法看到字幕。";
 "screen_media_upload_preview_change_video_quality_prompt" = "点按以更改视频上传质量";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "无法上传该文件。";
@@ -1337,9 +1348,9 @@
 "screen_room_error_failed_retrieving_user_details" = "无法获取用户信息";
 "screen_room_grouped_state_events_expand" = "展开";
 "screen_room_grouped_state_events_reduce" = "折叠";
-"screen_room_image_packs_title" = "Emoji 与 贴纸";
+"screen_room_image_packs_title" = "Emoji 与贴纸";
 "screen_room_image_packs_usage_emoji" = "Emoji";
-"screen_room_image_packs_usage_stickers" = "贴纸";
+"screen_room_image_packs_usage_stickers" = "Stickers";
 "screen_room_invite_again_alert_message" = "你想邀请他们回来吗？";
 "screen_room_invite_again_alert_title" = "此聊天中只有你一人";
 "screen_room_live_location_banner" = "正在共享实时位置";

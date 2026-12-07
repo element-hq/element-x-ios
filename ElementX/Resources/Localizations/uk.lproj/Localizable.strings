@@ -52,6 +52,7 @@
 "a11y_remove_reaction" = "Видалити реакцію з %1$@";
 "a11y_remove_reaction_with" = "Прибрати реакцію %1$@";
 "a11y_send_files" = "Надіслати файли";
+"a11y_send_sticker" = "Надіслати наліпку: %1$@";
 "a11y_sender_location" = "Локація відправника";
 "a11y_session_verification_time_limited_action_required" = "Необхідно виконати дію, обмежену в часі, ви маєте одну хвилину, щоб звіритись";
 "a11y_settings_with_required_action" = "Налаштування, потрібні дії";
@@ -195,6 +196,7 @@
 "action_tap_for_options" = "Торкніться, щоб переглянути параметри";
 "action_translate" = "Перекласти";
 "action_try_again" = "Спробуйте ще раз";
+"action_undo" = "Скасувати";
 "action_unpin" = "Відкріпити";
 "action_video_call" = "Відеовиклик";
 "action_view" = "Переглянути";
@@ -378,6 +380,7 @@
 "common_spoiler" = "Спойлер";
 "common_starting_chat" = "Початок бесіди...";
 "common_sticker" = "Наліпка";
+"common_stickers" = "Наліпки";
 "common_success" = "Успіх";
 "common_suggested" = "Запропоновано";
 "common_suggestions" = "Пропозиції";
@@ -945,6 +948,8 @@
 "screen_labs_enable_gallery_description" = "Одночасне надсилання кількох зображень або відео. Функція працює стабільно на мобільних пристроях, але поки що не підтримується у вебверсії.";
 "screen_labs_enable_knocking" = "Запит на приєднання";
 "screen_labs_enable_knocking_description" = "Користувачі можуть подати запит на доступ до кімнати, яка не відкрита для загального доступу. Стабільна робота на мобільних пристроях; вебверсія існує, але перебуває на експериментальній стадії.";
+"screen_labs_enable_native_calls" = "Увімкніть вбудовану функцію Element Call";
+"screen_labs_enable_native_calls_description_ios" = "Отримайте найновіші функції викликів та оновлений інтерфейс, розроблений спеціально для iOS.";
 "screen_labs_enable_threads" = "Увімкнути відповіді в гілках";
 "screen_labs_enable_threads_description" = "Застосунок перезапуститься, щоб застосувати цю зміну.";
 "screen_labs_header_description" = "Випробуйте найновіші ідеї наших розробників. Ці функції ще не завершені, вони можуть бути нестабільними та змінюватись.";
@@ -1028,6 +1033,12 @@
 "screen_media_details_uploaded_on" = "Вивантажено";
 "screen_media_picker_error_failed_selection" = "Не вдалося вибрати медіафайл, спробуйте ще раз.";
 "screen_media_upload_preview_a11y_draw" = "Малювати";
+"screen_media_upload_preview_a11y_markup_blur" = "Розмиття";
+"screen_media_upload_preview_a11y_markup_color" = "Обрати колір";
+"screen_media_upload_preview_a11y_markup_open" = "Малювати на зображенні";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Звичайний олівець";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Товстий олівець";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Тонкий олівець";
 "screen_media_upload_preview_caption_warning" = "Користувачі старих застосунків можуть не бачити підписи.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Натисніть, щоб змінити якість вивантажуваного відео";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Файл не може бути вивантажено.";
