@@ -57,7 +57,7 @@ struct RemoteLogoutAvatarMediaProviderTests {
     }
     
     @Test("Nothing is provided when the avatar isn't cached at any of the sizes")
-    func uncachedAvatar() async throws {
+    func uncachedAvatar() async {
         // Given an avatar that isn't cached.
         mediaLoader.loadCachedMediaThumbnailForSourceWidthHeightClosure = { _, _, _ in nil }
         
