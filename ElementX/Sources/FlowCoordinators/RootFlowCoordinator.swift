@@ -486,13 +486,15 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         let pendingUserID = pendingAppRoute?.userID
         
         switch stateMachine.state {
-        case .initial where userID == activeUserID && (pendingUserID == nil || pendingUserID == userID):
-            // Start with the active account's session (unless there's a pending route for another account).
-            stateMachine.tryEvent(.startUserSession(userID: userID))
-        case .initial where pendingUserID == userID:
-            // Start with the pending route's session (but it needs selecting first).
-            userSessionManager.selectAccount(userID: userID, animated: false)
-            stateMachine.tryEvent(.startUserSession(userID: userID))
+        case .initial:
+            if userID == activeUserID, pendingUserID == nil || pendingUserID == userID {
+                // Start with the active account's session (unless there's a pending route for another account).
+                stateMachine.tryEvent(.startUserSession(userID: userID))
+            } else if pendingUserID == userID {
+                // Start with the pending route's session (but it needs selecting first).
+                userSessionManager.selectAccount(userID: userID, animated: false)
+                stateMachine.tryEvent(.startUserSession(userID: userID))
+            }
         case .userSessionFlow where pendingUserID == userID:
             // Automatically switch to the restored account when it has a pending route.
             userSessionManager.selectAccount(userID: userID, animated: false)
@@ -703,7 +705,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         if let userID, userID != userSession.clientProxy.userID {
-            handleOtherAccountRoute(appRoute, userID: userID, awaitsRoom: awaitsRoom, animated: animated)
+            handleInactiveUserSessionRoute(appRoute, userID: userID, awaitsRoom: awaitsRoom, animated: animated)
             return
         }
         
@@ -735,7 +737,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     }
     
     /// Stores a route for another signed in account, then selects that account, once restored if needed.
-    private func handleOtherAccountRoute(_ appRoute: AppRoute, userID: String, awaitsRoom: Bool, animated: Bool) {
+    private func handleInactiveUserSessionRoute(_ appRoute: AppRoute, userID: String, awaitsRoom: Bool, animated: Bool) {
         guard userSessionManager.userIDs.contains(userID) else {
             MXLog.error("Received an app route for an unknown user: \(userID)")
             return
