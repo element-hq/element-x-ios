@@ -223,6 +223,10 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
              .settings, .chatBackupSettings, .share, .transferOwnership, .thread, .search:
             switch stateMachine.state {
             case .initial:
+                if let userID, !userSessionManager.userIDs.contains(userID) {
+                    MXLog.error("Received an app route for an unknown user: \(userID).")
+                    return
+                }
                 pendingAppRoute = .init(appRoute: appRoute, userID: userID, awaitsRoom: awaitsRoom)
             case .authenticationFlow:
                 MXLog.info("Ignoring app route, an authentication flow is in progress.")
@@ -478,9 +482,24 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     }
     
     private func handleRestoredSession(userID: String) {
+        let activeUserID = userSessionManager.activeSession?.clientProxy.userID
+        let pendingUserID = pendingAppRoute?.userID
+        
         switch stateMachine.state {
-        case .initial where userID == userSessionManager.activeSession?.clientProxy.userID,
-             .clearingCache(userID, _):
+        case .initial:
+            if userID == activeUserID, pendingUserID == nil || pendingUserID == userID {
+                // Start with the active account's session (unless there's a pending route for another account).
+                stateMachine.tryEvent(.startUserSession(userID: userID))
+            } else if pendingUserID == userID {
+                // Start with the pending route's session (but it needs selecting first).
+                userSessionManager.selectAccount(userID: userID, animated: false)
+                stateMachine.tryEvent(.startUserSession(userID: userID))
+            }
+        case .userSessionFlow where pendingUserID == userID:
+            // Automatically switch to the restored account when it has a pending route.
+            userSessionManager.selectAccount(userID: userID, animated: false)
+        case .clearingCache(userID, _):
+            // Restore the session's flow after clearing the cache.
             stateMachine.tryEvent(.startUserSession(userID: userID))
         default:
             break
@@ -503,10 +522,16 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             navigationRootCoordinator.setSheetCoordinator(nil)
         }
         
+        if pendingAppRoute?.userID == userID {
+            pendingAppRoute = nil // Its account is gone, so the route can't be shown.
+        }
+        
         switch stateMachine.state {
         case .initial:
             if userSessionManager.userIDs.isEmpty {
                 stateMachine.tryEvent(.startAuthentication(isAddingAccount: false))
+            } else if pendingAppRoute == nil, let activeSession = userSessionManager.activeSession {
+                stateMachine.tryEvent(.startUserSession(userID: activeSession.clientProxy.userID))
             } else {
                 // Continue waiting while other accounts are restoring.
             }
@@ -680,16 +705,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         if let userID, userID != userSession.clientProxy.userID {
-            // TODO: Handle routes for accounts that aren't live yet instead of dropping them.
-            guard userSessionManager.session(for: userID) != nil else {
-                MXLog.info("Ignoring an app route for \(userID), its session isn't live.")
-                return
-            }
-            
-            // The new account's flow replays the route once it starts.
-            MXLog.info("Switching to \(userID) for an app route.")
-            pendingAppRoute = .init(appRoute: appRoute, userID: userID, awaitsRoom: awaitsRoom)
-            userSessionManager.selectAccount(userID: userID, animated: animated)
+            handleInactiveUserSessionRoute(appRoute, userID: userID, awaitsRoom: awaitsRoom, animated: animated)
             return
         }
         
@@ -718,6 +734,22 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         userSessionFlowCoordinator?.handleAppRoute(appRoute, animated: animated)
+    }
+    
+    /// Stores a route for another signed in account, then selects that account, once restored if needed.
+    private func handleInactiveUserSessionRoute(_ appRoute: AppRoute, userID: String, awaitsRoom: Bool, animated: Bool) {
+        guard userSessionManager.userIDs.contains(userID) else {
+            MXLog.error("Received an app route for an unknown user: \(userID)")
+            return
+        }
+        
+        pendingAppRoute = .init(appRoute: appRoute, userID: userID, awaitsRoom: awaitsRoom)
+        
+        if userSessionManager.session(for: userID) != nil {
+            userSessionManager.selectAccount(userID: userID, animated: animated)
+        } else {
+            MXLog.info("Waiting for \(userID) to restore before switching to it.")
+        }
     }
     
     private func stopUserSessionFlow() {
