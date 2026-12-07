@@ -741,8 +741,8 @@
 		6C98153D60FF9B648C166C27 /* TimelineItemMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91FFE1F410969ECB23FE9BB2 /* TimelineItemMenu.swift */; };
 		6CAADDC6318E41C7D7AA9526 /* SpaceScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 646B50583A2CE6DA67F7739A /* SpaceScreen.swift */; };
 		6CBC544A7CC4DDDBDED4D0A6 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 4B1F71AC585827E6C416C15A /* AppIcon.icon */; };
-		6CCBD8456185FE461A9BA309 /* RoomImagePacksScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1196468A7F05762EB34C45 /* RoomImagePacksScreen.swift */; };
 		6CCA4070B3845D9D32B02A58 /* LinkPreviewMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F0BBDFD5EE9585C4AE597D /* LinkPreviewMode.swift */; };
+		6CCBD8456185FE461A9BA309 /* RoomImagePacksScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1196468A7F05762EB34C45 /* RoomImagePacksScreen.swift */; };
 		6CD61FAF03E8986523C2ABB8 /* StartChatScreenCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3005886F00029F058DB62BE /* StartChatScreenCoordinator.swift */; };
 		6DC8E43BA04AC2AC4EB2EB97 /* AnalyticsPromptScreenModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18486B87745B1811E7FBD3D2 /* AnalyticsPromptScreenModels.swift */; };
 		6E0C68918BEC5D27A4830BA6 /* PlaybackSpeedButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDBB8E5436E1BE0D6814BB7D /* PlaybackSpeedButton.swift */; };
@@ -11542,7 +11542,7 @@
 			repositoryURL = "https://github.com/element-hq/element-call-swift";
 			requirement = {
 				kind = exactVersion;
-				version = 0.29.0;
+				version = 0.30.1;
 			};
 		};
 		821C67C9A7F8CC3FD41B28B4 /* XCRemoteSwiftPackageReference "emojibase-bindings" */ = {
