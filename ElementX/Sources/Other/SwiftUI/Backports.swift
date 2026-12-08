@@ -89,13 +89,12 @@ extension View {
 
 // MARK: iOS 27.1
 
-extension GeometryProxy {
-    /// The frames of any `ReservedRegion.division`s within the geometry.
-    nonisolated func backportReservedRegionsDivision(includeInactive: Bool) -> [CGRect] {
+extension EnvironmentValues {
+    var backportToolbarVerticalEdge: HorizontalEdge? {
         if #available(iOS 27.1, *) {
-            reservedRegions(kind: .division, options: includeInactive ? .includeInactive : []).map(\.frame)
+            toolbarVerticalEdge
         } else {
-            []
+            nil
         }
     }
 }
