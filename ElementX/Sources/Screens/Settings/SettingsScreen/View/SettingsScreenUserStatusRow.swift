@@ -23,6 +23,8 @@ struct SettingsScreenUserStatusRow: View {
     let mode: Mode
     let action: (SettingsScreenViewAction.UserStatusAction) -> Void
     
+    private let maxCustomTextLength = 30
+    
     @State private var customText = ""
     @FocusState private var isCustomFieldFocused: Bool
     
@@ -42,7 +44,7 @@ struct SettingsScreenUserStatusRow: View {
                     kind: .button { action(.pickStatus) })
         case .customStatusInput(let emoji):
             ListRow(kind: .custom {
-                HStack(spacing: ListRowPadding.labelIconSpacing) {
+                HStack(alignment: .top, spacing: 12) {
                     Button { action(.pickCustomEmoji) } label: {
                         Text(String(emoji))
                             .font(.compound.headingSM)
@@ -53,26 +55,26 @@ struct SettingsScreenUserStatusRow: View {
                     .buttonStyle(EditEmojiButtonStyle())
                     
                     TextField(L10n.screenSettingsUserStatusCustomHint, text: $customText)
-                        .textFieldStyle(.compound(.raised))
+                        .textFieldStyle(.compound(.raised,
+                                                  isCompact: true,
+                                                  footerText: "\(customText.count)/\(maxCustomTextLength)"))
                         .focused($isCustomFieldFocused)
                         .onAppear(perform: focusCustomField)
                         .onChange(of: customText) { _, newValue in
-                            if newValue.count > 30 {
-                                customText = String(newValue.prefix(30))
+                            if newValue.count > maxCustomTextLength {
+                                customText = String(newValue.prefix(maxCustomTextLength))
                             }
                         }
                         .accessibilityLabel(L10n.screenSettingsUserStatusCustomHint)
-                        .padding(.vertical, 3)
                     
-                    ZStack { // ZStack to stop the text field from resizing.
-                        Button(L10n.actionCancel) { action(.cancel) }
-                            .opacity(customText.isEmpty ? 1 : 0)
-                        Button(L10n.actionSave, action: saveCustomStatus)
-                            .opacity(customText.isEmpty ? 0 : 1)
+                    Button(action: customText.isEmpty ? { action(.cancel) } : saveCustomStatus) {
+                        CompoundIcon(customText.isEmpty ? \.close : \.check)
                     }
-                    .buttonStyle(.compound(.textLink))
+                    .buttonStyle(SubmitButtonStyle(isTinted: !customText.isEmpty))
+                    .accessibilityLabel(customText.isEmpty ? L10n.actionCancel : L10n.actionSave)
                 }
-                .listRowBackground(Color.clear)
+                .padding(.horizontal, ListRowPadding.horizontal)
+                .padding(.vertical, 8)
             })
         case .showingStatus(let status):
             ListRow(kind: .custom {
@@ -117,9 +119,11 @@ struct SettingsScreenUserStatusRow: View {
     }
     
     struct EditEmojiButtonStyle: ButtonStyle {
+        @Environment(\.colorScheme) private var colorScheme
+        
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
-                .padding(12)
+                .padding(6)
                 .background {
                     ZStack {
                         Circle().fill(.compound.bgCanvasDefaultLevel1)
@@ -127,7 +131,31 @@ struct SettingsScreenUserStatusRow: View {
                     }
                 }
                 .drawingGroup()
-                .opacity(configuration.isPressed ? 0.6 : 1)
+                .opacity(configuration.isPressed ? (colorScheme == .light ? 0.3 : 0.6) : 1)
+        }
+    }
+    
+    struct SubmitButtonStyle: ButtonStyle {
+        let isTinted: Bool
+        
+        @Environment(\.colorScheme) private var colorScheme
+        
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label
+                .foregroundStyle(isTinted ? .compound.iconOnSolidPrimary : .compound.iconPrimary)
+                .padding(6)
+                .background(backgroundColor(configuration: configuration), in: Circle())
+                .opacity(opacity(configuration: configuration))
+        }
+        
+        private func backgroundColor(configuration: Configuration) -> Color {
+            guard isTinted else { return .clear }
+            return configuration.isPressed ? .compound.bgAccentPressed : .compound.bgAccentRest
+        }
+        
+        private func opacity(configuration: Configuration) -> Double {
+            guard !isTinted, configuration.isPressed else { return 1 }
+            return colorScheme == .light ? 0.3 : 0.6
         }
     }
 }

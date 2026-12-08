@@ -46,11 +46,14 @@ struct SettingsScreen: View {
             AccountPicker.CurrentAccountRow(profile: context.viewState.userProfile, mediaProvider: context.mediaProvider) {
                 context.send(viewAction: .userDetails)
             }
+            .listRowSeparator(.hidden, edges: .bottom) // The user status row has a custom separator.
             
             if context.viewState.showUserStatusInput {
                 SettingsScreenUserStatusRow(mode: context.viewState.userStatusRowMode) { action in
                     context.send(viewAction: .userStatus(action))
                 }
+                .padding(.top, 4)
+                .overlay(alignment: .top) { Color.compound.bgSubtleSecondaryLevel0.frame(height: 4) }
             }
         }
     }
