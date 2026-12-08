@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "Element CI"
           git config user.email "ci@element.io"
-          git add ElementX.xcodeproj/project.pbxproj
+          git add ElementX.xcodeproj/project.xcproj
           git add ElementX.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
           git add ElementX/SupportingFiles/Settings.bundle
           git diff --staged --quiet || git commit -m "Run XcodeGen, update Package.resolved and Settings.bundle"

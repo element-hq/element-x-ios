@@ -79,6 +79,6 @@ jobs:
           base: develop
           add-paths: |
             project.yml
-            ElementX.xcodeproj/project.pbxproj
+            ElementX.xcodeproj/project.xcproj
             ElementX.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
             **/SDKGeneratedMocks.swift
