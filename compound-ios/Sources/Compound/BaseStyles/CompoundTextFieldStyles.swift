@@ -24,16 +24,19 @@ public extension TextFieldStyle where Self == CompoundTextFieldStyle {
     /// A text field style that applies Compound design tokens to a test field with various configuration options.
     /// - Parameters:
     ///   - kind: The kind of text field being shown such as plain or raised.
+    ///   - isCompact: Whether the text field should have a reduced height.
     ///   - labelText: The text shown in the label above the field.
     ///   - footerText: The text shown in the footer label below the field.
     ///   - state: Specifies if the text field is currently in a success/error state.
     ///   - accessibilityIdentifier: An accessibility identifier that will be applied directly to the base text field.
     static func compound(_ kind: CompoundTextFieldStyle.Kind = .plain,
+                         isCompact: Bool = false,
                          labelText: String? = nil,
                          footerText: String? = nil,
                          state: CompoundTextFieldStyle.State = .default,
                          accessibilityIdentifier: String? = nil) -> CompoundTextFieldStyle {
         CompoundTextFieldStyle(kind: kind,
+                               isCompact: isCompact,
                                labelText: labelText.map(Text.init),
                                footerText: footerText.map(Text.init),
                                state: state,
@@ -42,11 +45,13 @@ public extension TextFieldStyle where Self == CompoundTextFieldStyle {
     
     @_disfavoredOverload
     static func compound(_ kind: CompoundTextFieldStyle.Kind = .plain,
+                         isCompact: Bool = false,
                          labelText: Text? = nil,
                          footerText: Text? = nil,
                          state: CompoundTextFieldStyle.State = .default,
                          accessibilityIdentifier: String? = nil) -> CompoundTextFieldStyle {
         CompoundTextFieldStyle(kind: kind,
+                               isCompact: isCompact,
                                labelText: labelText,
                                footerText: footerText,
                                state: state,
@@ -121,6 +126,7 @@ public struct CompoundTextFieldStyle: @MainActor TextFieldStyle {
     @SwiftUI.State private var secureTextField: UITextField?
     
     let kind: Kind
+    let isCompact: Bool
     let labelText: Text?
     let footerText: Text?
     let state: State
@@ -244,7 +250,8 @@ public struct CompoundTextFieldStyle: @MainActor TextFieldStyle {
                 }
             }
             .padding(.leading, 16.0)
-            .padding([.vertical, .trailing], 11.0)
+            .padding(.trailing, 11.0)
+            .padding(.vertical, isCompact ? 7.0 : 11.0)
             .background {
                 ZStack {
                     shape.fill(backgroundColor)
@@ -310,6 +317,12 @@ public struct CompoundTextFieldStyle_Previews: PreviewProvider, TestablePreview 
         }
         
         Section {
+            textFields(.raised, isCompact: true)
+        } header: {
+            Header(title: "Compact")
+        }
+        
+        Section {
             textFields(labelText: "Label", footerText: "Footer")
             TextField("Placeholder", text: .constant("Good text"))
                 .textFieldStyle(.compound(footerText: "Footer", state: .success))
@@ -321,6 +334,7 @@ public struct CompoundTextFieldStyle_Previews: PreviewProvider, TestablePreview 
     
     @ViewBuilder
     static func textFields(_ kind: CompoundTextFieldStyle.Kind = .plain,
+                           isCompact: Bool = false,
                            labelText: String? = nil,
                            footerText: String? = nil) -> some View {
         let secureKind: CompoundTextFieldStyle.Kind = switch kind {
@@ -330,20 +344,20 @@ public struct CompoundTextFieldStyle_Previews: PreviewProvider, TestablePreview 
         
         VStack(spacing: 20) {
             TextField("Placeholder", text: .constant(""))
-                .textFieldStyle(.compound(kind, labelText: labelText, footerText: footerText))
+                .textFieldStyle(.compound(kind, isCompact: isCompact, labelText: labelText, footerText: footerText))
             
             TextField("Placeholder", text: .constant("Text"))
-                .textFieldStyle(.compound(kind, labelText: labelText, footerText: footerText))
+                .textFieldStyle(.compound(kind, isCompact: isCompact, labelText: labelText, footerText: footerText))
             
             SecureField("Placeholder", text: .constant("p4ssw0rd"))
-                .textFieldStyle(.compound(secureKind, labelText: labelText, footerText: footerText))
+                .textFieldStyle(.compound(secureKind, isCompact: isCompact, labelText: labelText, footerText: footerText))
             
             TextField("Placeholder", text: .constant("Disabled"))
-                .textFieldStyle(.compound(kind, labelText: labelText, footerText: footerText))
+                .textFieldStyle(.compound(kind, isCompact: isCompact, labelText: labelText, footerText: footerText))
                 .disabled(true)
             
             TextField("Placeholder", text: .constant("Bad text"))
-                .textFieldStyle(.compound(kind, labelText: labelText, footerText: footerText, state: .error))
+                .textFieldStyle(.compound(kind, isCompact: isCompact, labelText: labelText, footerText: footerText, state: .error))
         }
         .padding()
         .background(kind.isRaised ? .compound.bgSubtleSecondaryLevel0 : .clear)
