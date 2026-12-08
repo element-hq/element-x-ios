@@ -253,8 +253,6 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
     @Bindable var navigationTabCoordinator: NavigationTabCoordinator<Tag>
     
     @State private var standardAppearance = UITabBarAppearance()
-    @State private var window: UIWindow?
-    @State private var isFullScreen = true
     @State private var railBackgroundColor: Color = .compound.bgCanvasDefault
     
     var body: some View {
@@ -284,7 +282,7 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
         // room for its sidebar again, which shows the rail, ad infinitum. Keeping it means the split's
         // width never depends on it and the two can't drive each other.
         HStack(spacing: 0) {
-            TabRailView(navigationTabCoordinator: navigationTabCoordinator, isFullScreen: isFullScreen)
+            TabRailView(navigationTabCoordinator: navigationTabCoordinator)
                 .background(railBackgroundColor.ignoresSafeArea())
                 .animation(.easeInOut(duration: 0.4).disabledDuringTests(), value: railBackgroundColor)
                 .overlay(alignment: .trailing) { NavigationSidebarDivider() }
@@ -299,23 +297,6 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
         .onPreferenceChange(CompoundBackgroundPreferenceKey.self) { background in
             guard #unavailable(iOS 27) else { return } // The background is only necessary for iOS 26's inset sidebar.
             railBackgroundColor = background?.colorValue ?? .compound.bgCanvasDefault
-        }
-        .introspect(.window, on: .supportedVersions) { window in
-            guard self.window !== window else { return }
-            
-            DispatchQueue.main.async {
-                self.window = window
-                isFullScreen = window.isFullScreen
-            }
-        }
-        .onGeometryChange(for: CGSize.self) { geometry in
-            geometry.size // We don't need the size, but it's a signal to re-compute.
-        } action: { _ in
-            guard let newValue = window?.isFullScreen else { return }
-            
-            if newValue != isFullScreen {
-                isFullScreen = newValue
-            }
         }
     }
     
@@ -353,12 +334,6 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
 
 struct TabRailView<Tag: Hashable>: View {
     let navigationTabCoordinator: NavigationTabCoordinator<Tag>
-    let isFullScreen: Bool
-    
-    var topPadding: CGFloat {
-        // Add additional top padding on iPad when the traffic light buttons are shown.
-        isFullScreen || ProcessInfo.processInfo.isiOSAppOnMac ? 0 : 48
-    }
     
     var body: some View {
         ScrollView {
@@ -386,10 +361,10 @@ struct TabRailView<Tag: Hashable>: View {
                 }
             }
             .padding(.horizontal, 8)
-            .padding(.top, topPadding)
             .padding(.bottom)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .backportContainerCornerOffset(.top, sizeToFit: true)
         .fixedSize(horizontal: true, vertical: false)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isTabBar)
@@ -417,11 +392,5 @@ struct TabRailView<Tag: Hashable>: View {
                 .clear
             }
         }
-    }
-}
-
-private extension UIWindow {
-    var isFullScreen: Bool {
-        frame.size == windowScene?.screen.bounds.size
     }
 }
