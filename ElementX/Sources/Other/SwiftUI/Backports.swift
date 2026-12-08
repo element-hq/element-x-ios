@@ -33,6 +33,14 @@ extension View {
         }
     }
     
+    @ViewBuilder func backportContainerCornerOffset(_ edges: Edge.Set, sizeToFit: Bool = false) -> some View {
+        if #available(iOS 26, *) {
+            containerCornerOffset(edges, sizeToFit: sizeToFit)
+        } else {
+            self
+        }
+    }
+    
     @ViewBuilder func backportScrollEdgeEffectHidden() -> some View {
         if #available(iOS 26, *) {
             scrollEdgeEffectHidden()
