@@ -247,6 +247,8 @@ extension EnvironmentValues {
 
 private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    /// The edge the system places bars on (e.g. iPhone Duo), so we can keep the default tab bar there.
+    @Environment(\.backportToolbarVerticalEdge) private var toolbarVerticalEdge
     
     @Bindable var navigationTabCoordinator: NavigationTabCoordinator<Tag>
     
@@ -254,12 +256,9 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
     @State private var window: UIWindow?
     @State private var isFullScreen = true
     @State private var railBackgroundColor: Color = .compound.bgCanvasDefault
-    /// Whether the device is foldable, so we can keep the default tab bar on iPhone Duo.
-    @State private var isFoldable = false
     
     var body: some View {
         tabView
-            .onGeometryChange(for: Bool.self) { !$0.backportReservedRegionsDivision(includeInactive: true).isEmpty } action: { isFoldable = $0 }
             .environment(\.tabViewHorizontalSizeClass, horizontalSizeClass)
             .sheet(item: $navigationTabCoordinator.sheetModule) { module in
                 module.coordinator?.toPresentable()
@@ -273,7 +272,7 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
     
     @ViewBuilder
     var tabView: some View {
-        if horizontalSizeClass == .regular, !isFoldable, #available(iOS 26, *) {
+        if horizontalSizeClass == .regular, toolbarVerticalEdge == nil, #available(iOS 26, *) {
             tabRailLayout
         } else {
             tabViewLayout
