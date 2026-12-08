@@ -45,8 +45,7 @@ class UserSessionScreenTests: XCTestCase {
         try await app.assertScreenshot(step: Step.roomScreen)
         
         var composer = app.textViews[A11yIdentifiers.roomScreen.messageComposer]
-        composer.tap(.center)
-        composer.typeText("sugar honey ice")
+        composer.clearAndTypeText("sugar honey ice", app: app)
         
         app.buttons[A11yIdentifiers.roomScreen.sendButton].tap()
         
