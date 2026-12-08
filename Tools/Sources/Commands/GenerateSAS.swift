@@ -74,6 +74,7 @@ struct GenerateSAS: ParsableCommand {
                 .sorted(by: { $0.key < $1.key })
                 .map { "\"\($0.key)\" = \"\($0.value)\";" }
                 .joined(separator: "\n")
+                .appending("\n")
                 .write(to: filePath, atomically: true, encoding: .utf8)
         } catch {
             print("Failed to write file \(filePath.path): \(error)")
