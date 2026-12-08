@@ -18,16 +18,13 @@ class PollFormScreenUITests: XCTestCase {
     func testFilledPoll() {
         let app = Application.launch(.createPoll)
         let questionTextField = app.textFields[A11yIdentifiers.pollFormScreen.question]
-        questionTextField.tap(.center)
-        questionTextField.typeText("Do you like polls?")
+        questionTextField.clearAndTypeText("Do you like polls?", app: app)
         
         let option1TextField = app.textFields[A11yIdentifiers.pollFormScreen.optionID(0)]
-        option1TextField.tap(.center)
-        option1TextField.typeText("Yes")
+        option1TextField.clearAndTypeText("Yes", app: app)
         
         let option2TextField = app.textFields[A11yIdentifiers.pollFormScreen.optionID(1)]
-        option2TextField.tap(.center)
-        option2TextField.typeText("No")
+        option2TextField.clearAndTypeText("No", app: app)
         
         let createButton = app.buttons[A11yIdentifiers.pollFormScreen.submit]
         XCTAssertTrue(createButton.isEnabled)

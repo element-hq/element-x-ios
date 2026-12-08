@@ -24,6 +24,9 @@ extension XCUIElement {
             app.showKeyboardIfNeeded()
             _ = app.keyboards.firstMatch.waitForExistence(timeout: 10.0)
             
+            // Typing into an element without focus records a failure that can't be retried, so tap again instead.
+            guard waitForKeyboardFocus() else { continue }
+            
             guard let currentValue = value as? String else {
                 XCTFail("Tried to clear and type text into a non string value")
                 return
@@ -42,6 +45,12 @@ extension XCUIElement {
         }
         
         XCTFail("Failed to type the expected text, the value is \(value as? String ?? "nil")")
+    }
+    
+    /// Waits for the element to take keyboard focus, returning whether it did.
+    private func waitForKeyboardFocus() -> Bool {
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == true"), object: self)
+        return XCTWaiter.wait(for: [expectation], timeout: 5.0) == .completed
     }
     
     /// Whether the element's value reflects the given text.
