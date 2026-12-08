@@ -63,6 +63,10 @@ struct LinkPreviewView: View {
         .background(.compound.bgCanvasDefault)
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .accessibilityElement(children: .combine)
+        .accessibilityLabel { label in
+            Text(L10n.a11yLink)
+            label
+        }
     }
     
     @ViewBuilder

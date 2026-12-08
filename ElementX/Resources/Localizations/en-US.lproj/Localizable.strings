@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Jump to bottom";
 "a11y_jump_to_unread" = "Jump to unread";
 "a11y_jump_to_unread_messages" = "Jump to first unread message";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Mentions only";
 "a11y_notifications_muted" = "Muted";
 "a11y_notifications_new_mentions" = "New mentions";
@@ -284,6 +285,7 @@
 "common_leaving_room" = "Leaving room";
 "common_leaving_space" = "Leaving space";
 "common_line_copied_to_clipboard" = "Line copied to clipboard";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Link copied to clipboard";
 "common_link_new_device" = "Link new device";
 "common_live_location" = "Live location";

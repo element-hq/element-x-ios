@@ -88,6 +88,8 @@ internal nonisolated enum L10n {
   internal static var a11yJumpToUnread: String { return L10n.tr("Localizable", "a11y_jump_to_unread") }
   /// Jump to first unread message
   internal static var a11yJumpToUnreadMessages: String { return L10n.tr("Localizable", "a11y_jump_to_unread_messages") }
+  /// Link
+  internal static var a11yLink: String { return L10n.tr("Localizable", "a11y_link") }
   /// Mentions only
   internal static var a11yNotificationsMentionsOnly: String { return L10n.tr("Localizable", "a11y_notifications_mentions_only") }
   /// Muted
@@ -644,6 +646,8 @@ internal nonisolated enum L10n {
   internal static var commonLeavingSpace: String { return L10n.tr("Localizable", "common_leaving_space") }
   /// Line copied to clipboard
   internal static var commonLineCopiedToClipboard: String { return L10n.tr("Localizable", "common_line_copied_to_clipboard") }
+  /// Link
+  internal static var commonLink: String { return L10n.tr("Localizable", "common_link") }
   /// Link copied to clipboard
   internal static var commonLinkCopiedToClipboard: String { return L10n.tr("Localizable", "common_link_copied_to_clipboard") }
   /// Link new device
