@@ -137,6 +137,32 @@ final class ComposerToolbarViewModelTests {
         #expect(wysiwygViewModel.content.html == "<a href=\"https://matrix.to/#/%23room-alias:matrix.org\">#room-alias:matrix.org</a> ")
     }
     
+    @Test("A selected user suggestion is mentioned with a Matrix URI when configured, and the editor still treats it as a mention")
+    func selectedUserSuggestionAsURI() {
+        setUpViewModel(permalinkType: .uri)
+        let suggestion = SuggestionItem(suggestionType: .user(.init(id: "@test:matrix.org", displayName: "Test", avatarURL: nil)), range: .init(), rawSuggestionText: "")
+        viewModel.context.send(viewAction: .selectedSuggestion(suggestion))
+        
+        #expect(wysiwygViewModel.content.html == "<a href=\"matrix:u/test:matrix.org\">@test:matrix.org</a>\u{00A0}")
+        #expect(wysiwygViewModel.getMentionsState().userIds == ["@test:matrix.org"])
+    }
+    
+    @Test("A selected room suggestion is mentioned with a Matrix URI when configured, and the editor still treats it as a mention")
+    func selectedRoomSuggestionAsURI() {
+        setUpViewModel(permalinkType: .uri)
+        let suggestion = SuggestionItem(suggestionType: .room(.init(id: "!room:matrix.org",
+                                                                    canonicalAlias: "#room-alias:matrix.org",
+                                                                    name: "Room",
+                                                                    avatar: .room(id: "!room:matrix.org",
+                                                                                  name: "Room",
+                                                                                  avatarURL: nil))),
+                                        range: .init(), rawSuggestionText: "")
+        viewModel.context.send(viewAction: .selectedSuggestion(suggestion))
+        
+        #expect(wysiwygViewModel.content.html == "<a href=\"matrix:r/room-alias:matrix.org\">#room-alias:matrix.org</a>\u{00A0}")
+        #expect(wysiwygViewModel.getMentionsState().roomAliases == ["#room-alias:matrix.org"])
+    }
+    
     @Test
     func allUsersSuggestion() throws {
         let suggestion = SuggestionItem(suggestionType: .allUsers(.room(id: "", name: nil, avatarURL: nil)), range: .init(), rawSuggestionText: "")
@@ -706,6 +732,27 @@ final class ComposerToolbarViewModelTests {
         try await deferred.fulfill()
     }
     
+    @Test("A user mention restored from a Matrix URI is sent as a mention")
+    func restoreUserMentionURIInPlainText() async throws {
+        viewModel.context.composerFormattingEnabled = false
+        let text = "Hello [TestName](matrix:u/test:matrix.org)!"
+        viewModel.process(timelineAction: .setText(plainText: text, htmlText: nil))
+        
+        let deferred = deferFulfillment(viewModel.actions) { action in
+            switch action {
+            case let .sendMessage(plainText, _, _, intentionalMentions):
+                // As of right now the markdown loses the display name when restored
+                return plainText == "Hello [@test:matrix.org](matrix:u/test:matrix.org)!" &&
+                    intentionalMentions == IntentionalMentions(userIDs: ["@test:matrix.org"], atRoom: false)
+            default:
+                return false
+            }
+        }
+        
+        viewModel.process(viewAction: .sendMessage)
+        try await deferred.fulfill()
+    }
+    
     @Test
     func restoreAllUsersMentionInPlainText() async throws {
         viewModel.context.composerFormattingEnabled = false
@@ -1059,7 +1106,9 @@ final class ComposerToolbarViewModelTests {
         return subject
     }
     
-    private func setUpViewModel(initialText: String? = nil, loadDraftClosure: (() async -> Result<ComposerDraftProxy?, ComposerDraftServiceError>)? = nil) {
+    private func setUpViewModel(initialText: String? = nil,
+                                permalinkType: PermalinkType? = nil,
+                                loadDraftClosure: (() async -> Result<ComposerDraftProxy?, ComposerDraftServiceError>)? = nil) {
         wysiwygViewModel = WysiwygComposerViewModel()
         completionSuggestionServiceMock = CompletionSuggestionServiceMock(configuration: .init())
         draftServiceMock = ComposerDraftServiceMock(.init())
@@ -1068,6 +1117,7 @@ final class ComposerToolbarViewModelTests {
         }
         
         let userSettings = UserSettings.mock()
+        userSettings.app.permalinkType = permalinkType
         
         viewModel = ComposerToolbarViewModel(initialText: initialText,
                                              roomProxy: JoinedRoomProxyMock(.init()),

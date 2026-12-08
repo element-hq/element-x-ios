@@ -62,6 +62,33 @@ struct JoinedRoomProxyTests {
         #expect(try await typingMembers.fulfill() == ["@bob:matrix.org", "@carol:matrix.org"])
     }
     
+    @Test("Room permalinks are generated as the configured permalink type",
+          arguments: [(PermalinkType.matrixTo, "https://matrix.to/#/!room:matrix.org"),
+                      (.uri, "matrix:roomid/room:matrix.org")])
+    func roomPermalink(type: PermalinkType, expectedURL: String) async throws {
+        room.matrixToPermalinkReturnValue = "https://matrix.to/#/!room:matrix.org"
+        room.matrixPermalinkJoinReturnValue = "matrix:roomid/room:matrix.org"
+        let roomProxy = try await makeSubscribedRoom(members: [], permalinkType: type).proxy
+        
+        let permalink = try await roomProxy.permalink().get()
+        
+        #expect(permalink.absoluteString == expectedURL)
+        #expect(!room.matrixPermalinkJoinReceivedInvocations.contains(true))
+    }
+    
+    @Test("Event permalinks are generated as the configured permalink type",
+          arguments: [(PermalinkType.matrixTo, "https://matrix.to/#/!room:matrix.org/$event"),
+                      (.uri, "matrix:roomid/room:matrix.org/e/event")])
+    func eventPermalink(type: PermalinkType, expectedURL: String) async throws {
+        room.matrixToEventPermalinkEventIdReturnValue = "https://matrix.to/#/!room:matrix.org/$event"
+        room.matrixEventPermalinkEventIdReturnValue = "matrix:roomid/room:matrix.org/e/event"
+        let roomProxy = try await makeSubscribedRoom(members: [], permalinkType: type).proxy
+        
+        let permalink = try await roomProxy.eventPermalink("$event").get()
+        
+        #expect(permalink.absoluteString == expectedURL)
+    }
+    
     // MARK: - Helpers
     
     private enum TestError: Error {
@@ -74,7 +101,10 @@ struct JoinedRoomProxyTests {
         let typingListener: TypingNotificationsListener
     }
     
-    private func makeSubscribedRoom(members: [RoomMember]) async throws -> SubscribedRoom {
+    private func makeSubscribedRoom(members: [RoomMember], permalinkType: PermalinkType? = nil) async throws -> SubscribedRoom {
+        let userSettings = UserSettings.mock()
+        userSettings.app.permalinkType = permalinkType
+        
         setMembers(members)
         room.idReturnValue = "!room:matrix.org"
         room.roomInfoReturnValue = .mock(id: "!room:matrix.org")
@@ -87,7 +117,7 @@ struct JoinedRoomProxyTests {
         
         let roomProxy = try await JoinedRoomProxy(roomListService: RoomListServiceSDKMock(),
                                                   room: room,
-                                                  userSettings: UserSettings.mock(),
+                                                  userSettings: userSettings,
                                                   analyticsService: AnalyticsServiceMock(.init()),
                                                   eventStringBuilder: makeEventStringBuilder())
         

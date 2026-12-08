@@ -4132,6 +4132,7 @@
             { "path": "NotificationToneManagerTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "NSItemProviderTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "OnboardingFlowCoordinatorTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
+            { "path": "PermalinkBuilderTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "PermalinkTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "PillContextTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "PinnedEventsBannerStateTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
