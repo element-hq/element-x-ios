@@ -7789,74 +7789,74 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
             return subscribeToCallDeclineEventsRtcNotificationEventIDListenerReturnValue
         }
     }
-    //MARK: - matrixToPermalink
+    //MARK: - permalink
 
-    private let matrixToPermalinkCallsCountLock = NSLock()
-    private nonisolated(unsafe) var matrixToPermalinkUnderlyingCallsCount = 0
-    var matrixToPermalinkCallsCount: Int {
-        get { matrixToPermalinkCallsCountLock.withLock { matrixToPermalinkUnderlyingCallsCount } }
-        set { matrixToPermalinkCallsCountLock.withLock { matrixToPermalinkUnderlyingCallsCount = newValue } }
+    private let permalinkCallsCountLock = NSLock()
+    private nonisolated(unsafe) var permalinkUnderlyingCallsCount = 0
+    var permalinkCallsCount: Int {
+        get { permalinkCallsCountLock.withLock { permalinkUnderlyingCallsCount } }
+        set { permalinkCallsCountLock.withLock { permalinkUnderlyingCallsCount = newValue } }
     }
-    var matrixToPermalinkCalled: Bool {
-        return matrixToPermalinkCallsCount > 0
+    var permalinkCalled: Bool {
+        return permalinkCallsCount > 0
     }
 
-    private let matrixToPermalinkReturnValueLock = NSLock()
-    private nonisolated(unsafe) var matrixToPermalinkUnderlyingReturnValue: Result<URL, RoomProxyError>!
-    var matrixToPermalinkReturnValue: Result<URL, RoomProxyError>! {
-        get { matrixToPermalinkReturnValueLock.withLock { matrixToPermalinkUnderlyingReturnValue } }
-        set { matrixToPermalinkReturnValueLock.withLock { matrixToPermalinkUnderlyingReturnValue = newValue } }
+    private let permalinkReturnValueLock = NSLock()
+    private nonisolated(unsafe) var permalinkUnderlyingReturnValue: Result<URL, RoomProxyError>!
+    var permalinkReturnValue: Result<URL, RoomProxyError>! {
+        get { permalinkReturnValueLock.withLock { permalinkUnderlyingReturnValue } }
+        set { permalinkReturnValueLock.withLock { permalinkUnderlyingReturnValue = newValue } }
     }
-    nonisolated(unsafe) var matrixToPermalinkClosure: (() async -> Result<URL, RoomProxyError>)?
+    nonisolated(unsafe) var permalinkClosure: (() async -> Result<URL, RoomProxyError>)?
 
-    @concurrent func matrixToPermalink() async -> Result<URL, RoomProxyError> {
-        matrixToPermalinkCallsCountLock.withLock { matrixToPermalinkUnderlyingCallsCount += 1 }
-        if let matrixToPermalinkClosure = matrixToPermalinkClosure {
-            return await matrixToPermalinkClosure()
+    @concurrent func permalink() async -> Result<URL, RoomProxyError> {
+        permalinkCallsCountLock.withLock { permalinkUnderlyingCallsCount += 1 }
+        if let permalinkClosure = permalinkClosure {
+            return await permalinkClosure()
         } else {
-            return matrixToPermalinkReturnValue
+            return permalinkReturnValue
         }
     }
-    //MARK: - matrixToEventPermalink
+    //MARK: - eventPermalink
 
-    private let matrixToEventPermalinkCallsCountLock = NSLock()
-    private nonisolated(unsafe) var matrixToEventPermalinkUnderlyingCallsCount = 0
-    var matrixToEventPermalinkCallsCount: Int {
-        get { matrixToEventPermalinkCallsCountLock.withLock { matrixToEventPermalinkUnderlyingCallsCount } }
-        set { matrixToEventPermalinkCallsCountLock.withLock { matrixToEventPermalinkUnderlyingCallsCount = newValue } }
+    private let eventPermalinkCallsCountLock = NSLock()
+    private nonisolated(unsafe) var eventPermalinkUnderlyingCallsCount = 0
+    var eventPermalinkCallsCount: Int {
+        get { eventPermalinkCallsCountLock.withLock { eventPermalinkUnderlyingCallsCount } }
+        set { eventPermalinkCallsCountLock.withLock { eventPermalinkUnderlyingCallsCount = newValue } }
     }
-    var matrixToEventPermalinkCalled: Bool {
-        return matrixToEventPermalinkCallsCount > 0
+    var eventPermalinkCalled: Bool {
+        return eventPermalinkCallsCount > 0
     }
-    private let matrixToEventPermalinkReceivedEventIDLock = NSLock()
-    private nonisolated(unsafe) var matrixToEventPermalinkUnderlyingReceivedEventID: String?
-    var matrixToEventPermalinkReceivedEventID: String? {
-        get { matrixToEventPermalinkReceivedEventIDLock.withLock { matrixToEventPermalinkUnderlyingReceivedEventID } }
-        set { matrixToEventPermalinkReceivedEventIDLock.withLock { matrixToEventPermalinkUnderlyingReceivedEventID = newValue } }
+    private let eventPermalinkReceivedEventIDLock = NSLock()
+    private nonisolated(unsafe) var eventPermalinkUnderlyingReceivedEventID: String?
+    var eventPermalinkReceivedEventID: String? {
+        get { eventPermalinkReceivedEventIDLock.withLock { eventPermalinkUnderlyingReceivedEventID } }
+        set { eventPermalinkReceivedEventIDLock.withLock { eventPermalinkUnderlyingReceivedEventID = newValue } }
     }
-    private let matrixToEventPermalinkReceivedInvocationsLock = NSLock()
-    private nonisolated(unsafe) var matrixToEventPermalinkUnderlyingReceivedInvocations: [String] = []
-    var matrixToEventPermalinkReceivedInvocations: [String] {
-        get { matrixToEventPermalinkReceivedInvocationsLock.withLock { matrixToEventPermalinkUnderlyingReceivedInvocations } }
-        set { matrixToEventPermalinkReceivedInvocationsLock.withLock { matrixToEventPermalinkUnderlyingReceivedInvocations = newValue } }
+    private let eventPermalinkReceivedInvocationsLock = NSLock()
+    private nonisolated(unsafe) var eventPermalinkUnderlyingReceivedInvocations: [String] = []
+    var eventPermalinkReceivedInvocations: [String] {
+        get { eventPermalinkReceivedInvocationsLock.withLock { eventPermalinkUnderlyingReceivedInvocations } }
+        set { eventPermalinkReceivedInvocationsLock.withLock { eventPermalinkUnderlyingReceivedInvocations = newValue } }
     }
 
-    private let matrixToEventPermalinkReturnValueLock = NSLock()
-    private nonisolated(unsafe) var matrixToEventPermalinkUnderlyingReturnValue: Result<URL, RoomProxyError>!
-    var matrixToEventPermalinkReturnValue: Result<URL, RoomProxyError>! {
-        get { matrixToEventPermalinkReturnValueLock.withLock { matrixToEventPermalinkUnderlyingReturnValue } }
-        set { matrixToEventPermalinkReturnValueLock.withLock { matrixToEventPermalinkUnderlyingReturnValue = newValue } }
+    private let eventPermalinkReturnValueLock = NSLock()
+    private nonisolated(unsafe) var eventPermalinkUnderlyingReturnValue: Result<URL, RoomProxyError>!
+    var eventPermalinkReturnValue: Result<URL, RoomProxyError>! {
+        get { eventPermalinkReturnValueLock.withLock { eventPermalinkUnderlyingReturnValue } }
+        set { eventPermalinkReturnValueLock.withLock { eventPermalinkUnderlyingReturnValue = newValue } }
     }
-    nonisolated(unsafe) var matrixToEventPermalinkClosure: ((String) async -> Result<URL, RoomProxyError>)?
+    nonisolated(unsafe) var eventPermalinkClosure: ((String) async -> Result<URL, RoomProxyError>)?
 
-    @concurrent func matrixToEventPermalink(_ eventID: String) async -> Result<URL, RoomProxyError> {
-        matrixToEventPermalinkCallsCountLock.withLock { matrixToEventPermalinkUnderlyingCallsCount += 1 }
-        matrixToEventPermalinkReceivedEventID = eventID
-        matrixToEventPermalinkReceivedInvocationsLock.withLock { matrixToEventPermalinkUnderlyingReceivedInvocations.append(eventID) }
-        if let matrixToEventPermalinkClosure = matrixToEventPermalinkClosure {
-            return await matrixToEventPermalinkClosure(eventID)
+    @concurrent func eventPermalink(_ eventID: String) async -> Result<URL, RoomProxyError> {
+        eventPermalinkCallsCountLock.withLock { eventPermalinkUnderlyingCallsCount += 1 }
+        eventPermalinkReceivedEventID = eventID
+        eventPermalinkReceivedInvocationsLock.withLock { eventPermalinkUnderlyingReceivedInvocations.append(eventID) }
+        if let eventPermalinkClosure = eventPermalinkClosure {
+            return await eventPermalinkClosure(eventID)
         } else {
-            return matrixToEventPermalinkReturnValue
+            return eventPermalinkReturnValue
         }
     }
     //MARK: - saveDraft

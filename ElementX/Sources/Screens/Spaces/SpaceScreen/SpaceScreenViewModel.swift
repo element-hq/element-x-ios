@@ -77,7 +77,7 @@ class SpaceScreenViewModel: SpaceScreenViewModelType, SpaceScreenViewModelProtoc
                 // Required to listen for membership updates in the members flow
                 await roomProxy.subscribeForUpdates()
                 state.roomProxy = roomProxy
-                if case let .success(permalinkURL) = await roomProxy.matrixToPermalink() {
+                if case let .success(permalinkURL) = await roomProxy.permalink() {
                     state.permalink = permalinkURL
                 }
                 

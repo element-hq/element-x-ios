@@ -72,6 +72,7 @@ final nonisolated class AppSettings: @unchecked Sendable {
                   historySharingDetailsURL: URL,
                   elementWebHosts: [String],
                   accountProvisioningHost: String,
+                  defaultPermalinkType: PermalinkType,
                   bugReportApplicationID: String,
                   analyticsTermsURL: URL?,
                   bundledMapTilerConfiguration: MapTilerConfiguration) {
@@ -93,6 +94,7 @@ final nonisolated class AppSettings: @unchecked Sendable {
         self.historySharingDetailsURL = historySharingDetailsURL
         self.elementWebHosts = elementWebHosts
         self.accountProvisioningHost = accountProvisioningHost
+        self.defaultPermalinkType = defaultPermalinkType
         self.bugReportApplicationID = bugReportApplicationID
         self.analyticsTermsURL = analyticsTermsURL
         self.bundledMapTilerConfiguration = bundledMapTilerConfiguration
@@ -186,6 +188,11 @@ final nonisolated class AppSettings: @unchecked Sendable {
             accountProviders[0]
         }
     }
+    
+    /// The type of permalinks the app generates, both internally and externally.
+    ///
+    /// Can be overridden by the ``permalinkType`` feature flag.
+    private(set) var defaultPermalinkType = PermalinkType.matrixTo
     
     // MARK: - Security
     
@@ -415,6 +422,10 @@ final nonisolated class AppSettings: @unchecked Sendable {
     /// Lets it snow on top of the whole app.
     @UserPreference(defaultValue: false)
     var snowEnabled: Bool
+    
+    /// A feature flag that overrides ``defaultPermalinkType`` when set.
+    @UserPreference
+    var permalinkType: PermalinkType?
     
     init(store: UserDefaultsProtocol) {
         self.store = store

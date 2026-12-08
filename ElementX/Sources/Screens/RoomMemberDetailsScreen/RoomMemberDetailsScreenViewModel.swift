@@ -16,6 +16,7 @@ class RoomMemberDetailsScreenViewModel: RoomMemberDetailsScreenViewModelType, Ro
     private let userSession: UserSessionProtocol
     private let analytics: AnalyticsServiceProtocol
     private let userIndicatorController: UserIndicatorControllerProtocol
+    private let permalinkBuilder: PermalinkBuilder
     
     private var actionsSubject: PassthroughSubject<RoomMemberDetailsScreenViewModelAction, Never> = .init()
     
@@ -34,6 +35,7 @@ class RoomMemberDetailsScreenViewModel: RoomMemberDetailsScreenViewModelType, Ro
         self.userSession = userSession
         self.userIndicatorController = userIndicatorController
         self.analytics = analytics
+        permalinkBuilder = PermalinkBuilder(userSettings: userSession.userSettings)
         
         let initialViewState = RoomMemberDetailsScreenViewState(userID: userID, bindings: .init())
         
@@ -98,6 +100,7 @@ class RoomMemberDetailsScreenViewModel: RoomMemberDetailsScreenViewModelType, Ro
         case .success(let member):
             roomMemberProxy = member
             state.memberDetails = RoomMemberDetails(withProxy: member)
+            state.permalink = permalinkBuilder.fromUserID(member.userID)
             state.isOwnMemberDetails = member.userID == roomProxy.ownUserID
             switch userSession.clientProxy.directRoomForUserID(member.userID) {
             case .success(let roomID):

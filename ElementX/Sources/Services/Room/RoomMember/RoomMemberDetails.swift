@@ -15,8 +15,6 @@ nonisolated struct RoomMemberDetails: Identifiable, Hashable {
     let avatarURL: URL?
     let status: UserStatus
     
-    let permalink: URL?
-    
     var isInvited: Bool
     var isIgnored: Bool
     var isBanned: Bool
@@ -37,7 +35,6 @@ nonisolated extension RoomMemberDetails {
         name = proxy.displayName
         avatarURL = proxy.avatarURL
         status = proxy.status
-        permalink = proxy.permalink
         isActive = proxy.isActive
         isInvited = proxy.membership == .invite
         isIgnored = proxy.isIgnored

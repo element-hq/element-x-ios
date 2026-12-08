@@ -1,0 +1,30 @@
+//
+// Copyright 2026 Element Creations Ltd.
+//
+// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial.
+// Please see LICENSE files in the repository root for full details.
+//
+
+import Foundation
+import MatrixRustSDK
+
+/// Builds permalinks to users and room aliases in the app's configured ``PermalinkType``.
+struct PermalinkBuilder {
+    let userSettings: UserSettings
+    
+    func fromUserID(_ userID: String) -> URL? {
+        let urlString = switch PermalinkType(userSettings: userSettings) {
+        case .matrixTo: try? matrixToUserPermalink(userId: userID)
+        case .uri: try? matrixUserPermalink(userId: userID)
+        }
+        return urlString.flatMap(URL.init(string:))
+    }
+    
+    func fromRoomAlias(_ roomAlias: String) -> URL? {
+        let urlString = switch PermalinkType(userSettings: userSettings) {
+        case .matrixTo: try? matrixToRoomAliasPermalink(roomAlias: roomAlias)
+        case .uri: try? matrixRoomAliasPermalink(roomAlias: roomAlias)
+        }
+        return urlString.flatMap(URL.init(string:))
+    }
+}

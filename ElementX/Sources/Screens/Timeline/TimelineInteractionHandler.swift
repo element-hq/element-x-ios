@@ -177,7 +177,7 @@ class TimelineInteractionHandler {
             }
             
             Task {
-                guard case let .success(permalinkURL) = await roomProxy.matrixToEventPermalink(eventID) else {
+                guard case let .success(permalinkURL) = await roomProxy.eventPermalink(eventID) else {
                     actionsSubject.send(.displayErrorToast(L10n.errorFailedCreatingThePermalink))
                     return
                 }

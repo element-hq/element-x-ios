@@ -358,6 +358,13 @@
                         "ShareExtension/compile-sources",
                       ],
                     }, {
+                      "path": "PermalinkType.swift",
+                      "target-membership": [
+                        "ElementX/compile-sources",
+                        "NSE/compile-sources",
+                        "ShareExtension/compile-sources",
+                      ],
+                    }, {
                       "path": "RageshakeConfiguration.swift",
                       "target-membership": [
                         "ElementX/compile-sources",
@@ -791,6 +798,12 @@
                     { "path": "RoomNotificationModeProxy.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "RoomNotificationSettingsProxy.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "RoomNotificationSettingsProxyProtocol.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Permalinks",
+                  "children": [
+                    { "path": "PermalinkBuilder.swift", "target-membership": [ "ElementX/compile-sources" ] },
                   ],
                 }, {
                   "kind": "group",

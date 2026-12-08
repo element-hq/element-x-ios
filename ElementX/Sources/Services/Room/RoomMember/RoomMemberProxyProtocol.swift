@@ -36,10 +36,6 @@ nonisolated extension RoomMemberProxyProtocol {
         membership == .join || membership == .invite || membership == .knock
     }
     
-    var permalink: URL? {
-        try? URL(string: matrixToUserPermalink(userId: userID))
-    }
-    
     /// The name used for sorting the member alphabetically. This will be the displayname if,
     /// it exists otherwise it will be the userID with the leading `@` removed.
     var sortingName: String {

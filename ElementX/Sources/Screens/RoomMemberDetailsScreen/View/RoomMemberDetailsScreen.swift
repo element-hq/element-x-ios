@@ -119,7 +119,7 @@ struct RoomMemberDetailsScreen: View {
                 .buttonStyle(FormActionButtonStyle(title: L10n.commonVideo))
             }
             
-            if let permalink = context.viewState.memberDetails?.permalink {
+            if let permalink = context.viewState.permalink {
                 ShareLink(item: permalink) {
                     CompoundIcon(\.shareIos)
                 }

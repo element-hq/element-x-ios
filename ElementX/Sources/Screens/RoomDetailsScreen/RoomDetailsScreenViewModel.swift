@@ -18,6 +18,7 @@ class RoomDetailsScreenViewModel: RoomDetailsScreenViewModelType, RoomDetailsScr
     private let userIndicatorController: UserIndicatorControllerProtocol
     private let notificationSettingsProxy: NotificationSettingsProxyProtocol
     private let attributedStringBuilder: AttributedStringBuilderProtocol
+    private let permalinkBuilder: PermalinkBuilder
     
     private var pinnedEventsTimelineItemProvider: TimelineItemProviderProtocol? {
         didSet {
@@ -55,6 +56,7 @@ class RoomDetailsScreenViewModel: RoomDetailsScreenViewModelType, RoomDetailsScr
         self.userIndicatorController = userIndicatorController
         self.notificationSettingsProxy = notificationSettingsProxy
         self.attributedStringBuilder = attributedStringBuilder
+        permalinkBuilder = PermalinkBuilder(userSettings: userSession.userSettings)
         
         let topic = attributedStringBuilder.fromPlain(roomProxy.infoPublisher.value.topic)
         
@@ -89,7 +91,7 @@ class RoomDetailsScreenViewModel: RoomDetailsScreenViewModelType, RoomDetailsScr
             .store(in: &cancellables)
         
         Task {
-            if case let .success(permalinkURL) = await roomProxy.matrixToPermalink() {
+            if case let .success(permalinkURL) = await roomProxy.permalink() {
                 state.permalink = permalinkURL
             }
         }
@@ -315,7 +317,7 @@ class RoomDetailsScreenViewModel: RoomDetailsScreenViewModelType, RoomDetailsScr
                 guard let self else { return }
                 
                 if let accountOwner = members.first(where: { $0.userID == ownUserID }) {
-                    self.state.accountOwner = .init(withProxy: accountOwner)
+                    state.accountOwner = .init(withProxy: accountOwner)
                 }
                 
                 guard roomProxy.infoPublisher.value.isDM else {
@@ -323,9 +325,10 @@ class RoomDetailsScreenViewModel: RoomDetailsScreenViewModelType, RoomDetailsScr
                 }
                 
                 if let dmRecipient = members.first(where: { $0.userID != ownUserID }) {
-                    self.state.dmRecipientInfo = .init(member: .init(withProxy: dmRecipient))
+                    state.dmRecipientInfo = .init(member: .init(withProxy: dmRecipient),
+                                                  permalink: permalinkBuilder.fromUserID(dmRecipient.userID))
                     
-                    Task { await self.updateMemberIdentityVerificationStates() }
+                    Task { await updateMemberIdentityVerificationStates() }
                 }
             }
             .store(in: &cancellables)
@@ -367,7 +370,7 @@ class RoomDetailsScreenViewModel: RoomDetailsScreenViewModelType, RoomDetailsScr
                 
                 switch callback {
                 case .settingsDidChange:
-                    self.fetchNotificationSettings()
+                    fetchNotificationSettings()
                 }
             }
             .store(in: &cancellables)

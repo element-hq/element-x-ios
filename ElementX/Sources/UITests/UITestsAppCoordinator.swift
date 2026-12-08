@@ -175,6 +175,7 @@ class MockScreen: Identifiable {
                                      historySharingDetailsURL: appSettings.historySharingDetailsURL,
                                      elementWebHosts: appSettings.elementWebHosts,
                                      accountProvisioningHost: appSettings.accountProvisioningHost,
+                                     defaultPermalinkType: appSettings.defaultPermalinkType,
                                      bugReportApplicationID: appSettings.bugReportApplicationID,
                                      analyticsTermsURL: appSettings.analyticsTermsURL,
                                      bundledMapTilerConfiguration: appSettings.bundledMapTilerConfiguration)
