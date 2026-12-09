@@ -75,6 +75,22 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
         knockRequestsStateSubject.asCurrentValuePublisher()
     }
     
+    var effectiveRetentionMaxLifetimePublisher: AnyPublisher<TimeInterval?, Never> {
+        Deferred { [room] in
+            // The outer optional is nil until the SDK delivers its first value, which may itself be nil.
+            let maxLifetimeSubject = CurrentValueSubject<TimeInterval??, Never>(nil)
+            let taskHandle = room.subscribeToEffectiveRetention(listener: SDKListener.onMainActor { policy in
+                maxLifetimeSubject.send(.some(policy?.maxLifetime))
+            })
+            
+            return maxLifetimeSubject
+                .compactMap { $0 }
+                .removeDuplicates()
+                .handleEvents(receiveCancel: taskHandle.cancel)
+        }
+        .eraseToAnyPublisher()
+    }
+    
     init(roomListService: RoomListServiceProtocol,
          room: RoomProtocol,
          userSettings: UserSettings,

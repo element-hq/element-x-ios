@@ -185,5 +185,8 @@ extension ClientProxyMock {
         storeSizesReturnValue = .success(.init(cryptoStore: 1, stateStore: 9, eventCacheStore: 8, mediaStore: 6, searchIndex: 5))
         
         configurePresenceSendImmediatelyReturnValue = .success(())
+        
+        fetchRetentionConfigurationReturnValue = .success(())
+        refreshRetentionConfigurationIfNeededReturnValue = .success(())
     }
 }

@@ -250,6 +250,12 @@ nonisolated extension SDKListener: KnockRequestsListener where T == [KnockReques
     }
 }
 
+nonisolated extension SDKListener: EffectiveRetentionListener where T == RoomRetentionPolicy? {
+    func call(retention: RoomRetentionPolicy?) {
+        onUpdateClosure(retention)
+    }
+}
+
 nonisolated extension SDKListener: LiveLocationsListener where T == [LiveLocationShareUpdate] {
     func onUpdate(updates: [LiveLocationShareUpdate]) {
         onUpdateClosure(updates)

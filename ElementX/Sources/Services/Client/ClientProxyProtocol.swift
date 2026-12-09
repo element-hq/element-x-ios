@@ -315,6 +315,13 @@ protocol ClientProxyProtocol: AnyObject {
     func setTimelineMediaVisibility(_ value: TimelineMediaVisibility) async -> Result<Void, ClientProxyError>
     func setHideInviteAvatars(_ value: Bool) async -> Result<Void, ClientProxyError>
     
+    // MARK: - Retention
+    
+    /// Fetches the server's message retention configuration, replacing the cached copy.
+    @discardableResult func fetchRetentionConfiguration() async -> Result<Void, ClientProxyError>
+    /// Fetches the server's message retention configuration unless the cached copy is less than 6 hours old.
+    @discardableResult func refreshRetentionConfigurationIfNeeded() async -> Result<Void, ClientProxyError>
+    
     // MARK: - Presence
     
     /// Configures the client-owned presence used by future sync requests and shared with clones and notification children.
