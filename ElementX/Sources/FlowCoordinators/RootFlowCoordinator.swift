@@ -221,6 +221,13 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
              .roomDetails, .roomMemberDetails, .userProfile,
              .event, .eventOnRoomAlias, .childEvent, .childEventOnRoomAlias,
              .settings, .chatBackupSettings, .share, .transferOwnership, .thread, .search:
+            if case .share(let payload) = appRoute, let userID, !userSessionManager.userIDs.contains(userID) {
+                // The suggested room can't be used, so ask where to share with an account that's signed in.
+                MXLog.info("Received a share suggested for an unknown user: \(userID), asking where to share instead.")
+                handleAppRoute(.share(payload.withoutDestination()), userID: nil, awaitsRoom: false, animated: animated)
+                return
+            }
+            
             switch stateMachine.state {
             case .initial:
                 if let userID, !userSessionManager.userIDs.contains(userID) {

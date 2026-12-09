@@ -331,8 +331,10 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
                 }
                 
                 do {
-                    try handleAppRoute(.share(payload.withDefaultTemporaryDirectory()),
-                                       windowType: windowType)
+                    let shareRoute = try AppRoute.share(payload.withDefaultTemporaryDirectory())
+                    let animated = appMediator.appState == .active
+                    // A share made from a suggestion goes to the account its room was used with.
+                    Task { await handleAppRoute(shareRoute, userID: payload.userID, awaitsRoom: false, windowType: windowType, animated: animated) }
                 } catch {
                     MXLog.error("Failed moving payload out of the app group container: \(error)")
                 }
