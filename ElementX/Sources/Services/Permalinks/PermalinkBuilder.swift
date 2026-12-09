@@ -9,7 +9,7 @@ import Foundation
 import MatrixRustSDK
 
 /// Builds permalinks to users and room aliases in the app's configured ``PermalinkType``.
-struct PermalinkBuilder {
+nonisolated struct PermalinkBuilder: Sendable {
     let userSettings: UserSettings
     
     func fromUserID(_ userID: String) -> URL? {

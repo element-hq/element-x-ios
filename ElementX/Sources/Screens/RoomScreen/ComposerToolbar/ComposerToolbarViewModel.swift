@@ -79,7 +79,7 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
         permalinkBuilder = PermalinkBuilder(userSettings: userSettings)
         
         mentionBuilder = MentionBuilder()
-        attributedStringBuilder = AttributedStringBuilder(cacheKey: "Composer", mentionBuilder: mentionBuilder)
+        attributedStringBuilder = AttributedStringBuilder(cacheKey: "Composer", mentionBuilder: mentionBuilder, permalinkBuilder: permalinkBuilder)
         
         super.init(initialViewState: ComposerToolbarViewState(wysiwygViewModel: wysiwygViewModel,
                                                               isRoomEncrypted: roomProxy.infoPublisher.value.isEncrypted,

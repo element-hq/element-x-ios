@@ -316,7 +316,7 @@ struct MessageText_Previews: PreviewProvider, TestablePreview {
     
     private static let htmlStringWithList = "<p>This is a list</p>\n<ul><li>One</li>\n<li>Two</li>\n<li>And number 3</li>\n</ul>\n"
     
-    private static let attributedStringBuilder = AttributedStringBuilder(mentionBuilder: MentionBuilder())
+    private static let attributedStringBuilder = AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: PermalinkBuilder(userSettings: .mock()))
     
     static var attachmentPreview: some View {
         MessageText(attributedString: attributedStringWithAttachment)

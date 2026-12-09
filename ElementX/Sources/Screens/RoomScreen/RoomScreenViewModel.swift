@@ -64,7 +64,7 @@ class RoomScreenViewModel: RoomScreenViewModelType, RoomScreenViewModelProtocol 
         self.userIndicatorController = userIndicatorController
         
         self.initialSelectedPinnedEventID = initialSelectedPinnedEventID
-        pinnedEventStringBuilder = .pinnedEventStringBuilder(userID: roomProxy.ownUserID)
+        pinnedEventStringBuilder = .pinnedEventStringBuilder(userID: roomProxy.ownUserID, permalinkBuilder: PermalinkBuilder(userSettings: userSettings))
         
         let viewState = RoomScreenViewState(roomTitle: roomProxy.infoPublisher.value.displayNameOrID,
                                             roomAvatar: roomProxy.infoPublisher.value.avatar,

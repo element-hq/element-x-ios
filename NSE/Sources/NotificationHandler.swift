@@ -35,7 +35,9 @@ nonisolated class NotificationHandler {
         self.notificationContent = notificationContent
         self.tag = tag
         
-        let eventStringBuilder = RoomMessageEventStringBuilder(attributedStringBuilder: AttributedStringBuilder(mentionBuilder: PlainMentionBuilder(), rendersEmoticonsAsImages: false),
+        let eventStringBuilder = RoomMessageEventStringBuilder(attributedStringBuilder: AttributedStringBuilder(mentionBuilder: PlainMentionBuilder(),
+                                                                                                                permalinkBuilder: PermalinkBuilder(userSettings: userSession.userSettings),
+                                                                                                                rendersEmoticonsAsImages: false),
                                                                style: .plain)
         
         notificationContentBuilder = NotificationContentBuilder(messageEventStringBuilder: eventStringBuilder,

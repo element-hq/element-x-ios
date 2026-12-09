@@ -924,7 +924,7 @@ class MockScreen: Identifiable {
                                                         timelineProxy: roomProxy.timeline,
                                                         initialFocussedEventID: nil,
                                                         timelineItemFactory: RoomTimelineItemFactory(userID: "@alice:matrix.org",
-                                                                                                     attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()),
+                                                                                                     attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: PermalinkBuilder(userSettings: .mock())),
                                                                                                      stateEventStringBuilder: RoomStateEventStringBuilder(userID: "@alice:matrix.org")),
                                                         mediaProvider: MediaProviderMock(.init()),
                                                         userSettings: userSettings)
@@ -979,7 +979,7 @@ class MockScreen: Identifiable {
                                   timelineProxy: timelineProxy,
                                   initialFocussedEventID: nil,
                                   timelineItemFactory: RoomTimelineItemFactory(userID: "@alice:matrix.org",
-                                                                               attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()),
+                                                                               attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: PermalinkBuilder(userSettings: .mock())),
                                                                                stateEventStringBuilder: RoomStateEventStringBuilder(userID: "@alice:matrix.org")),
                                   mediaProvider: MediaProviderMock(.init()),
                                   userSettings: .mock())

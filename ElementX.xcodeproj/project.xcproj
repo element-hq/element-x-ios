@@ -803,7 +803,13 @@
                   "kind": "group",
                   "path": "Permalinks",
                   "children": [
-                    { "path": "PermalinkBuilder.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                    {
+                      "path": "PermalinkBuilder.swift",
+                      "target-membership": [
+                        "ElementX/compile-sources",
+                        "NSE/compile-sources",
+                      ],
+                    },
                   ],
                 }, {
                   "kind": "group",
