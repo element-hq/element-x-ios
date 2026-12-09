@@ -10,7 +10,6 @@
 import Foundation
 import Testing
 
-@MainActor
 struct AppRouteURLParserTests {
     var appSettings: AppSettings
     var appRouteURLParser: AppRouteURLParser
@@ -20,7 +19,7 @@ struct AppRouteURLParserTests {
         appRouteURLParser = AppRouteURLParser(appSettings: appSettings)
     }
     
-    @Test
+    @Test("An OAuth callback for this app parses as the OAuth callback route")
     func oAuthCallbackRoute() {
         // Given an OAuth callback for this app.
         let callbackURL = appSettings.oAuthRedirectURL.appending(queryItems: [URLQueryItem(name: "state", value: "12345"),
@@ -33,7 +32,7 @@ struct AppRouteURLParserTests {
         #expect(route == .oAuthCallback(url: callbackURL))
     }
     
-    @Test
+    @Test("An OAuth callback for another app variant is ignored")
     func oAuthCallbackAppVariantRoute() {
         // Given an OAuth callback for a different app variant.
         let callbackURL = appSettings.oAuthRedirectURL
@@ -49,7 +48,7 @@ struct AppRouteURLParserTests {
         #expect(route == nil)
     }
     
-    @Test
+    @Test("A matrix.to user link parses as the user profile route")
     func matrixUserURL() throws {
         let userID = "@test:matrix.org"
         let url = try #require(URL(string: "https://matrix.to/#/\(userID)"))
@@ -59,7 +58,7 @@ struct AppRouteURLParserTests {
         #expect(route == .userProfile(userID: userID))
     }
     
-    @Test
+    @Test("A matrix.to room ID link parses as the room route")
     func matrixRoomIdentifierURL() throws {
         let id = "!abcdefghijklmnopqrstuvwxyz1234567890:matrix.org"
         let url = try #require(URL(string: "https://matrix.to/#/\(id)"))
@@ -69,7 +68,7 @@ struct AppRouteURLParserTests {
         #expect(route == .room(roomID: id, via: []))
     }
     
-    @Test
+    @Test("An Element Web room ID link parses as the room route")
     func webRoomIDURL() throws {
         let id = "!abcdefghijklmnopqrstuvwxyz1234567890:matrix.org"
         let url = try #require(URL(string: "https://app.element.io/#/room/\(id)"))
@@ -79,7 +78,7 @@ struct AppRouteURLParserTests {
         #expect(route == .room(roomID: id, via: []))
     }
     
-    @Test
+    @Test("An Element Web user link parses as the user profile route")
     func webUserIDURL() throws {
         let id = "@alice:matrix.org"
         let url = try #require(URL(string: "https://develop.element.io/#/user/\(id)"))
@@ -87,5 +86,24 @@ struct AppRouteURLParserTests {
         let route = appRouteURLParser.route(from: url)
         
         #expect(route == .userProfile(userID: id))
+    }
+    
+    @Test("A share link carries its room and account, and still parses without an account")
+    func shareRoute() throws {
+        let payload = ShareExtensionPayload.text(roomID: "!room:matrix.org", userID: "@alice:matrix.org", text: "Hello")
+        let json = try #require(String(bytes: JSONEncoder().encode(payload), encoding: .utf8))
+        #expect(try appRouteURLParser.route(from: shareURL(json: json)) == .share(payload))
+        
+        // A link made before the account was added.
+        let oldJSON = #"{"text":{"roomID":"!room:matrix.org","text":"Hello"}}"#
+        #expect(try appRouteURLParser.route(from: shareURL(json: oldJSON)) == .share(.text(roomID: "!room:matrix.org", text: "Hello")))
+    }
+    
+    // MARK: - Helpers
+    
+    /// The link the share extension opens the app with for the given payload JSON.
+    private func shareURL(json: String) throws -> URL {
+        let query = try #require(json.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed))
+        return try #require(URL(string: "\(InfoPlistReader.app.appScheme):/\(ShareExtensionConstants.urlPath)?\(query)"))
     }
 }

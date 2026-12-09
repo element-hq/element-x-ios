@@ -13,24 +13,43 @@ enum ShareExtensionConstants {
 }
 
 enum ShareExtensionPayload: Hashable, Codable {
-    case mediaFiles(roomID: String?, mediaFiles: [ShareExtensionMediaFile])
-    case text(roomID: String?, text: String)
+    case mediaFiles(roomID: String?, userID: String? = nil, mediaFiles: [ShareExtensionMediaFile])
+    case text(roomID: String?, userID: String? = nil, text: String)
     
     var roomID: String? {
         switch self {
-        case .mediaFiles(let roomID, _),
-             .text(let roomID, _):
+        case .mediaFiles(let roomID, _, _),
+             .text(let roomID, _, _):
             roomID
+        }
+    }
+    
+    /// The account the share was suggested for, if any.
+    var userID: String? {
+        switch self {
+        case .mediaFiles(_, let userID, _),
+             .text(_, let userID, _):
+            userID
         }
     }
     
     /// The same payload aimed at the given room.
     func withRoomID(_ roomID: String) -> ShareExtensionPayload {
         switch self {
-        case .mediaFiles(_, let mediaFiles):
-            .mediaFiles(roomID: roomID, mediaFiles: mediaFiles)
-        case .text(_, let text):
-            .text(roomID: roomID, text: text)
+        case .mediaFiles(_, let userID, let mediaFiles):
+            .mediaFiles(roomID: roomID, userID: userID, mediaFiles: mediaFiles)
+        case .text(_, let userID, let text):
+            .text(roomID: roomID, userID: userID, text: text)
+        }
+    }
+    
+    /// The same payload aimed at no room or account.
+    func withoutDestination() -> ShareExtensionPayload {
+        switch self {
+        case .mediaFiles(_, _, let mediaFiles):
+            .mediaFiles(roomID: nil, mediaFiles: mediaFiles)
+        case .text(_, _, let text):
+            .text(roomID: nil, text: text)
         }
     }
     
@@ -38,8 +57,8 @@ enum ShareExtensionPayload: Hashable, Codable {
     /// system's `temporaryDirectory` returning a modified payload with updated file URLs.
     func withDefaultTemporaryDirectory() throws -> Self {
         switch self {
-        case .mediaFiles(let roomID, let mediaFiles):
-            return try .mediaFiles(roomID: roomID, mediaFiles: mediaFiles.map { mediaFile in
+        case .mediaFiles(let roomID, let userID, let mediaFiles):
+            return try .mediaFiles(roomID: roomID, userID: userID, mediaFiles: mediaFiles.map { mediaFile in
                 let path = mediaFile.url.path.replacing(URL.appGroupTemporaryDirectory.path, with: "").trimmingPrefix("/")
                 let newURL = URL.temporaryDirectory.appending(path: path)
                 

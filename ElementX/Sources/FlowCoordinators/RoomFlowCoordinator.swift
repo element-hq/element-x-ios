@@ -600,10 +600,10 @@ class RoomFlowCoordinator: FlowCoordinatorProtocol {
                 switch presentationAction {
                 case .eventFocus(let focusedEvent):
                     roomScreenCoordinator?.focusOnEvent(focusedEvent)
-                case .share(.mediaFiles(_, let mediaFiles)):
+                case .share(.mediaFiles(_, _, let mediaFiles)):
                     stateMachine.tryEvent(.presentMediaUploadPreview(mediaURLs: mediaFiles.map(\.url), caption: nil),
                                           userInfo: EventUserInfo(animated: animated, timelineController: timelineController))
-                case .share(.text(_, let text)):
+                case .share(.text(_, _, let text)):
                     roomScreenCoordinator?.shareText(text)
                 case .thread(let rootEventID, let focusEvent):
                     if let focusEvent, let roomScreenCoordinator {
@@ -645,7 +645,7 @@ class RoomFlowCoordinator: FlowCoordinatorProtocol {
         }
         
         switch presentationAction {
-        case .share(.mediaFiles(_, let mediaFiles)):
+        case .share(.mediaFiles(_, _, let mediaFiles)):
             stateMachine.tryEvent(.presentMediaUploadPreview(mediaURLs: mediaFiles.map(\.url), caption: nil),
                                   userInfo: EventUserInfo(animated: animated, timelineController: timelineController))
         case .thread(let rootEventID, let focusEvent):

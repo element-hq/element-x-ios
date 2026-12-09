@@ -35,7 +35,7 @@ extension RoomFlowCoordinator {
         
         var sharedText: String? {
             switch self {
-            case .share(.text(_, let text)):
+            case .share(.text(_, _, let text)):
                 text
             default:
                 nil

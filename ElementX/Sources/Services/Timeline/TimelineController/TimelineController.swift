@@ -635,13 +635,22 @@ class TimelineController: TimelineControllerProtocol {
         
         let groupName = INSpeakableString(spokenPhrase: displayName)
         
+        // The sender tells a share made from this suggestion which account the room was used with.
+        let sender = INPerson(personHandle: INPersonHandle(value: roomProxy.ownUserID, type: .unknown),
+                              nameComponents: nil,
+                              displayName: nil,
+                              image: nil,
+                              contactIdentifier: nil,
+                              customIdentifier: nil,
+                              isMe: true)
+        
         let sendMessageIntent = INSendMessageIntent(recipients: nil,
                                                     outgoingMessageType: .outgoingMessageText,
                                                     content: nil,
                                                     speakableGroupName: groupName,
                                                     conversationIdentifier: roomProxy.id,
                                                     serviceName: nil,
-                                                    sender: nil,
+                                                    sender: sender,
                                                     attachments: nil)
         
         let avatarURL: URL? = switch roomProxy.details.avatar {

@@ -107,9 +107,9 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         switch payload {
         case .text where roomIDs.count == 1:
             actionsSubject.send(.openRoomWithPayload(roomID: firstRoomID, userID: userSession.clientProxy.userID))
-        case .text(_, let text):
+        case .text(_, _, let text):
             sendText(text, toRoomIDs: roomIDs, using: userSession)
-        case .mediaFiles(_, let mediaFiles):
+        case .mediaFiles(_, _, let mediaFiles):
             previewMedia(at: mediaFiles.map(\.url), forRoomIDs: roomIDs, using: userSession)
         }
     }

@@ -89,6 +89,26 @@ struct RootFlowCoordinatorTests {
         #expect((splitCoordinator.detailCoordinator as? NavigationStackCoordinator)?.rootCoordinator is RoomScreenCoordinator)
     }
     
+    @Test("A share suggested for another signed-in account switches to that account, then opens its room")
+    mutating func shareForOtherAccount() async throws {
+        setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"])
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
+        
+        rootFlowCoordinator.handleAppRoute(.share(.text(roomID: roomID, userID: "@bob:matrix.org", text: "Hello")),
+                                           userID: "@bob:matrix.org",
+                                           awaitsRoom: false,
+                                           animated: false)
+        
+        #expect(userSessionManager.selectAccountUserIDAnimatedReceivedArguments?.userID == "@bob:matrix.org")
+        #expect(navigationRootCoordinator.rootCoordinator !== aliceRootCoordinator)
+        #expect(navigationRootCoordinator.sheetCoordinator == nil)
+        let splitCoordinator = try #require(chatsSplitCoordinator)
+        let deferred = deferFulfillment(splitCoordinator.observe(\.detailRootCoordinatorID)) { $0 != nil }
+        try await deferred.fulfill()
+        #expect((splitCoordinator.detailCoordinator as? NavigationStackCoordinator)?.rootCoordinator is RoomScreenCoordinator)
+    }
+    
     @Test("A route for another account waits for its room on that account")
     mutating func inviteForOtherAccount() throws {
         setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"])
@@ -159,6 +179,27 @@ struct RootFlowCoordinatorTests {
         // Then it's ignored, leaving Alice's flow in place.
         #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
         #expect(navigationRootCoordinator.rootCoordinator === aliceRootCoordinator)
+    }
+    
+    @Test("A share suggested for an account that isn't signed in asks which room to share to instead")
+    mutating func shareForUnknownAccount() throws {
+        // Given Alice's flow is shown.
+        setupCoordinator()
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
+        #expect(navigationRootCoordinator.sheetCoordinator == nil)
+        
+        // When a share suggested for Carol, who isn't signed in, is received.
+        rootFlowCoordinator.handleAppRoute(.share(.text(roomID: roomID, userID: "@carol:matrix.org", text: "Hello")),
+                                           userID: "@carol:matrix.org",
+                                           awaitsRoom: false,
+                                           animated: false)
+        
+        // Then the share sheet shows on Alice's account, as the suggested room can't be used.
+        #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
+        #expect(navigationRootCoordinator.rootCoordinator === aliceRootCoordinator)
+        let stackCoordinator = try #require(navigationRootCoordinator.sheetCoordinator as? NavigationStackCoordinator)
+        #expect(stackCoordinator.rootCoordinator is RoomSelectionScreenCoordinator)
     }
     
     // MARK: Routes while a flow is shown
@@ -263,6 +304,26 @@ struct RootFlowCoordinatorTests {
         // Then her flow is shown without switching accounts.
         #expect(navigationRootCoordinator.rootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
         #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
+    }
+    
+    @Test("A share at launch suggested for an account that isn't signed in asks which room to share to instead")
+    mutating func launchShareForUnknownAccount() throws {
+        // Given a share at launch suggested for Carol, who isn't signed in.
+        setupCoordinator()
+        rootFlowCoordinator.handleAppRoute(.share(.text(roomID: roomID, userID: "@carol:matrix.org", text: "Hello")),
+                                           userID: "@carol:matrix.org",
+                                           awaitsRoom: false,
+                                           animated: false)
+        #expect(navigationRootCoordinator.rootCoordinator == nil)
+        
+        // When Alice, the active account, restores.
+        userSessionManagerCallbacks.send(.didRestoreSession(userID: "@alice:matrix.org"))
+        
+        // Then her flow is shown with the share sheet above it, as the suggested room can't be used.
+        #expect(navigationRootCoordinator.rootCoordinator is NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>)
+        #expect(!userSessionManager.selectAccountUserIDAnimatedCalled)
+        let stackCoordinator = try #require(navigationRootCoordinator.sheetCoordinator as? NavigationStackCoordinator)
+        #expect(stackCoordinator.rootCoordinator is RoomSelectionScreenCoordinator)
     }
     
     @Test("Launch falls back to the active account when the pending route's account fails to restore")
