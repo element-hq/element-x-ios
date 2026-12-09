@@ -31,7 +31,7 @@ struct UserIndicatorToastView: View {
         .padding(.horizontal, 12.0)
         .padding(.vertical, 10.0)
         .background(Color.compound.bgSubtlePrimary)
-        .clipShape(RoundedCornerShape(radius: 24.0, corners: .allCorners))
+        .clipShape(.rect(cornerRadius: 24.0, style: .circular))
         .shadow(color: .black.opacity(0.1), radius: 6.0, y: 4.0)
         .accessibilityHidden(true)
         .transition(toastTransition)

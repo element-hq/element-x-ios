@@ -236,7 +236,7 @@ struct JoinRoomScreen: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
             .background(.compound.bgSubtleSecondary)
-            .cornerRadius(14, corners: .allCorners)
+            .clipShape(.rect(cornerRadius: 14, style: .circular))
     }
     
     func bottomErrorMessage(title: String, subtitle: String?) -> some View {
@@ -260,7 +260,7 @@ struct JoinRoomScreen: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .background(.compound.bgSubtleSecondary)
-        .cornerRadius(14, corners: .allCorners)
+        .clipShape(.rect(cornerRadius: 14, style: .circular))
     }
     
     @ViewBuilder

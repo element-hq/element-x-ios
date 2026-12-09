@@ -12,17 +12,17 @@ import SwiftUI
 enum ListPosition {
     case single, top, middle, bottom
     
-    /// The corners that should be rounded for this position.
-    var roundedCorners: UIRectCorner {
+    /// The corner radii for this position, rounding only the outer corners of the list with the given radius.
+    func cornerRadii(radius: CGFloat) -> RectangleCornerRadii {
         switch self {
         case .single:
-            return .allCorners
+            return .init(topLeading: radius, bottomLeading: radius, bottomTrailing: radius, topTrailing: radius)
         case .top:
-            return [.topLeft, .topRight]
+            return .init(topLeading: radius, topTrailing: radius)
         case .middle:
-            return []
+            return .init()
         case .bottom:
-            return [.bottomLeft, .bottomRight]
+            return .init(bottomLeading: radius, bottomTrailing: radius)
         }
     }
 }
@@ -40,7 +40,7 @@ struct VisualListItem<Icon: View>: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.compound.bgSubtleSecondary, in: RoundedCornerShape(radius: 14, corners: position.roundedCorners))
+        .background(.compound.bgSubtleSecondary, in: UnevenRoundedRectangle(cornerRadii: position.cornerRadii(radius: 14), style: .circular))
     }
 }
 
