@@ -291,8 +291,8 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
                 case .register:
                     stateMachine.tryEvent(.selectServer(.register))
                     
-                case .loginDirectlyWithOAuth(let oAuthData, let window):
-                    showOAuthAuthentication(oAuthData: oAuthData, presentationAnchor: window)
+                case .loginDirectlyWithOAuth(let oAuthData, let window, let continuation):
+                    showOAuthAuthentication(oAuthData: oAuthData, presentationAnchor: window, continuation: continuation)
                 case .loginDirectlyWithPassword(let loginHint):
                     stateMachine.tryEvent(.continueWithPassword, userInfo: loginHint)
                     
@@ -366,8 +366,8 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
                 guard let self else { return }
                 
                 switch action {
-                case .continueWithOAuth(let oAuthData, let window):
-                    showOAuthAuthentication(oAuthData: oAuthData, presentationAnchor: window)
+                case .continueWithOAuth(let oAuthData, let window, let continuation):
+                    showOAuthAuthentication(oAuthData: oAuthData, presentationAnchor: window, continuation: continuation)
                 case .continueWithPassword:
                     stateMachine.tryEvent(.continueWithPassword)
                 }
@@ -382,13 +382,16 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
     /// **Note:** We have intentionally excluded this presentation from the state machine as it doesn't mutate our navigation stack and there
     /// isn't a robust way to detect why the user returned to the app when the MAS URL directly opens an external app for authentication without
     /// presenting a web authentication session.
-    private func showOAuthAuthentication(oAuthData: OAuthAuthorizationDataProxy, presentationAnchor: UIWindow) {
+    private func showOAuthAuthentication(oAuthData: OAuthAuthorizationDataProxy,
+                                         presentationAnchor: UIWindow,
+                                         continuation: OAuthAuthenticationPresenter.Continuation) {
         let presenter = OAuthAuthenticationPresenter(authenticationService: authenticationService,
                                                      redirectURL: appSettings.oAuthRedirectURL,
                                                      presentationAnchor: presentationAnchor,
                                                      appMediator: appMediator,
                                                      presenterHook: appHooks.oAuthAuthenticationPresenterHook,
-                                                     userIndicatorController: userIndicatorController)
+                                                     userIndicatorController: userIndicatorController,
+                                                     continuation: continuation)
         oAuthPresenter = presenter
         
         Task {

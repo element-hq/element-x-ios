@@ -138,7 +138,17 @@ class ServerSelectionScreenViewModel: ServerSelectionScreenViewModelType, Server
         
         switch await authenticationService.urlForOAuthLogin(loginHint: nil) {
         case .success(let oAuthData):
-            actionsSubject.send(.continueWithOAuth(data: oAuthData, window: window))
+            let (stream, continuation) = AsyncStream<Result<Never, OAuthAuthenticationPresenter.Error>>.makeStream()
+            actionsSubject.send(.continueWithOAuth(data: oAuthData, window: window, continuation: continuation))
+            
+            Task { [weak self] in
+                let result = await stream.first()
+                if case .failure(.accountAlreadyLoggedIn(let userID)) = result {
+                    self?.state.bindings.alertInfo = AlertInfo(id: .accountAlreadyLoggedInAlert,
+                                                               title: L10n.errorAccountAlreadyLoggedInTitle,
+                                                               message: L10n.Error.accountAlreadyLoggedIn(userID))
+                }
+            }
         case .failure(let error):
             MXLog.error("Failed to get OAuth login URL: \(error)")
             showFooterMessage(L10n.errorUnknown)

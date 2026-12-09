@@ -382,3 +382,22 @@ extension AuthenticationStartScreenViewModelAction {
         }
     }
 }
+
+extension AuthenticationStartScreenViewModelAction: @MainActor @retroactive Equatable {
+    /// A close enough approximation for tests.
+    public static func == (lhs: AuthenticationStartScreenViewModelAction, rhs: AuthenticationStartScreenViewModelAction) -> Bool {
+        switch (lhs, rhs) {
+        case (.loginWithQR, .loginWithQR),
+             (.login, .login),
+             (.register, .register),
+             (.cancelAddingAccount, .cancelAddingAccount),
+             (.reportProblem, .reportProblem),
+             (.developerOptions, .developerOptions):
+            true
+        case (.loginDirectlyWithPassword(let lhsLoginHint), .loginDirectlyWithPassword(let rhsLoginHint)):
+            lhsLoginHint == rhsLoginHint
+        default:
+            false
+        }
+    }
+}

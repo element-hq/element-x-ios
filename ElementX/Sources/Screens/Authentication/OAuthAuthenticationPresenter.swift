@@ -14,12 +14,21 @@ import AuthenticationServices
 /// it is recommended to not encode the OAuth authentication within any state machines, as there is no guarantee
 /// that any cancellations/failures will be communicated upwards.
 class OAuthAuthenticationPresenter: NSObject {
+    /// Errors that the requesting screen should show as an alert.
+    enum Error: Swift.Error {
+        case accountAlreadyLoggedIn(userID: String)
+    }
+    
+    /// A continuation that yields any error the requesting screen should show as an alert.
+    typealias Continuation = AsyncStream<Result<Never, Error>>.Continuation
+    
     private let authenticationService: AuthenticationServiceProtocol
     private let redirectURL: URL
     private let presentationAnchor: UIWindow
     private let appMediator: AppMediatorProtocol
     private let presenterHook: OAuthAuthenticationPresenterHookProtocol
     private let userIndicatorController: UserIndicatorControllerProtocol
+    private let continuation: Continuation
     
     /// The data required to complete a request.
     struct Request {
@@ -30,7 +39,7 @@ class OAuthAuthenticationPresenter: NSObject {
     struct Response {
         let url: URL?
         let isExternal: Bool
-        let error: Error?
+        let error: Swift.Error?
     }
     
     private var activeRequest: Request?
@@ -40,13 +49,15 @@ class OAuthAuthenticationPresenter: NSObject {
          presentationAnchor: UIWindow,
          appMediator: AppMediatorProtocol,
          presenterHook: OAuthAuthenticationPresenterHookProtocol,
-         userIndicatorController: UserIndicatorControllerProtocol) {
+         userIndicatorController: UserIndicatorControllerProtocol,
+         continuation: Continuation) {
         self.authenticationService = authenticationService
         self.redirectURL = redirectURL
         self.presentationAnchor = presentationAnchor
         self.appMediator = appMediator
         self.presenterHook = presenterHook
         self.userIndicatorController = userIndicatorController
+        self.continuation = continuation
         super.init()
     }
     
@@ -56,6 +67,8 @@ class OAuthAuthenticationPresenter: NSObject {
     /// In particular if the authentication URL requires opening an external app, then the user may return
     /// to the app without completing (or cancelling) the authentication.
     func authenticate(using oAuthData: OAuthAuthorizationDataProxy) async -> Result<UserSessionProtocol, AuthenticationServiceError> {
+        defer { continuation.finish() }
+        
         let authenticationURL = presenterHook.update(oAuthData.url, homeserver: oAuthData.homeserver)
         
         let response = await withCheckedContinuation { continuation in
@@ -112,6 +125,10 @@ class OAuthAuthenticationPresenter: NSObject {
         case .failure(.oAuthError(.userCancellation)): // Check for user cancellation (on the MAS web page)
             // No need to show an error here, just return the failure.
             return .failure(.oAuthError(.userCancellation))
+        case .failure(.accountAlreadyLoggedIn(let userID)):
+            // Needs an alert (not just a toast), report the error to the requesting screen.
+            continuation.yield(.failure(.accountAlreadyLoggedIn(userID: userID)))
+            return .failure(.accountAlreadyLoggedIn(userID: userID))
         case .failure(let error):
             MXLog.error("Error occurred: \(error)")
             showFailureIndicator()
