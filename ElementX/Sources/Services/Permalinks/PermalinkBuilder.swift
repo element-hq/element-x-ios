@@ -28,3 +28,11 @@ nonisolated struct PermalinkBuilder: Sendable {
         return urlString.flatMap(URL.init(string:))
     }
 }
+
+// MARK: - Mocks
+
+nonisolated extension PermalinkBuilder {
+    static var mock: PermalinkBuilder {
+        PermalinkBuilder(userSettings: .mock())
+    }
+}

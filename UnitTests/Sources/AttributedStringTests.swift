@@ -15,7 +15,7 @@ struct AttributedStringTests {
     func replacingFontWithPresentationIntent() throws {
         // Given a string parsed from HTML that contains specific fixed size fonts.
         let boldString = "Bold"
-        let originalString = try #require(AttributedStringBuilder(mentionBuilder: MentionBuilder())
+        let originalString = try #require(AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock)
             .fromHTML("Normal <b>\(boldString)</b> Normal."))
         
         // When replacing the font with a presentation intent.

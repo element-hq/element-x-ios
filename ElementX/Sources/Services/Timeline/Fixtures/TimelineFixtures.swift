@@ -90,7 +90,7 @@ enum TimelineFixtures {
                              canBeRepliedTo: true,
                              sender: .init(id: "", displayName: "Helena"),
                              content: .init(body: "",
-                                            formattedBody: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: PermalinkBuilder(userSettings: .mock()))
+                                            formattedBody: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock)
                                                 .fromHTML("Hol' up <blockquote>New home office set up!</blockquote>That's amazing! Congrats 🥳")))
     ]
     
@@ -253,7 +253,7 @@ enum TimelineFixtures {
 
 private extension TimelineFixtures {
     static let factory = RoomTimelineItemFactory(userID: "@alice:matrix.org",
-                                                 attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: PermalinkBuilder(userSettings: .mock())),
+                                                 attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock),
                                                  stateEventStringBuilder: RoomStateEventStringBuilder(userID: "@alice:matrix.org"))
 }
 

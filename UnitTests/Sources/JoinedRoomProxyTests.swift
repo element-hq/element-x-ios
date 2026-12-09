@@ -155,7 +155,7 @@ struct JoinedRoomProxyTests {
     }
     
     private func makeEventStringBuilder() -> RoomEventStringBuilder {
-        let attributedStringBuilder = AttributedStringBuilder(mentionBuilder: MentionBuilder())
+        let attributedStringBuilder = AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock)
         return RoomEventStringBuilder(stateEventStringBuilder: RoomStateEventStringBuilder(userID: "@me:matrix.org"),
                                       messageEventStringBuilder: RoomMessageEventStringBuilder(attributedStringBuilder: attributedStringBuilder,
                                                                                                style: .senderPrefixed),
