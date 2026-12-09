@@ -282,12 +282,14 @@ nonisolated struct NotificationContentBuilder {
                               contactIdentifier: nil,
                               customIdentifier: nil)
         
-        // These are required to show the group name as subtitle
+        // The account that received the notification, so a share made from its suggestion uses that account.
+        let meHandle = INPersonHandle(value: notificationContent.receiverID, type: .unknown)
+        let me = INPerson(personHandle: meHandle, nameComponents: nil, displayName: nil, image: nil, contactIdentifier: nil, customIdentifier: nil, isMe: true)
+        
+        // A group name and a second recipient are required to show the group name as subtitle.
         var speakableGroupName: INSpeakableString?
-        var recipients: [INPerson]?
+        var recipients = [me]
         if let groupInfo = icon.groupInfo {
-            let meHandle = INPersonHandle(value: notificationContent.receiverID, type: .unknown)
-            let me = INPerson(personHandle: meHandle, nameComponents: nil, displayName: nil, image: nil, contactIdentifier: nil, customIdentifier: nil, isMe: true)
             speakableGroupName = INSpeakableString(spokenPhrase: groupInfo.displayName)
             recipients = [sender, me]
         }
