@@ -12,6 +12,7 @@ import Foundation
 typealias QRCodeLoginScreenViewModelType = StateStoreViewModel<QRCodeLoginScreenViewState, QRCodeLoginScreenViewAction>
 
 class QRCodeLoginScreenViewModel: QRCodeLoginScreenViewModelType, QRCodeLoginScreenViewModelProtocol {
+    private let elementProAppStoreURL: URL
     private let appMediator: AppMediatorProtocol
     /// The time allowed between verifying the device's owner (on the previous screen), to having
     /// scanned a QR code and established a secure channel for the `linkDesktopComputer` flow.
@@ -30,8 +31,10 @@ class QRCodeLoginScreenViewModel: QRCodeLoginScreenViewModelType, QRCodeLoginScr
     
     init(mode: QRCodeLoginScreenMode,
          canSignInManually: Bool,
+         elementProAppStoreURL: URL,
          appMediator: AppMediatorProtocol,
          linkDesktopTimeout: Duration = .seconds(120)) {
+        self.elementProAppStoreURL = elementProAppStoreURL
         self.appMediator = appMediator
         self.linkDesktopTimeout = linkDesktopTimeout
         
@@ -138,12 +141,9 @@ class QRCodeLoginScreenViewModel: QRCodeLoginScreenViewModelType, QRCodeLoginScr
                 case .failure(.qrCodeError(let error)):
                     handleError(error)
                 case .failure(.accountAlreadyLoggedIn(let userID)):
-                    // Restart the flow behind the alert as the new session has already been logged out.
-                    state.bindings.qrResult = nil
-                    state.state = .loginInstructions
-                    state.bindings.alertInfo = AlertInfo(id: .accountAlreadyLoggedIn,
-                                                         title: L10n.errorAccountAlreadyLoggedInTitle,
-                                                         message: L10n.Error.accountAlreadyLoggedIn(userID))
+                    showAlert(.accountAlreadyLoggedIn(userID: userID))
+                case .failure(.elementProRequired(let serverName)):
+                    showAlert(.elementProRequired(serverName: serverName))
                 case .failure:
                     handleError(.unknown)
                 }
@@ -362,8 +362,32 @@ class QRCodeLoginScreenViewModel: QRCodeLoginScreenViewModelType, QRCodeLoginScr
         }
     }
     
+    /// Shows an alert for an error common to all authentication flows, restarting the flow behind it.
+    /// QR specific errors are shown as a screen state using ``handleError(_:)`` instead.
+    private func showAlert(_ alertType: QRCodeLoginScreenAlertType) {
+        state.bindings.qrResult = nil
+        state.state = .loginInstructions
+        
+        switch alertType {
+        case .accountAlreadyLoggedIn(let userID):
+            state.bindings.alertInfo = AlertInfo(id: alertType,
+                                                 title: L10n.errorAccountAlreadyLoggedInTitle,
+                                                 message: L10n.Error.accountAlreadyLoggedIn(userID))
+        case .elementProRequired(let serverName):
+            state.bindings.alertInfo = AlertInfo(id: alertType,
+                                                 title: L10n.screenChangeServerErrorElementProRequiredTitle,
+                                                 message: L10n.screenChangeServerErrorElementProRequiredMessage(serverName),
+                                                 primaryButton: .init(title: L10n.screenChangeServerErrorElementProRequiredActionIos) { [weak self] in
+                                                     guard let self else { return }
+                                                     appMediator.open(elementProAppStoreURL)
+                                                 },
+                                                 secondaryButton: .init(title: L10n.actionCancel, role: .cancel, action: nil))
+        }
+    }
+    
     /// Only for mocking initial states
     fileprivate init(state: QRCodeLoginState, mode: QRCodeLoginScreenMode, canSignInManually: Bool, checkCodeInput: String) {
+        elementProAppStoreURL = "https://apps.apple.com"
         appMediator = AppMediatorMock(.init())
         linkDesktopTimeout = .seconds(3600)
         super.init(initialViewState: .init(state: state,

@@ -88,9 +88,12 @@ struct QRCodeLoginScreenViewStateBindings {
     var alertInfo: AlertInfo<QRCodeLoginScreenAlertType>?
 }
 
-enum QRCodeLoginScreenAlertType {
+/// Alerts for errors common to all authentication flows. QR specific errors are shown using ``QRCodeLoginState/ErrorState``.
+enum QRCodeLoginScreenAlertType: Hashable {
     /// An alert that informs the user that they're already signed in to the scanned account.
-    case accountAlreadyLoggedIn
+    case accountAlreadyLoggedIn(userID: String)
+    /// An alert that informs the user that Element Pro should be used for the scanned account's server.
+    case elementProRequired(serverName: String)
 }
 
 enum QRCodeLoginScreenViewAction {

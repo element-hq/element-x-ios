@@ -12,6 +12,7 @@ import SwiftUI
 struct QRCodeLoginScreenCoordinatorParameters {
     let mode: QRCodeLoginScreenMode
     let canSignInManually: Bool
+    let elementProAppStoreURL: URL
     let orientationManager: OrientationManagerProtocol
     let appMediator: AppMediatorProtocol
 }
@@ -55,6 +56,7 @@ final class QRCodeLoginScreenCoordinator: CoordinatorProtocol {
     init(parameters: QRCodeLoginScreenCoordinatorParameters) {
         viewModel = QRCodeLoginScreenViewModel(mode: parameters.mode,
                                                canSignInManually: parameters.canSignInManually,
+                                               elementProAppStoreURL: parameters.elementProAppStoreURL,
                                                appMediator: parameters.appMediator)
         orientationManager = parameters.orientationManager
     }
