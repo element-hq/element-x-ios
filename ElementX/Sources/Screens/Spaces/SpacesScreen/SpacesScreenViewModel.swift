@@ -13,6 +13,7 @@ typealias SpacesScreenViewModelType = StateStoreViewModelV2<SpacesScreenViewStat
 
 class SpacesScreenViewModel: SpacesScreenViewModelType, SpacesScreenViewModelProtocol {
     private let spaceServiceProxy: SpaceServiceProxyProtocol
+    private let userSettings: UserSettings
     private let userIndicatorController: UserIndicatorControllerProtocol
     
     private let actionsSubject: PassthroughSubject<SpacesScreenViewModelAction, Never> = .init()
@@ -25,6 +26,7 @@ class SpacesScreenViewModel: SpacesScreenViewModelType, SpacesScreenViewModelPro
          selectedSpacePublisher: CurrentValuePublisher<String?, Never>,
          userIndicatorController: UserIndicatorControllerProtocol) {
         spaceServiceProxy = userSession.clientProxy.spaceService
+        userSettings = userSession.userSettings
         self.userIndicatorController = userIndicatorController
         
         super.init(initialViewState: SpacesScreenViewState(userProfile: userSession.clientProxy.userProfilePublisher.value,
@@ -63,6 +65,7 @@ class SpacesScreenViewModel: SpacesScreenViewModelType, SpacesScreenViewModelPro
         case .avatarAction(.showSettings):
             actionsSubject.send(.showSettings)
         case .avatarAction(.switchAccount(let userID)):
+            userSettings.app.hasSeenMultiAccountGestureBanner = true
             actionsSubject.send(.switchAccount(userID: userID))
         case .createSpace:
             actionsSubject.send(.showCreateSpace)
