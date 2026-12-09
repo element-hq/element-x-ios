@@ -258,6 +258,15 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
             }
         case .selectedSuggestion(let suggestion):
             handleSuggestion(suggestion)
+        case .highlightSuggestion(let offset):
+            guard let index = state.highlightedSuggestionIndex else { return }
+            let count = state.suggestions.count
+            state.highlightedSuggestionIndex = ((index + offset) % count + count) % count
+        case .selectHighlightedSuggestion:
+            guard let index = state.highlightedSuggestionIndex, state.suggestions.indices.contains(index) else { return }
+            handleSuggestion(state.suggestions[index])
+        case .dismissSuggestions:
+            state.suggestions = []
         case .voiceMessage(let voiceMessageAction):
             processVoiceMessageAction(voiceMessageAction)
         case .plainComposerTextChanged:

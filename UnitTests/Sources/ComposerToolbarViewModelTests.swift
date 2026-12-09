@@ -794,6 +794,32 @@ final class ComposerToolbarViewModelTests {
         #expect(viewModel.context.plainComposerText.string == "@al")
     }
     
+    @Test("The best suggestion is preselected, the arrows move the selection, enter picks it and escape dismisses the list")
+    func keyboardSuggestionNavigation() {
+        viewModel.context.composerFormattingEnabled = false
+        viewModel.context.plainComposerText = NSAttributedString(string: ":wa")
+        let suggestions: [SuggestionItem] = ["👋", "🌊"].map { .init(suggestionType: .emoji(.init(unicode: $0, shortcode: "wave")), range: .init(location: 0, length: 3), rawSuggestionText: "wa") }
+        viewModel.state.suggestions = suggestions
+        #expect(viewModel.state.highlightedSuggestionIndex == 0)
+        
+        viewModel.context.send(viewAction: .highlightSuggestion(offset: -1))
+        #expect(viewModel.state.highlightedSuggestionIndex == 1)
+        viewModel.context.send(viewAction: .highlightSuggestion(offset: 1))
+        #expect(viewModel.state.highlightedSuggestionIndex == 0)
+        viewModel.context.send(viewAction: .highlightSuggestion(offset: 1))
+        #expect(viewModel.state.highlightedSuggestionIndex == 1)
+        
+        viewModel.context.send(viewAction: .selectHighlightedSuggestion)
+        #expect(viewModel.context.plainComposerText.string == "🌊")
+        
+        viewModel.state.suggestions = [suggestions[0]]
+        #expect(viewModel.state.highlightedSuggestionIndex == 0)
+        
+        viewModel.context.send(viewAction: .dismissSuggestions)
+        #expect(viewModel.state.suggestions.isEmpty)
+        #expect(viewModel.state.highlightedSuggestionIndex == nil)
+    }
+    
     @Test("Emoticons are restored as images when editing a message")
     func restoreEmoticonInPlainText() async throws {
         viewModel.context.composerFormattingEnabled = false

@@ -88,7 +88,8 @@ struct ComposerToolbar: View {
     private var suggestionView: some View {
         CompletionSuggestionView(mediaProvider: context.mediaProvider,
                                  items: context.viewState.suggestions,
-                                 showBackgroundShadow: !context.composerExpanded) { suggestion in
+                                 showBackgroundShadow: !context.composerExpanded,
+                                 highlightedItemID: context.viewState.highlightedSuggestionIndex.map { context.viewState.suggestions[$0].id }) { suggestion in
             context.send(viewAction: .selectedSuggestion(suggestion))
         }
     }
@@ -181,7 +182,9 @@ struct ComposerToolbar: View {
                         placeholder: placeholder,
                         composerFormattingEnabled: context.composerFormattingEnabled,
                         showResizeGrabber: context.composerFormattingEnabled,
-                        isExpanded: $context.composerExpanded) {
+                        isExpanded: $context.composerExpanded,
+                        navigatesSuggestions: !context.viewState.suggestions.isEmpty,
+                        suggestionKeyHandler: handleSuggestionKey) {
             sendMessage()
         } editAction: {
             context.send(viewAction: .editLastMessage)
@@ -240,6 +243,22 @@ struct ComposerToolbar: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             context.send(viewAction: .sendMessage)
         }
+    }
+    
+    private func handleSuggestionKey(_ key: UIKeyboardHIDUsage) -> Bool {
+        switch key {
+        case .keyboardUpArrow where !context.viewState.suggestions.isEmpty:
+            context.send(viewAction: .highlightSuggestion(offset: -1))
+        case .keyboardDownArrow where !context.viewState.suggestions.isEmpty:
+            context.send(viewAction: .highlightSuggestion(offset: 1))
+        case .keyboardReturnOrEnter where context.viewState.highlightedSuggestionIndex != nil:
+            context.send(viewAction: .selectHighlightedSuggestion)
+        case .keyboardEscape where !context.viewState.suggestions.isEmpty:
+            context.send(viewAction: .dismissSuggestions)
+        default:
+            return false
+        }
+        return true
     }
     
     private var placeholder: String {
