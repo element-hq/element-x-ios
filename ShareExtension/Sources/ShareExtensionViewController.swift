@@ -78,10 +78,15 @@ class ShareExtensionViewController: UIViewController {
         }
         
         // A share made from a suggestion comes with the room and the account that room was used with.
-        // Notifications donate the same room with the other person as its sender, so only our own sender counts.
+        // That's the sender of a message we sent, or a recipient of a notification we received, never the other person.
         let intent = extensionContext.intent as? INSendMessageIntent
         let roomID = intent?.conversationIdentifier
-        let userID = intent?.sender.flatMap { $0.isMe ? $0.personHandle?.value : nil }
+        let me: INPerson? = if let sender = intent?.sender, sender.isMe {
+            sender
+        } else {
+            intent?.recipients?.first(where: \.isMe)
+        }
+        let userID = me?.personHandle?.value
         MXLog.info("Preparing a share for room: \(roomID ?? "none"), account: \(userID ?? "none"), sender: \(intent?.sender?.personHandle?.value ?? "none")")
         
         var mediaFiles = [ShareExtensionMediaFile]()
