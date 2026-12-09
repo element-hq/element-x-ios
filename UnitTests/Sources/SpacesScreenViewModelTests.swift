@@ -12,6 +12,7 @@ import Testing
 
 struct SpacesScreenViewModelTests {
     var topLevelSpacesSubject: CurrentValueSubject<[SpaceServiceRoom], Never>
+    let userSettings = UserSettings.mock()
     
     var viewModel: SpacesScreenViewModelProtocol
     
@@ -21,7 +22,7 @@ struct SpacesScreenViewModelTests {
     
     init() {
         let clientProxy = ClientProxyMock(.init())
-        let userSession = UserSessionMock(.init(clientProxy: clientProxy))
+        let userSession = UserSessionMock(.init(clientProxy: clientProxy, userSettings: userSettings))
         
         topLevelSpacesSubject = .init([
             SpaceServiceRoom.mock(id: "space1", isSpace: true),
@@ -83,9 +84,12 @@ struct SpacesScreenViewModelTests {
     
     @Test("Selecting another account asks to switch to it")
     func switchAccount() async throws {
+        userSettings.app.hasSeenMultiAccountGestureBanner = false
+        
         let deferred = deferFulfillment(viewModel.actionsPublisher) { $0.switchAccountUserID == "@other:client.com" }
         context.send(viewAction: .avatarAction(.switchAccount(userID: "@other:client.com")))
         try await deferred.fulfill()
+        #expect(userSettings.app.hasSeenMultiAccountGestureBanner)
     }
 }
 

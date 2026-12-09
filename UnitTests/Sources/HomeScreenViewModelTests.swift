@@ -521,12 +521,15 @@ final class HomeScreenViewModelTests {
     
     @Test("Every signed in account is listed and selecting another asks to switch to it")
     func switchAccount() async throws {
+        userSettings.app.hasSeenMultiAccountGestureBanner = false
+        
         setupViewModel(otherAccountUserIDs: ["@other:client.com"])
         #expect(context.viewState.availableSessions.map(\.userID) == ["@mock:client.com", "@other:client.com"])
         
         let deferred = deferFulfillment(viewModel.actions) { $0 == .switchAccount(userID: "@other:client.com") }
         context.send(viewAction: .avatarAction(.switchAccount(userID: "@other:client.com")))
         try await deferred.fulfill()
+        #expect(userSettings.app.hasSeenMultiAccountGestureBanner)
     }
     
     // MARK: - Helpers
