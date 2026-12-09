@@ -26,6 +26,10 @@ struct MessageComposer: View {
     let showResizeGrabber: Bool
     @Binding var isExpanded: Bool
     
+    /// Whether the up and down arrows move through the completion suggestions instead of the text.
+    let navigatesSuggestions: Bool
+    /// Handles the keys that navigate the completion suggestions, returning whether the key was used.
+    let suggestionKeyHandler: (UIKeyboardHIDUsage) -> Bool
     let sendAction: () -> Void
     let editAction: () -> Void
     let pasteAction: PasteHandler
@@ -73,6 +77,7 @@ struct MessageComposer: View {
                                      presendCallback: $presendCallback,
                                      selectedRange: $selectedRange,
                                      maxHeight: ComposerConstant.maxHeight,
+                                     navigatesSuggestions: navigatesSuggestions,
                                      keyHandler: { handleKeyPress($0) },
                                      pasteHandler: pasteAction)
         }
@@ -121,6 +126,8 @@ struct MessageComposer: View {
     }
     
     private func handleKeyPress(_ key: UIKeyboardHIDUsage) {
+        guard !suggestionKeyHandler(key) else { return }
+        
         switch key {
         case .keyboardReturnOrEnter:
             sendAction()
@@ -318,6 +325,8 @@ struct MessageComposer_Previews: PreviewProvider, TestablePreview {
                                composerFormattingEnabled: false,
                                showResizeGrabber: false,
                                isExpanded: .constant(false),
+                               navigatesSuggestions: false,
+                               suggestionKeyHandler: { _ in false },
                                sendAction: { },
                                editAction: { },
                                pasteAction: { _ in },

@@ -16,6 +16,8 @@ struct MessageComposerTextField: View {
     @Binding var selectedRange: NSRange
     
     let maxHeight: CGFloat
+    /// Whether the up and down arrows move through the completion suggestions instead of the text.
+    var navigatesSuggestions = false
     let keyHandler: GenericKeyHandler
     let pasteHandler: PasteHandler
     
@@ -24,6 +26,7 @@ struct MessageComposerTextField: View {
                           presendCallback: $presendCallback,
                           selectedRange: $selectedRange,
                           maxHeight: maxHeight,
+                          navigatesSuggestions: navigatesSuggestions,
                           keyHandler: keyHandler,
                           pasteHandler: pasteHandler)
             .accessibilityLabel(placeholder)
@@ -58,6 +61,7 @@ private struct UITextViewWrapper: UIViewRepresentable {
     @Binding var selectedRange: NSRange
     
     let maxHeight: CGFloat
+    let navigatesSuggestions: Bool
     
     let keyHandler: GenericKeyHandler
     let pasteHandler: PasteHandler
@@ -103,6 +107,8 @@ private struct UITextViewWrapper: UIViewRepresentable {
     }
     
     func updateUIView(_ textView: UITextView, context: UIViewRepresentableContext<UITextViewWrapper>) {
+        (textView as? ElementTextView)?.navigatesSuggestions = navigatesSuggestions
+        
         // Prevent the textView from inheriting attributes from mention pills, keeping the current paragraph's direction.
         textView.typingAttributes = [.font: font,
                                      .foregroundColor: UIColor.compound.textPrimary,
@@ -231,9 +237,26 @@ private class ElementTextView: UITextView, TextAttachmentViewProviderDelegate {
         fatalError()
     }
     
+    /// Whether the up and down arrows move through the completion suggestions instead of the text.
+    var navigatesSuggestions = false
+    
     override var keyCommands: [UIKeyCommand]? {
-        [UIKeyCommand(input: "\r", modifierFlags: .shift, action: #selector(shiftEnterKeyPressed)),
-         UIKeyCommand(input: "\r", modifierFlags: [], action: #selector(enterKeyPressed))]
+        var commands = [UIKeyCommand(input: "\r", modifierFlags: .shift, action: #selector(shiftEnterKeyPressed)),
+                        UIKeyCommand(input: "\r", modifierFlags: [], action: #selector(enterKeyPressed))]
+        
+        if navigatesSuggestions {
+            for input in [UIKeyCommand.inputUpArrow, UIKeyCommand.inputDownArrow] {
+                let command = UIKeyCommand(input: input, modifierFlags: [], action: #selector(arrowKeyPressed))
+                command.wantsPriorityOverSystemBehavior = true
+                commands.append(command)
+            }
+        }
+        
+        return commands
+    }
+    
+    @objc func arrowKeyPressed(sender: UIKeyCommand) {
+        elementDelegate?.textViewDidReceiveKeyPress(self, key: sender.input == UIKeyCommand.inputUpArrow ? .keyboardUpArrow : .keyboardDownArrow)
     }
     
     // periphery:ignore:parameters sender - required for objc selector
