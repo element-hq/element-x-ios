@@ -21,6 +21,9 @@ struct UploadDSYMs: AsyncParsableCommand {
     @Option(help: "The maximum number of upload attempts.")
     var maxRetries = 5
     
+    @Option(help: "The base delay in seconds between upload attempts. Attempt n waits n × this value.")
+    var retryDelay = 30
+    
     func run() async throws {
         guard let authToken = ProcessInfo.processInfo.environment["SENTRY_AUTH_TOKEN"],
               !authToken.isEmpty else {
@@ -47,6 +50,12 @@ struct UploadDSYMs: AsyncParsableCommand {
             } catch {
                 lastError = error
                 logger.error("\n❌ Sentry upload attempt \(attempt) failed: \(error.localizedDescription)\n")
+                
+                if attempt < maxRetries {
+                    let delay = retryDelay * attempt
+                    logger.info("\n⏳ Waiting \(delay)s before retrying…\n")
+                    try await Task.sleep(for: .seconds(delay))
+                }
             }
         }
         
