@@ -85,6 +85,12 @@ struct QRCodeLoginScreenViewState: BindableState {
 struct QRCodeLoginScreenViewStateBindings {
     var qrResult: Data?
     var checkCodeInput = ""
+    var alertInfo: AlertInfo<QRCodeLoginScreenAlertType>?
+}
+
+enum QRCodeLoginScreenAlertType {
+    /// An alert that informs the user that they're already signed in to the scanned account.
+    case accountAlreadyLoggedIn
 }
 
 enum QRCodeLoginScreenViewAction {

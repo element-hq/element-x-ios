@@ -32,6 +32,7 @@ struct QRCodeLoginScreen: View {
             .backgroundStyle(backgroundStyle)
             .interactiveDismissDisabled()
             .navigationBarBackButtonHidden(!context.viewState.shouldDisplayBackButton)
+            .alert(item: $context.alertInfo)
     }
     
     @ViewBuilder

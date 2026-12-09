@@ -137,6 +137,13 @@ class QRCodeLoginScreenViewModel: QRCodeLoginScreenViewModelType, QRCodeLoginScr
                 case .finished: break
                 case .failure(.qrCodeError(let error)):
                     handleError(error)
+                case .failure(.accountAlreadyLoggedIn(let userID)):
+                    // Restart the flow behind the alert as the new session has already been logged out.
+                    state.bindings.qrResult = nil
+                    state.state = .loginInstructions
+                    state.bindings.alertInfo = AlertInfo(id: .accountAlreadyLoggedIn,
+                                                         title: L10n.errorAccountAlreadyLoggedInTitle,
+                                                         message: L10n.Error.accountAlreadyLoggedIn(userID))
                 case .failure:
                     handleError(.unknown)
                 }
