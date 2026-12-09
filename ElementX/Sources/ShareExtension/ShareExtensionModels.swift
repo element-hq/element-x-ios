@@ -12,7 +12,7 @@ enum ShareExtensionConstants {
     static let urlPath = "share"
 }
 
-enum ShareExtensionPayload: Hashable, Codable {
+enum ShareExtensionPayload: Hashable, Codable, CustomStringConvertible {
     case mediaFiles(roomID: String?, userID: String? = nil, mediaFiles: [ShareExtensionMediaFile])
     case text(roomID: String?, userID: String? = nil, text: String)
     
@@ -30,6 +30,16 @@ enum ShareExtensionPayload: Hashable, Codable {
         case .mediaFiles(_, let userID, _),
              .text(_, let userID, _):
             userID
+        }
+    }
+    
+    // Leaves out the shared text and files, as the routes and flow events holding a payload get logged.
+    var description: String {
+        switch self {
+        case .mediaFiles(let roomID, let userID, let mediaFiles):
+            "mediaFiles(roomID: \(roomID ?? "nil"), userID: \(userID ?? "nil"), count: \(mediaFiles.count))"
+        case .text(let roomID, let userID, _):
+            "text(roomID: \(roomID ?? "nil"), userID: \(userID ?? "nil"))"
         }
     }
     

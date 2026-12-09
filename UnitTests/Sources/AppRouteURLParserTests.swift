@@ -99,6 +99,19 @@ struct AppRouteURLParserTests {
         #expect(try appRouteURLParser.route(from: shareURL(json: oldJSON)) == .share(.text(roomID: "!room:matrix.org", text: "Hello")))
     }
     
+    @Test("A share route's description leaves out what was shared, so it's safe to log")
+    func shareRouteDescription() {
+        let textRoute = AppRoute.share(.text(roomID: "!room:matrix.org", userID: "@alice:matrix.org", text: "A private note"))
+        #expect(!"\(textRoute)".contains("A private note"))
+        #expect("\(textRoute)".contains("!room:matrix.org"))
+        #expect("\(textRoute)".contains("@alice:matrix.org"))
+        
+        let mediaFile = ShareExtensionMediaFile(url: URL(filePath: "/private/holiday.jpg"), suggestedName: "payslip.pdf")
+        let mediaRoute = AppRoute.share(.mediaFiles(roomID: nil, mediaFiles: [mediaFile]))
+        #expect(!"\(mediaRoute)".contains("holiday"))
+        #expect(!"\(mediaRoute)".contains("payslip"))
+    }
+    
     // MARK: - Helpers
     
     /// The link the share extension opens the app with for the given payload JSON.
