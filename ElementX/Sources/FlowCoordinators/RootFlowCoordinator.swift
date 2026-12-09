@@ -187,14 +187,26 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         switch appRoute {
         case .authentication:
             stateMachine.tryEvent(.startAuthentication(isAddingAccount: false))
-        case .accountProvisioningLink:
+        case .accountProvisioningLink(let provisioningParameters):
+            // Check if the link is for an existing account that can be shown without authentication.
+            let userIDToShow = userSessionManager.userID(matching: provisioningParameters)
+            
             switch stateMachine.state {
             case .initial:
-                pendingAppRoute = .init(appRoute: appRoute, userID: userID, awaitsRoom: awaitsRoom)
+                pendingAppRoute = if let userIDToShow {
+                    .init(appRoute: .roomList, userID: userIDToShow, awaitsRoom: false)
+                } else {
+                    .init(appRoute: appRoute, userID: userID, awaitsRoom: awaitsRoom)
+                }
             case .authenticationFlow:
                 authenticationFlowCoordinator?.handleAppRoute(appRoute, animated: animated)
+            case .userSessionFlow(let activeUserID, _) where userIDToShow != nil:
+                guard let userIDToShow, userIDToShow != activeUserID else { return } // The account is already shown.
+                handleInactiveUserSessionRoute(.roomList, userID: userIDToShow, awaitsRoom: false, animated: animated)
             case .userSessionFlow:
-                break // TODO: Start a flow to add a new account?
+                guard appSettings.multiAccountEnabled else { return }
+                pendingAppRoute = .init(appRoute: appRoute, userID: nil, awaitsRoom: false) // Replayed by the add account flow.
+                stateMachine.tryEvent(.startAuthentication(isAddingAccount: true))
             case .clearingCache, .loggingOut:
                 break
             }
@@ -692,7 +704,10 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             handleUserSessionRoute(appRoute, userID: nil, awaitsRoom: false, animated: false)
         } else if let pending = pendingAppRoute.take() {
             if pending.appRoute.isAuthenticationRoute {
-                // TODO: Start a flow to add a new account?
+                if appSettings.multiAccountEnabled {
+                    pendingAppRoute = pending // Replayed by the add account flow.
+                    stateMachine.tryEvent(.startAuthentication(isAddingAccount: true))
+                }
             } else {
                 handleUserSessionRoute(pending.appRoute, userID: pending.userID, awaitsRoom: pending.awaitsRoom, animated: false)
             }
@@ -1211,5 +1226,14 @@ private extension SessionVerificationRequest {
         case .fromOtherUser(let details): .userResponder(requestDetails: details)
         case .toUser(let userID): .userInitiator(userID: userID)
         }
+    }
+}
+
+private extension UserSessionManagerProtocol {
+    /// The user ID for the existing account that the parameters refer to, if known.
+    func userID(matching parameters: AccountProvisioningParameters) -> String? {
+        guard let loginHint = parameters.loginHint else { return nil }
+        let userID = String(loginHint.trimmingPrefix("mxid:"))
+        return userIDs.contains(userID) ? userID : nil
     }
 }
