@@ -12,42 +12,26 @@ import Synchronization
 
 final nonisolated class AppHooks: AppHooksProtocol {
     #if IS_MAIN_APP
-    func configure(with userSession: UserSessionProtocol?) async {
-        await userSessionHook.configure(with: userSession)
-    }
-    
     @AppHook(default: DefaultAppSettingsHook())
     var appSettingsHook: AppSettingsHookProtocol
     
-    @AppHook(default: DefaultCompoundHook())
-    var compoundHook: CompoundHookProtocol
+    @AppHook(default: DefaultAppCoordinatorHook())
+    var appCoordinatorHook: AppCoordinatorHookProtocol
+    
+    @AppHook(default: DefaultRootFlowHook())
+    var rootFlowHook: RootFlowHookProtocol
+    
+    @AppHook(default: DefaultAuthenticationServiceHook())
+    var authenticationServiceHook: AuthenticationServiceHookProtocol
     
     @AppHook(default: DefaultBugReportHook())
     var bugReportHook: BugReportHookProtocol
     
-    @AppHook(default: DefaultOAuthPresenterHook())
-    var oAuthPresenterHook: OAuthPresenterHookProtocol
-    
-    @AppHook(default: DefaultUserSessionHook())
-    var userSessionHook: UserSessionHookProtocol
-    
-    @AppHook(default: DefaultRoomScreenHook())
-    var roomScreenHook: RoomScreenHookProtocol
-    
-    @AppHook(default: DefaultRoomDetailsScreenHook())
-    var roomDetailsScreenHook: RoomDetailsScreenHookProtocol
-    
-    @AppHook(default: DefaultRoomMemberDetailsScreenHook())
-    var roomMemberDetailsScreenHook: RoomMemberDetailsScreenHookProtocol
-    
-    @AppHook(default: DefaultUserProfileScreenHook())
-    var userProfileScreenHook: UserProfileScreenHookProtocol
+    @AppHook(default: DefaultOAuthAuthenticationPresenterHook())
+    var oAuthAuthenticationPresenterHook: OAuthAuthenticationPresenterHookProtocol
     
     @AppHook(default: DefaultDeveloperOptionsScreenHook())
     var developerOptionsScreenHook: DeveloperOptionsScreenHookProtocol
-    
-    @AppHook(default: DefaultRecoveryKeyScreenHook())
-    var recoveryKeyScreenHook: RecoveryKeyScreenHookProtocol
     #endif
     
     @AppHook(default: DefaultTracingHook())
@@ -56,8 +40,8 @@ final nonisolated class AppHooks: AppHooksProtocol {
     @AppHook(default: DefaultClientFactoryHook())
     var clientFactoryHook: ClientFactoryHookProtocol
     
-    @AppHook(default: DefaultRemoteSettingsHook())
-    var remoteSettingsHook: RemoteSettingsHookProtocol
+    @AppHook(default: DefaultUserSessionHook())
+    var userSessionHook: UserSessionHookProtocol
 }
 
 nonisolated protocol AppHooksProtocol: Sendable {

@@ -13,8 +13,8 @@ permissions: {}
 jobs:
   tests:
     name: Tests
-    runs-on: macos-26
-    timeout-minutes: 60
+    runs-on: xcode-27
+    timeout-minutes: 80
 
     concurrency:
       # Only allow a single run of this workflow on each branch, automatically cancelling older runs.
@@ -30,6 +30,9 @@ jobs:
         run: source ci_scripts/ci_common.sh && setup_github_actions_environment
 
       - name: Restore compilation cache
+        # Don't restore the cache on develop, only save it there for other branches and PRs to use.
+        # Building from scratch stops the saved cache from growing with every run.
+        if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/develop') }}
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/Library/Developer/Xcode/CompilationCache.noindex
@@ -37,7 +40,8 @@ jobs:
           restore-keys: compilation-cache-unit-tests-
 
       - name: Run tests
-        run: swift run -q tools ci unit-tests
+        # PRs skip the Pseudolanguage previews to save time, develop still runs them.
+        run: swift run -q tools ci unit-tests ${{ github.event_name == 'pull_request' && '--english-only-previews' || '' }}
 
       - name: Save compilation cache
         # Only develop populates the cache, all of the other runs simply read from it.
@@ -48,7 +52,7 @@ jobs:
           key: compilation-cache-unit-tests-${{ github.sha }}
 
       - name: Archive artifacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         # We only care about artefacts if the tests fail
         if: failure()
         with:
@@ -60,7 +64,7 @@ jobs:
       - name: Upload coverage to Codecov
         # Skip if not successful and in forks
         if: ${{ success() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
-        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           report_type: coverage
           files: test_output/unit-cobertura.xml,test_output/preview-cobertura.xml
@@ -72,7 +76,7 @@ jobs:
       - name: Upload test results to Codecov
         # Skip if cancelled and in forks
         if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
-        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         continue-on-error: true
         with:
           report_type: test_results

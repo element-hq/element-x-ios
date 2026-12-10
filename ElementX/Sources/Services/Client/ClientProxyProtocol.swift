@@ -7,12 +7,13 @@
 //
 
 import Combine
+import ElementCall
 import Foundation
 import MatrixRustSDK
 
 enum ClientProxyAction {
     case receivedSyncUpdate
-    case receivedAuthError(isSoftLogout: Bool)
+    case receivedAuthError
     case receivedDecryptionError(UnableToDecryptInfo)
     
     var isSyncUpdate: Bool {
@@ -74,13 +75,15 @@ enum CreateRoomAccessType: Equatable {
 /// This struct represents the configuration that we are using to register the application through Pusher to Sygnal
 /// using the Matrix Rust SDK, more info here:
 /// https://github.com/matrix-org/sygnal
-struct PusherConfiguration {
+struct PusherConfiguration: Equatable {
     let identifiers: PusherIdentifiers
     let kind: PusherKind
     let appDisplayName: String
     let deviceDisplayName: String
     let profileTag: String?
     let lang: String
+    /// Whether to keep the pushers of the other accounts using the same pushkey on this device.
+    let append: Bool
 }
 
 enum SessionVerificationState {
@@ -149,8 +152,11 @@ protocol ClientProxyProtocol: AnyObject {
     
     /// Used for listing rooms that shouldn't be affected by the main `roomSummaryProvider` filtering
     /// But can still be filtered by queries, since this may be shared across multiple views, remember to reset
-    /// The filtering state when you are done with it
+    /// The filtering state when you are done with it. Only lists joined rooms.
     var alternateRoomSummaryProvider: RoomSummaryProviderProtocol { get }
+    
+    /// Lists the rooms matching the global search query. Only lists joined rooms.
+    var globalSearchSummaryProvider: RoomSummaryProviderProtocol { get }
     
     /// Used for listing rooms, can't be filtered nor its state observed
     var staticRoomSummaryProvider: StaticRoomSummaryProviderProtocol { get }
@@ -172,17 +178,27 @@ protocol ClientProxyProtocol: AnyObject {
     var isReportRoomSupported: Bool { get async }
     var isLiveKitRTCSupported: Bool { get async }
     
+    /// Builds the call package's Matrix backend, `nil` when not backed by a real SDK client.
+    func makeNativeCallBackend() -> (any ElementCallMatrixBackendProtocol)?
+    
     var isLoginWithQRCodeSupported: Bool { get async }
     
     var maxMediaUploadSize: Result<UInt, ClientProxyError> { get async }
     
-    func isOnlyDeviceLeft() async -> Result<Bool, ClientProxyError>
-    
     func hasDevicesToVerifyAgainst() async -> Result<Bool, ClientProxyError>
+    
+    /// Whether the user has joined any encrypted rooms (spaces excluded). Fails when the homeserver doesn't answer in time.
+    func hasEncryptedRooms() async -> Result<Bool, ClientProxyError>
     
     func resumeServices() async
     
     func pauseServices() async
+    
+    func startSearchBackfill(strategy: SearchBackfillStrategy)
+    
+    func stopSearchBackfill()
+    
+    var isSearchBackfillRunning: Bool { get }
     
     func expireSyncSessions() async
     
@@ -190,15 +206,7 @@ protocol ClientProxyProtocol: AnyObject {
     
     func directRoomForUserID(_ userID: String) -> Result<String?, ClientProxyError>
     
-    func createDirectRoom(with userID: String, expectedRoomName: String?) async -> Result<String, ClientProxyError>
-    
-    func createRoom(name: String?,
-                    topic: String?,
-                    accessType: CreateRoomAccessType,
-                    isSpace: Bool,
-                    userIDs: [String],
-                    avatarURL: URL?,
-                    aliasLocalPart: String?) async -> Result<String, ClientProxyError>
+    func createRoom(_ parameters: CreateRoomParameters) async -> Result<String, ClientProxyError>
     
     func joinRoom(_ roomID: String, via: [String]) async -> Result<Void, ClientProxyError>
     
@@ -217,6 +225,9 @@ protocol ClientProxyProtocol: AnyObject {
     func roomPreviewForIdentifier(_ identifier: String, via: [String]) async -> Result<RoomPreviewProxyProtocol, ClientProxyError>
     
     func roomSummaryForIdentifier(_ identifier: String) -> RoomSummary?
+    
+    /// Provides the image packs (custom emoticons and stickers) that can be used in the given room.
+    func imagePackProvider(roomID: String) -> ImagePackProviderProtocol?
     
     func roomSummaryForAlias(_ alias: String) -> RoomSummary?
     
@@ -238,11 +249,13 @@ protocol ClientProxyProtocol: AnyObject {
     
     func linkNewDeviceService() -> LinkNewDeviceServiceProtocol
     
-    func deactivateAccount(password: String?, eraseData: Bool) async -> Result<Void, ClientProxyError>
+    func deactivateAccount(password: String, eraseData: Bool) async -> Result<Void, ClientProxyError>
     
     func logout() async
     
     func setPusher(with configuration: PusherConfiguration) async throws
+    
+    func deletePusher(with identifiers: PusherIdentifiers) async throws
     
     func searchUsers(searchTerm: String, limit: UInt) async -> Result<SearchUsersResults, ClientProxyError>
     
@@ -274,7 +287,9 @@ protocol ClientProxyProtocol: AnyObject {
     
     func trackRecentlyVisitedRoom(_ roomID: String) async -> Result<Void, ClientProxyError>
     
-    func recentlyVisitedRooms(filter: @Sendable (JoinedRoomProxyProtocol) -> Bool) async -> [JoinedRoomProxyProtocol]
+    /// The identifiers of the rooms the user visited most recently, newest first.
+    func recentlyVisitedRoomIDs() async -> Result<[String], ClientProxyError>
+    func recentlyVisitedRooms(filter: @Sendable (JoinedRoomProxyProtocol) async -> Bool) async -> [JoinedRoomProxyProtocol]
     func recentConversationCounterparts() async -> [UserProfile]
     
     // MARK: - Crypto

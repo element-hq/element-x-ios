@@ -13,33 +13,21 @@ import SwiftUI
 struct SettingsScreen: View {
     @Bindable var context: SettingsScreenViewModel.Context
     
-    private var shouldHideManageAccountSection: Bool {
-        context.viewState.accountProfileURL == nil &&
-            !context.viewState.showBlockedUsers &&
-            !context.viewState.showLinkNewDeviceButton
-    }
+    private let stackedOtherAccountsLimit = 3
     
     var body: some View {
         Form {
             userSection
             
-            if context.viewState.showUserStatusInput {
-                userStatusSection
+            if context.viewState.showSwitchAccountsSection {
+                switchAccountsSection
             }
             
-            if !shouldHideManageAccountSection {
-                manageAccountSection
-            }
-            
-            manageMyAppSection
-            
-            generalSection
+            accountSettingsSection
             
             signOutSection
             
-            if context.viewState.showDeveloperOptions {
-                developerOptionsSection
-            }
+            appSettingsSection
         }
         .compoundList()
         .navigationTitle(L10n.commonSettings)
@@ -70,15 +58,9 @@ struct SettingsScreen: View {
                             .accessibilityHidden(true)
                         
                         VStack(alignment: .leading, spacing: 2) {
-                            HStack(spacing: 6) {
-                                Text(context.viewState.userProfile.displayName ?? "")
-                                
-                                if let statusEmoji = context.viewState.userProfile.status.displayed?.emoji {
-                                    Text(String(statusEmoji))
-                                }
-                            }
-                            .font(.compound.headingMD)
-                            .foregroundColor(.compound.textPrimary)
+                            Text(context.viewState.userProfile.displayName ?? "")
+                                .font(.compound.headingMD)
+                                .foregroundColor(.compound.textPrimary)
                             
                             Text(context.viewState.userProfile.id)
                                 .font(.compound.bodySM)
@@ -93,47 +75,114 @@ struct SettingsScreen: View {
                     .padding(.vertical, 8)
                 }
             })
-        }
-    }
-    
-    private var userStatusSection: some View {
-        Section {
-            SettingsScreenUserStatusRow(mode: context.viewState.userStatusRowMode) { action in
-                context.send(viewAction: .userStatus(action))
+            
+            if context.viewState.showUserStatusInput {
+                SettingsScreenUserStatusRow(mode: context.viewState.userStatusRowMode) { action in
+                    context.send(viewAction: .userStatus(action))
+                }
             }
         }
     }
     
-    private var manageMyAppSection: some View {
+    private var switchAccountsSection: some View {
         Section {
-            ListRow(label: .default(title: L10n.screenNotificationSettingsTitle,
-                                    icon: \.notifications),
-                    kind: .navigationLink {
-                        context.send(viewAction: .notifications)
-                    })
-                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.notifications)
-            
-            ListRow(label: .default(title: L10n.commonScreenLock,
-                                    icon: \.lock),
-                    kind: .navigationLink {
-                        context.send(viewAction: .appLock)
-                    })
-                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.screenLock)
-            
-            switch context.viewState.securitySectionMode {
-            case .secureBackup:
-                ListRow(label: .default(title: L10n.commonEncryption,
-                                        icon: \.key),
-                        details: context.viewState.showSecuritySectionBadge ? .icon(securitySectionBadge) : nil,
-                        kind: .navigationLink { context.send(viewAction: .secureBackup) })
-                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.secureBackup)
-            default:
-                EmptyView()
+            if context.viewState.otherAccounts.isEmpty {
+                addAccountRow
+            } else {
+                switchAccountsHeader
+                
+                if context.hasExpandedAccountPicker {
+                    ForEach(context.viewState.otherAccounts, id: \.userID) { account in
+                        otherAccountRow(account)
+                    }
+                    
+                    if context.viewState.showAddAccountRow {
+                        addAccountRow
+                    }
+                }
             }
         }
     }
     
-    private var manageAccountSection: some View {
+    private var switchAccountsHeader: some View {
+        ListRow(label: .plain(title: L10n.commonSwitchAccounts),
+                details: .icon(switchAccountsHeaderAccessories),
+                kind: .button {
+                    withAnimation {
+                        context.hasExpandedAccountPicker.toggle()
+                    }
+                })
+                .accessibilityValue(context.hasExpandedAccountPicker ? L10n.a11yStateExpanded : L10n.a11yStateCollapsed)
+    }
+    
+    private var switchAccountsHeaderAccessories: some View {
+        HStack(spacing: 16) {
+            if !context.hasExpandedAccountPicker {
+                HStack(spacing: 4) {
+                    StackedAvatarsView(overlap: 8,
+                                       lineWidth: 2,
+                                       shouldStackFromLast: true,
+                                       avatars: context.viewState.otherAccounts.prefix(stackedOtherAccountsLimit).map { account in
+                                           .init(url: account.userProfile.avatarURL,
+                                                 name: account.userProfile.displayName,
+                                                 contentID: account.userID,
+                                                 mediaProvider: account.mediaProvider)
+                                       },
+                                       avatarSize: .user(on: .settingsOtherAccountsStack),
+                                       mediaProvider: context.mediaProvider)
+                    
+                    if context.viewState.otherAccounts.count > stackedOtherAccountsLimit {
+                        Text("+\(context.viewState.otherAccounts.count - stackedOtherAccountsLimit)")
+                            .font(.compound.bodySM)
+                            .foregroundStyle(.compound.textPrimary)
+                    }
+                }
+            }
+            
+            CompoundIcon(\.chevronDown, size: .small, relativeTo: .compound.bodyLG)
+                .foregroundStyle(.compound.iconPrimary)
+                .padding(2)
+                .background(.compound.bgCanvasDefault, in: .circle)
+                .overlay {
+                    Circle()
+                        .strokeBorder(.compound.borderInteractiveSecondary, lineWidth: 1)
+                }
+                .rotationEffect(.degrees(context.hasExpandedAccountPicker ? 180 : 0))
+        }
+        .accessibilityHidden(true)
+    }
+    
+    private var addAccountRow: some View {
+        ListRow(label: .default(title: L10n.commonAddAnotherAccount,
+                                icon: \.plus),
+                kind: .navigationLink {
+                    context.send(viewAction: .addAccount)
+                })
+                .accessibilityIdentifier(A11yIdentifiers.settingsScreen.addAccount)
+    }
+    
+    private func otherAccountRow(_ account: UserSessionDetails) -> some View {
+        let profile = account.userProfile
+        var title = profile.displayName ?? profile.id
+        if let emoji = profile.status.displayed?.emoji {
+            title += " \(emoji)"
+        }
+        
+        return ListRow(label: .avatar(title: title,
+                                      description: profile.displayName != nil ? profile.id : nil,
+                                      icon: LoadableAvatarImage(url: profile.avatarURL,
+                                                                name: profile.displayName,
+                                                                contentID: profile.id,
+                                                                avatarSize: .user(on: .settingsOtherAccount),
+                                                                mediaProvider: account.mediaProvider)),
+                       details: account.unreadCount > 0 ? .icon(NotificationCountBadge(count: account.unreadCount)) : nil,
+                       kind: .button {
+                           context.send(viewAction: .switchAccount(userID: account.userID))
+                       })
+                       .accessibilityIdentifier(A11yIdentifiers.settingsScreen.otherAccount(account.userID))
+    }
+    
+    private var accountSettingsSection: some View {
         Section {
             if let url = context.viewState.accountProfileURL {
                 ListRow(label: .default(title: L10n.actionManageAccountAndDevices,
@@ -152,38 +201,29 @@ struct SettingsScreen: View {
                         })
             }
             
-            if context.viewState.showBlockedUsers {
-                ListRow(label: .default(title: L10n.commonBlockedUsers,
-                                        icon: \.block),
-                        kind: .navigationLink {
-                            context.send(viewAction: .blockedUsers)
-                        })
-                        .accessibilityIdentifier(A11yIdentifiers.settingsScreen.blockedUsers)
+            ListRow(label: .default(title: L10n.screenNotificationSettingsTitle,
+                                    icon: \.notifications),
+                    kind: .navigationLink {
+                        context.send(viewAction: .notifications)
+                    })
+                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.notifications)
+            
+            switch context.viewState.securitySectionMode {
+            case .secureBackup:
+                ListRow(label: .default(title: L10n.commonEncryption,
+                                        icon: \.key),
+                        details: context.viewState.showSecuritySectionBadge ? .icon(securitySectionBadge) : nil,
+                        kind: .navigationLink { context.send(viewAction: .secureBackup) })
+                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.secureBackup)
+            default:
+                EmptyView()
             }
-        }
-    }
-    
-    private var generalSection: some View {
-        Section {
-            ListRow(label: .default(title: L10n.commonAdvancedSettings,
-                                    icon: \.settings),
-                    kind: .navigationLink {
-                        context.send(viewAction: .advancedSettings)
-                    })
-                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.advancedSettings)
             
-            ListRow(label: .default(title: L10n.screenAdvancedSettingsLabs,
-                                    icon: \.labs),
+            ListRow(label: .default(title: L10n.commonModerationAndSafety,
+                                    icon: \.admin),
                     kind: .navigationLink {
-                        context.send(viewAction: .labs)
+                        context.send(viewAction: .moderationAndSafety)
                     })
-            
-            ListRow(label: .default(title: L10n.commonAbout,
-                                    icon: \.info),
-                    kind: .navigationLink {
-                        context.send(viewAction: .about)
-                    })
-                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.about)
             
             if context.viewState.isBugReportServiceEnabled {
                 ListRow(label: .default(title: L10n.commonReportAProblem,
@@ -193,15 +233,9 @@ struct SettingsScreen: View {
                         })
                         .accessibilityIdentifier(A11yIdentifiers.settingsScreen.reportBug)
             }
-            
-            if context.viewState.showAnalyticsSettings {
-                ListRow(label: .default(title: L10n.commonAnalytics,
-                                        icon: \.chart),
-                        kind: .navigationLink {
-                            context.send(viewAction: .analytics)
-                        })
-                        .accessibilityIdentifier(A11yIdentifiers.settingsScreen.analytics)
-            }
+        } header: {
+            Text(L10n.commonAccountSettings)
+                .compoundListSectionHeader()
         }
     }
     
@@ -223,21 +257,68 @@ struct SettingsScreen: View {
                             context.send(viewAction: .deactivateAccount)
                         })
             }
-        } footer: {
-            if !context.viewState.showDeveloperOptions {
-                versionSection
-            }
         }
     }
     
-    private var developerOptionsSection: some View {
+    private var appSettingsSection: some View {
         Section {
-            ListRow(label: .default(title: L10n.commonDeveloperOptions,
-                                    icon: \.code),
+            ListRow(label: .default(title: L10n.commonAppearance,
+                                    icon: \.darkMode),
+                    kind: .picker(selection: $context.appAppearance,
+                                  items: AppAppearance.allCases.map { (title: $0.name, tag: $0) }))
+            
+            ListRow(label: .default(title: L10n.commonMediaUploadQuality,
+                                    icon: \.image),
                     kind: .navigationLink {
-                        context.send(viewAction: .developerOptions)
+                        context.send(viewAction: .mediaUploadQuality)
                     })
-                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.developerOptions)
+            
+            ListRow(label: .default(title: L10n.commonScreenLock,
+                                    icon: \.lock),
+                    kind: .navigationLink {
+                        context.send(viewAction: .appLock)
+                    })
+                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.screenLock)
+            
+            ListRow(label: .default(title: L10n.commonLocationSharing,
+                                    icon: \.locationPin),
+                    kind: .navigationLink {
+                        context.send(viewAction: .locationSharing)
+                    })
+            
+            if context.viewState.showAnalyticsSettings {
+                ListRow(label: .default(title: L10n.commonAnalytics,
+                                        icon: \.chart),
+                        kind: .navigationLink {
+                            context.send(viewAction: .analytics)
+                        })
+                        .accessibilityIdentifier(A11yIdentifiers.settingsScreen.analytics)
+            }
+            
+            ListRow(label: .default(title: L10n.screenAdvancedSettingsLabs,
+                                    icon: \.labs),
+                    kind: .navigationLink {
+                        context.send(viewAction: .labs)
+                    })
+            
+            ListRow(label: .default(title: L10n.commonAbout,
+                                    icon: \.info),
+                    kind: .navigationLink {
+                        context.send(viewAction: .about)
+                    })
+                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.about)
+            
+            if context.viewState.showDeveloperOptions {
+                ListRow(label: .default(title: L10n.commonDeveloperOptions,
+                                        icon: \.code),
+                        kind: .navigationLink {
+                            context.send(viewAction: .developerOptions)
+                        })
+                        .accessibilityIdentifier(A11yIdentifiers.settingsScreen.developerOptions)
+            }
+        } header: {
+            Text(L10n.commonAppSettings)
+                .compoundListSectionHeader()
         } footer: {
             versionSection
         }
@@ -282,19 +363,42 @@ struct SettingsScreen: View {
     }
 }
 
+private extension AppAppearance {
+    var name: String {
+        switch self {
+        case .system:
+            L10n.themeSystem
+        case .light:
+            L10n.themeLight
+        case .dark:
+            L10n.themeDark
+        }
+    }
+}
+
 // MARK: - Previews
 
 @available(iOS 26.0, *)
 struct SettingsScreen_Previews: PreviewProvider, TestablePreview {
     static let viewModel = makeViewModel()
     static let bugReportDisabledViewModel = makeViewModel(isBugReportServiceEnabled: false)
+    static let twoAccountsViewModel = makeViewModel(otherAccounts: [bob(unreadCount: 3)])
+    static let twoAccountsCollapsedViewModel = makeViewModel(otherAccounts: [bob(unreadCount: 3)],
+                                                             hasExpandedAccountPicker: false)
+    static let threeAccountsViewModel = makeViewModel(otherAccounts: [bob(unreadCount: 5, status: .mockHoliday),
+                                                                      account(userID: "@charlie:element.io")])
+    static let fiveAccountsCollapsedViewModel = makeViewModel(otherAccounts: [bob(unreadCount: 5, status: .mockHoliday),
+                                                                              account(userID: "@charlie:element.io"),
+                                                                              account(userID: "@dan:matrix.org", displayName: "Dan"),
+                                                                              account(userID: "@eve:example.com", displayName: "Eve")],
+                                                              hasExpandedAccountPicker: false)
     
     static var previews: some View {
         ElementNavigationStack {
             SettingsScreen(context: viewModel.context)
         }
         .snapshotPreferences(expect: viewModel.context.observe(\.viewState.accountProfileURL).map { $0 != nil })
-        .frame(height: 1100)
+        .frame(height: 1300)
         .previewLayout(.sizeThatFits)
         .previewDisplayName("Default")
         
@@ -302,20 +406,71 @@ struct SettingsScreen_Previews: PreviewProvider, TestablePreview {
             SettingsScreen(context: bugReportDisabledViewModel.context)
         }
         .snapshotPreferences(expect: bugReportDisabledViewModel.context.observe(\.viewState.accountProfileURL).map { $0 != nil })
-        .frame(height: 1050)
+        .frame(height: 1250)
         .previewLayout(.sizeThatFits)
         .previewDisplayName("Bug report disabled")
+        
+        ElementNavigationStack {
+            SettingsScreen(context: twoAccountsViewModel.context)
+        }
+        .snapshotPreferences(expect: twoAccountsViewModel.context.observe(\.viewState.accountProfileURL).map { $0 != nil })
+        .frame(height: 1400)
+        .previewLayout(.sizeThatFits)
+        .previewDisplayName("Two accounts")
+        
+        ElementNavigationStack {
+            SettingsScreen(context: twoAccountsCollapsedViewModel.context)
+        }
+        .snapshotPreferences(expect: twoAccountsCollapsedViewModel.context.observe(\.viewState.accountProfileURL).map { $0 != nil })
+        .frame(height: 1300)
+        .previewLayout(.sizeThatFits)
+        .previewDisplayName("Two accounts collapsed")
+        
+        ElementNavigationStack {
+            SettingsScreen(context: threeAccountsViewModel.context)
+        }
+        .snapshotPreferences(expect: threeAccountsViewModel.context.observe(\.viewState.accountProfileURL).map { $0 != nil })
+        .frame(height: 1450)
+        .previewLayout(.sizeThatFits)
+        .previewDisplayName("Three accounts")
+        
+        ElementNavigationStack {
+            SettingsScreen(context: fiveAccountsCollapsedViewModel.context)
+        }
+        .snapshotPreferences(expect: fiveAccountsCollapsedViewModel.context.observe(\.viewState.accountProfileURL).map { $0 != nil })
+        .frame(height: 1300)
+        .previewLayout(.sizeThatFits)
+        .previewDisplayName("Five accounts collapsed")
     }
     
-    static func makeViewModel(isBugReportServiceEnabled: Bool = true) -> SettingsScreenViewModel {
+    static func makeViewModel(isBugReportServiceEnabled: Bool = true,
+                              otherAccounts: [UserSessionDetails] = [],
+                              hasExpandedAccountPicker: Bool = true) -> SettingsScreenViewModel {
+        let userSettings = UserSettings.mock()
+        userSettings.app.multiAccountEnabled = true
+        userSettings.app.linkNewDeviceEnabled = true
+        userSettings.app.hasExpandedAccountPicker = hasExpandedAccountPicker
+        if !isBugReportServiceEnabled {
+            userSettings.account.bugReportRageshakeConfiguration.applyRemoteValue(.disabled)
+        }
         let userSession = UserSessionMock(.init(clientProxy: ClientProxyMock(.init(userID: "@alice:example.com",
                                                                                    deviceID: "AAAAAAAAAAA",
                                                                                    displayName: "Alice Liddell",
-                                                                                   status: .mockFocussing))))
+                                                                                   status: .mockFocussing)),
+                                                userSettings: userSettings))
         return SettingsScreenViewModel(userSession: userSession,
-                                       appSettings: .volatile(),
-                                       isBugReportServiceEnabled: isBugReportServiceEnabled,
+                                       availableSessionsPublisher: .init([.init(userSession: userSession)] + otherAccounts),
                                        isInSecondaryWindow: false,
                                        userIndicatorController: UserIndicatorControllerMock())
+    }
+    
+    static func bob(unreadCount: Int, status: UserStatus = .init()) -> UserSessionDetails {
+        account(userID: "@bob:matrix.org", displayName: "Bob", unreadCount: unreadCount, status: status)
+    }
+    
+    static func account(userID: String, displayName: String? = nil, unreadCount: Int = 0, status: UserStatus = .init()) -> UserSessionDetails {
+        UserSessionDetails(userProfile: UserProfile(userID: userID, displayName: displayName, status: status),
+                           unreadCount: unreadCount,
+                           mediaProvider: MediaProviderMock(.init()))
     }
 }

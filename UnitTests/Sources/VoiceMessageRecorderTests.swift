@@ -12,7 +12,6 @@ import Combine
 import Foundation
 import Testing
 
-@MainActor
 struct VoiceMessageRecorderTests {
     private var voiceMessageRecorder: VoiceMessageRecorder!
     
@@ -58,51 +57,32 @@ struct VoiceMessageRecorderTests {
                                                     audioSegmentMerger: audioSegmentMerger)
     }
     
-    /// Records a voice message and stops it, leaving it ready to be played back, resumed or sent.
-    private func setRecordingComplete(fileURL: URL? = nil, duration: TimeInterval = 5) async {
-        audioRecorder.audioFileURL = fileURL ?? recordingURL
-        audioRecorder.currentTime = duration
-        
-        await voiceMessageRecorder.startRecording()
-        await voiceMessageRecorder.stopRecording()
-    }
-    
-    /// Resumes a stopped recording, appending another segment to it before stopping it again.
-    private func setResumedRecordingComplete(fileURL: URL, duration: TimeInterval) async {
-        await voiceMessageRecorder.resumeRecording()
-        
-        audioRecorder.audioFileURL = fileURL
-        audioRecorder.currentTime = duration
-        
-        await voiceMessageRecorder.stopRecording()
-    }
-    
-    @Test
-    func recorderRecordingURL() async {
+    @Test("The recording URL matches the recorded audio file")
+    func completedRecordingURL() async {
         await setRecordingComplete()
         #expect(voiceMessageRecorder.recordingURL == recordingURL)
     }
     
-    @Test
-    func recorderRecordingDuration() async {
+    @Test("The recording duration matches the recorded audio duration")
+    func completedRecordingDuration() async {
         await setRecordingComplete(duration: 10.3)
         #expect(voiceMessageRecorder.recordingDuration == 10.3)
     }
     
-    @Test
+    @Test("Starting a recording records to an audio file")
     func startRecording() async {
         _ = await voiceMessageRecorder.startRecording()
         #expect(audioRecorder.recordAudioFileURLCalled)
     }
     
-    @Test
+    @Test("Stopping a recording stops the internal audio recorder")
     func stopRecording() async {
         _ = await voiceMessageRecorder.stopRecording()
         // Internal audio recorder must have been stopped
         #expect(audioRecorder.stopRecordingCalled)
     }
     
-    @Test
+    @Test("Resuming a recording records a new segment at a distinct URL")
     func resumeRecording() async {
         await setRecordingComplete()
         
@@ -114,8 +94,8 @@ struct VoiceMessageRecorderTests {
         #expect(segmentURLs.first != segmentURLs.last)
     }
     
-    @Test
-    func stopRecordingMergesTheSegmentsOfAResumedRecording() async {
+    @Test("Stopping a resumed recording merges its segments and combines their durations")
+    func stopResumedRecording() async {
         await setRecordingComplete()
         
         let secondSegmentURL = URL("/some/other/url")
@@ -130,8 +110,8 @@ struct VoiceMessageRecorderTests {
         #expect(voiceMessageRecorder.previewAudioPlayerState?.duration == 8)
     }
     
-    @Test
-    func stopRecordingFailsWhenTheSegmentsCantBeMerged() async throws {
+    @Test("Stopping a resumed recording emits an error when segment merging fails")
+    func stopResumedRecordingMergeFailure() async throws {
         await setRecordingComplete()
         audioSegmentMerger.mergeIntoThrowableError = AudioSegmentMergerError.mergeFailed(nil)
         
@@ -147,7 +127,7 @@ struct VoiceMessageRecorderTests {
         try await deferred.fulfill()
     }
     
-    @Test
+    @Test("Cancelling a recording stops the recorder, deletes the file and resets the recording state")
     func cancelRecording() async {
         await setRecordingComplete()
         
@@ -161,7 +141,7 @@ struct VoiceMessageRecorderTests {
         #expect(voiceMessageRecorder.recordingDuration == 0)
     }
     
-    @Test
+    @Test("Deleting a recording removes the file and clears the recording and preview state")
     func deleteRecording() async {
         await setRecordingComplete()
         
@@ -174,8 +154,8 @@ struct VoiceMessageRecorderTests {
         #expect(voiceMessageRecorder.previewAudioPlayerState == nil)
     }
     
-    @Test
-    func deleteRecordingRemovesTheMergedFile() async throws {
+    @Test("Deleting a resumed recording removes the merged audio file from disk")
+    func deleteResumedRecording() async throws {
         await setRecordingComplete()
         await setResumedRecordingComplete(fileURL: URL("/some/other/url"), duration: 3)
         
@@ -188,15 +168,15 @@ struct VoiceMessageRecorderTests {
         #expect(!FileManager.default.fileExists(atPath: mergedURL.path()))
     }
     
-    @Test
-    func startPlaybackNoPreview() async {
+    @Test("Starting playback without a recorded preview fails")
+    func startPlaybackWithoutPreview() async {
         guard case .failure(.previewNotAvailable) = await voiceMessageRecorder.startPlayback() else {
             Issue.record("An error is expected")
             return
         }
     }
     
-    @Test
+    @Test("Starting playback attaches the preview state and loads the recording")
     func startPlayback() async {
         await setRecordingComplete()
         
@@ -212,7 +192,7 @@ struct VoiceMessageRecorderTests {
         #expect(!audioPlayer.playCalled)
     }
     
-    @Test
+    @Test("Pausing playback pauses the audio player")
     func pausePlayback() async {
         await setRecordingComplete()
         
@@ -223,7 +203,7 @@ struct VoiceMessageRecorderTests {
         #expect(audioPlayer.pauseCalled)
     }
     
-    @Test
+    @Test("Resuming playback plays the already loaded recording without reloading it")
     func resumePlayback() async {
         await setRecordingComplete()
         audioPlayer.playbackURL = recordingURL
@@ -238,7 +218,7 @@ struct VoiceMessageRecorderTests {
         #expect(audioPlayer.playCalled)
     }
     
-    @Test
+    @Test("Stopping playback detaches the preview state and stops the audio player")
     func stopPlayback() async {
         await setRecordingComplete()
         
@@ -250,7 +230,7 @@ struct VoiceMessageRecorderTests {
         #expect(audioPlayer.stopCalled)
     }
     
-    @Test
+    @Test("Seeking playback updates the audio player progress")
     func seekPlayback() async {
         await setRecordingComplete()
         
@@ -261,8 +241,8 @@ struct VoiceMessageRecorderTests {
         #expect(audioPlayer.seekToReceivedProgress == 0.4)
     }
     
-    @Test
-    func buildRecordedWaveform() async throws {
+    @Test("Building the waveform fails without a recording and returns samples for a recorded file")
+    func buildRecordingWaveform() async throws {
         // If there is no recording file, an error is expected
         audioRecorder.audioFileURL = nil
         guard case .failure(.missingRecordingFile) = await voiceMessageRecorder.buildRecordingWaveform() else {
@@ -279,53 +259,56 @@ struct VoiceMessageRecorderTests {
         #expect(!data.isEmpty)
     }
     
-    @Test
-    func sendVoiceMessage_NoRecordingFile() async {
+    @Test("Sending a voice message fails when no recording file is available")
+    func sendVoiceMessageWithoutRecordingFile() async {
         let timelineController = TimelineControllerMock(.init())
         
         // If there is no recording file, an error is expected
         audioRecorder.audioFileURL = nil
         guard case .failure(.missingRecordingFile) = await voiceMessageRecorder.sendVoiceMessage(timelineController: timelineController,
-                                                                                                 audioConverter: audioConverter) else {
+                                                                                                 audioConverter: audioConverter,
+                                                                                                 inReplyToEventID: nil) else {
             Issue.record("An error is expected")
             return
         }
     }
     
-    @Test
-    func sendVoiceMessage_ConversionError() async {
+    @Test("Sending a voice message fails when audio conversion fails")
+    func sendVoiceMessageConversionError() async {
         await setRecordingComplete()
         // If the converter returns an error
         audioConverter.convertToOpusOggSourceURLDestinationURLThrowableError = AudioConverterError.conversionFailed(nil)
         
         let timelineController = TimelineControllerMock(.init())
         guard case .failure(.failedSendingVoiceMessage) = await voiceMessageRecorder.sendVoiceMessage(timelineController: timelineController,
-                                                                                                      audioConverter: audioConverter) else {
+                                                                                                      audioConverter: audioConverter,
+                                                                                                      inReplyToEventID: nil) else {
             Issue.record("An error is expected")
             return
         }
     }
     
-    @Test
-    func sendVoiceMessage_InvalidFile() async throws {
+    @Test("Sending a voice message fails when the converted file is missing")
+    func sendVoiceMessageInvalidFile() async throws {
         let audioFileURL = try #require(Bundle(for: UnitTestsAppCoordinator.self).url(forResource: "test_voice_message", withExtension: "m4a"), "Test audio file is missing")
         await setRecordingComplete(fileURL: audioFileURL)
         audioConverter.convertToOpusOggSourceURLDestinationURLClosure = { _, destination in
             try? FileManager.default.removeItem(at: destination)
         }
         
-        let timelineProxy = TimelineProxyMock()
+        let timelineProxy = TimelineProxyMock(.init())
         let timelineController = TimelineControllerMock(.init(timelineProxy: timelineProxy))
-        timelineProxy.sendVoiceMessageUrlAudioInfoWaveformRequestHandleReturnValue = .failure(.sdkError(SDKError.generic))
+        timelineProxy.sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleReturnValue = .failure(.sdkError(SDKError.generic))
         guard case .failure(.failedSendingVoiceMessage) = await voiceMessageRecorder.sendVoiceMessage(timelineController: timelineController,
-                                                                                                      audioConverter: audioConverter) else {
+                                                                                                      audioConverter: audioConverter,
+                                                                                                      inReplyToEventID: nil) else {
             Issue.record("An error is expected")
             return
         }
     }
     
-    @Test
-    func sendVoiceMessage_WaveformAnlyseFailed() async throws {
+    @Test("Sending a voice message fails when waveform analysis fails")
+    func sendVoiceMessageWaveformAnalysisFailure() async throws {
         let imageFileURL = try #require(Bundle(for: UnitTestsAppCoordinator.self).url(forResource: "test_image", withExtension: "png"), "Test image file is missing")
         await setRecordingComplete(fileURL: imageFileURL)
         audioConverter.convertToOpusOggSourceURLDestinationURLClosure = { _, destination in
@@ -333,18 +316,19 @@ struct VoiceMessageRecorderTests {
             try? FileManager.default.copyItem(at: imageFileURL, to: destination)
         }
         
-        let timelineProxy = TimelineProxyMock()
+        let timelineProxy = TimelineProxyMock(.init())
         let timelineController = TimelineControllerMock(.init(timelineProxy: timelineProxy))
-        timelineProxy.sendVoiceMessageUrlAudioInfoWaveformRequestHandleReturnValue = .failure(.sdkError(SDKError.generic))
+        timelineProxy.sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleReturnValue = .failure(.sdkError(SDKError.generic))
         guard case .failure(.failedSendingVoiceMessage) = await voiceMessageRecorder.sendVoiceMessage(timelineController: timelineController,
-                                                                                                      audioConverter: audioConverter) else {
+                                                                                                      audioConverter: audioConverter,
+                                                                                                      inReplyToEventID: nil) else {
             Issue.record("An error is expected")
             return
         }
     }
     
-    @Test
-    func sendVoiceMessage_SendError() async throws {
+    @Test("Sending a voice message fails when the timeline upload fails")
+    func sendVoiceMessageSendError() async throws {
         let audioFileURL = try #require(Bundle(for: UnitTestsAppCoordinator.self).url(forResource: "test_voice_message", withExtension: "m4a"), "Test audio file is missing")
         await setRecordingComplete(fileURL: audioFileURL)
         audioConverter.convertToOpusOggSourceURLDestinationURLClosure = { source, destination in
@@ -354,21 +338,22 @@ struct VoiceMessageRecorderTests {
         }
         
         // If the media upload fails
-        let timelineProxy = TimelineProxyMock()
+        let timelineProxy = TimelineProxyMock(.init())
         let timelineController = TimelineControllerMock(.init(timelineProxy: timelineProxy))
-        timelineProxy.sendVoiceMessageUrlAudioInfoWaveformRequestHandleReturnValue = .failure(.sdkError(SDKError.generic))
+        timelineProxy.sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleReturnValue = .failure(.sdkError(SDKError.generic))
         guard case .failure(.failedSendingVoiceMessage) = await voiceMessageRecorder.sendVoiceMessage(timelineController: timelineController,
-                                                                                                      audioConverter: audioConverter) else {
+                                                                                                      audioConverter: audioConverter,
+                                                                                                      inReplyToEventID: nil) else {
             Issue.record("An error is expected")
             return
         }
     }
     
-    @Test
+    @Test("Sending a voice message converts, uploads with the reply event ID and removes the temporary file")
     func sendVoiceMessage() async throws {
         let imageFileURL = try #require(Bundle(for: UnitTestsAppCoordinator.self).url(forResource: "test_voice_message", withExtension: "m4a"), "Test audio file is missing")
         
-        let timelineProxy = TimelineProxyMock()
+        let timelineProxy = TimelineProxyMock(.init())
         let timelineController = TimelineControllerMock(.init(timelineProxy: timelineProxy))
         audioRecorder.currentTime = 42
         audioRecorder.audioFileURL = imageFileURL
@@ -390,8 +375,9 @@ struct VoiceMessageRecorderTests {
             #expect(destination.pathExtension == "ogg")
         }
         
-        timelineProxy.sendVoiceMessageUrlAudioInfoWaveformRequestHandleClosure = { url, audioInfo, waveform, _ in
+        timelineProxy.sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleClosure = { url, audioInfo, waveform, inReplyToEventID, _ in
             #expect(url == convertedFileURL)
+            #expect(inReplyToEventID == "$replied-to-event")
             #expect(audioInfo.duration == audioRecorder.currentTime)
             #expect(audioInfo.size == convertedFileSize)
             #expect(audioInfo.mimetype == "audio/ogg")
@@ -400,13 +386,15 @@ struct VoiceMessageRecorderTests {
             return .success(())
         }
         
-        guard case .success = await voiceMessageRecorder.sendVoiceMessage(timelineController: timelineController, audioConverter: audioConverter) else {
+        guard case .success = await voiceMessageRecorder.sendVoiceMessage(timelineController: timelineController,
+                                                                          audioConverter: audioConverter,
+                                                                          inReplyToEventID: "$replied-to-event") else {
             Issue.record("A success is expected")
             return
         }
         
         #expect(audioConverter.convertToOpusOggSourceURLDestinationURLCalled)
-        #expect(timelineProxy.sendVoiceMessageUrlAudioInfoWaveformRequestHandleCalled)
+        #expect(timelineProxy.sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleCalled)
         
         // the converted file must have been deleted
         if let convertedFileURL {
@@ -416,8 +404,8 @@ struct VoiceMessageRecorderTests {
         }
     }
     
-    @Test
-    func sendVoiceMessage_ResumedRecordingUsesTheMergedFile() async throws {
+    @Test("Sending a resumed recording converts the 48 kHz merged file and forwards the reply event ID")
+    func sendResumedRecording() async throws {
         let audioFileURL = try #require(Bundle(for: UnitTestsAppCoordinator.self).url(forResource: "test_voice_message", withExtension: "m4a"), "Test audio file is missing")
         audioSegmentMerger.mergeIntoClosure = { urls, destination in
             try await AudioSegmentMerger().merge(urls, into: destination)
@@ -433,23 +421,29 @@ struct VoiceMessageRecorderTests {
             try AudioConverter().convertToOpusOgg(sourceURL: source, destinationURL: destination)
         }
         
-        let timelineProxy = TimelineProxyMock()
+        let timelineProxy = TimelineProxyMock(.init())
         let timelineController = TimelineControllerMock(.init(timelineProxy: timelineProxy))
-        timelineProxy.sendVoiceMessageUrlAudioInfoWaveformRequestHandleReturnValue = .success(())
+        timelineProxy.sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleClosure = { _, _, _, inReplyToEventID, _ in
+            #expect(inReplyToEventID == "$replied-to-event")
+            return .success(())
+        }
         
-        guard case .success = await voiceMessageRecorder.sendVoiceMessage(timelineController: timelineController, audioConverter: audioConverter) else {
+        guard case .success = await voiceMessageRecorder.sendVoiceMessage(timelineController: timelineController,
+                                                                          audioConverter: audioConverter,
+                                                                          inReplyToEventID: "$replied-to-event") else {
             Issue.record("A success is expected")
             return
         }
         
+        #expect(timelineProxy.sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleCalled)
         let sourceURL = try #require(convertedSourceURL)
         #expect(sourceURL == voiceMessageCache.urlForRecording)
         let sourceFile = try AVAudioFile(forReading: sourceURL)
         #expect(sourceFile.fileFormat.sampleRate == AudioSegmentMerger.sampleRate)
     }
     
-    @Test
-    func audioRecorderActionHandling_didStartRecording() async throws {
+    @Test("Starting the audio recorder forwards the didStartRecording action")
+    func audioRecorderDidStartRecording() async throws {
         let deferred = deferFulfillment(voiceMessageRecorder.actions) { action in
             switch action {
             case .didStartRecording:
@@ -462,8 +456,8 @@ struct VoiceMessageRecorderTests {
         try await deferred.fulfill()
     }
     
-    @Test
-    func audioRecorderActionHandling_didStopRecording() async throws {
+    @Test("Stopping the audio recorder finalises the recording and forwards the didStopRecording action")
+    func audioRecorderDidStopRecording() async throws {
         audioRecorder.audioFileURL = recordingURL
         audioRecorder.currentTime = 5
         await voiceMessageRecorder.startRecording()
@@ -480,8 +474,8 @@ struct VoiceMessageRecorderTests {
         try await deferred.fulfill()
     }
     
-    @Test
-    func audioRecorderActionHandling_didFailed() async throws {
+    @Test("An audio recorder failure forwards the didFailWithError action")
+    func audioRecorderDidFail() async throws {
         audioRecorder.audioFileURL = recordingURL
         
         let deferred = deferFulfillment(voiceMessageRecorder.actions) { action in
@@ -494,6 +488,27 @@ struct VoiceMessageRecorderTests {
         }
         audioRecorderActionsSubject.send(.didFailWithError(error: .audioEngineFailure))
         try await deferred.fulfill()
+    }
+    
+    // MARK: - Helpers
+    
+    /// Records a voice message and stops it, leaving it ready to be played back, resumed or sent.
+    private func setRecordingComplete(fileURL: URL? = nil, duration: TimeInterval = 5) async {
+        audioRecorder.audioFileURL = fileURL ?? recordingURL
+        audioRecorder.currentTime = duration
+        
+        await voiceMessageRecorder.startRecording()
+        await voiceMessageRecorder.stopRecording()
+    }
+    
+    /// Resumes a stopped recording, appending another segment to it before stopping it again.
+    private func setResumedRecordingComplete(fileURL: URL, duration: TimeInterval) async {
+        await voiceMessageRecorder.resumeRecording()
+        
+        audioRecorder.audioFileURL = fileURL
+        audioRecorder.currentTime = duration
+        
+        await voiceMessageRecorder.stopRecording()
     }
 }
 

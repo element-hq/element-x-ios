@@ -17,13 +17,15 @@ struct MediaUploadPreviewScreenCoordinatorParameters {
     /// When `false`, multiple attachments are sent as individual messages.
     let galleryEnabled: Bool
     let mediaUploadingPreprocessor: MediaUploadingPreprocessor
-    let timelineController: TimelineControllerProtocol
+    /// The senders the media goes through one after the other, e.g. one per room.
+    let mediaSenders: [MediaSenderProtocol]
     let clientProxy: ClientProxyProtocol
     let userIndicatorController: UserIndicatorControllerProtocol
 }
 
 enum MediaUploadPreviewScreenCoordinatorAction {
-    case dismiss
+    /// The screen is done, with how many rooms got at least one of the files, or `nil` when nothing was sent.
+    case dismiss(sentRoomCount: Int?)
 }
 
 final class MediaUploadPreviewScreenCoordinator: CoordinatorProtocol {
@@ -42,7 +44,7 @@ final class MediaUploadPreviewScreenCoordinator: CoordinatorProtocol {
                                                       shouldShowCaptionWarning: parameters.shouldShowCaptionWarning,
                                                       galleryEnabled: parameters.galleryEnabled,
                                                       mediaUploadingPreprocessor: parameters.mediaUploadingPreprocessor,
-                                                      timelineController: parameters.timelineController,
+                                                      mediaSenders: parameters.mediaSenders,
                                                       clientProxy: parameters.clientProxy,
                                                       userIndicatorController: parameters.userIndicatorController)
     }
@@ -53,8 +55,8 @@ final class MediaUploadPreviewScreenCoordinator: CoordinatorProtocol {
                 guard let self else { return }
                 
                 switch action {
-                case .dismiss:
-                    actionsSubject.send(.dismiss)
+                case .dismiss(let sentRoomCount):
+                    actionsSubject.send(.dismiss(sentRoomCount: sentRoomCount))
                 }
             }
             .store(in: &cancellables)

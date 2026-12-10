@@ -14,16 +14,9 @@ import MatrixRustSDKMocks
 import Synchronization
 import Testing
 
-@MainActor
-final class RoomScreenViewModelTests {
-    private let appSettings: AppSettings
-    
-    init() async throws {
-        appSettings = AppSettings.volatile()
-    }
-    
-    @Test
-    func bridgedDMHeaderUsesTheContact() {
+struct RoomScreenViewModelTests {
+    @Test("A bridged DM room header uses the contact's name and avatar until it becomes a group")
+    func bridgedDMHeader() {
         let roomProxy = JoinedRoomProxyMock(.init(id: "!bridge:test", name: "Contact and bridge bot"))
         let summaries = CurrentValueSubject<[RoomSummary], Never>([])
         let provider = RoomSummaryProviderMock(.init())
@@ -34,12 +27,10 @@ final class RoomScreenViewModelTests {
         let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init(clientProxy: clientProxy)),
                                             roomProxy: roomProxy,
                                             initialSelectedPinnedEventID: nil,
-                                            ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         #expect(viewModel.context.viewState.roomTitle == "Contact and bridge bot")
+        #expect(viewModel.context.viewState.roomAvatar == roomProxy.infoPublisher.value.avatar)
         
         let contact = UserProfile(userID: "@contact:test", displayName: "Contact", avatarURL: URL(string: "mxc://test/avatar"))
         let summary = RoomSummary.mock(id: roomProxy.id, name: "Contact and bridge bot")
@@ -52,7 +43,7 @@ final class RoomScreenViewModelTests {
         #expect(viewModel.context.viewState.roomAvatar == roomProxy.infoPublisher.value.avatar)
     }
     
-    @Test
+    @Test("The pinned events banner loads, counts pins and follows timeline updates and scrolling")
     func pinnedEventsBanner() async throws {
         var configuration = JoinedRoomProxyMockConfiguration()
         let (stream, continuation) = AsyncStream.makeStream(of: TimelineProxyProtocol.self)
@@ -71,9 +62,6 @@ final class RoomScreenViewModelTests {
         let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
                                             roomProxy: roomProxyMock,
                                             initialSelectedPinnedEventID: nil,
-                                            ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         
@@ -135,7 +123,7 @@ final class RoomScreenViewModelTests {
         #expect(viewModel.context.viewState.shouldShowPinnedEventsBanner)
     }
     
-    @Test
+    @Test("Tapping the pinned events banner focuses the shown pin and moves to the previous one")
     func pinnedEventsBannerSelection() async throws {
         let roomProxyMock = JoinedRoomProxyMock(.init())
         roomProxyMock.loadOrFetchEventDetailsForReturnValue = .success(TimelineEventSDKMock())
@@ -151,9 +139,6 @@ final class RoomScreenViewModelTests {
         let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
                                             roomProxy: roomProxyMock,
                                             initialSelectedPinnedEventID: "test1",
-                                            ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         
@@ -189,9 +174,11 @@ final class RoomScreenViewModelTests {
         try await deferred.fulfill()
     }
     
-    @Test
+    @Test("Tapping a pin from a thread focuses the thread root and opens the thread on that pin")
     func pinnedEventsBannerThreadedSelection() async throws {
-        appSettings.threadsEnabled = true
+        let userSettings = UserSettings.mock()
+        userSettings.app.threadsEnabled = true
+        let userSession = UserSessionMock(.init(userSettings: userSettings))
         
         let roomProxyMock = JoinedRoomProxyMock(.init())
         let eventMock = TimelineEventSDKMock()
@@ -208,12 +195,9 @@ final class RoomScreenViewModelTests {
                                                       .event(.init(item: EventTimelineItem(configuration: .init(eventID: "test3")), uniqueID: .init("3")))]
         roomProxyMock.pinnedEventsTimelineReturnValue = .success(pinnedTimelineMock)
         
-        let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
+        let viewModel = RoomScreenViewModel(userSession: userSession,
                                             roomProxy: roomProxyMock,
                                             initialSelectedPinnedEventID: "test1",
-                                            ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         
@@ -250,7 +234,7 @@ final class RoomScreenViewModelTests {
         try await deferredAction2.fulfill()
     }
     
-    @Test
+    @Test("The room title, avatar and call state follow room info updates")
     func roomInfoUpdate() async throws {
         var configuration = JoinedRoomProxyMockConfiguration(id: "TestID", name: "StartingName", avatarURL: nil, hasOngoingCall: false)
         let roomProxyMock = JoinedRoomProxyMock(configuration)
@@ -267,9 +251,6 @@ final class RoomScreenViewModelTests {
         let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
                                             roomProxy: roomProxyMock,
                                             initialSelectedPinnedEventID: nil,
-                                            ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         
@@ -294,24 +275,21 @@ final class RoomScreenViewModelTests {
         try await deferred.fulfill()
     }
     
-    @Test
+    @Test("The call button hides only while a call is ongoing in this room")
     func callButtonVisibility() async throws {
         // Given a room screen with no ongoing call.
-        let ongoingCallRoomIDSubject = CurrentValueSubject<String?, Never>(nil)
+        let elementCallService = ElementCallServiceMock(.init())
         let roomProxyMock = JoinedRoomProxyMock(.init(id: "MyRoomID"))
-        let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
+        let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init(elementCallService: elementCallService)),
                                             roomProxy: roomProxyMock,
                                             initialSelectedPinnedEventID: nil,
-                                            ongoingCallRoomIDPublisher: ongoingCallRoomIDSubject.asCurrentValuePublisher(),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         #expect(viewModel.state.shouldShowCallButton)
         
         // When a call starts in this room.
         var deferred = deferFulfillment(viewModel.context.$viewState) { !$0.shouldShowCallButton }
-        ongoingCallRoomIDSubject.send("MyRoomID")
+        elementCallService.ongoingCallChanged(roomID: "MyRoomID")
         try await deferred.fulfill()
         
         // Then the call button should be hidden.
@@ -319,22 +297,22 @@ final class RoomScreenViewModelTests {
         
         // When a call starts in a different room.
         deferred = deferFulfillment(viewModel.context.$viewState) { $0.shouldShowCallButton }
-        ongoingCallRoomIDSubject.send("OtherRoomID")
+        elementCallService.ongoingCallChanged(roomID: "OtherRoomID")
         try await deferred.fulfill()
         
         // Then the call button should be shown again.
         #expect(viewModel.state.shouldShowCallButton)
         
         // When the call from the other room finishes.
-        let deferredFailure = deferFailure(viewModel.context.$viewState, timeout: .seconds(1)) { !$0.shouldShowCallButton }
-        ongoingCallRoomIDSubject.send(nil)
+        let deferredFailure = deferFailure(viewModel.context.$viewState, timeout: .milliseconds(300)) { !$0.shouldShowCallButton }
+        elementCallService.ongoingCallChanged(roomID: nil)
         try await deferredFailure.fulfill()
         
         // Then the call button should remain visible shown.
         #expect(viewModel.state.shouldShowCallButton)
     }
     
-    @Test
+    @Test("Stopping the room marks it as read and fully read")
     func roomFullyRead() async {
         let expectedReceipts: [ReceiptType] = [.read, .fullyRead]
         let receivedReceipts = Mutex<[ReceiptType]>([])
@@ -349,9 +327,6 @@ final class RoomScreenViewModelTests {
             let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
                                                 roomProxy: roomProxyMock,
                                                 initialSelectedPinnedEventID: nil,
-                                                ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                                appSettings: appSettings,
-                                                appHooks: AppHooks(),
                                                 analyticsService: AnalyticsServiceMock(.init()),
                                                 userIndicatorController: UserIndicatorControllerMock())
             viewModel.stop()
@@ -360,9 +335,50 @@ final class RoomScreenViewModelTests {
         #expect(receivedReceipts.withLock { $0 } == expectedReceipts)
     }
     
+    @Test("Stopping the room closes its open media preview at once")
+    func stop() async throws {
+        let roomProxyMock = JoinedRoomProxyMock(.init(id: "MyRoomID"))
+        roomProxyMock.markAsReadReceiptTypeReturnValue = .success(())
+        let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
+                                            roomProxy: roomProxyMock,
+                                            initialSelectedPinnedEventID: nil,
+                                            analyticsService: AnalyticsServiceMock(.init()),
+                                            userIndicatorController: UserIndicatorControllerMock())
+        
+        let item = FileRoomTimelineItem(id: .randomEvent,
+                                        timestamp: .mock,
+                                        isOutgoing: false,
+                                        isEditable: false,
+                                        canBeRepliedTo: true,
+                                        sender: .init(id: ""),
+                                        content: .init(filename: "Important file.pdf",
+                                                       source: try? .init(url: .mockMXCFile, mimeType: "document/pdf"),
+                                                       fileSize: 2453,
+                                                       thumbnailSource: nil,
+                                                       contentType: .pdf))
+        let timelineController = TimelineControllerMock(.init(timelineKind: .media(.mediaFilesScreen), timelineItems: [item]))
+        let mediaPreviewViewModel = TimelineMediaPreviewViewModel(initialItem: item,
+                                                                  timelineViewModel: TimelineViewModel.mock(timelineKind: timelineController.timelineKind,
+                                                                                                            timelineController: timelineController),
+                                                                  mediaProvider: MediaProviderMock(.init()),
+                                                                  photoLibraryManager: PhotoLibraryManagerMock(.init()),
+                                                                  userIndicatorController: UserIndicatorControllerMock(),
+                                                                  appMediator: AppMediatorMock())
+        viewModel.displayMediaPreview(mediaPreviewViewModel)
+        
+        let deferred = deferFulfillment(mediaPreviewViewModel.state.previewControllerDriver) { action in
+            guard case .dismissPreview = action else { return false }
+            return true
+        }
+        viewModel.stop()
+        try await deferred.fulfill()
+        
+        #expect(viewModel.context.mediaPreviewViewModel == nil)
+    }
+    
     // MARK: - Knock Requests
     
-    @Test
+    @Test("The knock requests banner shows unseen requests and hides once they are handled")
     func knockRequestBanner() async throws {
         let roomProxyMock = JoinedRoomProxyMock(.init(knockRequestsState: .loaded([KnockRequestProxyMock(.init(eventID: "1", userID: "@alice:matrix.org", displayName: "Alice", reason: "Hello World!")),
                                                                                    // This one should be filtered
@@ -371,9 +387,6 @@ final class RoomScreenViewModelTests {
         let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
                                             roomProxy: roomProxyMock,
                                             initialSelectedPinnedEventID: nil,
-                                            ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         
@@ -395,7 +408,7 @@ final class RoomScreenViewModelTests {
         try await deferred.fulfill()
     }
     
-    @Test
+    @Test("Dismissing the knock requests banner marks all its requests as seen")
     func knockRequestBannerMarkAsSeen() async throws {
         let roomProxyMock = JoinedRoomProxyMock(.init(knockRequestsState: .loaded([KnockRequestProxyMock(.init(eventID: "1", userID: "@alice:matrix.org", displayName: "Alice", reason: "Hello World!")),
                                                                                    // This one should be filtered
@@ -404,9 +417,6 @@ final class RoomScreenViewModelTests {
         let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
                                             roomProxy: roomProxyMock,
                                             initialSelectedPinnedEventID: nil,
-                                            ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         
@@ -425,16 +435,13 @@ final class RoomScreenViewModelTests {
         try await deferred.fulfill()
     }
     
-    @Test
+    @Test("The knock requests banner stays hidden while the requests are loading")
     func loadingKnockRequests() async throws {
         let roomProxyMock = JoinedRoomProxyMock(.init(knockRequestsState: .loading,
                                                       joinRule: .knock))
         let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
                                             roomProxy: roomProxyMock,
                                             initialSelectedPinnedEventID: nil,
-                                            ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         
@@ -443,17 +450,14 @@ final class RoomScreenViewModelTests {
         try await deferred.fulfill()
     }
     
-    @Test
-    func knockRequestsBannerDoesNotAppearIfUserHasNoPermission() async throws {
+    @Test("The knock requests banner stays hidden when the user can't invite")
+    func knockRequestsBannerWithoutInvitePermission() async throws {
         let roomProxyMock = JoinedRoomProxyMock(.init(knockRequestsState: .loaded([KnockRequestProxyMock(.init(eventID: "1", userID: "@alice:matrix.org", displayName: "Alice", reason: "Hello World!"))]),
                                                       joinRule: .knock,
                                                       powerLevelsConfiguration: .init(canUserInvite: false)))
         let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
                                             roomProxy: roomProxyMock,
                                             initialSelectedPinnedEventID: nil,
-                                            ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         
@@ -464,10 +468,29 @@ final class RoomScreenViewModelTests {
         try await deferred.fulfill()
     }
     
+    @Test("The permission to send messages checks the encrypted event type in encrypted rooms", arguments: [true, false])
+    func canSendMessage(isEncrypted: Bool) {
+        let roomProxyMock = JoinedRoomProxyMock(.init(isEncrypted: isEncrypted))
+        let powerLevelsMock = RoomPowerLevelsProxyMock(.init())
+        // Matches the issue: m.room.message restricted, m.room.encrypted allowed.
+        powerLevelsMock.canOwnUserSendMessageClosure = { $0 == .roomEncrypted }
+        let roomInfoMock = RoomInfoProxyMock(.init(isEncrypted: isEncrypted))
+        roomInfoMock.powerLevels = powerLevelsMock
+        roomProxyMock.infoPublisher = CurrentValueSubject(roomInfoMock).asCurrentValuePublisher()
+        
+        let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
+                                            roomProxy: roomProxyMock,
+                                            initialSelectedPinnedEventID: nil,
+                                            analyticsService: AnalyticsServiceMock(.init()),
+                                            userIndicatorController: UserIndicatorControllerMock())
+        
+        #expect(viewModel.context.viewState.canSendMessage == isEncrypted)
+    }
+    
     // MARK: - History Sharing
     
-    @Test
-    func roomWithSharedHistoryDisplaysBadge() async throws {
+    @Test("The shared history badge shows only in encrypted rooms with shared or world readable history")
+    func sharedHistoryBadge() async throws {
         var configuration = JoinedRoomProxyMockConfiguration(isEncrypted: false, historyVisibility: .joined)
         let infoSubject = CurrentValueSubject<RoomInfoProxyProtocol, Never>(RoomInfoProxyMock(configuration))
         let roomProxyMock = JoinedRoomProxyMock(configuration)
@@ -477,14 +500,11 @@ final class RoomScreenViewModelTests {
         let viewModel = RoomScreenViewModel(userSession: UserSessionMock(.init()),
                                             roomProxy: roomProxyMock,
                                             initialSelectedPinnedEventID: nil,
-                                            ongoingCallRoomIDPublisher: .init(.init(nil)),
-                                            appSettings: appSettings,
-                                            appHooks: AppHooks(),
                                             analyticsService: AnalyticsServiceMock(.init()),
                                             userIndicatorController: UserIndicatorControllerMock())
         
         let deferredInvisible = deferFailure(viewModel.context.$viewState,
-                                             timeout: .seconds(1),
+                                             timeout: .milliseconds(300),
                                              message: "The icon should be hidden when the room history visibility is not .shared or .worldReadable") { viewState in
             viewState.roomHistorySharingState != nil
         }
@@ -493,7 +513,7 @@ final class RoomScreenViewModelTests {
         configuration.historyVisibility = .shared
         infoSubject.send(RoomInfoProxyMock(configuration))
         let deferredInvisibleUnencrypted = deferFailure(viewModel.context.$viewState,
-                                                        timeout: .seconds(1),
+                                                        timeout: .milliseconds(300),
                                                         message: "The icon should not be shown when the room is unencrypted") { viewState in
             viewState.roomHistorySharingState != nil
         }

@@ -25,7 +25,6 @@ class UserProfileScreenViewModel: UserProfileScreenViewModelType, UserProfileScr
     init(userID: String,
          isPresentedModally: Bool,
          userSession: UserSessionProtocol,
-         appHooks: AppHooks,
          analytics: AnalyticsServiceProtocol,
          userIndicatorController: UserIndicatorControllerProtocol) {
         self.userSession = userSession
@@ -37,7 +36,7 @@ class UserProfileScreenViewModel: UserProfileScreenViewModelType, UserProfileScr
                                                           isPresentedModally: isPresentedModally,
                                                           bindings: .init())
         
-        super.init(initialViewState: appHooks.userProfileScreenHook.update(initialViewState),
+        super.init(initialViewState: userSession.userHooks.userProfileScreenHook.update(initialViewState),
                    mediaProvider: userSession.mediaProvider)
         
         showLoadingIndicator(allowsInteraction: true)
@@ -50,7 +49,7 @@ class UserProfileScreenViewModel: UserProfileScreenViewModelType, UserProfileScr
     // MARK: - Public
     
     func stop() {
-        // Work around QLPreviewController dismissal issues, see the InteractiveQuickLookModifier.
+        state.bindings.mediaPreviewItem?.dismissImmediately()
         state.bindings.mediaPreviewItem = nil
         
         hideLoadingIndicator()
@@ -153,7 +152,8 @@ class UserProfileScreenViewModel: UserProfileScreenViewModelType, UserProfileScr
         showLoadingIndicator(allowsInteraction: false)
         defer { hideLoadingIndicator() }
         
-        switch await userSession.clientProxy.createDirectRoom(with: userProfile.id, expectedRoomName: userProfile.displayName) {
+        let parameters = userSession.userHooks.userProfileScreenHook.update(.directRoom(userID: userProfile.id))
+        switch await userSession.clientProxy.createRoom(parameters) {
         case .success(let roomID):
             analytics.trackCreatedRoom(isDM: true)
             actionsSubject.send(.openDirectChat(roomID: roomID))
@@ -167,7 +167,7 @@ class UserProfileScreenViewModel: UserProfileScreenViewModelType, UserProfileScr
             showErrorIndicator()
             return
         }
-        actionsSubject.send(.startCall(roomProxy: roomProxy, isVoiceCall: isVoiceCall))
+        userSession.elementCallService.requestCall(roomProxy: roomProxy, isVoiceCall: isVoiceCall)
     }
     
     // MARK: User Indicators

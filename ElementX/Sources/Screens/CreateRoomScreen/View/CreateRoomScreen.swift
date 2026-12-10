@@ -113,7 +113,7 @@ struct CreateRoomScreen: View {
             if let avatarImage = context.viewState.avatarImage {
                 Image(uiImage: avatarImage)
                     .resizable()
-                    .aspectRatio(contentMode: .fill)
+                    .scaledToFill()
                     .scaledFrame(size: 70, relativeTo: .title)
                     .avatarShape(context.viewState.isSpace ? .roundedRect : .circle, size: 70)
                     .overlay(alignment: .bottomTrailing) {
@@ -206,12 +206,10 @@ struct CreateRoomScreen: View {
                 if let errorDescription = context.viewState.aliasErrors.errorDescription {
                     Label(errorDescription, icon: \.errorSolid, iconSize: .xSmall, relativeTo: .compound.bodySM)
                         .foregroundStyle(.compound.textCriticalPrimary)
-                        .font(.compound.bodySM)
                 }
                 Text(L10n.screenCreateRoomRoomAddressSectionFooter)
-                    .compoundListSectionFooter()
-                    .font(.compound.bodySM)
             }
+            .compoundListSectionFooter()
         }
     }
     
@@ -451,22 +449,22 @@ struct CreateRoom_Previews: PreviewProvider, TestablePreview {
                                       isSpace: Bool = false,
                                       selectionMode: CreateRoomScreenSpaceSelectionMode = .editableSpacesList(preSelectedSpace: nil),
                                       isAliasAvailable: Bool = true) -> CreateRoomScreenViewModel {
-        let appSettings = AppSettings.volatile()
-        appSettings.knockingEnabled = isKnockingEnabled
+        let userSettings = UserSettings.mock()
+        userSettings.app.knockingEnabled = isKnockingEnabled
         
         let clientProxy = ClientProxyMock(.init(userIDServerName: "example.org",
                                                 userID: "@userid:example.com"))
         clientProxy.isAliasAvailableReturnValue = .success(isAliasAvailable)
         let spaces = [SpaceServiceRoom].mockJoinedSpaces2
         clientProxy.spaceService = SpaceServiceProxyMock(.init(editableSpaces: spaces))
-        let userSession = UserSessionMock(.init(clientProxy: clientProxy))
+        let userSession = UserSessionMock(.init(clientProxy: clientProxy, userSettings: userSettings))
         
         return CreateRoomScreenViewModel(isSpace: isSpace,
                                          spaceSelectionMode: selectionMode,
                                          shouldShowCancelButton: isSpace,
                                          userSession: userSession,
+                                         appMediator: AppMediatorMock(.init()),
                                          analytics: AnalyticsServiceMock(.init()),
-                                         userIndicatorController: UserIndicatorControllerMock(),
-                                         appSettings: appSettings)
+                                         userIndicatorController: UserIndicatorControllerMock())
     }
 }

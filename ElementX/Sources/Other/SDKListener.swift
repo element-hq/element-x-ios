@@ -232,6 +232,12 @@ nonisolated extension SDKListener: CallDeclineListener where T == String {
     }
 }
 
+nonisolated extension SDKListener: RoomStateEventsListener where T == [RoomStateEvent] {
+    func onUpdate(events: [RoomStateEvent]) {
+        onUpdateClosure(events)
+    }
+}
+
 nonisolated extension SDKListener: TypingNotificationsListener where T == [String] {
     func call(typingUserIds: [String]) {
         onUpdateClosure(typingUserIds)
@@ -279,6 +285,12 @@ nonisolated extension SDKListener: ThreadListPaginationStateListener where T == 
 nonisolated extension SDKListener: PaginationStatusListener where T == PaginationStatus {
     func onUpdate(status: PaginationStatus) {
         onUpdateClosure(status)
+    }
+}
+
+nonisolated extension SDKListener: FullyReadEventIdListener where T == String? {
+    func onUpdate(eventId: String?) {
+        onUpdateClosure(eventId)
     }
 }
 

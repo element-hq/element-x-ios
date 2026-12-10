@@ -135,10 +135,15 @@ class TimelineMediaPreviewViewModel: TimelineMediaPreviewViewModelType {
         }
     }
     
+    /// Closes the preview at once, without animation, for when the screen showing it goes away.
+    func dismissImmediately() {
+        state.previewControllerDriver.send(.dismissPreview)
+    }
+    
     private func forwardItem(itemID: TimelineItemIdentifier) async {
-        guard let forwardingItem = await timelineViewModel.makeForwardingItem(for: itemID) else { return }
+        guard let forwardingPayload = await timelineViewModel.makeForwardingPayload(for: [itemID]) else { return }
         state.previewControllerDriver.send(.dismissDetailsSheet)
-        actionsSubject.send(.displayMessageForwarding(forwardingItem))
+        actionsSubject.send(.displayMessageForwarding(forwardingPayload))
     }
     
     private func updateCurrentItem(_ previewItem: TimelineMediaPreviewItem) async {
@@ -148,7 +153,11 @@ class TimelineMediaPreviewViewModel: TimelineMediaPreviewViewModelType {
         setCurrentItem(previewItem)
         
         if case let .media(mediaItem) = previewItem {
-            guard mediaItem.fileHandle == nil, let source = mediaItem.mediaSource, await checkSourceIsSafeIfNeeded(for: mediaItem, source: source) else { return }
+            guard mediaItem.fileHandle == nil,
+                  let source = mediaItem.mediaSource,
+                  await checkSourceIsSafeIfNeeded(for: mediaItem, source: source) else {
+                return
+            }
             
             switch await mediaProvider.loadFileFromSource(source, filename: mediaItem.filename) {
             case .success(let handle):
@@ -229,7 +238,6 @@ class TimelineMediaPreviewViewModel: TimelineMediaPreviewViewModelType {
                                            pinnedEventIDs: timelineContext.viewState.pinnedEventIDs,
                                            isViewSourceEnabled: timelineContext.viewState.isViewSourceEnabled,
                                            areThreadsEnabled: timelineContext.viewState.areThreadsEnabled,
-                                           isMultiSelectEnabled: timelineContext.viewState.canSelectMessages,
                                            timelineKind: timelineContext.viewState.timelineKind,
                                            emojiProvider: timelineContext.viewState.emojiProvider)
                 .makeActions()

@@ -15,7 +15,7 @@ import Testing
 struct NotificationSettingsScreenViewModelTests {
     private var viewModel: NotificationSettingsScreenViewModelProtocol
     private var context: NotificationSettingsScreenViewModelType.Context
-    private var appSettings: AppSettings
+    private var userSettings: UserSettings
     private var userNotificationCenter: UserNotificationCenterMock
     private var notificationSettingsProxy: NotificationSettingsProxyMock
     private var toneManager: NotificationToneManagerMock
@@ -23,7 +23,7 @@ struct NotificationSettingsScreenViewModelTests {
     init() throws {
         userNotificationCenter = UserNotificationCenterMock()
         userNotificationCenter.authorizationStatusReturnValue = .authorized
-        appSettings = AppSettings.volatile()
+        userSettings = UserSettings.mock()
         notificationSettingsProxy = NotificationSettingsProxyMock(with: NotificationSettingsProxyMockConfiguration())
         notificationSettingsProxy.getDefaultRoomNotificationModeIsEncryptedIsOneToOneReturnValue = .allMessages
         notificationSettingsProxy.isRoomMentionEnabledReturnValue = true
@@ -31,7 +31,7 @@ struct NotificationSettingsScreenViewModelTests {
         toneManager = NotificationToneManagerMock()
         toneManager.customTonesReturnValue = []
         
-        viewModel = NotificationSettingsScreenViewModel(appSettings: appSettings,
+        viewModel = NotificationSettingsScreenViewModel(userSettings: userSettings,
                                                         userNotificationCenter: userNotificationCenter,
                                                         notificationToneManager: toneManager,
                                                         notificationSettingsProxy: notificationSettingsProxy,
@@ -42,16 +42,16 @@ struct NotificationSettingsScreenViewModelTests {
     
     @Test
     func enableNotifications() {
-        appSettings.enableNotifications = false
+        userSettings.account.enableNotifications = false
         context.send(viewAction: .changedEnableNotifications)
-        #expect(appSettings.enableNotifications)
+        #expect(userSettings.account.enableNotifications)
     }
     
     @Test
     func disableNotifications() {
-        appSettings.enableNotifications = true
+        userSettings.account.enableNotifications = true
         context.send(viewAction: .changedEnableNotifications)
-        #expect(!appSettings.enableNotifications)
+        #expect(!userSettings.account.enableNotifications)
     }
     
     @Test
@@ -410,30 +410,30 @@ struct NotificationSettingsScreenViewModelTests {
     func selectingAlertTonePersistsSelection() {
         // Given a tone and a manager that persists the selection to app settings
         let tone = NotificationTone.createBundledSound(label: "Test", filename: "test.caf")
-        toneManager.setSelectedToneClosure = { [appSettings] selectedTone in
-            appSettings.selectedNotificationTone = selectedTone
-            return NotificationToneManager.libraryLocation
+        toneManager.setSelectedToneClosure = { [userSettings] selectedTone in
+            userSettings.account.selectedNotificationTone = selectedTone
+            return URL.customTonesDirectory
         }
         
         // When the user selects that tone
         context.send(viewAction: .selectAlertTone(tone))
         
         // Then it is reflected in app settings
-        #expect(appSettings.selectedNotificationTone == tone)
+        #expect(userSettings.account.selectedNotificationTone == tone)
     }
     
     @Test
     func deletingActiveToneResetsSelection() {
         // Given the active tone is a custom tone
         let customTone = NotificationTone.createCustomUserSound(filename: "custom.caf")
-        appSettings.selectedNotificationTone = customTone
+        userSettings.account.selectedNotificationTone = customTone
         toneManager.customTonesReturnValue = [customTone]
         
         // When that tone is deleted
         context.send(viewAction: .deleteCustomAlertTones([customTone]))
         
         // Then the selection is cleared, falling back to the default
-        #expect(appSettings.selectedNotificationTone == nil)
+        #expect(userSettings.account.selectedNotificationTone == nil)
     }
     
     @Test
@@ -441,14 +441,14 @@ struct NotificationSettingsScreenViewModelTests {
         // Given a custom tone is active and a different custom tone also exists
         let activeTone = NotificationTone.createCustomUserSound(filename: "active.caf")
         let otherTone = NotificationTone.createCustomUserSound(filename: "other.caf")
-        appSettings.selectedNotificationTone = activeTone
+        userSettings.account.selectedNotificationTone = activeTone
         toneManager.customTonesReturnValue = [activeTone, otherTone]
         
         // When the non-active tone is deleted
         context.send(viewAction: .deleteCustomAlertTones([otherTone]))
         
         // Then the active selection is unchanged
-        #expect(appSettings.selectedNotificationTone == activeTone)
+        #expect(userSettings.account.selectedNotificationTone == activeTone)
     }
     
     @Test
@@ -457,7 +457,7 @@ struct NotificationSettingsScreenViewModelTests {
         let customTone = NotificationTone.createCustomUserSound(filename: "custom.caf")
         var remainingTones = [customTone]
         toneManager.customTonesClosure = { remainingTones }
-        let localVM = NotificationSettingsScreenViewModel(appSettings: appSettings,
+        let localVM = NotificationSettingsScreenViewModel(userSettings: userSettings,
                                                           userNotificationCenter: userNotificationCenter,
                                                           notificationToneManager: toneManager,
                                                           notificationSettingsProxy: notificationSettingsProxy,
@@ -476,7 +476,7 @@ struct NotificationSettingsScreenViewModelTests {
     func deleteCustomToneFailurePreservesSelection() {
         // Given the active tone is a custom tone and deletion will fail
         let customTone = NotificationTone.createCustomUserSound(filename: "custom.caf")
-        appSettings.selectedNotificationTone = customTone
+        userSettings.account.selectedNotificationTone = customTone
         toneManager.deleteCustomToneThrowableError = NSError(domain: "test", code: 1)
         toneManager.customTonesReturnValue = [customTone]
         
@@ -484,14 +484,14 @@ struct NotificationSettingsScreenViewModelTests {
         context.send(viewAction: .deleteCustomAlertTones([customTone]))
         
         // Then the selection is unchanged
-        #expect(appSettings.selectedNotificationTone == customTone)
+        #expect(userSettings.account.selectedNotificationTone == customTone)
     }
     
     @Test
     func importingCustomToneRefreshesAvailableList() async throws {
         // Given a tone file ready to import
         let importedTone = NotificationTone.createCustomUserSound(filename: "imported.caf")
-        let location = NotificationToneManager.libraryLocation.appending(component: importedTone.filename)
+        let location = URL.customTonesDirectory.appending(component: importedTone.filename)
         toneManager.addNewToneToLibraryFromReturnValue = location
         toneManager.customTonesReturnValue = [importedTone]
         
@@ -528,5 +528,7 @@ struct NotificationSettingsScreenViewModelTests {
         try await deferred.fulfill()
         
         #expect(context.alertInfo != nil)
+        #expect(context.invitationsEnabled == false)
+        #expect(context.callsEnabled == true)
     }
 }

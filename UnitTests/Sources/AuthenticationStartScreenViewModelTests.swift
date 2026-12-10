@@ -17,16 +17,12 @@ final class AuthenticationStartScreenViewModelTests {
     var client: ClientSDKMock!
     var classicAppManager: ClassicAppManagerMock?
     var notificationCenter: NotificationCenter!
-    var appSettings: AppSettings!
+    let appSettings = AppSettings.volatile()
     var authenticationService: AuthenticationServiceProtocol!
     
     var viewModel: AuthenticationStartScreenViewModel!
     var context: AuthenticationStartScreenViewModel.Context {
         viewModel.context
-    }
-    
-    init() {
-        appSettings = AppSettings.volatile()
     }
     
     @Test
@@ -50,7 +46,7 @@ final class AuthenticationStartScreenViewModelTests {
             try await deferred.fulfill()
             
             // Then the authentication service should not be used yet.
-            #expect(clientFactory.makeAuthenticationClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 0)
+            #expect(clientFactory.makeAuthenticationClientServerNameOrBaseURLSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 0)
             #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesCallsCount == 0)
             #expect(authenticationService.homeserver.value.loginMode == .unknown)
         }
@@ -69,7 +65,7 @@ final class AuthenticationStartScreenViewModelTests {
         context.send(viewAction: .login)
         try await deferred.fulfill()
         
-        #expect(clientFactory.makeAuthenticationClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 1)
+        #expect(clientFactory.makeAuthenticationClientServerNameOrBaseURLSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 1)
         #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesCallsCount == 1)
         #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesReceivedArguments?.prompt == .consent)
         #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesReceivedArguments?.loginHint == "user@company.com")
@@ -90,14 +86,14 @@ final class AuthenticationStartScreenViewModelTests {
         try await deferred.fulfill()
         
         // Then a call to configure service should be made.
-        #expect(clientFactory.makeAuthenticationClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 1)
+        #expect(clientFactory.makeAuthenticationClientServerNameOrBaseURLSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 1)
         #expect(authenticationService.homeserver.value.loginMode == .password)
     }
     
     @Test
     func singleProviderOAuthState() async throws {
         // Given a view model that for an app that only allows the use of a single provider that supports OAuth.
-        setAllowedAccountProviders(["company.com"])
+        setAllowedAccountProviders([.generic("company.com")])
         await setupViewModel()
         #expect(authenticationService.homeserver.value.loginMode == .unknown)
         #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesCallsCount == 0)
@@ -108,7 +104,7 @@ final class AuthenticationStartScreenViewModelTests {
         context.send(viewAction: .login)
         try await deferred.fulfill()
         
-        #expect(clientFactory.makeAuthenticationClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 1)
+        #expect(clientFactory.makeAuthenticationClientServerNameOrBaseURLSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 1)
         #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesCallsCount == 1)
         #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesReceivedArguments?.prompt == .consent)
         #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesReceivedArguments?.loginHint == nil)
@@ -118,7 +114,7 @@ final class AuthenticationStartScreenViewModelTests {
     @Test
     func singleProviderPasswordState() async throws {
         // Given a view model that for an app that only allows the use of a single provider that does not support OAuth.
-        setAllowedAccountProviders(["company.com"])
+        setAllowedAccountProviders([.generic("company.com")])
         await setupViewModel(supportsOAuth: false)
         #expect(authenticationService.homeserver.value.loginMode == .unknown)
         #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesCallsCount == 0)
@@ -130,7 +126,7 @@ final class AuthenticationStartScreenViewModelTests {
         try await deferred.fulfill()
         
         // Then a call to configure service should be made.
-        #expect(clientFactory.makeAuthenticationClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 1)
+        #expect(clientFactory.makeAuthenticationClientServerNameOrBaseURLSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 1)
         #expect(authenticationService.homeserver.value.loginMode == .password)
     }
     
@@ -141,8 +137,8 @@ final class AuthenticationStartScreenViewModelTests {
         // Given a view model with a Classic app account whose server name resolves successfully.
         let classicAppAccount = makeClassicAppAccount()
         await setupViewModel(classicAppAccount: classicAppAccount)
-        guard case .welcomeBack(let account) = context.viewState.classicAppMode else {
-            Issue.record("Expected classicAppMode to be .welcomeBack")
+        guard case .classicAppWelcomeBack(let account) = context.viewState.mode else {
+            Issue.record("Expected mode to be .classicAppWelcomeBack")
             return
         }
         #expect(account == classicAppAccount)
@@ -153,8 +149,8 @@ final class AuthenticationStartScreenViewModelTests {
         context.send(viewAction: .continueWithClassic(classicAppAccount))
         try await deferred.fulfill()
         
-        #expect(clientFactory.makeAuthenticationClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 1)
-        #expect(clientFactory.makeAuthenticationClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksReceivedArguments?.homeserverAddress == "company.com")
+        #expect(clientFactory.makeAuthenticationClientServerNameOrBaseURLSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 1)
+        #expect(clientFactory.makeAuthenticationClientServerNameOrBaseURLSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksReceivedArguments?.serverNameOrBaseURL == "company.com")
         #expect(authenticationService.homeserver.value.loginMode == .oAuth(supportsCreatePrompt: false))
         #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesReceivedArguments?.loginHint == "mxid:\(classicAppAccount.userID)")
     }
@@ -165,8 +161,8 @@ final class AuthenticationStartScreenViewModelTests {
         let classicAppAccount = makeClassicAppAccount(serverName: "unknown-server.org",
                                                       homeserverURL: "https://matrix.company.com")
         await setupViewModel(classicAppAccount: classicAppAccount)
-        guard case .welcomeBack(let account) = context.viewState.classicAppMode else {
-            Issue.record("Expected classicAppMode to be .welcomeBack")
+        guard case .classicAppWelcomeBack(let account) = context.viewState.mode else {
+            Issue.record("Expected mode to be .classicAppWelcomeBack")
             return
         }
         #expect(account == classicAppAccount)
@@ -177,8 +173,8 @@ final class AuthenticationStartScreenViewModelTests {
         context.send(viewAction: .continueWithClassic(classicAppAccount))
         try await deferred.fulfill()
         
-        #expect(clientFactory.makeAuthenticationClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 2)
-        #expect(clientFactory.makeAuthenticationClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksReceivedArguments?.homeserverAddress == "https://matrix.company.com")
+        #expect(clientFactory.makeAuthenticationClientServerNameOrBaseURLSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksCallsCount == 2)
+        #expect(clientFactory.makeAuthenticationClientServerNameOrBaseURLSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksReceivedArguments?.serverNameOrBaseURL == "https://matrix.company.com")
         #expect(authenticationService.homeserver.value.loginMode == .oAuth(supportsCreatePrompt: false))
         #expect(client.urlForOauthOauthConfigurationPromptLoginHintDeviceIdAdditionalScopesReceivedArguments?.loginHint == "mxid:\(classicAppAccount.userID)")
     }
@@ -188,8 +184,8 @@ final class AuthenticationStartScreenViewModelTests {
         // Given a view model with a Classic app account whose server supports neither OAuth nor password login.
         let classicAppAccount = makeClassicAppAccount()
         await setupViewModel(classicAppAccount: classicAppAccount, supportsOAuth: false, supportsPasswordLogin: false)
-        guard case .welcomeBack(let account) = context.viewState.classicAppMode else {
-            Issue.record("Expected classicAppMode to be .welcomeBack")
+        guard case .classicAppWelcomeBack(let account) = context.viewState.mode else {
+            Issue.record("Expected mode to be .classicAppWelcomeBack")
             return
         }
         #expect(account == classicAppAccount)
@@ -206,7 +202,7 @@ final class AuthenticationStartScreenViewModelTests {
                              provisioningParameters: .init(accountProvider: "company.com", loginHint: nil))
         
         // Then the Classic app account should not be shown — provisioning takes precedence.
-        #expect(context.viewState.classicAppMode == nil)
+        #expect(context.viewState.mode == .welcome)
     }
     
     @Test
@@ -214,12 +210,12 @@ final class AuthenticationStartScreenViewModelTests {
         // Given a view model for an app that only allows a single provider that matches the Classic account's server.
         let classicAppAccount = makeClassicAppAccount(serverName: "company.com",
                                                       homeserverURL: "https://matrix.company.com")
-        setAllowedAccountProviders(["company.com"])
+        setAllowedAccountProviders([.generic("company.com")])
         await setupViewModel(classicAppAccount: classicAppAccount)
         
         // Then the Classic app account should be shown as a welcome-back option.
-        guard case .welcomeBack(let account) = context.viewState.classicAppMode else {
-            Issue.record("Expected classicAppMode to be .welcomeBack")
+        guard case .classicAppWelcomeBack(let account) = context.viewState.mode else {
+            Issue.record("Expected mode to be .classicAppWelcomeBack")
             return
         }
         #expect(account == classicAppAccount)
@@ -230,11 +226,11 @@ final class AuthenticationStartScreenViewModelTests {
         // Given a view model for an app that only allows a single provider that does NOT match the Classic account's server.
         let classicAppAccount = makeClassicAppAccount(serverName: "other-server.org",
                                                       homeserverURL: "https://matrix.other-server.org")
-        setAllowedAccountProviders(["company.com"])
+        setAllowedAccountProviders([.generic("company.com")])
         await setupViewModel(classicAppAccount: classicAppAccount)
         
         // Then the Classic app account should not be shown since the server is not in the allowed providers.
-        #expect(context.viewState.classicAppMode == nil)
+        #expect(context.viewState.mode == .welcome)
     }
     
     @Test
@@ -242,8 +238,8 @@ final class AuthenticationStartScreenViewModelTests {
         // Given a view model with a Classic app account that requires backup before signing in.
         let classicAppAccount = makeClassicAppAccount()
         await setupViewModel(classicAppAccount: classicAppAccount, availableSecrets: .requiresBackup)
-        guard case .welcomeBack(let account) = context.viewState.classicAppMode else {
-            Issue.record("Expected classicAppMode to be .welcomeBack")
+        guard case .classicAppWelcomeBack(let account) = context.viewState.mode else {
+            Issue.record("Expected mode to be .classicAppWelcomeBack")
             return
         }
         #expect(account.state.availableSecrets == .requiresBackup)
@@ -271,14 +267,25 @@ final class AuthenticationStartScreenViewModelTests {
         try await deferredAction.fulfill()
     }
     
+    @Test
+    func addAccountWithClassicAppAccount() async {
+        // Given a view model for adding an account when a Classic app account exists.
+        let classicAppAccount = makeClassicAppAccount()
+        await setupViewModel(classicAppAccount: classicAppAccount, isAddingAccount: true)
+        
+        // Then the add account mode should be shown instead of the Classic app account.
+        #expect(context.viewState.mode == .addAccount)
+    }
+    
     // MARK: - Helpers
     
     private func setupViewModel(classicAppAccount: ClassicAppAccount? = nil,
                                 provisioningParameters: AccountProvisioningParameters? = nil,
+                                isAddingAccount: Bool = false,
                                 supportsOAuth: Bool = true,
                                 supportsPasswordLogin: Bool = true,
                                 availableSecrets: ClassicAppAccount.AvailableSecrets = .complete) async {
-        // Manually create a configuration as the default homeserver address setting is immutable.
+        // Manually create a configuration as the default account provider setting is immutable.
         client = ClientSDKMock(.init(oAuthLoginURL: supportsOAuth ? "https://account.company.com/authorize" : nil,
                                      supportsOAuthCreatePrompt: false,
                                      supportsPasswordLogin: supportsPasswordLogin))
@@ -296,18 +303,19 @@ final class AuthenticationStartScreenViewModelTests {
         notificationCenter = NotificationCenter()
         
         clientFactory = ClientFactoryMock(configuration)
-        authenticationService = AuthenticationService(userSessionStore: UserSessionStoreMock(.init()),
+        authenticationService = AuthenticationService(userSessionManager: UserSessionManagerMock(.init()),
                                                       encryptionKeyProvider: EncryptionKeyProvider(),
                                                       classicAppManager: classicAppManager,
                                                       clientFactory: clientFactory,
                                                       appSettings: appSettings,
-                                                      appHooks: AppHooks())
+                                                      appHooks: AppHooks(),
+                                                      targetContext: .mock)
         
         await authenticationService.setupClassicAppAccountState()
         
         viewModel = AuthenticationStartScreenViewModel(authenticationService: authenticationService,
                                                        provisioningParameters: provisioningParameters,
-                                                       isBugReportServiceEnabled: true,
+                                                       isAddingAccount: isAddingAccount,
                                                        appMediator: AppMediatorMock(),
                                                        appSettings: appSettings,
                                                        mediaProvider: MediaProviderMock(.init()),
@@ -315,7 +323,11 @@ final class AuthenticationStartScreenViewModelTests {
                                                        userIndicatorController: UserIndicatorControllerMock())
         
         // Add a fake window in order for the OAuth flow to continue
-        viewModel.context.send(viewAction: .updateWindow(UIWindow()))
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else {
+            Issue.record("The test host is missing a window scene.")
+            return
+        }
+        viewModel.context.send(viewAction: .updateWindow(UIWindow(windowScene: scene)))
     }
     
     private func makeClassicAppAccount(serverName: String = "company.com",
@@ -330,7 +342,7 @@ final class AuthenticationStartScreenViewModelTests {
                           accessToken: "accessToken")
     }
     
-    private func setAllowedAccountProviders(_ providers: [String]) {
+    private func setAllowedAccountProviders(_ providers: [AccountProvider]) {
         appSettings.override(accountProviders: providers,
                              allowOtherAccountProviders: false,
                              hideBrandChrome: false,
@@ -351,7 +363,7 @@ final class AuthenticationStartScreenViewModelTests {
                              accountProvisioningHost: appSettings.accountProvisioningHost,
                              bugReportApplicationID: appSettings.bugReportApplicationID,
                              analyticsTermsURL: appSettings.analyticsTermsURL,
-                             mapTilerConfiguration: AppSettings.bundledMapTilerConfiguration)
+                             bundledMapTilerConfiguration: appSettings.bundledMapTilerConfiguration)
     }
 }
 

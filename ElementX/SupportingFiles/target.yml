@@ -100,12 +100,16 @@ targets:
           location
         ]
         BGTaskSchedulerPermittedIdentifiers: [
-          io.element.elementx.background.refresh
+          io.element.elementx.background.refresh,
+          io.element.elementx.background.search-backfill
         ]
         UTExportedTypeDeclarations:
         - UTTypeConformsTo: [public.text]
           UTTypeDescription: Mention Pills
           UTTypeIdentifier: $(PILLS_UT_TYPE_IDENTIFIER)
+        - UTTypeConformsTo: [public.data]
+          UTTypeDescription: Custom Emoticons
+          UTTypeIdentifier: $(EMOTICONS_UT_TYPE_IDENTIFIER)
         CFBundleDocumentTypes:
         - CFBundleTypeName: Mention Pills
           CFBundleTypeRole: Viewer
@@ -130,10 +134,13 @@ targets:
         SWIFT_OBJC_BRIDGING_HEADER: ElementX/SupportingFiles/ElementX-Bridging-Header.h
         SWIFT_OBJC_INTERFACE_HEADER_NAME: GeneratedInterface-Swift.h
         PILLS_UT_TYPE_IDENTIFIER: $(BASE_BUNDLE_IDENTIFIER).pills
+        EMOTICONS_UT_TYPE_IDENTIFIER: $(BASE_BUNDLE_IDENTIFIER).emoticons
         DEVELOPMENT_ASSET_PATHS: Components/DevelopmentAssets/Media
-        SWIFT_VERSION: 6.2
+        SWIFT_VERSION: 6
         SWIFT_APPROACHABLE_CONCURRENCY: YES
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos27.0*]: "$(inherited) ELEMENTX_NO_RESERVED_REGIONS"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphonesimulator27.0*]: "$(inherited) ELEMENTX_NO_RESERVED_REGIONS"
         OTHER_SWIFT_FLAGS:
         - "-DIS_MAIN_APP"
 
@@ -241,13 +248,13 @@ targets:
       implicit: true
       link: false
       embed: true
+    - package: ElementCall
+      product: ElementCall
     - package: PostHog
     - package: SwiftState
     - package: GZIP
     - package: Sentry
-      products: 
-        - Sentry
-        - SentrySwiftUI
+      product: Sentry-Static
     - package: Version
     - package: Emojibase
     - package: WysiwygComposer

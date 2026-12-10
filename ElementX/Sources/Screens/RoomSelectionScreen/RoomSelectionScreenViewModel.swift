@@ -12,7 +12,14 @@ import SwiftUI
 typealias RoomSelectionScreenViewModelType = StateStoreViewModel<RoomSelectionScreenViewState, RoomSelectionScreenViewAction>
 
 class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelectionScreenViewModelProtocol {
+    private let payload: ShareExtensionPayload
+    private let userSession: UserSessionProtocol
     private let roomSummaryProvider: RoomSummaryProviderProtocol
+    private let appMediator: AppMediatorProtocol
+    private let userIndicatorController: UserIndicatorControllerProtocol
+    private let shareSender = RoomSelectionScreenShareSender()
+    
+    private var isSharing = false
     
     private var actionsSubject: PassthroughSubject<RoomSelectionScreenViewModelAction, Never> = .init()
     
@@ -20,9 +27,16 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         actionsSubject.eraseToAnyPublisher()
     }
     
-    init(userSession: UserSessionProtocol,
-         roomSummaryProvider: RoomSummaryProviderProtocol) {
+    init(payload: ShareExtensionPayload,
+         userSession: UserSessionProtocol,
+         roomSummaryProvider: RoomSummaryProviderProtocol,
+         appMediator: AppMediatorProtocol,
+         userIndicatorController: UserIndicatorControllerProtocol) {
+        self.payload = payload
+        self.userSession = userSession
         self.roomSummaryProvider = roomSummaryProvider
+        self.appMediator = appMediator
+        self.userIndicatorController = userIndicatorController
         
         super.init(initialViewState: RoomSelectionScreenViewState(), mediaProvider: userSession.mediaProvider)
         
@@ -53,13 +67,11 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         case .cancel:
             actionsSubject.send(.dismiss)
         case .confirm:
-            guard let selectedRoomID = state.selectedRoomID else {
-                return
-            }
-            
-            actionsSubject.send(.confirm(roomID: selectedRoomID))
-        case .selectRoom(let roomID):
-            state.selectedRoomID = roomID
+            confirm()
+        case .toggleRoom(let roomID):
+            toggleRoom(roomID: roomID)
+        case .removeRoom(let roomID):
+            removeRoom(roomID: roomID)
         case .reachedTop:
             updateVisibleRange(edge: .top)
         case .reachedBottom:
@@ -74,10 +86,108 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
     
     // MARK: - Private
     
+    /// Shares the payload with the picked rooms: text for a single room goes to its composer, media is previewed before it's sent.
+    private func confirm() {
+        let roomIDs = state.selectedRooms.map(\.id)
+        guard let firstRoomID = roomIDs.first, !isSharing else { return }
+        
+        // Ends search editing first, or the search keyboard can stay up over the media preview and come back after it.
+        appMediator.windowManager.mainWindow?.endEditing(true)
+        
+        switch payload {
+        case .text where roomIDs.count == 1:
+            actionsSubject.send(.openRoomWithPayload(roomID: firstRoomID))
+        case .text(_, let text):
+            sendText(text, toRoomIDs: roomIDs)
+        case .mediaFiles(_, let mediaFiles):
+            previewMedia(at: mediaFiles.map(\.url), forRoomIDs: roomIDs)
+        }
+    }
+    
+    /// Sends the text to the picked rooms, keeping the share sheet open when none of them got it.
+    private func sendText(_ text: String, toRoomIDs roomIDs: [String]) {
+        isSharing = true
+        showLoadingIndicator()
+        
+        Task {
+            defer {
+                isSharing = false
+                hideLoadingIndicator()
+            }
+            
+            let sentRoomCount = await shareSender.send(text: text, toRoomIDs: roomIDs, using: userSession)
+            
+            if sentRoomCount == 0 {
+                MXLog.error("The share sheet failed sending to all \(roomIDs.count) rooms.")
+                showFailureToast()
+            } else {
+                finishSharing(sentRoomCount: sentRoomCount, pickedRoomIDs: roomIDs, isFailureShown: false)
+            }
+        }
+    }
+    
+    /// Previews the media for the picked rooms, the preview then sends it to each of their timelines.
+    private func previewMedia(at mediaURLs: [URL], forRoomIDs roomIDs: [String]) {
+        isSharing = true
+        
+        Task {
+            defer { isSharing = false }
+            
+            var mediaSenders: [MediaSenderProtocol] = []
+            for roomID in roomIDs {
+                guard case let .joined(roomProxy) = await userSession.clientProxy.roomForIdentifier(roomID) else {
+                    MXLog.error("Failed sharing to \(roomID), the room isn't joined.")
+                    showFailureToast()
+                    return
+                }
+                mediaSenders.append(roomProxy.timeline)
+            }
+            
+            let (stream, continuation) = AsyncStream<Int>.makeStream()
+            actionsSubject.send(.presentMediaUploadPreview(mediaURLs: mediaURLs, mediaSenders: mediaSenders, continuation: continuation))
+            
+            // The preview shows any failure itself, and the share sheet stays when no room got the media.
+            for await sentRoomCount in stream where sentRoomCount > 0 {
+                finishSharing(sentRoomCount: sentRoomCount, pickedRoomIDs: roomIDs, isFailureShown: true)
+            }
+        }
+    }
+    
+    /// Closes the share sheet once rooms got the share. The only picked room opens, several rooms get a toast
+    /// saying how many got it, and a toast says when some of them didn't, unless a failure was already shown.
+    private func finishSharing(sentRoomCount: Int, pickedRoomIDs: [String], isFailureShown: Bool) {
+        MXLog.info("The share sheet sent to \(sentRoomCount) of \(pickedRoomIDs.count) rooms.")
+        
+        if sentRoomCount < pickedRoomIDs.count {
+            if !isFailureShown {
+                showFailureToast()
+            }
+            actionsSubject.send(.dismiss)
+        } else if pickedRoomIDs.count == 1, let roomID = pickedRoomIDs.first {
+            actionsSubject.send(.openRoom(roomID: roomID))
+        } else {
+            userIndicatorController.submitIndicator(UserIndicator(title: L10n.screenRoomSelectSentToast(sentRoomCount)))
+            actionsSubject.send(.dismiss)
+        }
+    }
+    
+    private func toggleRoom(roomID: String) {
+        if state.selectedRooms.contains(where: { $0.id == roomID }) {
+            removeRoom(roomID: roomID)
+        } else if !state.isAtRoomSelectionLimit, let room = state.rooms.first(where: { $0.id == roomID }) {
+            state.selectedRooms.append(room)
+        }
+    }
+    
+    /// Removes the room by ID, as a search may have filtered it out of the list.
+    private func removeRoom(roomID: String) {
+        state.selectedRooms.removeAll { $0.id == roomID }
+    }
+    
     private func updateRooms() {
         var rooms = [RoomSelectionRoom]()
         
-        for summary in roomSummaryProvider.roomListPublisher.value {
+        for summary in roomSummaryProvider.roomListPublisher.value where !summary.isTombstoned {
             rooms.append(.init(id: summary.id,
                                title: summary.name,
                                description: summary.roomListDescription,
@@ -103,5 +213,22 @@ class RoomSelectionScreenViewModel: RoomSelectionScreenViewModelType, RoomSelect
         default:
             break
         }
+    }
+    
+    private static let loadingIndicatorID = "\(RoomSelectionScreenViewModel.self)-Loading"
+    
+    private func showLoadingIndicator() {
+        userIndicatorController.submitIndicator(UserIndicator(id: Self.loadingIndicatorID,
+                                                              type: .modal,
+                                                              title: L10n.commonLoading,
+                                                              persistent: true))
+    }
+    
+    private func hideLoadingIndicator() {
+        userIndicatorController.retractIndicatorWithId(Self.loadingIndicatorID)
+    }
+    
+    private func showFailureToast() {
+        userIndicatorController.submitIndicator(UserIndicator(title: L10n.errorUnknown))
     }
 }

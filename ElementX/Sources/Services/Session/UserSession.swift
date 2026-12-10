@@ -15,16 +15,19 @@ class UserSession: UserSessionProtocol {
     private var authErrorCancellable: AnyCancellable?
     
     let chatBackgroundStore: ChatBackgroundStore?
+    
     let clientProxy: ClientProxyProtocol
+    let userSettings: UserSettings
+    let userHooks: UserHooks
+    
     let mediaProvider: MediaProviderProtocol
-    
     let voiceMessageMediaManager: VoiceMessageMediaManagerProtocol
-    /// Transcribes voice messages on device, `nil` when the OS doesn't support it.
     let voiceMessageTranscriptionService: VoiceMessageTranscriptionServiceProtocol?
-    let liveLocationManager: LiveLocationManagerProtocol
-    
+    let liveLocationService: LiveLocationServiceProtocol
     /// Scans media content, `nil` when no content scanner is configured for the server.
     let contentScannerService: ContentScannerServiceProtocol?
+    let notificationService: NotificationServiceProtocol
+    let elementCallService: ElementCallServiceProtocol
     
     let callbacks = PassthroughSubject<UserSessionCallback, Never>()
     
@@ -34,17 +37,26 @@ class UserSession: UserSessionProtocol {
     }
     
     init(clientProxy: ClientProxyProtocol,
+         userSettings: UserSettings,
+         userHooks: UserHooks,
          mediaProvider: MediaProviderProtocol,
          voiceMessageMediaManager: VoiceMessageMediaManagerProtocol,
          voiceMessageTranscriptionService: VoiceMessageTranscriptionServiceProtocol?,
-         liveLocationManager: LiveLocationManagerProtocol,
+         liveLocationService: LiveLocationServiceProtocol,
+         notificationService: NotificationServiceProtocol,
+         elementCallService: ElementCallServiceProtocol,
          chatBackgroundStore: ChatBackgroundStore? = nil) {
         self.chatBackgroundStore = chatBackgroundStore
         self.clientProxy = clientProxy
+        self.userSettings = userSettings
+        self.userHooks = userHooks
+        
         self.mediaProvider = mediaProvider
         self.voiceMessageMediaManager = voiceMessageMediaManager
         self.voiceMessageTranscriptionService = voiceMessageTranscriptionService
-        self.liveLocationManager = liveLocationManager
+        self.liveLocationService = liveLocationService
+        self.notificationService = notificationService
+        self.elementCallService = elementCallService
         contentScannerService = clientProxy.contentScanner.map(ContentScannerService.init)
         
         authErrorCancellable = clientProxy.actionsPublisher
@@ -52,8 +64,8 @@ class UserSession: UserSessionProtocol {
             .sink { [weak self] callback in
                 guard let self else { return }
                 switch callback {
-                case .receivedAuthError(let isSoftLogout):
-                    callbacks.send(.didReceiveAuthError(isSoftLogout: isSoftLogout))
+                case .receivedAuthError:
+                    callbacks.send(.didReceiveAuthError)
                     authErrorCancellable = nil
                 default:
                     break

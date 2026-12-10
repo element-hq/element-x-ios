@@ -22,8 +22,8 @@ enum RoomDetailsScreenViewModelAction: Equatable {
     case leftRoom
     case requestEditDetailsPresentation
     case requestPollsHistoryPresentation
+    case requestImagePacksPresentation
     case requestRolesAndPermissionsPresentation
-    case startCall(isVoiceCall: Bool)
     case displayPinnedEventsTimeline
     case displayMediaEventsTimeline
     case displayKnockingRequests
@@ -63,6 +63,7 @@ struct RoomDetailsScreenViewState: BindableState {
     var canBanUsers = false
     var notificationSettingsState: RoomDetailsNotificationSettingsState = .loading
     var isCallingEnabled = true
+    var isNativeCallingEnabled = false
     var canJoinCall = false
     var pinnedEventsActionState = RoomDetailsScreenPinnedEventsActionState.loading
     
@@ -70,6 +71,7 @@ struct RoomDetailsScreenViewState: BindableState {
     var knockRequestsCount = 0
     
     var reportRoomEnabled = false
+    var hasImagePacks = false
     
     var canSeeKnockingRequests: Bool {
         dmRecipientInfo == nil && isKnockableRoom && (canInviteUsers || canKickUsers || canBanUsers)
@@ -94,7 +96,7 @@ struct RoomDetailsScreenViewState: BindableState {
     
     var shortcuts: [RoomDetailsScreenViewShortcut] {
         var shortcuts: [RoomDetailsScreenViewShortcut] = [.mute]
-        if !ProcessInfo.processInfo.isiOSAppOnMac, isCallingEnabled, canJoinCall {
+        if !ProcessInfo.processInfo.isiOSAppOnMac || isNativeCallingEnabled, isCallingEnabled, canJoinCall {
             if isDirect {
                 shortcuts.append(.voiceCall)
             }
@@ -225,6 +227,7 @@ enum RoomDetailsScreenViewAction {
     case processToggleMuteNotifications
     case displayAvatar(URL)
     case processTapPolls
+    case processTapImagePacks
     case toggleFavourite(isFavourite: Bool)
     case processTapRolesAndPermissions
     case processTapSecurityAndPrivacy

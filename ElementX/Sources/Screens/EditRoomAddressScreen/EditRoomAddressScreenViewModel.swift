@@ -157,7 +157,8 @@ class EditRoomAddressScreenViewModel: EditRoomAddressScreenViewModelType, EditRo
         }
         
         // Then try remove the old alias from the room directory on our current HS
-        if let savedAliasFromHomeserver, case .failure = await roomProxy.removeRoomAliasFromRoomDirectory(savedAliasFromHomeserver) {
+        if let savedAliasFromHomeserver,
+           case .failure = await roomProxy.removeRoomAliasFromRoomDirectory(savedAliasFromHomeserver) {
             userIndicatorController.submitIndicator(.init(title: L10n.errorUnknown))
             return
         }

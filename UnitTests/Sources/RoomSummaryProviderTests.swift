@@ -12,41 +12,65 @@ import MatrixRustSDK
 import MatrixRustSDKMocks
 import Testing
 
-@MainActor
-final class RoomSummaryProviderTests {
+struct RoomSummaryProviderTests {
     private let baseFilters: [RoomListEntriesDynamicFilterKind] = [.any(filters: [.all(filters: [.nonSpace, .nonLeft]),
                                                                                   .all(filters: [.space, .invite])]),
                                                                    .deduplicateVersions]
     
-    var appSettings: AppSettings!
     var roomList: RoomListSDKMock!
     var dynamicEntriesController: RoomListDynamicEntriesControllerSDKMock!
     var roomSummaryProvider: RoomSummaryProvider!
     
-    @Test
-    func defaultRustFilters() async {
+    @Test("Default Rust filters are applied and combined with user filters")
+    mutating func defaultRustFilters() {
         // Given a new room provider.
-        setup()
-        await Task.yield()
+        setupProvider()
         
         // Then it should have the default Rust filters enabled.
         #expect(dynamicEntriesController.setFilterKindCallsCount == 1)
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: baseFilters))
         
-        // When setting one our user filters.
+        // When setting one of our user filters.
         roomSummaryProvider.setFilter(.all(filters: [.favourites]))
-        await Task.yield()
         
         // Then that filter should be added to the default Rust filters.
         #expect(dynamicEntriesController.setFilterKindCallsCount == 2)
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.all(filters: [.favourite, .joined])] + baseFilters))
     }
     
-    @Test
-    func lowPriorityRustFilters() async {
+    @Test("Joined-only providers append the joined filter to default and search filters")
+    mutating func joinedRoomsOnlyRustFilters() {
+        // Given a new room provider that only includes joined rooms.
+        setupProvider(includesOnlyJoinedRooms: true)
+        
+        // Then the joined filter should be added to the default Rust filters.
+        #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: baseFilters + [.joined]))
+        
+        // When searching.
+        roomSummaryProvider.setFilter(.search(query: "Foundation"))
+        
+        // Then the search should be restricted to joined rooms too.
+        #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.normalizedMatchRoomName(pattern: "Foundation")] + baseFilters + [.joined]))
+    }
+    
+    @Test("A filter set before attaching the room list is applied instead of the default filter")
+    mutating func filterBeforeRoomList() {
+        // Given a new room provider that is filtered before it has a room list.
+        setupProvider(setsRoomList: false)
+        roomSummaryProvider.setFilter(.search(query: "Foundation"))
+        
+        // When setting its room list.
+        roomSummaryProvider.setRoomList(roomList)
+        
+        // Then the filter should be applied instead of the default one.
+        #expect(dynamicEntriesController.setFilterKindCallsCount == 1)
+        #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.normalizedMatchRoomName(pattern: "Foundation")] + baseFilters))
+    }
+    
+    @Test("Low-priority filter toggles the non-low-priority Rust filter appropriately")
+    mutating func lowPriorityRustFilters() {
         // Given a new room provider with the low priority filter enabled.
-        setup(isLowPriorityFilterEnabled: true)
-        await Task.yield()
+        setupProvider(isLowPriorityFilterEnabled: true)
         
         // Then the default Rust filters should include the non-low priority filter,
         // so that low priority rooms are hidden from the top of the room list.
@@ -55,7 +79,6 @@ final class RoomSummaryProviderTests {
         
         // When setting the low priority filter.
         roomSummaryProvider.setFilter(.all(filters: [.lowPriority]))
-        await Task.yield()
         
         // Then the non-low priority filter should be replaced with the low priority filter.
         #expect(dynamicEntriesController.setFilterKindCallsCount == 2)
@@ -63,33 +86,30 @@ final class RoomSummaryProviderTests {
         
         // When setting another one of our filters.
         roomSummaryProvider.setFilter(.all(filters: [.rooms]))
-        await Task.yield()
         
         // Then the filter should be combined with the non-low priority filter.
         #expect(dynamicEntriesController.setFilterKindCallsCount == 3)
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.all(filters: [.category(expect: .group), .joined])] + baseFilters + [.nonLowPriority]))
     }
     
-    @Test
-    func roomIdentifierFilters() async {
-        setup()
-        await Task.yield()
+    @Test("Room identifier filters combine user filters with the requested room IDs")
+    mutating func roomIdentifierFilters() {
+        setupProvider()
         
         // Then it should have the default Rust filters enabled.
         #expect(dynamicEntriesController.setFilterKindCallsCount == 1)
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: baseFilters))
         
-        // When setting one our user filters.
+        // When setting one of our user filters.
         roomSummaryProvider.setFilter(.rooms(roomsIDs: ["SomeRoom"], filters: [.favourites]))
-        await Task.yield()
         
         // Then that filter should be added to the default Rust filters.
         #expect(dynamicEntriesController.setFilterKindCallsCount == 2)
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.all(filters: [.favourite, .joined])] + baseFilters + [.identifiers(identifiers: ["SomeRoom"])]))
     }
     
-    @Test
-    func beeperMetadataDistinguishesDirectChatsFromGroups() throws {
+    @Test("Beeper metadata distinguishes direct chats from groups and updates on membership or leave changes")
+    func beeperMetadata() throws {
         var metadata = BeeperRoomMetadata()
         let result = try apply("""
         {
@@ -151,9 +171,11 @@ final class RoomSummaryProviderTests {
         #expect(updated["!group:test"] == .group)
     }
     
-    @Test
-    func beeperFiltersShareTheChatsPresentation() async throws {
-        setup(usesBeeperRoomPresentation: true)
+    @Test("Beeper people and rooms filters share the chats presentation")
+    mutating func beeperFilters() async throws {
+        setupProvider(usesBeeperRoomPresentation: true)
+        #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: baseFilters))
+        
         roomSummaryProvider.setFilter(.all(filters: [.people]))
         #expect(dynamicEntriesController.setFilterKindReceivedInvocations.last == .all(filters: [.joined] + baseFilters))
         
@@ -164,7 +186,8 @@ final class RoomSummaryProviderTests {
         let contact = UserProfile(userID: "@contact:test", displayName: "Contact")
         roomSummaryProvider.setBeeperPresentations(["!dm:test": .direct(contact), "!group:test": .group])
         let populated = deferFulfillment(roomSummaryProvider.roomListPublisher) { $0.count == 2 }
-        roomList.entriesWithDynamicAdaptersPageSizeListenerReceivedArguments?.listener.onUpdate(roomEntriesUpdate: [.reset(values: [direct, group, native])])
+        let listener = try #require(roomList.entriesWithDynamicAdaptersPageSizeListenerReceivedArguments?.listener)
+        listener.onUpdate(roomEntriesUpdate: [.reset(values: [direct, group, native])])
         try await populated.fulfill()
         let rooms = roomSummaryProvider.roomListPublisher.value
         #expect(rooms.map(\.id) == ["!dm:test", "!native:test"])
@@ -175,7 +198,62 @@ final class RoomSummaryProviderTests {
         #expect(roomSummaryProvider.roomListPublisher.value.map(\.id) == ["!group:test"])
     }
     
+    @Test("Reaching the bottom with an empty end range requests the next page once")
+    mutating func reachingTheBottom() async throws {
+        // Given a provider showing its first page of rooms.
+        setupProvider(roomListPageSize: 10)
+        try await loadRooms(count: 10)
+        
+        // When a picker reports reaching the bottom with an empty range at the end of the list.
+        roomSummaryProvider.updateVisibleRange(10..<10)
+        
+        // Then the next page should be requested.
+        #expect(dynamicEntriesController.addOnePageCallsCount == 1)
+        
+        // When reaching the bottom again before that page has loaded.
+        roomSummaryProvider.updateVisibleRange(10..<10)
+        
+        // Then the request shouldn't be repeated.
+        #expect(dynamicEntriesController.addOnePageCallsCount == 1)
+    }
+    
+    @Test("Scrolling within half a page of the bottom prefetches the next page")
+    mutating func scrollingNearTheBottom() async throws {
+        // Given a provider showing its first page of rooms.
+        setupProvider(roomListPageSize: 10)
+        try await loadRooms(count: 10)
+        
+        // When scrolling to more than half a page away from the bottom.
+        roomSummaryProvider.updateVisibleRange(0..<4)
+        
+        // Then no page should be requested yet.
+        #expect(dynamicEntriesController.addOnePageCallsCount == 0)
+        
+        // When scrolling to half a page away from the bottom.
+        roomSummaryProvider.updateVisibleRange(1..<5)
+        
+        // Then the next page should be requested.
+        #expect(dynamicEntriesController.addOnePageCallsCount == 1)
+    }
+    
+    @Test("Reaching the top with an empty start range does not request a page")
+    mutating func reachingTheTop() async throws {
+        // Given a provider with fewer rooms than half a page.
+        setupProvider(roomListPageSize: 10)
+        try await loadRooms(count: 4)
+        
+        // When a picker reports reaching the top with an empty range at the start of the list.
+        roomSummaryProvider.updateVisibleRange(0..<0)
+        
+        // Then no page should be requested.
+        #expect(dynamicEntriesController.addOnePageCallsCount == 0)
+    }
+    
     // MARK: - Helpers
+    
+    private enum TestError: Error {
+        case missingRoomInfo
+    }
     
     private func apply(_ json: String, to metadata: inout BeeperRoomMetadata) throws -> [String: BeeperRoomPresentation] {
         let response = try JSONDecoder().decode(BeeperRoomMetadata.Response.self, from: Data(json.utf8))
@@ -185,54 +263,57 @@ final class RoomSummaryProviderTests {
     private func room(id: String, isDM: Bool = false) -> RoomSDKMock {
         let room = RoomSDKMock()
         room.idReturnValue = id
-        room.latestEventReturnValue = .some(.none)
-        room.roomInfoReturnValue = .init(id: id,
-                                         encryptionState: .notEncrypted,
-                                         creators: nil,
-                                         displayName: id,
-                                         rawName: nil,
-                                         topic: nil,
-                                         avatarUrl: nil,
-                                         isDirect: isDM,
-                                         isDm: isDM,
-                                         isPublic: false,
-                                         isSpace: false,
-                                         successorRoom: nil,
-                                         isFavourite: false,
-                                         isLowPriority: false,
-                                         canonicalAlias: nil,
-                                         alternativeAliases: [],
-                                         membership: .joined,
-                                         inviter: nil,
-                                         heroes: [],
-                                         activeMembersCount: 3,
-                                         invitedMembersCount: 0,
-                                         joinedMembersCount: 3,
-                                         activeServiceMembersCount: 0,
-                                         serviceMembers: [],
-                                         highlightCount: 0,
-                                         notificationCount: 0,
-                                         cachedUserDefinedNotificationMode: nil,
-                                         hasRoomCall: false,
-                                         activeRoomCallParticipants: [],
-                                         activeRoomCallConsensusIntent: .none,
-                                         isMarkedUnread: false,
-                                         numUnreadMessages: 0,
-                                         numUnreadNotifications: 0,
-                                         numUnreadMentions: 0,
-                                         fullyReadEventId: nil,
-                                         pinnedEventIds: [],
-                                         joinRule: nil,
-                                         historyVisibility: .joined,
-                                         powerLevels: nil,
-                                         roomVersion: nil,
-                                         privilegedCreatorsRole: false)
+        room.latestEventReturnValue = LatestEventValue.none
+        room.roomInfoReturnValue = RoomInfo(id: id,
+                                            encryptionState: .notEncrypted,
+                                            creators: nil,
+                                            displayName: id,
+                                            rawName: nil,
+                                            topic: nil,
+                                            avatarUrl: nil,
+                                            isDirect: isDM,
+                                            isDm: isDM,
+                                            isPublic: false,
+                                            isSpace: false,
+                                            successorRoom: nil,
+                                            isFavourite: false,
+                                            isLowPriority: false,
+                                            canonicalAlias: nil,
+                                            alternativeAliases: [],
+                                            membership: .joined,
+                                            inviter: nil,
+                                            heroes: [],
+                                            activeMembersCount: 3,
+                                            invitedMembersCount: 0,
+                                            joinedMembersCount: 3,
+                                            activeServiceMembersCount: 0,
+                                            serviceMembers: [],
+                                            highlightCount: 0,
+                                            notificationCount: 0,
+                                            cachedUserDefinedNotificationMode: nil,
+                                            hasRoomCall: false,
+                                            activeRoomCallParticipants: [],
+                                            activeRoomCallConsensusIntent: .none,
+                                            isMarkedUnread: false,
+                                            numUnreadMessages: 0,
+                                            numUnreadNotifications: 0,
+                                            numUnreadMentions: 0,
+                                            pinnedEventIds: [],
+                                            joinRule: nil,
+                                            historyVisibility: .joined,
+                                            powerLevels: nil,
+                                            roomVersion: nil,
+                                            privilegedCreatorsRole: false)
         return room
     }
     
-    private func setup(isLowPriorityFilterEnabled: Bool = false, usesBeeperRoomPresentation: Bool = false) {
-        appSettings = AppSettings.volatile()
-        appSettings.lowPriorityFilterEnabled = isLowPriorityFilterEnabled
+    private mutating func setupProvider(isLowPriorityFilterEnabled: Bool = false,
+                                        includesOnlyJoinedRooms: Bool = false,
+                                        roomListPageSize: UInt32 = 100,
+                                        setsRoomList: Bool = true,
+                                        usesBeeperRoomPresentation: Bool = false) {
+        let userSettings = UserSettings.mock()
+        userSettings.app.lowPriorityFilterEnabled = isLowPriorityFilterEnabled
         
         let stateEventStringBuilder = RoomStateEventStringBuilder(userID: "@me:matrix.org")
         let attributedStringBuilder = AttributedStringBuilder(mentionBuilder: MentionBuilder())
@@ -244,8 +325,10 @@ final class RoomSummaryProviderTests {
         roomSummaryProvider = RoomSummaryProvider(roomListService: RoomListServiceSDKMock(),
                                                   eventStringBuilder: eventStringBuilder,
                                                   name: "Test",
+                                                  includesOnlyJoinedRooms: includesOnlyJoinedRooms,
+                                                  roomListPageSize: roomListPageSize,
                                                   notificationSettings: NotificationSettingsProxyMock(with: .init()),
-                                                  appSettings: appSettings,
+                                                  userSettings: userSettings,
                                                   usesBeeperRoomPresentation: usesBeeperRoomPresentation)
         
         dynamicEntriesController = RoomListDynamicEntriesControllerSDKMock()
@@ -255,6 +338,25 @@ final class RoomSummaryProviderTests {
         roomList = RoomListSDKMock()
         roomList.entriesWithDynamicAdaptersPageSizeListenerReturnValue = dynamicAdaptersResult
         roomList.loadingStateListenerReturnValue = .some(.init(state: .notLoaded, stateStream: TaskHandleSDKMock()))
-        roomSummaryProvider.setRoomList(roomList)
+        
+        if setsRoomList {
+            roomSummaryProvider.setRoomList(roomList)
+        }
+    }
+    
+    private func loadRooms(count: Int) async throws {
+        let listener = try #require(roomList.entriesWithDynamicAdaptersPageSizeListenerReceivedArguments?.listener)
+        let rooms = (0..<count).map { index in
+            let room = RoomSDKMock()
+            room.idReturnValue = "!room\(index):matrix.org"
+            room.latestEventReturnValue = LatestEventValue.none
+            // Only the room count matters, so placeholder summaries avoid mocking a whole RoomInfo.
+            room.roomInfoThrowableError = TestError.missingRoomInfo
+            return room
+        }
+        
+        let deferred = deferFulfillment(roomSummaryProvider.roomListPublisher) { $0.count == count }
+        listener.onUpdate(roomEntriesUpdate: [.append(values: rooms)])
+        try await deferred.fulfill()
     }
 }

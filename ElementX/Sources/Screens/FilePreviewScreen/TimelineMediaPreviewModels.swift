@@ -11,7 +11,7 @@ import SwiftUI
 
 enum TimelineMediaPreviewViewModelAction: Equatable {
     case viewInRoomTimeline(TimelineItemIdentifier)
-    case displayMessageForwarding(MessageForwardingItem)
+    case displayMessageForwarding(MessageForwardingPayload)
     case dismiss
 }
 
@@ -34,6 +34,8 @@ enum TimelineMediaPreviewDriverAction {
     case exportFile(TimelineMediaPreviewFileExportPicker.File)
     case authorizationRequired(appMediator: AppMediatorProtocol)
     case dismissDetailsSheet
+    /// Closes the whole preview at once, without animation.
+    case dismissPreview
     
     var isItemLoaded: Bool {
         switch self {

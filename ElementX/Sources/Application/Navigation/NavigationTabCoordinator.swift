@@ -26,18 +26,20 @@ import SwiftUI
         /// When `true` the tab is given the `.search` role, which on iOS 26 detaches it
         /// into the trailing search button in the tab bar.
         let isSearch: Bool
+        let accessibilityIdentifier: String?
         var badgeCount = 0
         
         /// Provide the tab's split coordinator in here to have the tab bar automatically hidden
         /// when pushing a child into the split view's details on iPhone/compact iPad.
         weak var navigationSplitCoordinator: NavigationSplitCoordinator?
         
-        init(tag: Tag, title: String, icon: KeyPath<CompoundIcons, Image>, selectedIcon: KeyPath<CompoundIcons, Image>, isSearch: Bool = false) {
+        init(tag: Tag, title: String, icon: KeyPath<CompoundIcons, Image>, selectedIcon: KeyPath<CompoundIcons, Image>, isSearch: Bool = false, accessibilityIdentifier: String? = nil) {
             self.tag = tag
             self.title = title
             self.icon = icon
             self.selectedIcon = selectedIcon
             self.isSearch = isSearch
+            self.accessibilityIdentifier = accessibilityIdentifier
         }
         
         func barVisibility(in horizontalSizeClass: UserInterfaceSizeClass?) -> Visibility {
@@ -204,76 +206,12 @@ import SwiftUI
         }
     }
     
-    // MARK: - Overlay
-    
-    fileprivate var overlayModule: NavigationModule? {
-        didSet {
-            if let oldValue {
-                logPresentationChange("Remove overlay", oldValue)
-                oldValue.tearDown()
-            }
-            
-            if let overlayModule {
-                logPresentationChange("Set overlay", overlayModule)
-                overlayModule.coordinator?.start()
-            }
-        }
-    }
-    
-    /// The currently displayed overlay coordinator
-    var overlayCoordinator: (any CoordinatorProtocol)? {
-        overlayModule?.coordinator
-    }
-    
-    enum OverlayPresentationMode { case fullScreen, minimized }
-    fileprivate var overlayPresentationMode: OverlayPresentationMode = .minimized
-    
-    /// Present an overlay on top of the tab view
-    /// - Parameters:
-    ///   - coordinator: the coordinator to display
-    ///   - presentationMode: how the coordinator should be presented
-    ///   - animated: whether the transition should be animated
-    ///   - dismissalCallback: called when the overlay has been dismissed, programatically or otherwise
-    func setOverlayCoordinator(_ coordinator: (any CoordinatorProtocol)?,
-                               presentationMode: OverlayPresentationMode = .fullScreen,
-                               animated: Bool = true,
-                               dismissalCallback: (() -> Void)? = nil) {
-        guard let coordinator else {
-            overlayModule = nil
-            return
-        }
-        
-        if overlayModule?.coordinator === coordinator {
-            fatalError("Cannot use the same coordinator more than once")
-        }
-        
-        var transaction = Transaction()
-        transaction.disablesAnimations = !animated
-        
-        withTransaction(transaction) {
-            overlayPresentationMode = presentationMode
-            overlayModule = NavigationModule(coordinator, dismissalCallback: dismissalCallback)
-        }
-    }
-    
-    /// Updates the presentation of the overlay coordinator.
-    /// - Parameters:
-    ///   - mode: The type of presentation to use.
-    ///   - animated: whether the transition should be animated
-    func setOverlayPresentationMode(_ mode: OverlayPresentationMode, animated: Bool = true) {
-        var transaction = Transaction()
-        transaction.disablesAnimations = !animated
-        
-        withTransaction(transaction) {
-            overlayPresentationMode = mode
-        }
-    }
-    
     // MARK: - CoordinatorProtocol
     
-    /// No idea if this is particuarly needed for the TabView but we do this for the NavigationStackCoordinator and NavigationSplitCoordinator so it
-    /// doesn't seem to harm to also do it here.
     func stop() {
+        sheetModule?.tearDown()
+        fullScreenCoverModule?.tearDown()
+        
         tabModules.forEach { $0.module.tearDown() }
     }
     
@@ -307,48 +245,6 @@ extension EnvironmentValues {
     @Entry var tabViewHorizontalSizeClass: UserInterfaceSizeClass?
 }
 
-/// Tracks whether the tab rail should be shown alongside the split view's sidebar.
-///
-/// The rail is laid out beside the split view, so hiding it hands that width back to the split, which may
-/// then have room for its sidebar again, which would show the rail, ad infinitum. The split reports the
-/// same column visibility whether it collapsed on its own or because the sidebar was toggled, and at the
-/// same width, so the two are told apart by when they arrive: the rebound lands in the next layout pass.
-private struct TabRailVisibility {
-    /// The longest a collapse can follow the rail being shown and still be considered caused by it.
-    private static let reboundDuration: TimeInterval = 0.5
-    
-    private(set) var isVisible = true
-    
-    private var containerWidth: CGFloat = 0
-    /// The container width at which the rail and the sidebar have been shown not to fit together.
-    private var blockedWidth: CGFloat?
-    /// When the rail was last shown, used to spot the split view collapsing as a direct result of it.
-    private var shownDate = Date.distantPast
-    
-    mutating func containerWidthChanged(to width: CGFloat) {
-        guard width != containerWidth else { return }
-        
-        containerWidth = width
-        blockedWidth = nil // The rail and the sidebar may well fit at the new width.
-    }
-    
-    mutating func splitVisibilityChanged(to visibility: NavigationSplitViewVisibility) {
-        if visibility == .detailOnly {
-            // A collapse this soon after showing the rail was caused by the rail's own width, so showing
-            // it again would only collapse the split view again, flickering forever. Note that the two
-            // don't fit at this width and leave the rail hidden until that changes.
-            if shownDate.timeIntervalSinceNow > -Self.reboundDuration {
-                blockedWidth = containerWidth
-            }
-            
-            isVisible = false
-        } else if !isVisible, blockedWidth != containerWidth {
-            isVisible = true
-            shownDate = .now
-        }
-    }
-}
-
 private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     
@@ -357,11 +253,13 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
     @State private var standardAppearance = UITabBarAppearance()
     @State private var window: UIWindow?
     @State private var isFullScreen = true
-    @State private var railVisibility = TabRailVisibility()
     @State private var railBackgroundColor: Color = .compound.bgCanvasDefault
+    /// Whether the device is foldable, so we can keep the default tab bar on iPhone Duo.
+    @State private var isFoldable = false
     
     var body: some View {
         tabView
+            .onGeometryChange(for: Bool.self) { !$0.backportReservedRegionsDivision(includeInactive: true).isEmpty } action: { isFoldable = $0 }
             .environment(\.tabViewHorizontalSizeClass, horizontalSizeClass)
             .sheet(item: $navigationTabCoordinator.sheetModule) { module in
                 module.coordinator?.toPresentable()
@@ -371,43 +269,27 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
                 module.coordinator?.toPresentable()
                     .id(module.id)
             }
-            .accessibilityHidden(navigationTabCoordinator.overlayModule?.coordinator != nil && navigationTabCoordinator.overlayPresentationMode == .fullScreen)
-            .overlay {
-                Group {
-                    if let coordinator = navigationTabCoordinator.overlayModule?.coordinator {
-                        coordinator.toPresentable()
-                            .opacity(navigationTabCoordinator.overlayPresentationMode == .minimized ? 0 : 1)
-                            .transition(.opacity)
-                    }
-                }
-                .animation(.elementDefault, value: navigationTabCoordinator.overlayPresentationMode)
-                .animation(.elementDefault, value: navigationTabCoordinator.overlayModule)
-            }
     }
     
     @ViewBuilder
     var tabView: some View {
-        if horizontalSizeClass == .regular, #available(iOS 26, *) {
+        if horizontalSizeClass == .regular, !isFoldable, #available(iOS 26, *) {
             tabRailLayout
         } else {
             tabViewLayout
         }
     }
     
-    /// The column visibility of the split coordinator for the currently selected tab, if any.
-    private var selectedTabSplitColumnVisibility: NavigationSplitViewVisibility {
-        let selectedTabDetails = navigationTabCoordinator.tabModules
-            .first { $0.details.tag == navigationTabCoordinator.selectedTab }?.details
-        return selectedTabDetails?.navigationSplitCoordinator?.columnVisibility ?? .all
-    }
-    
     var tabRailLayout: some View {
+        // The rail is always shown. Removing it hands its width back to the split view, which then has
+        // room for its sidebar again, which shows the rail, ad infinitum. Keeping it means the split's
+        // width never depends on it and the two can't drive each other.
         HStack(spacing: 0) {
-            if railVisibility.isVisible {
-                TabRailView(navigationTabCoordinator: navigationTabCoordinator, isFullScreen: isFullScreen)
-                    .background(railBackgroundColor.ignoresSafeArea())
-                    .animation(.easeInOut(duration: 0.4).disabledDuringTests(), value: railBackgroundColor)
-            }
+            TabRailView(navigationTabCoordinator: navigationTabCoordinator, isFullScreen: isFullScreen)
+                .background(railBackgroundColor.ignoresSafeArea())
+                .animation(.easeInOut(duration: 0.4).disabledDuringTests(), value: railBackgroundColor)
+                .overlay(alignment: .trailing) { NavigationSidebarDivider() }
+                .zIndex(1)
             
             if let module = navigationTabCoordinator.tabModules.first(where: { $0.details.tag == navigationTabCoordinator.selectedTab }) {
                 module.coordinator?.toPresentable()
@@ -416,6 +298,7 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
         }
         // Match the rail's background to the colour of the split view's detail (or the root if there isn't a split).
         .onPreferenceChange(CompoundBackgroundPreferenceKey.self) { background in
+            guard #unavailable(iOS 27) else { return } // The background is only necessary for iOS 26's inset sidebar.
             railBackgroundColor = background?.colorValue ?? .compound.bgCanvasDefault
         }
         .introspect(.window, on: .supportedVersions) { window in
@@ -427,24 +310,12 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
             }
         }
         .onGeometryChange(for: CGSize.self) { geometry in
-            geometry.size
-        } action: { size in
-            railVisibility.containerWidthChanged(to: size.width)
-            
+            geometry.size // We don't need the size, but it's a signal to re-compute.
+        } action: { _ in
             guard let newValue = window?.isFullScreen else { return }
             
             if newValue != isFullScreen {
                 isFullScreen = newValue
-            }
-        }
-        .onChange(of: selectedTabSplitColumnVisibility, initial: true) {
-            // The rail consumes width, which feeds back into the split's column visibility (not the
-            // same as flattening everything into the single stack), creating an observation tracking
-            // feedback loop that locks up the app while resizing.
-            //
-            // Use a stored value (instead of a computed value) that is updated on the next run loop to break the loop.
-            DispatchQueue.main.async {
-                railVisibility.splitVisibilityChanged(to: selectedTabSplitColumnVisibility)
             }
         }
     }
@@ -464,9 +335,11 @@ private struct NavigationTabCoordinatorView<Tag: Hashable>: View {
                     }
                 }
                 .badge(module.details.badgeCount)
+                .accessibilityIdentifier(module.details.accessibilityIdentifier ?? "")
             }
         }
         .backportTabBarMinimizeBehaviorOnScrollDown()
+        .backportTabViewSearchActivationOnSearchTabSelection()
         .introspect(.tabView, on: .supportedVersions, customize: configureAppearance)
     }
     
@@ -504,10 +377,16 @@ struct TabRailView<Tag: Hashable>: View {
                     }
                     .buttonStyle(TabButtonStyle(isSelected: isSelected))
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
-                    .badge(10) // TODO: Check if this works.
+                    .accessibilityIdentifier(module.details.accessibilityIdentifier ?? "")
+                    .overlay(alignment: .topTrailing) {
+                        if module.details.badgeCount > 0 {
+                            NotificationCountBadge(count: module.details.badgeCount, size: .small)
+                                .allowsHitTesting(false)
+                        }
+                    }
                 }
             }
-            .padding(.leading, 8)
+            .padding(.horizontal, 8)
             .padding(.top, topPadding)
             .padding(.bottom)
         }

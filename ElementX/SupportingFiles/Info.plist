@@ -5,6 +5,7 @@
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>io.element.elementx.background.refresh</string>
+		<string>io.element.elementx.background.search-backfill</string>
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
@@ -108,6 +109,16 @@
 			<string>Mention Pills</string>
 			<key>UTTypeIdentifier</key>
 			<string>$(PILLS_UT_TYPE_IDENTIFIER)</string>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Custom Emoticons</string>
+			<key>UTTypeIdentifier</key>
+			<string>$(EMOTICONS_UT_TYPE_IDENTIFIER)</string>
 		</dict>
 	</array>
 	<key>appGroupIdentifier</key>

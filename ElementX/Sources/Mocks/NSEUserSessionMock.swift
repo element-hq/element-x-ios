@@ -7,16 +7,18 @@
 
 import MatrixRustSDK
 
-nonisolated struct NSEUserSessionMockConfiguration {
+struct NSEUserSessionMockConfiguration {
+    var userSettings = UserSettings.mock()
     var inviteAvatarsVisibility = InviteAvatars.on
     var mediaPreviewVisibility = MediaPreviews.on
     var threadsEnabled = true
 }
 
 extension NSEUserSessionMock {
-    nonisolated convenience init(_ configuration: NSEUserSessionMockConfiguration) {
+    convenience init(_ configuration: NSEUserSessionMockConfiguration) {
         self.init()
         
+        underlyingUserSettings = configuration.userSettings
         underlyingInviteAvatarsVisibility = configuration.inviteAvatarsVisibility
         underlyingMediaPreviewVisibility = configuration.mediaPreviewVisibility
         threadsEnabled = configuration.threadsEnabled

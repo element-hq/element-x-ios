@@ -17,25 +17,25 @@ extension ClientFactoryMock {
             "https://matrix-client.matrix.org": ClientSDKMock(.init()),
             "example.com": ClientSDKMock(.init(serverName: "example.com",
                                                homeserverURL: "https://matrix.example.com",
-                                               slidingSyncVersion: .native,
+                                               slidingSyncVersion: .unstable,
                                                oAuthLoginURL: nil,
                                                supportsOAuthCreatePrompt: false,
                                                supportsPasswordLogin: true)),
             "company.com": ClientSDKMock(.init(serverName: "company.com",
                                                homeserverURL: "https://matrix.company.com",
-                                               slidingSyncVersion: .native,
+                                               slidingSyncVersion: .unstable,
                                                oAuthLoginURL: "https://auth.company.com/login",
                                                supportsOAuthCreatePrompt: false,
                                                supportsPasswordLogin: false)),
             "server.net": ClientSDKMock(.init(serverName: "server.net",
                                               homeserverURL: "https://matrix.server.net",
-                                              slidingSyncVersion: .native,
+                                              slidingSyncVersion: .unstable,
                                               oAuthLoginURL: nil,
                                               supportsOAuthCreatePrompt: false,
                                               supportsPasswordLogin: false)),
             "secure.gov": ClientSDKMock(.init(serverName: "secure.gov",
                                               homeserverURL: "https://ess.secure.gov",
-                                              slidingSyncVersion: .native,
+                                              slidingSyncVersion: .unstable,
                                               oAuthLoginURL: "https://auth.secure.gov/login",
                                               supportsOAuthCreatePrompt: false,
                                               supportsPasswordLogin: false,
@@ -46,14 +46,14 @@ extension ClientFactoryMock {
     convenience init(_ configuration: Configuration) {
         self.init()
         
-        makeAuthenticationClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksClosure = { address, _, _, _, _, _ in
+        makeAuthenticationClientServerNameOrBaseURLSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksClosure = { address, _, _, _, _, _ in
             guard let client = configuration.homeserverClients[address] else {
                 throw ClientBuildError.ServerUnreachable(message: "Not a known homeserver.")
             }
             return client
         }
         
-        makeInMemoryClientHomeserverAddressClientSessionDelegateAppSettingsAppHooksClosure = { address, _, _, _ in
+        makeInMemoryClientServerNameOrBaseURLClientSessionDelegateAppSettingsAppHooksClosure = { address, _, _, _ in
             guard let client = configuration.homeserverClients[address] else {
                 throw ClientBuildError.ServerUnreachable(message: "Not a known homeserver.")
             }
@@ -64,7 +64,7 @@ extension ClientFactoryMock {
             ClientSDKMock(.init(userID: credentials.userID))
         }
         
-        makeNSEClientCredentialsRoomIDClientSessionDelegateAppSettingsAppHooksClosure = { credentials, _, _, _, _ in
+        makeNSEClientCredentialsRoomIDClientSessionDelegateUserSettingsAppHooksClosure = { credentials, _, _, _, _ in
             ClientSDKMock(.init(userID: credentials.userID))
         }
     }

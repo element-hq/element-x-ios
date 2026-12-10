@@ -22,7 +22,7 @@ enum TimelineViewModelAction {
     case displayEditPollForm(eventID: String, poll: Poll)
     case displayMediaUploadPreviewScreen(mediaURLs: [URL])
     case displaySenderDetails(userID: String)
-    case displayMessageForwarding(forwardingItem: MessageForwardingItem)
+    case displayMessageForwarding(forwardingPayload: MessageForwardingPayload)
     case displayMediaPreview(TimelineMediaPreviewViewModel)
     case displayLocation(StaticLocationData)
     case displayLiveLocation(sender: TimelineItemSender, initialLiveLocationShare: LiveLocationShare)
@@ -33,7 +33,6 @@ enum TimelineViewModelAction {
     case viewInRoomTimeline(eventID: String, threadRootEventID: String?)
     case displayRoom(roomID: String, via: [String])
     case displayMediaDetails(item: EventBasedMessageTimelineItemProtocol)
-    case presentCallScreen(isVoiceCall: Bool)
 }
 
 enum TimelineViewPollAction {
@@ -56,6 +55,7 @@ enum TimelineViewAction {
     case galleryItemTapped(GalleryItemID)
     case itemSendInfoTapped(itemID: TimelineItemIdentifier)
     case toggleReaction(key: String, itemID: TimelineItemIdentifier)
+    case playReactionEffect(origin: CGPoint?)
     case sendReadReceiptIfNeeded(TimelineItemIdentifier)
     case paginateBackwards
     case paginateForwards
@@ -69,11 +69,11 @@ enum TimelineViewAction {
     /// The user has confirmed the removal of an item, optionally giving a reason.
     case redactConfirmed(itemID: TimelineItemIdentifier, reason: String?)
     
-    /// Start a multi-selection with the specified item.
-    case startSelection(itemID: TimelineItemIdentifier)
     /// Add or remove an item from the active multi-selection.
-    case toggleSelection(itemID: TimelineItemIdentifier)
-    case clearSelection
+    case toggleMessageSelection(itemID: TimelineItemIdentifier)
+    case clearMessageSelection
+    /// Forward the selected messages, in timeline order.
+    case forwardMessageSelection
     
     case tappedOnSenderDetails(sender: TimelineItemSender)
     case displayReactionSummary(itemID: TimelineItemIdentifier, key: String)
@@ -138,7 +138,7 @@ struct TimelineViewState: BindableState {
     var linkPreviewsEnabled: Bool
     var jumpToReadMarkerEnabled: Bool
     
-    var selection: TimelineSelectionState
+    var messageSelection = TimelineMessageSelectionState()
     
     let hasPredecessor: Bool
     
@@ -169,7 +169,16 @@ struct TimelineViewState: BindableState {
     
     var stoppedLiveLocationIDs: Set<TimelineItemIdentifier> = []
     
+    var pendingReactionEffect: PendingReactionEffect?
+    var particleEffect: ParticleEffect?
+    
     var bindings: TimelineViewStateBindings
+    
+    struct PendingReactionEffect: Equatable {
+        let itemID: TimelineItemIdentifier
+        let key: String
+        let type: ParticleEmitterType
+    }
 }
 
 struct TimelineViewStateBindings {
@@ -209,18 +218,13 @@ struct TimelineViewStateBindings {
     var textToBeTranslated: String?
 }
 
-/// The state of the multi-selection of messages, active as soon as an item is selected.
-struct TimelineSelectionState: Equatable {
-    static let limit = 30
+/// The state of the multi-selection of messages.
+struct TimelineMessageSelectionState: Equatable {
+    static let limit = 10
     
-    /// Mirrors the `messageMultiSelectEnabled` feature flag.
-    var isEnabled = false
-    /// The event IDs of the selected items. Only remote messages can be selected.
+    /// Stays on when every message is unselected, it only ends when closed or once the messages are forwarded.
+    var isActive = false
     var selectedEventIDs: Set<String> = []
-    
-    var isActive: Bool {
-        !selectedEventIDs.isEmpty
-    }
     
     var count: Int {
         selectedEventIDs.count
@@ -233,6 +237,11 @@ struct TimelineSelectionState: Equatable {
     func contains(_ eventID: String?) -> Bool {
         guard let eventID else { return false }
         return selectedEventIDs.contains(eventID)
+    }
+    
+    mutating func end() {
+        isActive = false
+        selectedEventIDs.removeAll()
     }
 }
 
@@ -270,7 +279,7 @@ struct TimelineRedactConfirmationInfo: Identifiable {
 enum TimelineAlertInfoType: Hashable {
     case audioRecodingPermissionError
     case pollEndConfirmation(String)
-    case sendingFailed(reason: String?, sendHandle: SendHandleProxy?)
+    case sendingFailed(reason: String?, itemID: TimelineItemIdentifier, target: SendTarget?)
     case encryptionAuthenticity(String)
     case encryptionForwarder(String)
     case inviteAgain
@@ -331,9 +340,9 @@ struct TimelineState {
     /// Recomputed by ``recomputeReadMarkerUniqueID()`` whenever ``itemsDictionary`` changes.
     private(set) var readMarkerUniqueID: TimelineItemIdentifier.UniqueID?
     
-    /// The user's `m.fully_read` event ID, pushed from `RoomInfo`. Used as a fallback
-    /// signal when ``readMarkerUniqueID`` is nil because the marker event isn't paginated
-    /// into the loaded timeline window.
+    /// The active timeline's ``TimelineProxyProtocol/fullyReadEventID``. Used as a fallback signal
+    /// when ``readMarkerUniqueID`` is nil because the marker event isn't paginated into the loaded
+    /// timeline window.
     var fullyReadEventID: String?
     
     /// Recomputes ``readMarkerUniqueID`` from ``itemsDictionary``. Call after assigning a new
@@ -358,12 +367,11 @@ enum ScrollDirection: Equatable {
 }
 
 extension TimelineViewState {
-    /// Multi-selection is only offered in the room and thread timelines.
+    /// Multi-selection is offered everywhere but the media timelines.
     var canSelectMessages: Bool {
-        guard selection.isEnabled else { return false }
-        return switch timelineKind {
-        case .live, .detached, .thread: true
-        case .pinned, .media: false
+        switch timelineKind {
+        case .live, .detached, .thread, .pinned: true
+        case .media: false
         }
     }
     

@@ -10,7 +10,7 @@ import Combine
 import Foundation
 
 enum UserSessionCallback {
-    case didReceiveAuthError(isSoftLogout: Bool)
+    case didReceiveAuthError
 }
 
 struct SessionSecurityState: Equatable {
@@ -22,14 +22,17 @@ struct SessionSecurityState: Equatable {
 protocol UserSessionProtocol: Sendable {
     var chatBackgroundStore: ChatBackgroundStore? { get }
     var clientProxy: ClientProxyProtocol { get }
+    var userSettings: UserSettings { get }
+    var userHooks: UserHooks { get }
+    
     var mediaProvider: MediaProviderProtocol { get }
     var voiceMessageMediaManager: VoiceMessageMediaManagerProtocol { get }
-    /// Transcribes voice messages on device, `nil` when the OS doesn't support it.
     var voiceMessageTranscriptionService: VoiceMessageTranscriptionServiceProtocol? { get }
-    var liveLocationManager: LiveLocationManagerProtocol { get }
-    
+    var liveLocationService: LiveLocationServiceProtocol { get }
     /// Scans media content, `nil` when no content scanner is configured for the server.
     var contentScannerService: ContentScannerServiceProtocol? { get }
+    var notificationService: NotificationServiceProtocol { get }
+    var elementCallService: ElementCallServiceProtocol { get }
     
     var sessionSecurityStatePublisher: CurrentValuePublisher<SessionSecurityState, Never> { get }
     

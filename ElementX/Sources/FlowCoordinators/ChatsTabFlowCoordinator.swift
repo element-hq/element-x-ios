@@ -14,11 +14,8 @@ import SwiftUI
 enum ChatsTabFlowCoordinatorAction {
     case switchToChatsTab
     case showSettings
-    case showChatBackupSettings
-    case sessionVerification(SessionVerificationScreenFlow)
-    case showCallScreen(roomProxy: JoinedRoomProxyProtocol, isVoiceCall: Bool)
-    case hideCallScreenOverlay
-    case logout
+    case verifyUser(userID: String)
+    case addAccount
 }
 
 class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
@@ -69,8 +66,6 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
         stateMachine.processEvent(.start)
     }
     
-    func stop() { }
-    
     func isDisplayingRoomScreen(withRoomID roomID: String) -> Bool {
         stateMachine.isDisplayingRoomScreen(withRoomID: roomID)
     }
@@ -86,6 +81,13 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
     }
     
     func clearRoute(animated: Bool) {
+        navigationSplitCoordinator.setSheetCoordinator(nil, animated: animated)
+        
+        if case .roomDirectorySearchScreen = stateMachine.state {
+            stateMachine.processEvent(.dismissedRoomDirectorySearchScreen)
+        }
+        
+        // Last, as the room can only be closed once the state machine is back on the room list.
         roomFlowCoordinator?.clearRoute(animated: animated)
     }
     
@@ -152,23 +154,21 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
         case .userProfile(let userID):
             stateMachine.processEvent(.showUserProfileScreen(userID: userID), userInfo: .init(animated: animated))
         case .share(let payload):
-            if let roomID = payload.roomID {
-                stateMachine.processEvent(.selectRoom(roomID: roomID,
-                                                      via: [],
-                                                      entryPoint: .share(payload)),
-                                          userInfo: .init(animated: animated))
-            } else {
-                stateMachine.processEvent(.showShareExtensionRoomList(sharePayload: payload), userInfo: .init(animated: animated))
+            guard let roomID = payload.roomID else {
+                fatalError("Shares without a room are handled by the root flow.")
             }
+            
+            stateMachine.processEvent(.selectRoom(roomID: roomID,
+                                                  via: [],
+                                                  entryPoint: .share(payload)),
+                                      userInfo: .init(animated: animated))
         case .transferOwnership(let roomID):
             if case .room(roomID) = stateMachine.state.detailState {
                 roomFlowCoordinator?.handleAppRoute(appRoute, animated: animated)
             } else {
                 stateMachine.processEvent(.presentTransferOwnershipScreen(roomID: roomID))
             }
-        case .chatBackupSettings:
-            actionsSubject.send(.showChatBackupSettings)
-        case .accountProvisioningLink, .oAuthCallback, .settings, .call, .search:
+        case .authentication, .accountProvisioningLink, .oAuthCallback, .settings, .chatBackupSettings, .call, .search:
             break // These routes cannot be handled.
         }
     }
@@ -206,10 +206,11 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
                 dismissSpaceFlow(animated: animated)
                 
             case (.roomList, .feedbackScreen, .feedbackScreen):
-                bugReportFlowCoordinator = BugReportFlowCoordinator(parameters: .init(presentationMode: .sheet(sidebarNavigationStackCoordinator),
-                                                                                      userIndicatorController: flowParameters.userIndicatorController,
+                bugReportFlowCoordinator = BugReportFlowCoordinator(parameters: .init(flow: .userSession(userSession),
+                                                                                      presentationMode: .sheet(sidebarNavigationStackCoordinator),
                                                                                       bugReportService: flowParameters.bugReportService,
-                                                                                      userSession: userSession))
+                                                                                      bugReportHook: userSession.userHooks.bugReportHook,
+                                                                                      userIndicatorController: flowParameters.userIndicatorController))
                 bugReportFlowCoordinator?.actionsPublisher.sink { [weak self] action in
                     switch action {
                     case .complete:
@@ -262,18 +263,6 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
             case (.transferOwnershipScreen, .dismissedTransferOwnershipScreen, .roomList):
                 break
                 
-            case (.roomList(let roomListSelectedRoomID), .showShareExtensionRoomList, .shareExtensionRoomList(let sharePayload)):
-                Task {
-                    if roomListSelectedRoomID != nil {
-                        self.clearRoute(animated: animated)
-                        try? await Task.sleep(for: .seconds(1.5))
-                    }
-                    
-                    self.presentRoomSelectionScreen(sharePayload: sharePayload, animated: animated)
-                }
-            case (.shareExtensionRoomList, .dismissedShareExtensionRoomList, .roomList):
-                dismissRoomSelectionScreen()
-                
             default:
                 fatalError("Unknown transition: \(context)")
             }
@@ -325,7 +314,6 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
                           detached: false,
                           animated: animated)
         }
-        actionsSubject.send(.hideCallScreenOverlay) // Turn any active call into a PiP so that navigation from a notification is visible to the user.
     }
     
     private func setupObservers() {
@@ -337,12 +325,6 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
                 switch action {
                 case .receivedDecryptionError(let info):
                     processDecryptionError(info)
-                case .receivedSyncUpdate:
-                    Task {
-                        let roomSummaries = self.userSession.clientProxy.staticRoomSummaryProvider.roomListPublisher.value
-                        await self.flowParameters.notificationManager.removeDeliveredNotificationsForFullyReadRooms(roomSummaries)
-                        await self.flowParameters.notificationManager.updateAppBadgeCount()
-                    }
                 default:
                     break
                 }
@@ -366,6 +348,7 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
         case .historicalMessageAndBackupIsDisabled, .historicalMessageAndDeviceIsUnverified: .HistoricalMessage
         case .withheldForUnverifiedOrInsecureDevice: .RoomKeysWithheldForUnverifiedDevice
         case .withheldBySender: .OlmKeysNotSentError
+        case .malformed: .UnknownError // TBC: Should we add an error for this?
         }
         
         flowParameters.analytics.trackError(context: nil,
@@ -381,11 +364,10 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
     
     private func presentHomeScreen() {
         let parameters = HomeScreenCoordinatorParameters(userSession: userSession,
+                                                         availableSessionsPublisher: flowParameters.availableSessionsPublisher,
                                                          bugReportService: flowParameters.bugReportService,
                                                          selectedRoomPublisher: selectedRoomSubject.asCurrentValuePublisher(),
-                                                         appSettings: flowParameters.appSettings,
                                                          analyticsService: flowParameters.analytics,
-                                                         notificationManager: flowParameters.notificationManager,
                                                          userIndicatorController: flowParameters.userIndicatorController)
         let coordinator = HomeScreenCoordinator(parameters: parameters)
         
@@ -413,16 +395,14 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
                     actionsSubject.send(.showSettings)
                 case .presentFeedbackScreen:
                     stateMachine.processEvent(.feedbackScreen)
-                case .presentSecureBackupSettings:
-                    actionsSubject.send(.showChatBackupSettings)
                 case .presentRecoveryKeyScreen:
                     stateMachine.processEvent(.showRecoveryKeyScreen)
                 case .presentEncryptionResetScreen:
                     stateMachine.processEvent(.startEncryptionResetFlow)
                 case .presentStartChatScreen:
                     stateMachine.processEvent(.startStartChatFlow)
-                case .logout:
-                    actionsSubject.send(.logout)
+                case .addAccount:
+                    actionsSubject.send(.addAccount)
                 case .presentDeclineAndBlock(let userID, let roomID):
                     stateMachine.processEvent(.presentDeclineAndBlockScreen(userID: userID, roomID: roomID))
                 case .transferOwnership(let roomIdentifier):
@@ -532,10 +512,8 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
             guard let self else { return }
             
             switch action {
-            case .presentCallScreen(let roomProxy, let isVoiceCall):
-                actionsSubject.send(.showCallScreen(roomProxy: roomProxy, isVoiceCall: isVoiceCall))
             case .verifyUser(let userID):
-                actionsSubject.send(.sessionVerification(.userInitiator(userID: userID)))
+                actionsSubject.send(.verifyUser(userID: userID))
             case .continueWithSpaceFlow(let spaceRoomListProxy):
                 stateMachine.processEvent(.startSpaceFlow, userInfo: .init(animated: false, spaceRoomListProxy: spaceRoomListProxy))
             case .finished:
@@ -571,7 +549,7 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
         Task {
             let _ = await userSession.clientProxy.trackRecentlyVisitedRoom(roomID)
             
-            await flowParameters.notificationManager.removeDeliveredMessageNotifications(for: roomID)
+            userSession.notificationService.removeDeliveredMessageNotifications(for: roomID)
         }
     }
     
@@ -594,10 +572,8 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
             .sink { [weak self] action in
                 guard let self else { return }
                 switch action {
-                case .presentCallScreen(let roomProxy, let isVoiceCall):
-                    actionsSubject.send(.showCallScreen(roomProxy: roomProxy, isVoiceCall: isVoiceCall))
                 case .verifyUser(let userID):
-                    actionsSubject.send(.sessionVerification(.userInitiator(userID: userID)))
+                    actionsSubject.send(.verifyUser(userID: userID))
                 case .finished:
                     stateMachine.processEvent(.finishedSpaceFlow)
                 }
@@ -665,8 +641,7 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
                                                                             userIndicatorController: flowParameters.userIndicatorController,
                                                                             isModallyPresented: true)
         
-        let coordinator = flowParameters.appHooks.recoveryKeyScreenHook.makeCoordinator(parameters: parameters,
-                                                                                        homeserver: userSession.clientProxy.homeserver)
+        let coordinator = userSession.userHooks.recoveryKeyScreenHook.makeCoordinator(parameters: parameters, isCheckingKey: false)
         coordinator.actions.sink { [weak self] action in
             guard let self else { return }
             switch action {
@@ -687,8 +662,6 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
         let sheetNavigationStackCoordinator = NavigationStackCoordinator()
         let parameters = EncryptionResetFlowCoordinatorParameters(userSession: userSession,
                                                                   appMediator: flowParameters.appMediator,
-                                                                  appSettings: flowParameters.appSettings,
-                                                                  appHooks: flowParameters.appHooks,
                                                                   userIndicatorController: flowParameters.userIndicatorController,
                                                                   navigationStackCoordinator: sheetNavigationStackCoordinator,
                                                                   windowManger: flowParameters.windowManager)
@@ -701,6 +674,10 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
                 navigationSplitCoordinator.setSheetCoordinator(nil)
             case .cancel:
                 navigationSplitCoordinator.setSheetCoordinator(nil)
+            case .logoutWithoutConfirmation:
+                // Signing out is only offered when resetting is the user's only option, which can't be the case when started from here.
+                MXLog.error("Unexpected sign out request from the encryption reset flow.")
+                fatalError("The encryption reset flow shouldn't offer signing out when started from the chats tab.")
             }
         }
         .store(in: &cancellables)
@@ -751,7 +728,6 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
         let parameters = UserProfileScreenCoordinatorParameters(userID: userID,
                                                                 isPresentedModally: true,
                                                                 userSession: userSession,
-                                                                appHooks: flowParameters.appHooks,
                                                                 analytics: flowParameters.analytics,
                                                                 userIndicatorController: flowParameters.userIndicatorController)
         let coordinator = UserProfileScreenCoordinator(parameters: parameters)
@@ -762,8 +738,6 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
             case .openDirectChat(let roomID):
                 navigationSplitCoordinator.setSheetCoordinator(nil)
                 stateMachine.processEvent(.selectRoom(roomID: roomID, via: [], entryPoint: .room))
-            case .startCall(let roomProxy, let isVoiceCall):
-                actionsSubject.send(.showCallScreen(roomProxy: roomProxy, isVoiceCall: isVoiceCall))
             case .dismiss:
                 navigationSplitCoordinator.setSheetCoordinator(nil)
             }
@@ -774,51 +748,6 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
         navigationSplitCoordinator.setSheetCoordinator(navigationStackCoordinator, animated: animated) { [weak self] in
             self?.stateMachine.processEvent(.dismissedUserProfileScreen)
         }
-    }
-    
-    // MARK: Sharing
-    
-    private func presentRoomSelectionScreen(sharePayload: ShareExtensionPayload, animated: Bool) {
-        let roomSummaryProvider = userSession.clientProxy.alternateRoomSummaryProvider
-        
-        let stackCoordinator = NavigationStackCoordinator()
-        
-        let coordinator = RoomSelectionScreenCoordinator(parameters: .init(userSession: userSession,
-                                                                           roomSummaryProvider: roomSummaryProvider))
-        
-        coordinator.actionsPublisher.sink { [weak self] action in
-            guard let self else { return }
-            
-            switch action {
-            case .dismiss:
-                navigationSplitCoordinator.setSheetCoordinator(nil)
-            case .confirm(let roomID):
-                let sharePayload = switch sharePayload {
-                case .mediaFiles(_, let mediaFiles):
-                    ShareExtensionPayload.mediaFiles(roomID: roomID, mediaFiles: mediaFiles)
-                case .text(_, let text):
-                    ShareExtensionPayload.text(roomID: roomID, text: text)
-                }
-                
-                navigationSplitCoordinator.setSheetCoordinator(nil)
-                
-                stateMachine.processEvent(.selectRoom(roomID: roomID,
-                                                      via: [],
-                                                      entryPoint: .share(sharePayload)),
-                                          userInfo: .init(animated: animated))
-            }
-        }
-        .store(in: &cancellables)
-        
-        stackCoordinator.setRootCoordinator(coordinator)
-        
-        navigationSplitCoordinator.setSheetCoordinator(stackCoordinator, animated: animated) { [weak self] in
-            self?.stateMachine.processEvent(.dismissedShareExtensionRoomList)
-        }
-    }
-    
-    private func dismissRoomSelectionScreen() {
-        navigationSplitCoordinator.setSheetCoordinator(nil)
     }
     
     // MARK: Toasts and loading indicators

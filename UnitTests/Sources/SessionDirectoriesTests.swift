@@ -13,7 +13,7 @@ import Testing
 struct SessionDirectoriesTests {
     let fileManager = FileManager.default
     
-    @Test
+    @Test("A session moved by an app update is rebased only when its current data exists")
     func rebaseSessionMovedByAppUpdate() throws {
         let name = UUID().uuidString
         let oldContainer = URL(filePath: "/var/mobile/Containers/Data/Application/\(UUID().uuidString)")
@@ -21,7 +21,7 @@ struct SessionDirectoriesTests {
         let oldCache = oldContainer.appending(path: "Library/Caches/ElementX/Sessions/\(name)")
         let saved = SessionDirectories(dataDirectory: oldData, cacheDirectory: oldCache)
         let current = SessionDirectories(dataDirectory: .sessionsBaseDirectory.appending(component: name))
-        defer { current.delete() }
+        defer { try? current.delete() }
         
         #expect(saved.rebasedToCurrentContainer() == saved)
         
@@ -31,7 +31,7 @@ struct SessionDirectoriesTests {
         #expect(saved.rebasedToCurrentContainer() == current)
     }
     
-    @Test
+    @Test("A data directory determines the matching session cache directory")
     func initWithDataDirectory() {
         // Given only a session directory without a caches directory.
         let sessionDirectoryName = UUID().uuidString
@@ -45,7 +45,7 @@ struct SessionDirectoriesTests {
         #expect(sessionDirectories.cacheDirectory == .sessionCachesBaseDirectory.appending(component: sessionDirectoryName))
     }
     
-    @Test
+    @Test("Directory paths preserve spaces without percent encoding")
     func pathOutput() {
         // Given session directories created from paths with spaces in them.
         let originalDataPath = "/Users/John Smith/Data"
@@ -63,7 +63,7 @@ struct SessionDirectoriesTests {
         #expect(returnedCachePath == originalCachePath)
     }
     
-    @Test
+    @Test("Deleting session directories removes both data and cache directories")
     func deleteDirectories() throws {
         // Given a new set of session directories.
         let sessionDirectories = SessionDirectories()
@@ -73,14 +73,14 @@ struct SessionDirectoriesTests {
         #expect(fileManager.directoryExists(at: sessionDirectories.cacheDirectory))
         
         // When deleting the directories.
-        sessionDirectories.delete()
+        try? sessionDirectories.delete()
         
         // Then neither directory should exist on disk.
         #expect(!fileManager.directoryExists(at: sessionDirectories.dataDirectory))
         #expect(!fileManager.directoryExists(at: sessionDirectories.cacheDirectory))
     }
     
-    @Test
+    @Test("Deleting transient user data preserves the crypto store")
     func deleteTransientUserData() throws {
         // Given a set of session directories with some databases.
         let sessionDirectories = SessionDirectories()
@@ -97,7 +97,7 @@ struct SessionDirectoriesTests {
         #expect(try fileManager.numberOfItems(at: sessionDirectories.cacheDirectory) == 3)
         
         // When deleting transient user data.
-        sessionDirectories.deleteTransientUserData()
+        try? sessionDirectories.deleteTransientUserData()
         
         // Then the data directory should only contain the crypto store and the cache directory should remain but be empty.
         #expect(fileManager.directoryExists(at: sessionDirectories.dataDirectory))
@@ -110,6 +110,6 @@ struct SessionDirectoriesTests {
         #expect(!fileManager.fileExists(atPath: sessionDirectories.mockEventCachePath))
         
         // The tests are done, tidy up these useless directories 🧹
-        sessionDirectories.delete()
+        try? sessionDirectories.delete()
     }
 }

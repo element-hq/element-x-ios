@@ -106,38 +106,17 @@ struct TimelineControllerMockConfiguration {
             callbacks.send(.updatedTimelineItems(timelineItems: timelineItems, isSwitchingTimelines: false))
         }
         
-        sendAudioUrlAudioInfoCaptionRequestHandleClosure = { [weak self, timelineProxy] url, audioInfo, caption, requestHandle in
-            self?.callbacks.send(.messageSentOrEdited)
-            if let timelineProxy {
-                return await timelineProxy.sendAudio(url: url,
-                                                     audioInfo: audioInfo,
-                                                     caption: caption,
-                                                     requestHandle: requestHandle).mapError(TimelineControllerError.timelineProxyError)
+        sendMediaCaptionGalleryEnabledClosure = { [weak self, timelineProxy] mediaInfos, caption, galleryEnabled in
+            guard let timelineProxy else {
+                self?.callbacks.send(.messageSentOrEdited)
+                return .success(mediaInfos.count)
             }
-            return .success(())
-        }
-        
-        sendFileUrlFileInfoCaptionRequestHandleClosure = { [weak self, timelineProxy] url, fileInfo, caption, requestHandle in
-            self?.callbacks.send(.messageSentOrEdited)
-            if let timelineProxy {
-                return await timelineProxy.sendFile(url: url,
-                                                    fileInfo: fileInfo,
-                                                    caption: caption,
-                                                    requestHandle: requestHandle).mapError(TimelineControllerError.timelineProxyError)
+            
+            let result = await timelineProxy.sendMedia(mediaInfos, caption: caption, galleryEnabled: galleryEnabled)
+            if case .success = result {
+                self?.callbacks.send(.messageSentOrEdited)
             }
-            return .success(())
-        }
-        
-        sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure = { [weak self, timelineProxy] url, thumbnailURL, imageInfo, caption, requestHandle in
-            self?.callbacks.send(.messageSentOrEdited)
-            if let timelineProxy {
-                return await timelineProxy.sendImage(url: url,
-                                                     thumbnailURL: thumbnailURL,
-                                                     imageInfo: imageInfo,
-                                                     caption: caption,
-                                                     requestHandle: requestHandle).mapError(TimelineControllerError.timelineProxyError)
-            }
-            return .success(())
+            return result
         }
         
         sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeClosure = { [weak self, timelineProxy] body, geoURI, description, zoomLevel, assetType in
@@ -152,34 +131,13 @@ struct TimelineControllerMockConfiguration {
             return .success(())
         }
         
-        sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure = { [weak self, timelineProxy] url, thumbnailURL, videoInfo, caption, requestHandle in
-            self?.callbacks.send(.messageSentOrEdited)
-            if let timelineProxy {
-                return await timelineProxy.sendVideo(url: url,
-                                                     thumbnailURL: thumbnailURL,
-                                                     videoInfo: videoInfo,
-                                                     caption: caption,
-                                                     requestHandle: requestHandle).mapError(TimelineControllerError.timelineProxyError)
-            }
-            return .success(())
-        }
-        
-        sendGalleryItemInfosCaptionInReplyToEventIDClosure = { [weak self, timelineProxy] itemInfos, caption, inReplyToEventID in
-            self?.callbacks.send(.messageSentOrEdited)
-            if let timelineProxy {
-                return await timelineProxy.sendGallery(itemInfos: itemInfos,
-                                                       caption: caption,
-                                                       inReplyToEventID: inReplyToEventID).mapError(TimelineControllerError.timelineProxyError)
-            }
-            return .success(())
-        }
-        
-        sendVoiceMessageUrlAudioInfoWaveformRequestHandleClosure = { [weak self, timelineProxy] url, audioInfo, waveform, requestHandle in
+        sendVoiceMessageUrlAudioInfoWaveformInReplyToEventIDRequestHandleClosure = { [weak self, timelineProxy] url, audioInfo, waveform, inReplyToEventID, requestHandle in
             self?.callbacks.send(.messageSentOrEdited)
             if let timelineProxy {
                 return await timelineProxy.sendVoiceMessage(url: url,
                                                             audioInfo: audioInfo,
                                                             waveform: waveform,
+                                                            inReplyToEventID: inReplyToEventID,
                                                             requestHandle: requestHandle).mapError(TimelineControllerError.timelineProxyError)
             }
             return .success(())

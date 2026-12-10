@@ -10,7 +10,6 @@ import Combine
 import Foundation
 import Testing
 
-@MainActor
 struct TimelineInteractionHandlerTests {
     private static let firstSourceURL = URL("mxc://matrix.org/voice1")
     private static let secondSourceURL = URL("mxc://matrix.org/voice2")
@@ -71,8 +70,8 @@ struct TimelineInteractionHandlerTests {
     
     // MARK: - Voice message autoplay
     
-    @Test
-    func autoplaysTheFollowingVoiceMessage() async throws {
+    @Test("Finishing a voice message autoplays the following voice message")
+    func finishPlayingFollowedByVoiceMessage() async throws {
         let handler = makeHandler(timelineItems: [Self.firstVoiceMessage, Self.secondVoiceMessage])
         
         await handler.playPauseAudio(for: Self.firstVoiceMessage.id)
@@ -87,8 +86,8 @@ struct TimelineInteractionHandlerTests {
         #expect(mediaPlayerProvider.playSoundEffectReceivedSoundEffect == .tink)
     }
     
-    @Test
-    func doesNotAutoplayAcrossAnotherMessage() async {
+    @Test("Finishing a voice message doesn't autoplay across another kind of message")
+    func finishPlayingFollowedByTextMessage() async {
         let handler = makeHandler(timelineItems: [Self.firstVoiceMessage, Self.textMessage, Self.secondVoiceMessage])
         
         await handler.playPauseAudio(for: Self.firstVoiceMessage.id)
@@ -100,8 +99,8 @@ struct TimelineInteractionHandlerTests {
         #expect(!mediaPlayerProvider.playSoundEffectCalled)
     }
     
-    @Test
-    func doesNotAutoplayAfterTheLastVoiceMessage() async {
+    @Test("Finishing the last voice message doesn't autoplay")
+    func finishPlayingLastVoiceMessage() async {
         let handler = makeHandler(timelineItems: [Self.firstVoiceMessage])
         
         await handler.playPauseAudio(for: Self.firstVoiceMessage.id)
@@ -113,8 +112,8 @@ struct TimelineInteractionHandlerTests {
         #expect(!mediaPlayerProvider.playSoundEffectCalled)
     }
     
-    @Test
-    func doesNotAutoplayAfterPausing() async {
+    @Test("Pausing a voice message prevents autoplaying the following one")
+    func pauseVoiceMessage() async {
         let handler = makeHandler(timelineItems: [Self.firstVoiceMessage, Self.secondVoiceMessage])
         
         await handler.playPauseAudio(for: Self.firstVoiceMessage.id)
@@ -130,8 +129,8 @@ struct TimelineInteractionHandlerTests {
         #expect(loadedSourceURLs == [Self.firstSourceURL])
     }
     
-    @Test
-    func replayingAVoiceMessageDoesNotJumpToTheFollowingOne() async throws {
+    @Test("Replaying a previous voice message doesn't jump to the following one")
+    func replayPreviousVoiceMessage() async throws {
         let handler = makeHandler(timelineItems: [Self.firstVoiceMessage, Self.secondVoiceMessage])
         
         // Play the first message all the way through so that the second one takes over.
@@ -161,8 +160,8 @@ struct TimelineInteractionHandlerTests {
     
     // MARK: - Voice message recording
     
-    @Test
-    func stopRecordingIfNeededStopsAnActiveRecording() async {
+    @Test("Stopping the recording if needed stops an active recording")
+    func stopRecordingIfNeededWhileRecording() async {
         let voiceMessageRecorder = VoiceMessageRecorderMock()
         voiceMessageRecorder.isRecording = true
         let handler = makeHandler(timelineItems: [Self.textMessage], voiceMessageRecorder: voiceMessageRecorder)
@@ -172,8 +171,8 @@ struct TimelineInteractionHandlerTests {
         #expect(voiceMessageRecorder.stopRecordingCallsCount == 1)
     }
     
-    @Test
-    func stopRecordingIfNeededIgnoresAnIdleRecorder() async {
+    @Test("Stopping the recording if needed ignores an idle recorder")
+    func stopRecordingIfNeededWhileIdle() async {
         let voiceMessageRecorder = VoiceMessageRecorderMock()
         voiceMessageRecorder.isRecording = false
         let handler = makeHandler(timelineItems: [Self.textMessage], voiceMessageRecorder: voiceMessageRecorder)
@@ -183,8 +182,8 @@ struct TimelineInteractionHandlerTests {
         #expect(!voiceMessageRecorder.stopRecordingCalled)
     }
     
-    @Test
-    func resumingRecordsAnotherSegmentOfTheVoiceMessage() async {
+    @Test("Resuming a voice message records another segment")
+    func resumeRecording() async {
         let voiceMessageRecorder = makeVoiceMessageRecorder()
         let handler = makeHandler(timelineItems: [Self.textMessage], voiceMessageRecorder: voiceMessageRecorder)
         
@@ -193,22 +192,23 @@ struct TimelineInteractionHandlerTests {
         #expect(voiceMessageRecorder.resumeRecordingCallsCount == 1)
     }
     
-    @Test
-    func sendingWhilstRecordingStopsTheRecordingFirst() async {
+    @Test("Sending while recording stops the recording first and forwards the reply event ID")
+    func sendWhileRecording() async {
         let voiceMessageRecorder = makeVoiceMessageRecorder()
         voiceMessageRecorder.isRecording = true
         let handler = makeHandler(timelineItems: [Self.textMessage], voiceMessageRecorder: voiceMessageRecorder)
         
-        await handler.sendCurrentVoiceMessage()
+        await handler.sendCurrentVoiceMessage(inReplyToEventID: "$replied-to-event")
         
         #expect(voiceMessageRecorder.stopRecordingCallsCount == 1)
-        #expect(voiceMessageRecorder.sendVoiceMessageTimelineControllerAudioConverterCallsCount == 1)
+        #expect(voiceMessageRecorder.sendVoiceMessageTimelineControllerAudioConverterInReplyToEventIDCallsCount == 1)
+        #expect(voiceMessageRecorder.sendVoiceMessageTimelineControllerAudioConverterInReplyToEventIDReceivedArguments?.inReplyToEventID == "$replied-to-event")
     }
     
     // MARK: - Voice message transcription
     
-    @Test
-    func transcribesTheVoiceMessageSource() async {
+    @Test("Transcribing a voice message forwards its source to the transcription service")
+    func transcribeVoiceMessage() async {
         let transcriptionService = VoiceMessageTranscriptionServiceMock()
         let handler = makeHandler(timelineItems: [Self.firstVoiceMessage, Self.secondVoiceMessage],
                                   voiceMessageTranscriptionService: transcriptionService)
@@ -219,8 +219,8 @@ struct TimelineInteractionHandlerTests {
         #expect(transcriptionService.transcribeVoiceMessageFromReceivedSource == Self.secondVoiceMessage.content.source)
     }
     
-    @Test
-    func doesNotTranscribeOtherKindsOfMessage() async {
+    @Test("Transcribing a non-voice message does nothing")
+    func transcribeTextMessage() async {
         let transcriptionService = VoiceMessageTranscriptionServiceMock()
         let handler = makeHandler(timelineItems: [Self.textMessage], voiceMessageTranscriptionService: transcriptionService)
         
@@ -229,8 +229,8 @@ struct TimelineInteractionHandlerTests {
         #expect(!transcriptionService.transcribeVoiceMessageFromCalled)
     }
     
-    @Test
-    func ignoresTranscriptionWhenItIsUnavailable() async {
+    @Test("Transcribing a voice message does nothing when the transcription service is unavailable")
+    func transcribeWithoutService() async {
         let handler = makeHandler(timelineItems: [Self.firstVoiceMessage])
         
         // Nothing to assert against, this shouldn't crash without a service.
@@ -259,7 +259,7 @@ struct TimelineInteractionHandlerTests {
         voiceMessageRecorder.previewAudioPlayerState = AudioPlayerState(id: .recorderPreview,
                                                                         title: L10n.commonVoiceMessage,
                                                                         duration: 10)
-        voiceMessageRecorder.sendVoiceMessageTimelineControllerAudioConverterReturnValue = .success(())
+        voiceMessageRecorder.sendVoiceMessageTimelineControllerAudioConverterInReplyToEventIDReturnValue = .success(())
         return voiceMessageRecorder
     }
     
@@ -278,8 +278,6 @@ struct TimelineInteractionHandlerTests {
         let userSession = UserSessionMock(.init(voiceMessageTranscriptionService: voiceMessageTranscriptionService))
         userSession.voiceMessageMediaManager = voiceMessageMediaManager
         
-        let appSettings = AppSettings.volatile()
-        
         return TimelineInteractionHandler(roomProxy: JoinedRoomProxyMock(.init()),
                                           timelineController: TimelineControllerMock(.init(timelineItems: timelineItems)),
                                           userSession: userSession,
@@ -287,9 +285,8 @@ struct TimelineInteractionHandlerTests {
                                           voiceMessageRecorder: voiceMessageRecorder,
                                           userIndicatorController: UserIndicatorControllerMock(),
                                           appMediator: AppMediatorMock(.init()),
-                                          appSettings: appSettings,
                                           analyticsService: AnalyticsServiceMock(.init()),
-                                          emojiProvider: EmojiProvider(appSettings: appSettings),
+                                          emojiProvider: EmojiProvider(userSettings: .mock()),
                                           linkMetadataProvider: LinkMetadataProvider(),
                                           timelineControllerFactory: TimelineControllerFactoryMock(.init()))
     }

@@ -37,7 +37,6 @@ struct SpaceAddRoomsScreenViewState: BindableState {
 
 struct SpaceAddRoomsScreenViewStateBindings {
     var searchQuery = ""
-    var selectedRoomsPosition: String?
 }
 
 enum SpaceAddRoomsScreenViewAction {
@@ -66,7 +65,7 @@ extension SpaceAddRoomsScreenRoom {
     
     init(roomProxy: JoinedRoomProxyProtocol) {
         self.init(id: roomProxy.id,
-                  title: roomProxy.infoPublisher.value.displayName ?? roomProxy.id,
+                  title: roomProxy.infoPublisher.value.displayNameOrID,
                   description: roomProxy.infoPublisher.value.roomListDescription,
                   avatar: roomProxy.infoPublisher.value.avatar)
     }

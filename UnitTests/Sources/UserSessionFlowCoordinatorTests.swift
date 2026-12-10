@@ -8,7 +8,7 @@
 
 import Combine
 @testable import ElementX
-import Foundation
+import SwiftUI
 import Testing
 
 @MainActor
@@ -20,6 +20,8 @@ struct UserSessionFlowCoordinatorTests {
     
     private let networkReachabilitySubject: CurrentValueSubject<NetworkMonitorReachability, Never> = .init(.reachable)
     private let homeserverReachabilitySubject: CurrentValueSubject<HomeserverReachability, Never> = .init(.reachable)
+    private let loadingStateSubject: CurrentValueSubject<ClientProxyLoadingState, Never> = .init(.notLoading)
+    private let elementCallService = ElementCallServiceMock(.init())
     private var tabCoordinator: NavigationTabCoordinator<UserSessionFlowCoordinator.HomeTab>? {
         rootCoordinator?.rootCoordinator as? NavigationTabCoordinator
     }
@@ -39,8 +41,9 @@ struct UserSessionFlowCoordinatorTests {
     init() async throws {
         rootCoordinator = NavigationRootCoordinator()
         
-        let clientProxy = ClientProxyMock(.init(userID: "hi@bob", roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))))
+        let clientProxy = ClientProxyMock(.init(userID: "hi@bob", deviceID: "call-device-id", roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))))
         clientProxy.homeserverReachabilityPublisher = homeserverReachabilitySubject.asCurrentValuePublisher()
+        clientProxy.loadingStatePublisher = loadingStateSubject.asCurrentValuePublisher()
         
         let networkMonitor = NetworkMonitorMock(.init())
         networkMonitor.reachabilityPublisher = networkReachabilitySubject.asCurrentValuePublisher()
@@ -48,20 +51,17 @@ struct UserSessionFlowCoordinatorTests {
         appMediator.networkMonitor = networkMonitor
         
         userIndicatorController = UserIndicatorControllerMock()
-        let appSettings = AppSettings.volatile()
+        let userSession = UserSessionMock(.init(clientProxy: clientProxy, elementCallService: elementCallService))
         
-        let flowParameters = CommonFlowParameters(userSession: UserSessionMock(.init(clientProxy: clientProxy)),
+        let flowParameters = CommonFlowParameters(userSession: userSession,
+                                                  availableSessionsPublisher: .init([.init(userSession: userSession)]),
                                                   bugReportService: BugReportServiceMock(.init()),
-                                                  elementCallService: ElementCallServiceMock(.init()),
                                                   timelineControllerFactory: TimelineControllerFactoryMock(.init()),
-                                                  emojiProvider: EmojiProvider(appSettings: appSettings),
+                                                  emojiProvider: EmojiProvider(userSettings: userSession.userSettings),
                                                   linkMetadataProvider: LinkMetadataProvider(),
                                                   appMediator: appMediator,
-                                                  appSettings: appSettings,
-                                                  appHooks: AppHooks(),
                                                   analytics: AnalyticsServiceMock(.init()),
                                                   userIndicatorController: userIndicatorController,
-                                                  notificationManager: NotificationManagerMock(),
                                                   stateMachineFactory: stateMachineFactory)
         
         userSessionFlowCoordinator = UserSessionFlowCoordinator(isNewLogin: false,
@@ -74,26 +74,26 @@ struct UserSessionFlowCoordinatorTests {
     
     // MARK: Navigation
     
-    @Test
+    @Test("The flow starts on the room list without a room")
     func initialState() {
         #expect(chatsSplitCoordinator != nil)
         #expect(detailCoordinator == nil)
     }
     
-    @Test
+    @Test("The settings route presents the settings screen")
     mutating func settingsPresentation() async throws {
         try await process(route: .settings, expectedUserSessionState: .settingsScreen)
         #expect((tabCoordinator?.sheetCoordinator as? NavigationStackCoordinator)?.rootCoordinator is SettingsScreenCoordinator)
     }
     
-    @Test
+    @Test("The room route presents the room")
     mutating func roomPresentation() async throws {
         try await process(route: .room(roomID: "1", via: []), expectedChatsState: .roomList(detailState: .room(roomID: "1")))
         #expect(detailNavigationStack?.rootCoordinator is RoomScreenCoordinator)
         #expect(detailCoordinator != nil)
     }
     
-    @Test
+    @Test("Presenting a room closes the settings screen")
     mutating func roomPresentationClearsSettings() async throws {
         try await process(route: .settings, expectedUserSessionState: .settingsScreen)
         #expect((tabCoordinator?.sheetCoordinator as? NavigationStackCoordinator)?.rootCoordinator is SettingsScreenCoordinator)
@@ -107,7 +107,7 @@ struct UserSessionFlowCoordinatorTests {
         #expect(detailCoordinator != nil)
     }
     
-    @Test
+    @Test("The child room route pushes the room above the current one")
     mutating func childRoomPresentation() async throws {
         try await process(route: .room(roomID: "1", via: []), expectedChatsState: .roomList(detailState: .room(roomID: "1")))
         let detailNavigationStack = try #require(detailNavigationStack, "There must be a navigation stack.")
@@ -123,21 +123,7 @@ struct UserSessionFlowCoordinatorTests {
         #expect(detailNavigationStack.stackCoordinators.first is RoomScreenCoordinator)
     }
     
-    @Test
-    mutating func shareMediaRouteWithoutRoom() async throws {
-        try await process(route: .settings, expectedUserSessionState: .settingsScreen)
-        #expect((tabCoordinator?.sheetCoordinator as? NavigationStackCoordinator)?.rootCoordinator is SettingsScreenCoordinator)
-        #expect(chatsSplitCoordinator?.sheetCoordinator == nil)
-        
-        let sharePayload: ShareExtensionPayload = .mediaFiles(roomID: nil, mediaFiles: [.init(url: .picturesDirectory, suggestedName: nil)])
-        try await process(route: .share(sharePayload),
-                          expectedUserSessionState: .tabBar,
-                          expectedChatsState: .shareExtensionRoomList(sharePayload: sharePayload))
-        #expect(tabCoordinator?.sheetCoordinator == nil)
-        #expect((chatsSplitCoordinator?.sheetCoordinator as? NavigationStackCoordinator)?.rootCoordinator is RoomSelectionScreenCoordinator)
-    }
-    
-    @Test
+    @Test("Sharing media to a room opens the room with an upload preview")
     mutating func shareMediaRouteWithRoom() async throws {
         try await process(route: .event(eventID: "1", roomID: "1", via: []), expectedChatsState: .roomList(detailState: .room(roomID: "1")))
         #expect(detailNavigationStack?.rootCoordinator is RoomScreenCoordinator)
@@ -154,24 +140,10 @@ struct UserSessionFlowCoordinatorTests {
         
         #expect(detailNavigationStack?.rootCoordinator is RoomScreenCoordinator)
         #expect(tabCoordinator?.sheetCoordinator == nil)
-        #expect((splitCoordinator.sheetCoordinator as? NavigationStackCoordinator)?.rootCoordinator is MediaUploadPreviewScreenCoordinator)
+        #expect(splitCoordinator.sheetCoordinator is MediaUploadPreviewScreenCoordinator)
     }
     
-    @Test
-    mutating func shareTextRouteWithoutRoom() async throws {
-        try await process(route: .settings, expectedUserSessionState: .settingsScreen)
-        #expect((tabCoordinator?.sheetCoordinator as? NavigationStackCoordinator)?.rootCoordinator is SettingsScreenCoordinator)
-        #expect(chatsSplitCoordinator?.sheetCoordinator == nil)
-        
-        let sharePayload: ShareExtensionPayload = .text(roomID: nil, text: "Important Text")
-        try await process(route: .share(sharePayload),
-                          expectedUserSessionState: .tabBar,
-                          expectedChatsState: .shareExtensionRoomList(sharePayload: sharePayload))
-        #expect(tabCoordinator?.sheetCoordinator == nil)
-        #expect((chatsSplitCoordinator?.sheetCoordinator as? NavigationStackCoordinator)?.rootCoordinator is RoomSelectionScreenCoordinator)
-    }
-    
-    @Test
+    @Test("Sharing text to a room opens the room without an upload preview")
     mutating func shareTextRouteWithRoom() async throws {
         try await process(route: .event(eventID: "1", roomID: "1", via: []), expectedChatsState: .roomList(detailState: .room(roomID: "1")))
         #expect(detailNavigationStack?.rootCoordinator is RoomScreenCoordinator)
@@ -189,7 +161,7 @@ struct UserSessionFlowCoordinatorTests {
     
     // MARK: Indicators
     
-    @Test
+    @Test("Reachability indicators follow the network and the homeserver")
     func reachabilityIndicators() async throws {
         // Given a flow in its initial state.
         try await Task.sleep(for: .milliseconds(100))
@@ -242,6 +214,39 @@ struct UserSessionFlowCoordinatorTests {
         #expect(retractReachabilityIndicatorCallsCount == 3)
     }
     
+    @Test("The syncing indicator follows the session's loading state while it's reachable")
+    func syncingIndicator() async throws {
+        // Given a flow in its initial state.
+        try await Task.sleep(for: .milliseconds(100))
+        #expect(!userIndicatorController.submitIndicatorDelayCalled)
+        #expect(retractSyncingIndicatorCallsCount == 0)
+        
+        // When the session starts loading.
+        loadingStateSubject.send(.loading)
+        try await Task.sleep(for: .milliseconds(100))
+        
+        // Then a syncing indicator should be shown.
+        #expect(userIndicatorController.submitIndicatorDelayCallsCount == 1)
+        #expect(userIndicatorController.submitIndicatorDelayReceivedArguments?.indicator.title == L10n.commonSyncing)
+        
+        // When the session finishes loading.
+        loadingStateSubject.send(.notLoading)
+        try await Task.sleep(for: .milliseconds(100))
+        
+        // Then the syncing indicator should be hidden.
+        #expect(retractSyncingIndicatorCallsCount == 1)
+        
+        // When the homeserver is unreachable and the session starts loading again.
+        homeserverReachabilitySubject.send(.unreachable)
+        try await Task.sleep(for: .milliseconds(100))
+        let submitIndicatorCallsCount = userIndicatorController.submitIndicatorDelayCallsCount
+        loadingStateSubject.send(.loading)
+        try await Task.sleep(for: .milliseconds(100))
+        
+        // Then no syncing indicator should be shown.
+        #expect(userIndicatorController.submitIndicatorDelayCallsCount == submitIndicatorCallsCount)
+    }
+    
     // MARK: - Helpers
     
     private func process(route: AppRoute,
@@ -288,10 +293,6 @@ struct UserSessionFlowCoordinatorTests {
             let splitCoordinator = try #require(chatsSplitCoordinator)
             let deferredDetail = deferFulfillment(splitCoordinator.observe(\.detailRootCoordinatorID)) { $0 != nil && $0 != previousDetailRootCoordinatorID }
             try await deferredDetail.fulfill()
-        case .shareExtensionRoomList:
-            let splitCoordinator = try #require(chatsSplitCoordinator)
-            let deferredSheet = deferFulfillment(splitCoordinator.observe(\.sheetCoordinatorID)) { $0 != nil }
-            try await deferredSheet.fulfill()
         default:
             break
         }
@@ -304,6 +305,13 @@ struct UserSessionFlowCoordinatorTests {
         userIndicatorController
             .retractIndicatorWithIdReceivedInvocations
             .filter { $0 == "io.element.elementx.reachability.notification" }
+            .count
+    }
+    
+    private var retractSyncingIndicatorCallsCount: Int {
+        userIndicatorController
+            .retractIndicatorWithIdReceivedInvocations
+            .filter { $0 == "StaleDataIndicator" }
             .count
     }
 }

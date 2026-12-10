@@ -8,6 +8,7 @@
 ## Strong Conventions
 
 PRs must follow rules. Prefer Xcode MCP tools over terminal commands.
+Before any task: walk `.gitmodules` recursive, read each submodule `CONTRIBUTING.md` if present. Cover all work — code, branches, commits, PRs. Clash this file? Submodule win.
 
 ### Code Style
 
@@ -20,8 +21,10 @@ PRs must follow rules. Prefer Xcode MCP tools over terminal commands.
 
 ### Comments
 
-- **Code speak for itself** — doc comments fine, but no comments restating what clear code already says.
-- **Do** comment when code hides trap, hard to follow, or choice needs justifying.
+- **Code speak for itself** — no comments restating what clear code already says.
+- Doc comment (`///`) must open with *what* — summary line describe what symbol is/does. Discussion may follow, only if useful to callers.
+- Parameter docs: all or none. No lone `- Parameter`.
+- Rationale/implementation detail — trap, hard-to-follow code, choice needing justification → inline `//` comment at the spot, not doc.
 - Comments short — one line where possible. Exceed only when truly needed.
 
 ### PII & Logging
@@ -60,6 +63,7 @@ PRs must follow rules. Prefer Xcode MCP tools over terminal commands.
 - Exactly one `pr-` label (see `.github/release.yml`).
 - Title = changelog entry — descriptive, no "Fixes #…".
 - Leave description template for developer. Point them to [contributing etiquette](CONTRIBUTING.md#etiquette).
+- Only fill template LLM line: tick box, name model + harness that made PR (e.g. Claude Opus 5.5, Claude Code).
 - Screenshots/videos for visual changes.
 - 500 additions max — split big changes.
 - Commits need title + description. No tiny commits, no massive commits.
@@ -108,6 +112,8 @@ ElementX/Sources/
 
 Mocks, test helpers, generated files live next to sources in `Generated/` directories. Test suites in dedicated targets.
 
+Xcode scheme + simulator not linked. Switch scheme → switch simulator too.
+
 ### Swift Packages
 
 1. **`compound-ios/`** — Compound design system (local package, all UI styling).
@@ -124,6 +130,8 @@ Mocks, test helpers, generated files live next to sources in `Generated/` direct
 ## Architecture: MVVM-C
 
 Every screen = **MVVM-Coordinator**. Template: `Tools/Scripts/Templates/SimpleScreenExample/` + `createScreen.sh`.
+**Flow coordinators** chain screens into navigation.
+Pattern below = current. Older code may not follow — touching it? Update.
 
 ### Files Per Screen (`Foo`)
 
@@ -144,7 +152,20 @@ View ──send(viewAction:)──► ViewModel ──actionsPublisher──► 
      ◄──$context.bindings──►                                                              StateMachine<State,Event>
 ```
 
-### StateStoreViewModelV2
+- User act on screen → its view model do work.
+- Need result from new screen (e.g. picked emoji)? Request screen with `AsyncStream.Continuation` in action, await result.
+  - Flow hand continuation to new screen view model, which yield result + request dismissal.
+  - Result go back only if requester use it for own work (e.g. send reaction).
+    - Just outcome/where next? No continuation needed — screen doing work show toast/error + send action itself.
+
+### View Model
+
+- Own screen state + logic. View only render `viewState` + send view actions.
+  - Process view action → call services/proxies, update state, show feedback (indicators/errors below).
+- Talk outward only through view model actions.
+  - No navigation knowledge — action say what user want/what happened, flow decide how to show it.
+
+#### StateStoreViewModelV2
 
 Lives at `ElementX/Sources/Other/SwiftUI/ViewModel/StateStoreViewModelV2.swift` (uses Swift `Observation`):
 
@@ -159,7 +180,22 @@ Lives at `ElementX/Sources/Other/SwiftUI/ViewModel/StateStoreViewModelV2.swift` 
 
 > Some screens still use older `StateStoreViewModel.swift` (Combine/`ObservableObject`).
 
+#### User Indicators
+
+Via `UserIndicatorController`:
+- `.toast` — pill at top of screen (short confirmations, errors).
+- `.modal` — overlay, not actual modal. Can block while waiting.
+
+#### Error Presentation
+
+View model of screen user acted on show error. Flow never.
+
+1. **SwiftUI Alerts** — add `AlertInfo` to `bindings`. Present with one-liner in view.
+2. **Toasts** — `.toast` user indicator (above).
+
 ### Screen Coordinator
+
+Build view model, map view model actions, make presentable. Nothing more.
 
 ```swift
 final class FooScreenCoordinator: CoordinatorProtocol {
@@ -184,18 +220,15 @@ final class FooScreenCoordinator: CoordinatorProtocol {
 }
 ```
 
-### Error Presentation
+### Flow Coordinator
 
-1. **SwiftUI Alerts** — add `AlertInfo` to `bindings`. Present with one-liner in view.
-2. **User Indicators** (via `UserIndicatorController`):
-   - `.toast` — pill at top of screen (errors)
-   - `.modal` — not for errors (or actual modal). Blocking overlay for waiting.
+- Navigation only.
+  - Received actions carry enough to decide destination — flow pick from action + own state, no requests/work to decide.
+- Drive one navigation coordinator.
+  - Many flows may drive distinct parts of one stack.
+  - Presented sheet/full-screen always get own navigation coordinator. Navigate inside it (push, present more)? New flow to drive it.
 
----
-
-## Flow Coordinators & Navigation
-
-### FlowCoordinatorProtocol
+#### FlowCoordinatorProtocol
 
 ```swift
 @MainActor protocol FlowCoordinatorProtocol {
@@ -205,12 +238,24 @@ final class FooScreenCoordinator: CoordinatorProtocol {
 }
 ```
 
-### State Machines
+#### State Machines
 
-Uses `StateMachine<State, Event>` from [`ReactKit/SwiftState`](https://github.com/ReactKit/SwiftState):
+Simple flow: none needed. Logic decide what present when → add `StateMachine<State, Event>` from [`ReactKit/SwiftState`](https://github.com/ReactKit/SwiftState):
 - `State`/`Event` enums defined inside flow coordinator, conforming `StateType`/`EventType`.
 - Simple transitions: `addRoutes(event:transitions:)`. Associated values: `addRouteMapping`.
 - `addErrorHandler` should `fatalError` on unexpected transitions.
+- State machine drive navigation: send event, transition handler present/dismiss. User navigate by gesture (swipe back, sheet dismiss)? Dismissal callback send `dismissedFoo` event (past tense — already happened), keep state in sync.
+- Other flows: `startFooFlow`/`stopFooFlow` events, `fooFlow` state while running.
+  - **Child flow** — takes over this flow's navigation coordinator (e.g. pushes on same stack). Stored in `childFlowCoordinator`.
+  - **Presented flow** — drives own navigation coordinator in sheet/full-screen. Not child — own named property (e.g. `bugReportFlowCoordinator`).
+
+#### CommonFlowParameters
+
+Shared dependency bag for **flow coordinators only**. Never pass to screen coordinators or view models — they get specific dependencies via their `Parameters` struct.
+
+#### AppRoute (Deep Linking)
+
+`AppRoute` enum = deep-link destinations. Handled in `handleAppRoute` by rebuilding coordinators, clearing stack, or no-op.
 
 ### Navigation Coordinators
 
@@ -220,14 +265,6 @@ Uses `StateMachine<State, Event>` from [`ReactKit/SwiftState`](https://github.co
 | `NavigationSplitCoordinator` | `NavigationSplitView` | iPad split view |
 | `NavigationTabCoordinator` | `TabView` | Tab navigation |
 | `NavigationRootCoordinator` | Root view | Switch app root (e.g. auth → session) |
-
-### CommonFlowParameters
-
-Shared dependency bag for **flow coordinators only**. Never pass to screen coordinators or view models — they get specific dependencies via their `Parameters` struct.
-
-### AppRoute (Deep Linking)
-
-`AppRoute` enum = deep-link destinations. Handled in `handleAppRoute` by rebuilding coordinators, clearing stack, or no-op.
 
 ---
 
@@ -273,13 +310,17 @@ Services = where product-level opinions live (Rust SDK stays spec-faithful).
 - Inject via `init` parameters.
 - Screen coordinators get `Parameters` struct with specific dependencies.
 - `CommonFlowParameters` flow-coordinator-only.
-- `ServiceLocator` **deprecated** — never use services directly. Always inject from above.
+- `UserSession` = per-account dependency container (`clientProxy`, `userSettings`, `mediaProvider`…).
+  - Need 2+ from it? Pass `userSession` down. Need 1? Pass that one direct.
+  - Receiver may store only pieces it need (e.g. `clientProxy`, `userSettings`).
+  - Never pass `userSession` plus value it already owns (e.g. `userSession` + `userSettings`).
+- Singletons (`static let shared`) last resort.
 
 ---
 
 ## Concurrency & Actors
 
-- All targets **Swift 6.2**, approachable concurrency.
+- All targets **Swift 6** language mode (`SWIFT_VERSION: 6`), approachable concurrency. Compiler version come from Xcode toolchain.
 - **ElementX** app, **UnitTests** + **PreviewTests**: `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` — no redundant `@MainActor`. Other targets (incl. app extensions) nonisolated.
 - Services + data-layer types: `nonisolated` + `Sendable` when background work need.
 - Never `@unchecked Sendable` / `nonisolated(unsafe)`. Dev add these.
@@ -332,45 +373,23 @@ See `compound-ios/Sources/Compound/` for full component set.
 
 ## Testing
 
-Coverage target: **80%** (includes SDK, Compound, Rich Text Editor).
-Project migrating from XCTest to **Swift Testing** (see PR #5119).
+**Always use `tests` skill** for any test work — write, edit, review, run, mocks, snapshots. All test rules live there.
 
-### Test Types
+---
 
-| Type | Location | Purpose |
-|------|----------|---------|
-| Unit Tests | `UnitTests/Sources/` | VM logic, state machines, services |
-| UI Tests | `UITests/Sources/` | Flow coordinator integration (snapshots) |
-| Preview Tests | `PreviewTests/Sources/` | Auto-generated snapshots from previews |
-| Accessibility Tests | `AccessibilityTests/Sources/` | Auto-generated Xcode Accessibility Audits |
+## Xcode Agent Skills
 
-No `.serialized` suite traits needed — tests not run in parallel.
+Apple ship agent skills with Xcode 27. Installed per machine, not in repo. Skill missing? Suggest user export them (Xcode running): `xcrun agent skills export --output-dir <agent skills dir>` (Claude Code: `~/.claude/skills`). User decline? Skip skill, carry on.
 
-### Mocks
+Skill clash this file? This file win. Build settings, entitlements, Info.plist keys, targets → `project.yml`/`target.yml` + `xcodegen`, never `.xcodeproj` or Xcode project-write tools (`UpdateTargetBuildSetting`, `AddEntitlement`…). API newer than target's deployment target → `#available`.
 
-Generated by Sourcery (configs in `Tools/Sourcery/`). Files in `Generated/` directories.
-- Un-configured methods crash on purpose.
-- Common mocks have `Configuration`-based convenience `init`:
-  ```swift
-  let mock = ClientProxyMock(.init(userID: "@alice:example.com"))
-  ```
-
-### Async Testing
-
-```swift
-let deferred = deferFulfillment(context.observe(\.viewState.counter)) { $0 == 1 }
-context.send(viewAction: .incrementCounter)
-try await deferred.fulfill()
-#expect(context.viewState.counter == 1)
-```
-
-Same pattern for publishers.
-
-### Snapshots
-
-- Stored in `<Target>/Sources/__Snapshots__/`, tracked via **Git LFS** (`git lfs install`).
-- Re-record on correct device/OS if UI changes.
-- Powered by [`pointfreeco/swift-snapshot-testing`](https://github.com/pointfreeco/swift-snapshot-testing). Failures produce 3 images: reference, failure, diff.
+| Skill | Best moment |
+|-------|-------------|
+| `swiftui-specialist` | Writing/reviewing views: data flow, `ForEach`/`List` identity, environment, perf. `L10n` + Compound tokens beat its samples. |
+| `device-interaction` | Runtime check of UI/flow change (subagent skill). Xcode must open this checkout. No login: env `UI_TESTS_SCREEN=<UITestsScreenIdentifier case>` launch that case's mock fixture, no real session. `roomLayout*`, `appLockFlow*`, `*Pagination` need UITests runner. |
+| `swiftui-whats-new-27` | SDK 27 `@State`/`@ContentBuilder` compile errors, or adopting iOS 27 SwiftUI APIs. Keep `AlertInfo` alerts. |
+| `modernize-tests` | Modernizing UnitTests suites (`@Test(arguments:)`, `withKnownIssue`, `#require`). XCUI targets stay XCTest. Keep `deferFulfillment`/`waitForConfirmation` — bare `confirmation()` no wait async. No `.serialized`/`@MainActor` adds. |
+| `app-intents-specialist`, `app-intents-whats-new-27` | Adding App Intents/Shortcuts/Siri/controls (full support planned; iOS 26+ APIs → `-whats-new-27`). Not SiriKit `IN*` code. Intent strings need `LocalizedStringResource` — `L10n` return `String`. |
 
 ---
 

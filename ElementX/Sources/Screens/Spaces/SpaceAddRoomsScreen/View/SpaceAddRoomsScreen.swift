@@ -11,8 +11,6 @@ import SwiftUI
 struct SpaceAddRoomsScreen: View {
     @Bindable var context: SpaceAddRoomsScreenViewModel.Context
     
-    @State private var formWidth = CGFloat.zero
-    
     var showTopSection: Bool {
         !context.viewState.selectedRooms.isEmpty
     }
@@ -32,7 +30,7 @@ struct SpaceAddRoomsScreen: View {
                     if showTopSection {
                         selectedRoomsSection
                             .textCase(.none)
-                            .frame(width: formWidth)
+                            .containerRelativeFrame(.horizontal)
                             .padding(.bottom, -8)
                     }
                 }
@@ -51,25 +49,12 @@ struct SpaceAddRoomsScreen: View {
         .compoundSearchField()
         .disableAutocorrection(true)
         .onChange(of: context.searchQuery) { context.send(viewAction: .searchQueryChanged) }
-        .readWidth($formWidth)
     }
     
-    @ScaledMetric private var selectedRoomCellWidth: CGFloat = 80
-    
     private var selectedRoomsSection: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(context.viewState.selectedRooms, id: \.id) { room in
-                    SpaceAddRoomsScreenSelectedItem(room: room, mediaProvider: context.mediaProvider) {
-                        context.send(viewAction: .toggleRoom(room))
-                    }
-                    .frame(width: selectedRoomCellWidth)
-                }
-            }
-            .padding(.horizontal, 16)
-            .scrollTargetLayout()
+        SelectedItemsCarousel(rooms: context.viewState.selectedRooms, mediaProvider: context.mediaProvider) { room in
+            context.send(viewAction: .toggleRoom(room))
         }
-        .scrollPosition(id: $context.selectedRoomsPosition, anchor: .trailing)
     }
     
     private var roomsSection: some View {
@@ -90,6 +75,7 @@ struct SpaceAddRoomsScreen: View {
             case .suggestions:
                 if let sectionTitle = context.viewState.roomsSection.title {
                     Text(sectionTitle)
+                        .compoundListSectionHeader()
                 }
             }
         } footer: {
@@ -177,11 +163,17 @@ struct SpaceAddRoomsScreen_Previews: PreviewProvider, TestablePreview {
             SpaceAddRoomsScreen(context: searchingViewModel.context)
         }
         .previewDisplayName("Searching")
+        .snapshotPreferences(expect: searchingViewModel.context.observe(\.viewState.roomsSection).map {
+            $0.type == .searchResults && !$0.rooms.isEmpty
+        }, precision: 0.999) // The search field's clear button renders inconsistently in snapshots.
         
         ElementNavigationStack {
             SpaceAddRoomsScreen(context: selectedViewModel.context)
         }
         .previewDisplayName("Selected")
+        .snapshotPreferences(expect: selectedViewModel.context.observe(\.viewState.roomsSection).map {
+            $0.type == .searchResults && !$0.rooms.isEmpty
+        }, precision: 0.999) // The search field's clear button renders inconsistently in snapshots.
     }
     
     static func makeViewModel(searchQuery: String? = nil, hasSelection: Bool = false) -> SpaceAddRoomsScreenViewModel {

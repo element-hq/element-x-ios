@@ -31,6 +31,7 @@ extension TimelineProxyMock {
         sendReadReceiptForTypeReturnValue = .success(())
         createPollQuestionAnswersMaxSelectionsPollKindReturnValue = .success(())
         editPollOriginalQuestionAnswersMaxSelectionsPollKindReturnValue = .success(())
+        fullyReadEventIDPublisher = Empty().eraseToAnyPublisher()
         
         if let provider = configuration.timelineItemProvider {
             timelineItemProvider = provider
@@ -38,8 +39,9 @@ extension TimelineProxyMock {
             timelineItemProvider = AutoUpdatingTimelineItemProviderMock()
         } else {
             let provider = TimelineItemProviderMock()
+            provider.kind = .live
+            provider.updatePublisher = Empty().eraseToAnyPublisher()
             provider.paginationState = .init(backward: configuration.timelineStartReached ? .endReached : .idle, forward: .endReached)
-            provider.membershipChangePublisher = PassthroughSubject().eraseToAnyPublisher()
             timelineItemProvider = provider
         }
     }

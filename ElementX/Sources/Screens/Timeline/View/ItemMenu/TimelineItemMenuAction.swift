@@ -33,7 +33,8 @@ struct TimelineItemMenuActions {
             .init(key: "❤️", symbol: .heart)
         ]
         
-        frequentlyUsed.append(contentsOf: emojiProvider.frequentlyUsedSystemEmojis().map { TimelineItemMenuReaction(key: $0, symbol: .heart) })
+        // Custom images (`mxc://` keys) aren't supported here.
+        frequentlyUsed.append(contentsOf: emojiProvider.frequentlyUsedSystemEmojis().filter { !$0.hasPrefix("mxc://") }.map { TimelineItemMenuReaction(key: $0, symbol: .heart) })
         
         reactions = if isReactable {
             Array(frequentlyUsed.elements.prefix(10))
@@ -68,7 +69,6 @@ enum TimelineItemMenuAction: Identifiable, Hashable {
     case reply(isThread: Bool)
     case replyInThread
     case forward(itemID: TimelineItemIdentifier)
-    case selectMessages
     case viewSource
     case report
     case react
@@ -170,8 +170,6 @@ enum TimelineItemMenuAction: Identifiable, Hashable {
             Label(L10n.actionReplyInThread, icon: \.threads)
         case .forward:
             Label(L10n.actionForward, icon: \.forward)
-        case .selectMessages:
-            Label(L10n.actionSelect, icon: \.check)
         case .redact(let isMedia):
             Label(isMedia ? L10n.actionDeleteFile : L10n.actionRemoveMessage, icon: \.delete)
         case .viewSource:

@@ -11,7 +11,7 @@ import Foundation
 
 enum MediaEventsTimelineFlowCoordinatorAction {
     case viewInRoomTimeline(TimelineItemIdentifier)
-    case displayMessageForwarding(MessageForwardingItem)
+    case displayMessageForwarding(MessageForwardingPayload)
     case finished
 }
 
@@ -63,12 +63,13 @@ class MediaEventsTimelineFlowCoordinator: FlowCoordinatorProtocol {
                                                                                                                                                  presentation: .mediaFilesScreen,
                                                                                                                                                  roomProxy: roomProxy,
                                                                                                                                                  timelineItemFactory: timelineItemFactory,
-                                                                                                                                                 mediaProvider: userSession.mediaProvider), case let .success(filesTimelineController) = await flowParameters.timelineControllerFactory.buildMessageFilteredTimelineController(focus: .live,
-                                                                                                                                                                                                                                                                                                                               allowedMessageTypes: [.file, .audio, .gallery],
-                                                                                                                                                                                                                                                                                                                               presentation: .mediaFilesScreen,
-                                                                                                                                                                                                                                                                                                                               roomProxy: roomProxy,
-                                                                                                                                                                                                                                                                                                                               timelineItemFactory: timelineItemFactory,
-                                                                                                                                                                                                                                                                                                                               mediaProvider: userSession.mediaProvider) else {
+                                                                                                                                                 mediaProvider: userSession.mediaProvider),
+            case let .success(filesTimelineController) = await flowParameters.timelineControllerFactory.buildMessageFilteredTimelineController(focus: .live,
+                                                                                                                                               allowedMessageTypes: [.file, .audio, .gallery],
+                                                                                                                                               presentation: .mediaFilesScreen,
+                                                                                                                                               roomProxy: roomProxy,
+                                                                                                                                               timelineItemFactory: timelineItemFactory,
+                                                                                                                                               mediaProvider: userSession.mediaProvider) else {
             MXLog.error("Failed presenting media timeline")
             return
         }
@@ -79,7 +80,6 @@ class MediaEventsTimelineFlowCoordinator: FlowCoordinatorProtocol {
                                                                         userSession: userSession,
                                                                         mediaPlayerProvider: MediaPlayerProvider(),
                                                                         appMediator: flowParameters.appMediator,
-                                                                        appSettings: flowParameters.appSettings,
                                                                         analytics: flowParameters.analytics,
                                                                         emojiProvider: flowParameters.emojiProvider,
                                                                         linkMetadataProvider: flowParameters.linkMetadataProvider,
@@ -92,8 +92,8 @@ class MediaEventsTimelineFlowCoordinator: FlowCoordinatorProtocol {
             .sink { [weak self] action in
                 guard let self else { return }
                 switch action {
-                case .displayMessageForwarding(let forwardingItem):
-                    actionsSubject.send(.displayMessageForwarding(forwardingItem))
+                case .displayMessageForwarding(let forwardingPayload):
+                    actionsSubject.send(.displayMessageForwarding(forwardingPayload))
                 case .viewInRoomTimeline(let itemID):
                     navigationStackCoordinator.pop(animated: false)
                     actionsSubject.send(.viewInRoomTimeline(itemID))

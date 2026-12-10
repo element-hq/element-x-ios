@@ -21,67 +21,67 @@ struct IdentityConfirmationScreen: View {
     }
     
     var body: some View {
-        FullscreenDialog(topPadding: UIConstants.startScreenBreakerScreenTopPadding) {
-            screenHeader
+        FullscreenDialog {
+            if context.viewState.isUnverified {
+                screenHeader
+            }
         } bottomContent: {
-            actionButtons
+            if context.viewState.isUnverified {
+                actionButtons
+            }
+        }
+        .overlay {
+            if !context.viewState.isUnverified {
+                ProgressView()
+            }
         }
         .toolbar { toolbar }
         .background()
         .backgroundStyle(.compound.bgCanvasDefault)
         .navigationBarBackButtonHidden(true)
         .interactiveDismissDisabled()
-        .alert(item: $context.alertInfo)
     }
     
     // MARK: - Private
     
     private var screenHeader: some View {
         VStack(spacing: 0) {
-            BigIcon(icon: \.lockSolid)
-                .padding(.bottom, 16)
+            TitleAndIcon(title: L10n.screenIdentityConfirmationTitle,
+                         subtitle: L10n.screenIdentityConfirmationSubtitle,
+                         icon: \.lockSolid,
+                         iconStyle: .defaultSolid,
+                         button: .init(title: L10n.actionLearnMore) {
+                             UIApplication.shared.open(context.viewState.learnMoreURL)
+                         })
+                         .padding(.horizontal, 8)
+                         .padding(.bottom, 24)
             
-            Text(L10n.screenIdentityConfirmationTitle)
-                .font(.compound.headingMDBold)
-                .multilineTextAlignment(.center)
-                .foregroundColor(.compound.textPrimary)
-                .padding(.bottom, 8)
-                .accessibilityAddTraits(.isHeader)
-            
-            Text(L10n.screenIdentityConfirmationSubtitle)
-                .font(.compound.bodyMD)
-                .multilineTextAlignment(.center)
-                .foregroundColor(.compound.textSecondary)
-            
-            Button(L10n.actionLearnMore) {
-                UIApplication.shared.open(context.viewState.learnMoreURL)
-            }
-            .buttonStyle(.compound(.tertiary, size: .small))
-            .padding(.top, 16)
+            AccountInfoCardView(userProfile: context.viewState.userProfile,
+                                mediaProvider: context.mediaProvider)
         }
     }
     
     private var actionButtons: some View {
         VStack(spacing: 16) {
             if let availableActions = context.viewState.availableActions {
-                if availableActions.contains(.interactiveVerification) {
-                    Button(L10n.screenIdentityConfirmationUseAnotherDevice) {
-                        context.send(viewAction: .otherDevice)
-                    }
-                    .buttonStyle(.compound(.primary))
+                Button {
+                    context.send(viewAction: .otherDevice)
+                } label: {
+                    Label(L10n.screenIdentityConfirmationUseAnotherDevice, icon: \.devices)
                 }
+                .buttonStyle(.compound(.primary))
+                .disabled(!availableActions.contains(.interactiveVerification))
                 
-                if availableActions.contains(.recovery) {
-                    Button(L10n.screenIdentityConfirmationUseRecoveryKey) {
-                        context.send(viewAction: .recoveryKey)
-                    }
-                    .buttonStyle(.compound(.primary))
+                Button(L10n.screenIdentityConfirmationUseRecoveryKey) {
+                    context.send(viewAction: .recoveryKey)
                 }
+                .buttonStyle(.compound(.primary))
+                .disabled(!availableActions.contains(.recovery))
                 
                 Button(L10n.screenIdentityConfirmationCannotConfirm) {
                     context.send(viewAction: .reset)
                 }
-                .buttonStyle(.compound(.secondary))
+                .buttonStyle(.compound(availableActions.isEmpty ? .primary : .secondary))
             } else {
                 Button { /* Placeholder button, there is no action */ } label: {
                     Label {
@@ -107,7 +107,7 @@ struct IdentityConfirmationScreen: View {
     @ToolbarContentBuilder
     var toolbar: some ToolbarContent {
         ToolbarItem(placement: .destructiveAction) {
-            Button(L10n.actionSignout) {
+            Button(L10n.screenIdentityConfirmationSignOut) {
                 context.send(viewAction: .logout)
             }
         }
@@ -120,6 +120,7 @@ struct IdentityConfirmationScreen: View {
 struct IdentityConfirmationScreen_Previews: PreviewProvider, TestablePreview {
     static var viewModel = makeViewModel()
     static var loadingViewModel = makeViewModel(recoveryState: .unknown)
+    static var noOptionsViewModel = makeViewModel(recoveryState: .disabled, hasDevicesToVerifyAgainst: false)
     
     static var previews: some View {
         ElementNavigationStack {
@@ -134,15 +135,21 @@ struct IdentityConfirmationScreen_Previews: PreviewProvider, TestablePreview {
             IdentityConfirmationScreen(context: loadingViewModel.context)
         }
         .previewDisplayName("Loading")
+        
+        ElementNavigationStack {
+            IdentityConfirmationScreen(context: noOptionsViewModel.context)
+        }
+        .previewDisplayName("No options")
+        .snapshotPreferences(expect: noOptionsViewModel.context.observe(\.viewState.availableActions).map { $0 != nil })
     }
     
-    static func makeViewModel(recoveryState: SecureBackupRecoveryState = .enabled) -> IdentityConfirmationScreenViewModel {
+    static func makeViewModel(recoveryState: SecureBackupRecoveryState = .enabled,
+                              hasDevicesToVerifyAgainst: Bool = true) -> IdentityConfirmationScreenViewModel {
         let clientProxy = ClientProxyMock(.init())
+        clientProxy.hasDevicesToVerifyAgainstReturnValue = .success(hasDevicesToVerifyAgainst)
         let userSession = UserSessionMock(.init(clientProxy: clientProxy))
         userSession.sessionSecurityStatePublisher = CurrentValuePublisher<SessionSecurityState, Never>(.init(verificationState: .unverified, recoveryState: recoveryState))
         
-        return IdentityConfirmationScreenViewModel(userSession: userSession,
-                                                   appSettings: .volatile(),
-                                                   userIndicatorController: UserIndicatorControllerMock())
+        return IdentityConfirmationScreenViewModel(userSession: userSession, userSettings: .mock())
     }
 }
