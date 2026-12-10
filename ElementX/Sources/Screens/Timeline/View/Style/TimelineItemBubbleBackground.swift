@@ -38,32 +38,38 @@ private struct TimelineItemBubbleBackgroundModifier: ViewModifier {
         content
             .padding(insets)
             .background(color)
-            .cornerRadius(12, corners: roundedCorners)
+            .clipShape(bubbleShape)
             .overlay {
                 if let borderColor {
-                    RoundedCornerShape(radius: 12, corners: roundedCorners)
+                    bubbleShape
                         .stroke(borderColor)
                 }
             }
     }
     
-    private var roundedCorners: UIRectCorner {
+    private var bubbleShape: UnevenRoundedRectangle {
+        UnevenRoundedRectangle(cornerRadii: cornerRadii, style: .circular)
+    }
+    
+    private var cornerRadii: RectangleCornerRadii {
+        let radius: CGFloat = 12
+        
         switch timelineGroupStyle {
         case .single:
-            return .allCorners
+            return .init(topLeading: radius, bottomLeading: radius, bottomTrailing: radius, topTrailing: radius)
         case .first:
             if isOutgoing {
-                return [.topLeft, .topRight, .bottomLeft]
+                return .init(topLeading: radius, bottomLeading: radius, topTrailing: radius)
             } else {
-                return [.topLeft, .topRight, .bottomRight]
+                return .init(topLeading: radius, bottomTrailing: radius, topTrailing: radius)
             }
         case .middle:
-            return isOutgoing ? [.topLeft, .bottomLeft] : [.topRight, .bottomRight]
+            return isOutgoing ? .init(topLeading: radius, bottomLeading: radius) : .init(bottomTrailing: radius, topTrailing: radius)
         case .last:
             if isOutgoing {
-                return [.topLeft, .bottomLeft, .bottomRight]
+                return .init(topLeading: radius, bottomLeading: radius, bottomTrailing: radius)
             } else {
-                return [.topRight, .bottomLeft, .bottomRight]
+                return .init(bottomLeading: radius, bottomTrailing: radius, topTrailing: radius)
             }
         }
     }

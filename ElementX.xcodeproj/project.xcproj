@@ -3279,7 +3279,6 @@
                         { "path": "RoomAvatarImage.swift", "target-membership": [ "ElementX/compile-sources" ] },
                         { "path": "RoomHeaderView.swift", "target-membership": [ "ElementX/compile-sources" ] },
                         { "path": "RoomInviterLabel.swift", "target-membership": [ "ElementX/compile-sources" ] },
-                        { "path": "RoundedCornerShape.swift", "target-membership": [ "ElementX/compile-sources" ] },
                         { "path": "SelectedItemsCarousel.swift", "target-membership": [ "ElementX/compile-sources" ] },
                         { "path": "SFNumberedListView.swift", "target-membership": [ "ElementX/compile-sources" ] },
                         { "path": "SnapshotableGlassEffect.swift", "target-membership": [ "ElementX/compile-sources" ] },

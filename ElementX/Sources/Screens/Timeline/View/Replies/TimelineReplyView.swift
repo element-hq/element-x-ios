@@ -233,7 +233,7 @@ struct TimelineReplyView: View {
                     .frame(width: imageContainerSize, height: imageContainerSize)
                     .foregroundColor(.compound.iconPrimary)
                     .background(Color.compound.bgSubtlePrimary)
-                    .cornerRadius(icon?.cornerRadii ?? 0.0, corners: .allCorners)
+                    .clipShape(.rect(cornerRadius: icon?.cornerRadii ?? 0.0, style: .circular))
                     .accessibilityHidden(true)
                 
                 VStack(alignment: .leading, spacing: 2) {

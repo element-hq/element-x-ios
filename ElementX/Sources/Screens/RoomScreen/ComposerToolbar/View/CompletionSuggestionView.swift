@@ -93,7 +93,7 @@ private struct BackgroundView<Content: View>: View {
     var body: some View {
         content()
             .background(Color.compound.bgSubtlePrimary)
-            .clipShape(RoundedCornerShape(radius: shadowRadius, corners: [.topLeft, .topRight]))
+            .clipShape(.rect(topLeadingRadius: shadowRadius, topTrailingRadius: shadowRadius, style: .circular))
             .shadow(color: .black.opacity(0.20), radius: 20.0, x: 0.0, y: 3.0)
             .mask(Rectangle().padding(.init(top: -(shadowRadius * 2), leading: 0.0, bottom: 0.0, trailing: 0.0)))
     }

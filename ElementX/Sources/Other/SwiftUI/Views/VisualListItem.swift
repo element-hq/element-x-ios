@@ -11,26 +11,27 @@ import SwiftUI
 /// Represents the position of a checkmark item in a list.
 enum ListPosition {
     case single, top, middle, bottom
-    
-    /// The corners that should be rounded for this position.
-    var roundedCorners: UIRectCorner {
-        switch self {
-        case .single:
-            return .allCorners
-        case .top:
-            return [.topLeft, .topRight]
-        case .middle:
-            return []
-        case .bottom:
-            return [.bottomLeft, .bottomRight]
-        }
-    }
 }
 
 struct VisualListItem<Icon: View>: View {
     let title: String
     let position: ListPosition
     let iconContent: () -> Icon
+    
+    private var cornerRadii: RectangleCornerRadii {
+        let radius: CGFloat = 14
+        
+        switch position {
+        case .single:
+            return .init(topLeading: radius, bottomLeading: radius, bottomTrailing: radius, topTrailing: radius)
+        case .top:
+            return .init(topLeading: radius, topTrailing: radius)
+        case .middle:
+            return .init()
+        case .bottom:
+            return .init(bottomLeading: radius, bottomTrailing: radius)
+        }
+    }
     
     var body: some View {
         Label { Text(title) } icon: {
@@ -40,7 +41,7 @@ struct VisualListItem<Icon: View>: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.compound.bgSubtleSecondary, in: RoundedCornerShape(radius: 14, corners: position.roundedCorners))
+        .background(.compound.bgSubtleSecondary, in: UnevenRoundedRectangle(cornerRadii: cornerRadii, style: .circular))
     }
 }
 
