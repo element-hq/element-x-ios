@@ -801,6 +801,12 @@
                   ],
                 }, {
                   "kind": "group",
+                  "path": "AppRoute",
+                  "children": [
+                    { "path": "PendingAppRouteService.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                  ],
+                }, {
+                  "kind": "group",
                   "path": "Permalinks",
                   "children": [
                     {
@@ -4289,6 +4295,7 @@
                 { "path": "UserDiscoveryServiceTest.swift", "target-membership": [ "UnitTests/compile-sources" ] },
               ],
             },
+            { "path": "PendingAppRouteServiceTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
           ],
         }, {
           "kind": "group",
