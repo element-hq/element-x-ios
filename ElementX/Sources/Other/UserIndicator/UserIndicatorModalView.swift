@@ -43,8 +43,7 @@ struct UserIndicatorModalView: View {
             .padding()
             .frame(minWidth: 150.0)
             .fixedSize(horizontal: true, vertical: false)
-            .background(Color.compound.bgSubtlePrimary)
-            .clipShape(.rect(cornerRadius: 12.0, style: .circular))
+            .background(.compound.bgSubtlePrimary, in: .rect(cornerRadius: 12.0, style: .circular))
             .shadow(color: .black.opacity(0.1), radius: 10.0, y: 4.0)
             .onReceive(indicator.progressPublisher) { progress in
                 progressFraction = progress
