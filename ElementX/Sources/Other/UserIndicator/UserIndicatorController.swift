@@ -44,22 +44,20 @@ class UserIndicatorController: ObservableObject, UserIndicatorControllerProtocol
         if let index = indicatorQueue.firstIndex(where: { $0.id == indicator.id }) {
             indicatorQueue[index] = indicator
             displayTimes[indicator.id] = .now
-        } else {
-            if let delay {
-                delayedIndicators.insert(indicator.id)
+        } else if let delay {
+            delayedIndicators.insert(indicator.id)
+            
+            Task {
+                try await Task.sleep(for: .seconds(delay.seconds))
                 
-                Task {
-                    try await Task.sleep(for: .seconds(delay.seconds))
-                    
-                    guard delayedIndicators.contains(indicator.id) else {
-                        return
-                    }
-                    
-                    enqueue(indicator: indicator)
+                guard delayedIndicators.contains(indicator.id) else {
+                    return
                 }
-            } else {
+                
                 enqueue(indicator: indicator)
             }
+        } else {
+            enqueue(indicator: indicator)
         }
     }
     
