@@ -997,16 +997,6 @@ class ClientProxy: ClientProxyProtocol {
         }
     }
     
-    func refreshRetentionConfigurationIfNeeded() async -> Result<Void, ClientProxyError> {
-        do {
-            _ = try await client.retentionConfiguration()
-            return .success(())
-        } catch {
-            MXLog.error("Failed refreshing retention configuration with error: \(error)")
-            return .failure(.sdkError(error))
-        }
-    }
-    
     // MARK: Presence
     
     func configurePresence(_ presence: ClientProxyPresence, sendImmediately: Bool) async -> Result<Void, ClientProxyError> {

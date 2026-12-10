@@ -9,11 +9,16 @@ import Foundation
 
 /// Formats durations in the biggest unit that divides them exactly, e.g. "2 weeks", "8 hours" or "90 minutes".
 enum DurationFormatter {
-    /// Ordered from the biggest unit to the smallest.
+    /// A unit a duration can be formatted in.
     enum Unit: CaseIterable {
+        // Ordered from the biggest to the smallest, which the formatting relies on.
         case year, week, day, hour, minute
     }
     
+    /// Durations can come from the server unvalidated, so keep them within 1 second and 1000 years before converting to `Int`.
+    private static let maximumSeconds: TimeInterval = 1000 * 365 * 24 * 60 * 60
+    
+    /// Formats a duration in the biggest of the given units that divides it exactly.
     /// - Parameters:
     ///   - duration: The duration in seconds.
     ///   - units: The units to choose from. When none of them divides the duration exactly,
@@ -31,9 +36,6 @@ enum DurationFormatter {
     }
     
     // MARK: - Private
-    
-    /// Durations can come from the server unvalidated, so keep them within 1 second and 1000 years before converting to `Int`.
-    private static let maximumSeconds: TimeInterval = 1000 * 365 * 24 * 60 * 60
     
     private static func wholeSeconds(_ duration: TimeInterval) -> Int {
         guard !duration.isNaN else { return 1 }
@@ -55,12 +57,6 @@ private extension DurationFormatter.Unit {
         }
     }
     
-    func string(count: Int) -> String {
-        var components = DateComponents()
-        components.setValue(count, for: component)
-        return Self.formatters[self]?.string(from: components) ?? ""
-    }
-    
     private var component: Calendar.Component {
         switch self {
         case .year: .year
@@ -79,6 +75,12 @@ private extension DurationFormatter.Unit {
         case .hour: .hour
         case .minute: .minute
         }
+    }
+    
+    func string(count: Int) -> String {
+        var components = DateComponents()
+        components.setValue(count, for: component)
+        return Self.formatters[self]?.string(from: components) ?? ""
     }
     
     private func makeFormatter() -> DateComponentsFormatter {

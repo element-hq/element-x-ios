@@ -10,8 +10,6 @@ import SwiftUI
 
 nonisolated protocol RoomDetailsScreenHookProtocol: Sendable {
     @MainActor func update(_ viewState: RoomDetailsScreenViewState) -> RoomDetailsScreenViewState
-    /// Extra rows shown at the top of the Security section, published again whenever they change.
-    /// Publish `nil` to show nothing, never an empty view.
     @MainActor func additionalSecurityRowsPublisher(roomProxy: JoinedRoomProxyProtocol) -> AnyPublisher<AnyView?, Never>
 }
 

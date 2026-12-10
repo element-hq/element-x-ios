@@ -4272,7 +4272,6 @@
                   ],
                 },
                 { "path": "ManualClock.swift", "target-membership": [ "UnitTests/compile-sources" ] },
-                { "path": "RoomHookMocks.swift", "target-membership": [ "UnitTests/compile-sources" ] },
                 { "path": "WaitingConfirmation.swift", "target-membership": [ "UnitTests/compile-sources" ] },
                 {
                   "kind": "group",

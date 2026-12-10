@@ -187,6 +187,5 @@ extension ClientProxyMock {
         configurePresenceSendImmediatelyReturnValue = .success(())
         
         fetchRetentionConfigurationReturnValue = .success(())
-        refreshRetentionConfigurationIfNeededReturnValue = .success(())
     }
 }

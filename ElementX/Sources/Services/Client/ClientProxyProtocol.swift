@@ -317,10 +317,7 @@ protocol ClientProxyProtocol: AnyObject {
     
     // MARK: - Retention
     
-    /// Fetches the server's message retention configuration, replacing the cached copy.
-    @discardableResult func fetchRetentionConfiguration() async -> Result<Void, ClientProxyError>
-    /// Fetches the server's message retention configuration unless the cached copy is less than 6 hours old.
-    @discardableResult func refreshRetentionConfigurationIfNeeded() async -> Result<Void, ClientProxyError>
+    func fetchRetentionConfiguration() async -> Result<Void, ClientProxyError>
     
     // MARK: - Presence
     

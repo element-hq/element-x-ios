@@ -161,9 +161,6 @@ protocol JoinedRoomProxyProtocol: RoomProxyProtocol {
     
     // MARK: - Retention
     
-    /// Publishes how long the room keeps messages, in seconds, combining the server's retention configuration with the
-    /// room's own: the current value first, then every change, delivered on the main actor.
-    /// `nil` when nothing applies to the room or the server's configuration hasn't been fetched yet.
     var effectiveRetentionMaxLifetimePublisher: AnyPublisher<TimeInterval?, Never> { get }
     
     // MARK: - Element Call

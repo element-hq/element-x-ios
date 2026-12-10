@@ -4782,42 +4782,12 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var fetchRetentionConfigurationClosure: (() async -> Result<Void, ClientProxyError>)?
 
-    @discardableResult
     @concurrent func fetchRetentionConfiguration() async -> Result<Void, ClientProxyError> {
         fetchRetentionConfigurationCallsCountLock.withLock { fetchRetentionConfigurationUnderlyingCallsCount += 1 }
         if let fetchRetentionConfigurationClosure = fetchRetentionConfigurationClosure {
             return await fetchRetentionConfigurationClosure()
         } else {
             return fetchRetentionConfigurationReturnValue
-        }
-    }
-    //MARK: - refreshRetentionConfigurationIfNeeded
-
-    private let refreshRetentionConfigurationIfNeededCallsCountLock = NSLock()
-    private nonisolated(unsafe) var refreshRetentionConfigurationIfNeededUnderlyingCallsCount = 0
-    var refreshRetentionConfigurationIfNeededCallsCount: Int {
-        get { refreshRetentionConfigurationIfNeededCallsCountLock.withLock { refreshRetentionConfigurationIfNeededUnderlyingCallsCount } }
-        set { refreshRetentionConfigurationIfNeededCallsCountLock.withLock { refreshRetentionConfigurationIfNeededUnderlyingCallsCount = newValue } }
-    }
-    var refreshRetentionConfigurationIfNeededCalled: Bool {
-        return refreshRetentionConfigurationIfNeededCallsCount > 0
-    }
-
-    private let refreshRetentionConfigurationIfNeededReturnValueLock = NSLock()
-    private nonisolated(unsafe) var refreshRetentionConfigurationIfNeededUnderlyingReturnValue: Result<Void, ClientProxyError>!
-    var refreshRetentionConfigurationIfNeededReturnValue: Result<Void, ClientProxyError>! {
-        get { refreshRetentionConfigurationIfNeededReturnValueLock.withLock { refreshRetentionConfigurationIfNeededUnderlyingReturnValue } }
-        set { refreshRetentionConfigurationIfNeededReturnValueLock.withLock { refreshRetentionConfigurationIfNeededUnderlyingReturnValue = newValue } }
-    }
-    nonisolated(unsafe) var refreshRetentionConfigurationIfNeededClosure: (() async -> Result<Void, ClientProxyError>)?
-
-    @discardableResult
-    @concurrent func refreshRetentionConfigurationIfNeeded() async -> Result<Void, ClientProxyError> {
-        refreshRetentionConfigurationIfNeededCallsCountLock.withLock { refreshRetentionConfigurationIfNeededUnderlyingCallsCount += 1 }
-        if let refreshRetentionConfigurationIfNeededClosure = refreshRetentionConfigurationIfNeededClosure {
-            return await refreshRetentionConfigurationIfNeededClosure()
-        } else {
-            return refreshRetentionConfigurationIfNeededReturnValue
         }
     }
     //MARK: - configurePresence
