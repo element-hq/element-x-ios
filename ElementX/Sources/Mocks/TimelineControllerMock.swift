@@ -173,7 +173,7 @@ struct TimelineControllerMockConfiguration {
         }
         
         messageEventContentForReturnValue = RoomMessageEventContentWithoutRelationSDKMock()
-        debugInfoForReturnValue = .init(model: "Mock debug description", originalJSON: nil, latestEditJSON: nil)
+        debugInfoForReturnValue = .init(roomID: "!room:server.com", eventID: nil, model: "Mock debug description", originalJSON: nil, latestEditJSON: nil)
         
         eventTimestampForClosure = { [timelineItemsTimestamps] itemID in
             timelineItemsTimestamps[itemID] ?? .now

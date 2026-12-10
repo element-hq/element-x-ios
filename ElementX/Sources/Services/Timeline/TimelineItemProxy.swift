@@ -165,9 +165,13 @@ final nonisolated class EventTimelineItemProxy: Sendable {
         Date(timeIntervalSince1970: TimeInterval(item.timestamp / 1000))
     }
     
-    var debugInfo: TimelineItemDebugInfo {
+    func debugInfo(roomID: String) -> TimelineItemDebugInfo {
         let debugInfo = item.lazyProvider.debugInfo()
-        return TimelineItemDebugInfo(model: debugInfo.model, originalJSON: debugInfo.originalJson, latestEditJSON: debugInfo.latestEditJson)
+        return TimelineItemDebugInfo(roomID: roomID,
+                                     eventID: id.eventID,
+                                     model: debugInfo.model,
+                                     originalJSON: debugInfo.originalJson,
+                                     latestEditJSON: debugInfo.latestEditJson)
     }
     
     var shieldState: ShieldState? {
@@ -193,11 +197,15 @@ final nonisolated class EventTimelineItemProxy: Sendable {
 
 nonisolated struct TimelineItemDebugInfo: Identifiable, CustomStringConvertible {
     let id = UUID()
+    let roomID: String
+    let eventID: String?
     let model: String
     let originalJSON: String?
     let latestEditJSON: String?
     
-    init(model: String, originalJSON: String?, latestEditJSON: String?) {
+    init(roomID: String, eventID: String?, model: String, originalJSON: String?, latestEditJSON: String?) {
+        self.roomID = roomID
+        self.eventID = eventID
         self.model = model
         
         self.originalJSON = Self.prettyJsonFormattedString(from: originalJSON)
@@ -205,15 +213,21 @@ nonisolated struct TimelineItemDebugInfo: Identifiable, CustomStringConvertible 
     }
     
     var description: String {
-        var description = model
+        var description = "Room ID: \(roomID)"
         
-        if let originalJSON {
-            description += "\n\n\(originalJSON)"
+        if let eventID {
+            description += "\nEvent ID: \(eventID)"
         }
         
         if let latestEditJSON {
             description += "\n\n\(latestEditJSON)"
         }
+        
+        if let originalJSON {
+            description += "\n\n\(originalJSON)"
+        }
+        
+        description += "\n\n\(model)"
         
         return description
     }

@@ -270,14 +270,14 @@ class TimelineController: TimelineControllerProtocol {
             switch timelineItemProxy {
             case .event(let item):
                 if item.id == itemID {
-                    return item.debugInfo
+                    return item.debugInfo(roomID: roomID)
                 }
             default:
                 continue
             }
         }
         
-        return .init(model: "Unknown item", originalJSON: nil, latestEditJSON: nil)
+        return .init(roomID: roomID, eventID: itemID.eventID, model: "Unknown item", originalJSON: nil, latestEditJSON: nil)
     }
     
     func sendHandle(for itemID: TimelineItemIdentifier) -> SendHandleProxy? {
