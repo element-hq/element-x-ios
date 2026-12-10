@@ -1568,6 +1568,44 @@ nonisolated class AudioRecorderMock: AudioRecorderProtocol, @unchecked Sendable 
         }
     }
 }
+nonisolated class AudioSegmentMergerMock: AudioSegmentMergerProtocol, @unchecked Sendable {
+
+    //MARK: - merge
+
+    nonisolated(unsafe) var mergeIntoThrowableError: Error?
+    private let mergeIntoCallsCountLock = NSLock()
+    private nonisolated(unsafe) var mergeIntoUnderlyingCallsCount = 0
+    var mergeIntoCallsCount: Int {
+        get { mergeIntoCallsCountLock.withLock { mergeIntoUnderlyingCallsCount } }
+        set { mergeIntoCallsCountLock.withLock { mergeIntoUnderlyingCallsCount = newValue } }
+    }
+    var mergeIntoCalled: Bool {
+        return mergeIntoCallsCount > 0
+    }
+    private let mergeIntoReceivedArgumentsLock = NSLock()
+    private nonisolated(unsafe) var mergeIntoUnderlyingReceivedArguments: (segmentURLs: [URL], destinationURL: URL)?
+    var mergeIntoReceivedArguments: (segmentURLs: [URL], destinationURL: URL)? {
+        get { mergeIntoReceivedArgumentsLock.withLock { mergeIntoUnderlyingReceivedArguments } }
+        set { mergeIntoReceivedArgumentsLock.withLock { mergeIntoUnderlyingReceivedArguments = newValue } }
+    }
+    private let mergeIntoReceivedInvocationsLock = NSLock()
+    private nonisolated(unsafe) var mergeIntoUnderlyingReceivedInvocations: [(segmentURLs: [URL], destinationURL: URL)] = []
+    var mergeIntoReceivedInvocations: [(segmentURLs: [URL], destinationURL: URL)] {
+        get { mergeIntoReceivedInvocationsLock.withLock { mergeIntoUnderlyingReceivedInvocations } }
+        set { mergeIntoReceivedInvocationsLock.withLock { mergeIntoUnderlyingReceivedInvocations = newValue } }
+    }
+    nonisolated(unsafe) var mergeIntoClosure: (([URL], URL) async throws -> Void)?
+
+    @concurrent func merge(_ segmentURLs: [URL], into destinationURL: URL) async throws {
+        if let error = mergeIntoThrowableError {
+            throw error
+        }
+        mergeIntoCallsCountLock.withLock { mergeIntoUnderlyingCallsCount += 1 }
+        mergeIntoReceivedArguments = (segmentURLs: segmentURLs, destinationURL: destinationURL)
+        mergeIntoReceivedInvocationsLock.withLock { mergeIntoUnderlyingReceivedInvocations.append((segmentURLs: segmentURLs, destinationURL: destinationURL)) }
+        try await mergeIntoClosure?(segmentURLs, destinationURL)
+    }
+}
 nonisolated class AudioSessionMock: AudioSessionProtocol, @unchecked Sendable {
 
     //MARK: - requestRecordPermission
@@ -14309,6 +14347,7 @@ nonisolated class UserSessionMock: UserSessionProtocol, @unchecked Sendable {
         set(value) { underlyingVoiceMessageMediaManager = value }
     }
     nonisolated(unsafe) var underlyingVoiceMessageMediaManager: VoiceMessageMediaManagerProtocol!
+    nonisolated(unsafe) var voiceMessageTranscriptionService: VoiceMessageTranscriptionServiceProtocol?
     var liveLocationManager: LiveLocationManagerProtocol {
         get { return underlyingLiveLocationManager }
         set(value) { underlyingLiveLocationManager = value }
@@ -14665,6 +14704,23 @@ nonisolated class VoiceMessageRecorderMock: VoiceMessageRecorderProtocol, @unche
         stopRecordingCallsCountLock.withLock { stopRecordingUnderlyingCallsCount += 1 }
         await stopRecordingClosure?()
     }
+    //MARK: - resumeRecording
+
+    private let resumeRecordingCallsCountLock = NSLock()
+    private nonisolated(unsafe) var resumeRecordingUnderlyingCallsCount = 0
+    var resumeRecordingCallsCount: Int {
+        get { resumeRecordingCallsCountLock.withLock { resumeRecordingUnderlyingCallsCount } }
+        set { resumeRecordingCallsCountLock.withLock { resumeRecordingUnderlyingCallsCount = newValue } }
+    }
+    var resumeRecordingCalled: Bool {
+        return resumeRecordingCallsCount > 0
+    }
+    nonisolated(unsafe) var resumeRecordingClosure: (() async -> Void)?
+
+    @concurrent func resumeRecording() async {
+        resumeRecordingCallsCountLock.withLock { resumeRecordingUnderlyingCallsCount += 1 }
+        await resumeRecordingClosure?()
+    }
     //MARK: - cancelRecording
 
     private let cancelRecordingCallsCountLock = NSLock()
@@ -14833,6 +14889,82 @@ nonisolated class VoiceMessageRecorderMock: VoiceMessageRecorderProtocol, @unche
         } else {
             return sendVoiceMessageTimelineControllerAudioConverterReturnValue
         }
+    }
+}
+nonisolated class VoiceMessageTranscriptionServiceMock: VoiceMessageTranscriptionServiceProtocol, @unchecked Sendable {
+
+    //MARK: - transcriptionState
+
+    private let transcriptionStateForCallsCountLock = NSLock()
+    private nonisolated(unsafe) var transcriptionStateForUnderlyingCallsCount = 0
+    var transcriptionStateForCallsCount: Int {
+        get { transcriptionStateForCallsCountLock.withLock { transcriptionStateForUnderlyingCallsCount } }
+        set { transcriptionStateForCallsCountLock.withLock { transcriptionStateForUnderlyingCallsCount = newValue } }
+    }
+    var transcriptionStateForCalled: Bool {
+        return transcriptionStateForCallsCount > 0
+    }
+    private let transcriptionStateForReceivedSourceLock = NSLock()
+    private nonisolated(unsafe) var transcriptionStateForUnderlyingReceivedSource: MediaSourceProxy?
+    var transcriptionStateForReceivedSource: MediaSourceProxy? {
+        get { transcriptionStateForReceivedSourceLock.withLock { transcriptionStateForUnderlyingReceivedSource } }
+        set { transcriptionStateForReceivedSourceLock.withLock { transcriptionStateForUnderlyingReceivedSource = newValue } }
+    }
+    private let transcriptionStateForReceivedInvocationsLock = NSLock()
+    private nonisolated(unsafe) var transcriptionStateForUnderlyingReceivedInvocations: [MediaSourceProxy] = []
+    var transcriptionStateForReceivedInvocations: [MediaSourceProxy] {
+        get { transcriptionStateForReceivedInvocationsLock.withLock { transcriptionStateForUnderlyingReceivedInvocations } }
+        set { transcriptionStateForReceivedInvocationsLock.withLock { transcriptionStateForUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let transcriptionStateForReturnValueLock = NSLock()
+    private nonisolated(unsafe) var transcriptionStateForUnderlyingReturnValue: VoiceMessageTranscriptionState!
+    var transcriptionStateForReturnValue: VoiceMessageTranscriptionState! {
+        get { transcriptionStateForReturnValueLock.withLock { transcriptionStateForUnderlyingReturnValue } }
+        set { transcriptionStateForReturnValueLock.withLock { transcriptionStateForUnderlyingReturnValue = newValue } }
+    }
+    nonisolated(unsafe) var transcriptionStateForClosure: ((MediaSourceProxy) -> VoiceMessageTranscriptionState)?
+
+    func transcriptionState(for source: MediaSourceProxy) -> VoiceMessageTranscriptionState {
+        transcriptionStateForCallsCountLock.withLock { transcriptionStateForUnderlyingCallsCount += 1 }
+        transcriptionStateForReceivedSource = source
+        transcriptionStateForReceivedInvocationsLock.withLock { transcriptionStateForUnderlyingReceivedInvocations.append(source) }
+        if let transcriptionStateForClosure = transcriptionStateForClosure {
+            return transcriptionStateForClosure(source)
+        } else {
+            return transcriptionStateForReturnValue
+        }
+    }
+    //MARK: - transcribeVoiceMessage
+
+    private let transcribeVoiceMessageFromCallsCountLock = NSLock()
+    private nonisolated(unsafe) var transcribeVoiceMessageFromUnderlyingCallsCount = 0
+    var transcribeVoiceMessageFromCallsCount: Int {
+        get { transcribeVoiceMessageFromCallsCountLock.withLock { transcribeVoiceMessageFromUnderlyingCallsCount } }
+        set { transcribeVoiceMessageFromCallsCountLock.withLock { transcribeVoiceMessageFromUnderlyingCallsCount = newValue } }
+    }
+    var transcribeVoiceMessageFromCalled: Bool {
+        return transcribeVoiceMessageFromCallsCount > 0
+    }
+    private let transcribeVoiceMessageFromReceivedSourceLock = NSLock()
+    private nonisolated(unsafe) var transcribeVoiceMessageFromUnderlyingReceivedSource: MediaSourceProxy?
+    var transcribeVoiceMessageFromReceivedSource: MediaSourceProxy? {
+        get { transcribeVoiceMessageFromReceivedSourceLock.withLock { transcribeVoiceMessageFromUnderlyingReceivedSource } }
+        set { transcribeVoiceMessageFromReceivedSourceLock.withLock { transcribeVoiceMessageFromUnderlyingReceivedSource = newValue } }
+    }
+    private let transcribeVoiceMessageFromReceivedInvocationsLock = NSLock()
+    private nonisolated(unsafe) var transcribeVoiceMessageFromUnderlyingReceivedInvocations: [MediaSourceProxy] = []
+    var transcribeVoiceMessageFromReceivedInvocations: [MediaSourceProxy] {
+        get { transcribeVoiceMessageFromReceivedInvocationsLock.withLock { transcribeVoiceMessageFromUnderlyingReceivedInvocations } }
+        set { transcribeVoiceMessageFromReceivedInvocationsLock.withLock { transcribeVoiceMessageFromUnderlyingReceivedInvocations = newValue } }
+    }
+    nonisolated(unsafe) var transcribeVoiceMessageFromClosure: ((MediaSourceProxy) async -> Void)?
+
+    @concurrent func transcribeVoiceMessage(from source: MediaSourceProxy) async {
+        transcribeVoiceMessageFromCallsCountLock.withLock { transcribeVoiceMessageFromUnderlyingCallsCount += 1 }
+        transcribeVoiceMessageFromReceivedSource = source
+        transcribeVoiceMessageFromReceivedInvocationsLock.withLock { transcribeVoiceMessageFromUnderlyingReceivedInvocations.append(source) }
+        await transcribeVoiceMessageFromClosure?(source)
     }
 }
 nonisolated class WindowManagerMock: WindowManagerProtocol, @unchecked Sendable {
