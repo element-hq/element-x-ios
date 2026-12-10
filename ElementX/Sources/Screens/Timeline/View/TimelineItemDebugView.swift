@@ -6,6 +6,7 @@
 // Please see LICENSE files in the repository root for full details.
 //
 
+import Compound
 import SwiftUI
 
 struct TimelineItemDebugView: View {
@@ -15,19 +16,28 @@ struct TimelineItemDebugView: View {
     
     var body: some View {
         ElementNavigationStack {
-            ScrollView {
-                VStack(spacing: 8) {
-                    TimelineItemInfoDisclosureGroup(title: "Model", text: info.model)
-                    
-                    if let originalJSONInfo = info.originalJSON {
-                        TimelineItemInfoDisclosureGroup(title: "Original JSON", text: originalJSONInfo)
-                    }
-                    
-                    if let latestEditJSONInfo = info.latestEditJSON {
-                        TimelineItemInfoDisclosureGroup(title: "Latest edit JSON", text: latestEditJSONInfo)
-                    }
+            Form {
+                DebugSection(title: "Room ID", text: info.roomID)
+                
+                if let eventID = info.eventID {
+                    DebugSection(title: "Event ID", text: eventID)
                 }
+                
+                if let latestEditJSON = info.latestEditJSON {
+                    DebugSection(title: "JSON", text: latestEditJSON)
+                    
+                    if let originalJSON = info.originalJSON {
+                        DebugSection(title: "Original JSON", text: originalJSON)
+                    }
+                } else if let originalJSON = info.originalJSON {
+                    DebugSection(title: "JSON", text: originalJSON)
+                }
+                
+                DebugSection(title: "Model", text: info.model)
             }
+            .environment(\.defaultMinListRowHeight, 0)
+            .listSectionSpacing(0)
+            .compoundList(.plain)
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("Timeline item")
             .toolbarBackground(.visible, for: .navigationBar)
@@ -49,35 +59,38 @@ struct TimelineItemDebugView: View {
     
     // MARK: - Private
     
-    private struct TimelineItemInfoDisclosureGroup: View {
-        @State private var isExpanded = true
-        
+    private struct DebugSection: View {
         let title: String
         let text: String
         
         var body: some View {
-            VStack(spacing: 0.0) {
-                DisclosureGroup(title, isExpanded: $isExpanded) {
-                    disclosureGroupContent
+            Section {
+                ListRow(kind: .custom {
+                    ScrollView(.horizontal) {
+                        Text(text)
+                            .font(.compound.bodySM.monospaced())
+                            .foregroundStyle(.compound.textPrimary)
+                            .fixedSize()
+                            .textSelection(.enabled)
+                            .padding(.horizontal, ListRowPadding.horizontal)
+                            .padding(.bottom, 8)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                })
+            } header: {
+                HStack(spacing: 8) {
+                    Text(title)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    
+                    Button {
+                        UIPasteboard.general.string = text
+                    } label: {
+                        CompoundIcon(\.copy, size: .small, relativeTo: .compound.bodyMDSemibold)
+                    }
+                    .accessibilityLabel(L10n.actionCopy)
                 }
-                .font(.compound.bodyMD)
-                .padding()
-                
-                Divider()
+                .compoundListSectionHeader()
             }
-        }
-        
-        var disclosureGroupContent: some View {
-            VStack(alignment: .leading, spacing: 0) {
-                Divider()
-                    .padding(.vertical, 8)
-                
-                TextField("", text: .constant(text), axis: .vertical)
-                    .font(.compound.bodyXS.monospaced())
-                    .foregroundColor(.compound.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .frame(maxWidth: .infinity)
         }
     }
 }
@@ -99,7 +112,9 @@ struct TimelineItemDebugView_Previews: PreviewProvider, TestablePreview {
     """
     
     static var previews: some View {
-        TimelineItemDebugView(info: .init(model: smallContent,
+        TimelineItemDebugView(info: .init(roomID: "!room:server.com",
+                                          eventID: "$1234546634535",
+                                          model: smallContent,
                                           originalJSON: "{\"Hi\": \"Alice\"}",
                                           latestEditJSON: "{\"Hi\": \"Bob\"}"))
     }
