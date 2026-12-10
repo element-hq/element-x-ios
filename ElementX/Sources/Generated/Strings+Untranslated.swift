@@ -15,6 +15,8 @@ internal nonisolated enum UntranslatedL10n {
   /// Resume recording
   internal static var a11yVoiceMessageResumeRecordingIos: String { return UntranslatedL10n.tr("Untranslated", "a11y_voice_message_resume_recording_ios") }
   /// Choose photo
+  internal static var actionChooseChatBackgroundPhotoIos: String { return UntranslatedL10n.tr("Untranslated", "action_choose_chat_background_photo_ios") }
+  /// Choose photo
   internal static var actionChooseLocalContactPhotoIos: String { return UntranslatedL10n.tr("Untranslated", "action_choose_local_contact_photo_ios") }
   /// Use profile name
   internal static var actionClearLocalContactNameIos: String { return UntranslatedL10n.tr("Untranslated", "action_clear_local_contact_name_ios") }
@@ -26,6 +28,14 @@ internal nonisolated enum UntranslatedL10n {
   internal static var actionSummariseWithAppleIntelligenceIos: String { return UntranslatedL10n.tr("Untranslated", "action_summarise_with_apple_intelligence_ios") }
   /// Transcribe
   internal static var actionTranscribeIos: String { return UntranslatedL10n.tr("Untranslated", "action_transcribe_ios") }
+  /// Blue
+  internal static var commonChatBackgroundBlueIos: String { return UntranslatedL10n.tr("Untranslated", "common_chat_background_blue_ios") }
+  /// Default
+  internal static var commonChatBackgroundDefaultIos: String { return UntranslatedL10n.tr("Untranslated", "common_chat_background_default_ios") }
+  /// Green
+  internal static var commonChatBackgroundGreenIos: String { return UntranslatedL10n.tr("Untranslated", "common_chat_background_green_ios") }
+  /// Purple
+  internal static var commonChatBackgroundPurpleIos: String { return UntranslatedL10n.tr("Untranslated", "common_chat_background_purple_ios") }
   /// These changes are only visible to you on this device.
   internal static var commonLocalContactExplanationIos: String { return UntranslatedL10n.tr("Untranslated", "common_local_contact_explanation_ios") }
   /// Local name
@@ -38,6 +48,8 @@ internal nonisolated enum UntranslatedL10n {
   internal static var commonVoiceMessageMainPointsIos: String { return UntranslatedL10n.tr("Untranslated", "common_voice_message_main_points_ios") }
   /// Generated on this device with Apple Intelligence.
   internal static var commonVoiceMessageSummaryAttributionIos: String { return UntranslatedL10n.tr("Untranslated", "common_voice_message_summary_attribution_ios") }
+  /// Couldn’t update the chat background.
+  internal static var errorChatBackgroundIos: String { return UntranslatedL10n.tr("Untranslated", "error_chat_background_ios") }
   /// Couldn’t update the local contact.
   internal static var errorLocalContactIos: String { return UntranslatedL10n.tr("Untranslated", "error_local_contact_ios") }
   /// Couldn’t summarise this transcript.
@@ -52,6 +64,8 @@ internal nonisolated enum UntranslatedL10n {
   internal static var errorVoiceMessageTranscriptionUnsupportedLanguageIos: String { return UntranslatedL10n.tr("Untranslated", "error_voice_message_transcription_unsupported_language_ios") }
   /// Search
   internal static var screenHomeTabSearch: String { return UntranslatedL10n.tr("Untranslated", "screen_home_tab_search") }
+  /// Chat background
+  internal static var screenRoomDetailsChatBackgroundIos: String { return UntranslatedL10n.tr("Untranslated", "screen_room_details_chat_background_ios") }
   /// Search for chats and messages
   internal static var screenSearchEmptyStateMessage: String { return UntranslatedL10n.tr("Untranslated", "screen_search_empty_state_message") }
   /// Start searching...

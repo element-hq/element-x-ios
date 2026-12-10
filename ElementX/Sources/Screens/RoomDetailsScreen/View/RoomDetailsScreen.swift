@@ -13,6 +13,9 @@ import SwiftUI
 struct RoomDetailsScreen: View {
     @Bindable var context: RoomDetailsScreenViewModel.Context
     
+    var chatBackgroundStore: ChatBackgroundStore?
+    var roomID: String?
+    @State private var showsChatBackground = false
     var localContactClient: ClientProxyProtocol?
     var localContactRoomID: String?
     @State private var isTopicExpanded = false
@@ -32,6 +35,13 @@ struct RoomDetailsScreen: View {
                 profileSection
             } else {
                 peopleSection
+            }
+            
+            if chatBackgroundStore != nil, roomID != nil {
+                Section {
+                    ListRow(label: .plain(title: UntranslatedL10n.screenRoomDetailsChatBackgroundIos),
+                            kind: .button { showsChatBackground = true })
+                }
             }
             
             if let localContactClient, let localContactRoomID,
@@ -55,6 +65,11 @@ struct RoomDetailsScreen: View {
             leaveRoomSection
         }
         .compoundList()
+        .sheet(isPresented: $showsChatBackground) {
+            if let chatBackgroundStore, let roomID {
+                ChatBackgroundSettings(store: chatBackgroundStore, roomID: roomID)
+            }
+        }
         .alert(item: $context.alertInfo)
         .alert(item: $context.leaveRoomAlertItem,
                actions: leaveRoomAlertActions,

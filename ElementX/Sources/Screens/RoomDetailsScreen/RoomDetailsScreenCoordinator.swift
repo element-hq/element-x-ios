@@ -40,6 +40,7 @@ enum RoomDetailsScreenCoordinatorAction {
 
 final class RoomDetailsScreenCoordinator: CoordinatorProtocol {
     private var viewModel: RoomDetailsScreenViewModelProtocol
+    private let chatBackgroundStore: ChatBackgroundStore?
     private let clientProxy: ClientProxyProtocol
     private let roomID: String
     private let isSpace: Bool
@@ -52,6 +53,7 @@ final class RoomDetailsScreenCoordinator: CoordinatorProtocol {
     }
     
     init(parameters: RoomDetailsScreenCoordinatorParameters) {
+        chatBackgroundStore = parameters.userSession.chatBackgroundStore
         clientProxy = parameters.userSession.clientProxy
         roomID = parameters.roomProxy.id
         isSpace = parameters.roomProxy.infoPublisher.value.isSpace
@@ -117,7 +119,11 @@ final class RoomDetailsScreenCoordinator: CoordinatorProtocol {
         if isSpace {
             AnyView(SpaceSettingsScreen(context: viewModel.context))
         } else {
-            AnyView(RoomDetailsScreen(context: viewModel.context, localContactClient: clientProxy, localContactRoomID: roomID))
+            AnyView(RoomDetailsScreen(context: viewModel.context,
+                                      chatBackgroundStore: chatBackgroundStore,
+                                      roomID: roomID,
+                                      localContactClient: clientProxy,
+                                      localContactRoomID: roomID))
         }
     }
 }
