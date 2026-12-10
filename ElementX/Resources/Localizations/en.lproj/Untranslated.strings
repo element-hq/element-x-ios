@@ -26,3 +26,17 @@
 "common_chat_background_purple_ios" = "Purple";
 "action_choose_chat_background_photo_ios" = "Choose photo";
 "error_chat_background_ios" = "Couldn’t update the chat background.";
+"action_summarise_with_apple_intelligence_ios" = "Summarise with Apple Intelligence";
+"common_summarising_voice_message_ios" = "Summarising…";
+"common_voice_message_main_points_ios" = "Main points";
+"common_voice_message_summary_attribution_ios" = "Generated on this device with Apple Intelligence.";
+"error_voice_message_summary_language_ios" = "Apple Intelligence can’t summarise this language.";
+"error_voice_message_summary_unavailable_ios" = "Apple Intelligence is unavailable on this device or isn’t ready yet.";
+"error_voice_message_summary_failed_ios" = "Couldn’t summarise this transcript.";
+"action_edit_local_contact_ios" = "Edit local contact";
+"common_local_contact_name_ios" = "Local name";
+"action_clear_local_contact_name_ios" = "Use profile name";
+"action_choose_local_contact_photo_ios" = "Choose photo";
+"action_clear_local_contact_photo_ios" = "Use profile photo";
+"common_local_contact_explanation_ios" = "These changes are only visible to you on this device.";
+"error_local_contact_ios" = "Couldn’t update the local contact.";

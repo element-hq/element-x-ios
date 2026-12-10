@@ -118,11 +118,7 @@ class VoiceMessageRecorder: VoiceMessageRecorderProtocol {
     // MARK: - Preview
     
     func startPlayback() async -> Result<Void, VoiceMessageRecorderError> {
-        guard let previewAudioPlayerState, let url = recordingURL else {
-            return .failure(.previewNotAvailable)
-        }
-        
-        guard let audioPlayer = previewAudioPlayer else {
+        guard let previewAudioPlayerState, let url = recordingURL, let audioPlayer = previewAudioPlayer else {
             return .failure(.previewNotAvailable)
         }
         

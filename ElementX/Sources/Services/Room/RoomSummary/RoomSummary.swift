@@ -26,17 +26,20 @@ nonisolated struct RoomSummary {
     enum LastMessageState { case sending, failed }
     
     let room: Room
+    var isDM: Bool?
+    private(set) var bridgedContact: UserProfile?
+    private(set) var localContact: UserProfile?
     
     let id: String
     
     let joinRequestType: JoinRequestType?
     
-    let name: String
-    let isDirect: Bool
+    var name: String
+    var isDirect: Bool
     let isSpace: Bool
-    let avatarURL: URL?
+    var avatarURL: URL?
     
-    let heroes: [UserProfile]
+    var heroes: [UserProfile]
     let activeMembersCount: UInt
     
     let lastMessage: AttributedString?
@@ -171,11 +174,50 @@ nonisolated extension RoomSummary {
     }
     
     /// This doesn't have to work properly for DM invites, the heroes are always empty
+    func applying(_ presentation: BeeperRoomPresentation?) -> RoomSummary {
+        guard let presentation else { return self }
+        var result = self
+        switch presentation {
+        case .group:
+            result.isDM = false
+            result.isDirect = false
+        case .direct(let contact):
+            result.bridgedContact = contact
+            result.isDM = true
+            result.isDirect = true
+            result.name = contact.displayName.flatMap { $0.isEmpty ? nil : $0 } ?? contact.id
+            result.avatarURL = nil
+            result.heroes = [contact]
+        }
+        return result
+    }
+    
+    func contact(ownUserID: String) -> UserProfile? {
+        guard joinRequestType == nil, !isSpace, !isTombstoned else { return nil }
+        if let bridgedContact {
+            return bridgedContact
+        }
+        guard isDM == true else { return nil }
+        let peers = heroes.filter { $0.id != ownUserID }
+        return peers.count == 1 ? peers.first : nil
+    }
+    
+    @MainActor
+    func applying(_ override: LocalContactOverride, to contact: UserProfile) -> RoomSummary {
+        var summary = self
+        summary.localContact = override.applying(to: contact)
+        summary.name = override.name ?? name
+        return summary
+    }
+    
     var avatar: RoomAvatar {
         guard !isTombstoned else {
             return .tombstoned
         }
         
+        if let localContact, localContact.localAvatar != nil || avatarURL == nil {
+            return .heroes([localContact])
+        }
         if isSpace {
             return .space(id: id, name: name, avatarURL: avatarURL)
         } else if isDirect, avatarURL == nil, heroes.count == 1 {

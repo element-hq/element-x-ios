@@ -16,6 +16,8 @@ struct RoomDetailsScreen: View {
     var chatBackgroundStore: ChatBackgroundStore?
     var roomID: String?
     @State private var showsChatBackground = false
+    var localContactClient: ClientProxyProtocol?
+    var localContactRoomID: String?
     @State private var isTopicExpanded = false
     
     var body: some View {
@@ -40,6 +42,14 @@ struct RoomDetailsScreen: View {
                     ListRow(label: .plain(title: UntranslatedL10n.screenRoomDetailsChatBackgroundIos),
                             kind: .button { showsChatBackground = true })
                 }
+            }
+            
+            if let localContactClient, let localContactRoomID,
+               let store = localContactClient.localContactStore {
+                RoomLocalContactRow(store: store, roomID: localContactRoomID,
+                                    ownUserID: localContactClient.userID,
+                                    summaries: localContactClient.staticRoomSummaryProvider.roomListPublisher,
+                                    mediaProvider: context.mediaProvider)
             }
             
             configurationSection
