@@ -13,9 +13,4 @@ nonisolated enum PermalinkType: Codable {
     /// A `matrix:` URI.
     /// https://spec.matrix.org/latest/appendices/#matrix-uri-scheme
     case uri
-    
-    /// The type configured in the settings, falling back to the default when the feature flag isn't set.
-    init(userSettings: UserSettings) {
-        self = userSettings.app.permalinkType ?? userSettings.app.defaultPermalinkType
-    }
 }

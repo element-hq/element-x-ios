@@ -648,7 +648,8 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
     
     func permalink() async -> Result<URL, RoomProxyError> {
         do {
-            let urlString = switch PermalinkType(userSettings: userSettings) {
+            let permalinkType = userSettings.app.permalinkType ?? userSettings.app.defaultPermalinkType
+            let urlString = switch permalinkType {
             case .matrixTo: try await room.matrixToPermalink()
             case .uri: try await room.matrixPermalink(join: false)
             }
@@ -667,7 +668,8 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
     
     func eventPermalink(_ eventID: String) async -> Result<URL, RoomProxyError> {
         do {
-            let urlString = switch PermalinkType(userSettings: userSettings) {
+            let permalinkType = userSettings.app.permalinkType ?? userSettings.app.defaultPermalinkType
+            let urlString = switch permalinkType {
             case .matrixTo: try await room.matrixToEventPermalink(eventId: eventID)
             case .uri: try await room.matrixEventPermalink(eventId: eventID)
             }

@@ -13,7 +13,8 @@ nonisolated struct PermalinkBuilder: Sendable {
     let userSettings: UserSettings
     
     func fromUserID(_ userID: String) -> URL? {
-        let urlString = switch PermalinkType(userSettings: userSettings) {
+        let permalinkType = userSettings.app.permalinkType ?? userSettings.app.defaultPermalinkType
+        let urlString = switch permalinkType {
         case .matrixTo: try? matrixToUserPermalink(userId: userID)
         case .uri: try? matrixUserPermalink(userId: userID)
         }
@@ -21,7 +22,8 @@ nonisolated struct PermalinkBuilder: Sendable {
     }
     
     func fromRoomAlias(_ roomAlias: String) -> URL? {
-        let urlString = switch PermalinkType(userSettings: userSettings) {
+        let permalinkType = userSettings.app.permalinkType ?? userSettings.app.defaultPermalinkType
+        let urlString = switch permalinkType {
         case .matrixTo: try? matrixToRoomAliasPermalink(roomAlias: roomAlias)
         case .uri: try? matrixRoomAliasPermalink(roomAlias: roomAlias)
         }
