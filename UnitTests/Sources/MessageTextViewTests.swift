@@ -10,7 +10,7 @@ import Testing
 import UIKit
 
 struct MessageTextViewTests {
-    private let attributedStringBuilder = AttributedStringBuilder(mentionBuilder: MentionBuilder())
+    private let attributedStringBuilder = AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock)
     private let textView = MessageTextView(usingTextLayoutManager: false)
     
     @Test

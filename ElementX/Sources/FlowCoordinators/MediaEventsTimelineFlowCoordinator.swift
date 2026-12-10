@@ -55,7 +55,8 @@ class MediaEventsTimelineFlowCoordinator: FlowCoordinatorProtocol {
     
     private func presentMediaEventsTimeline() async {
         let timelineItemFactory = RoomTimelineItemFactory(userID: userSession.clientProxy.userID,
-                                                          attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()),
+                                                          attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(),
+                                                                                                           permalinkBuilder: PermalinkBuilder(userSettings: userSession.userSettings)),
                                                           stateEventStringBuilder: RoomStateEventStringBuilder(userID: userSession.clientProxy.userID))
         
         guard case let .success(mediaTimelineController) = await flowParameters.timelineControllerFactory.buildMessageFilteredTimelineController(focus: .live,

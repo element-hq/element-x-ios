@@ -224,7 +224,7 @@ struct FormattedBodyText: View {
 // MARK: - Previews
 
 struct FormattedBodyText_Previews: PreviewProvider, TestablePreview {
-    static let attributedStringBuilder = AttributedStringBuilder(cacheKey: "FormattedBodyText", mentionBuilder: MentionBuilder())
+    static let attributedStringBuilder = AttributedStringBuilder(cacheKey: "FormattedBodyText", mentionBuilder: MentionBuilder(), permalinkBuilder: .mock)
     static var previews: some View {
         htmlFixtures
         

@@ -167,8 +167,8 @@ protocol JoinedRoomProxyProtocol: RoomProxyProtocol {
     
     // MARK: - Permalinks
     
-    func matrixToPermalink() async -> Result<URL, RoomProxyError>
-    func matrixToEventPermalink(_ eventID: String) async -> Result<URL, RoomProxyError>
+    func permalink() async -> Result<URL, RoomProxyError>
+    func eventPermalink(_ eventID: String) async -> Result<URL, RoomProxyError>
     
     // MARK: - Drafts
     

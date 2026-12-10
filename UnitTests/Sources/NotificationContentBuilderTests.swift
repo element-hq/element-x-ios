@@ -19,7 +19,9 @@ nonisolated struct NotificationContentBuilderTests {
     
     init() async {
         notificationContent = .init()
-        let stringBuilder = RoomMessageEventStringBuilder(attributedStringBuilder: AttributedStringBuilder(mentionBuilder: PlainMentionBuilder(), rendersEmoticonsAsImages: false),
+        let stringBuilder = RoomMessageEventStringBuilder(attributedStringBuilder: AttributedStringBuilder(mentionBuilder: PlainMentionBuilder(),
+                                                                                                           permalinkBuilder: .mock,
+                                                                                                           rendersEmoticonsAsImages: false),
                                                           style: .plain)
         mediaProvider = MediaProviderMock(.init())
         notificationContentBuilder = await NotificationContentBuilder(messageEventStringBuilder: stringBuilder,

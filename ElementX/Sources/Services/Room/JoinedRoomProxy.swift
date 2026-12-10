@@ -646,9 +646,13 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
     
     // MARK: - Permalinks
     
-    func matrixToPermalink() async -> Result<URL, RoomProxyError> {
+    func permalink() async -> Result<URL, RoomProxyError> {
         do {
-            let urlString = try await room.matrixToPermalink()
+            let permalinkType = userSettings.app.permalinkType ?? userSettings.app.defaultPermalinkType
+            let urlString = switch permalinkType {
+            case .matrixTo: try await room.matrixToPermalink()
+            case .uri: try await room.matrixPermalink(join: false)
+            }
             
             guard let url = URL(string: urlString) else {
                 MXLog.error("Failed creating permalink for roomID: \(id), invalid permalink URL string: \(urlString)")
@@ -662,9 +666,13 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
         }
     }
     
-    func matrixToEventPermalink(_ eventID: String) async -> Result<URL, RoomProxyError> {
+    func eventPermalink(_ eventID: String) async -> Result<URL, RoomProxyError> {
         do {
-            let urlString = try await room.matrixToEventPermalink(eventId: eventID)
+            let permalinkType = userSettings.app.permalinkType ?? userSettings.app.defaultPermalinkType
+            let urlString = switch permalinkType {
+            case .matrixTo: try await room.matrixToEventPermalink(eventId: eventID)
+            case .uri: try await room.matrixEventPermalink(eventId: eventID)
+            }
             
             guard let url = URL(string: urlString) else {
                 MXLog.error("Failed creating permalink for eventID: \(eventID), invalid permalink URL string: \(urlString)")

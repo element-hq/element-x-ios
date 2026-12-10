@@ -11,10 +11,12 @@ import SwiftUI
 import Testing
 
 struct AttributedStringBuilderTests {
+    private let userSettings: UserSettings
     private let attributedStringBuilder: AttributedStringBuilder
     
     init() async throws {
-        attributedStringBuilder = AttributedStringBuilder(mentionBuilder: MentionBuilder())
+        userSettings = .mock()
+        attributedStringBuilder = AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: PermalinkBuilder(userSettings: userSettings))
     }
     
     @Test
@@ -177,22 +179,28 @@ struct AttributedStringBuilderTests {
         try checkLinkIn(attributedString: attributedStringBuilder.fromPlain(string), expectedLink: string, expectedRuns: 1)
     }
     
-    @Test
-    func userIDLink() throws {
-        let userID = "@user:matrix.org"
-        let string = "The user is \(userID)."
-        let expectedLink = "https://matrix.to/#/\(userID)"
+    @Test("A user ID in the text is linked with the configured permalink type",
+          arguments: [(PermalinkType.matrixTo, "https://matrix.to/#/@user:matrix.org"),
+                      (.uri, "matrix:u/user:matrix.org")])
+    func userIDLink(permalinkType: PermalinkType, expectedLink: String) throws {
+        userSettings.app.permalinkType = permalinkType
+        AttributedStringBuilder.invalidateCaches()
+        
+        let string = "The user is @user:matrix.org."
         try checkLinkIn(attributedString: attributedStringBuilder.fromHTML(string), expectedLink: expectedLink, expectedRuns: 3)
         try checkLinkIn(attributedString: attributedStringBuilder.fromPlain(string), expectedLink: expectedLink, expectedRuns: 3)
     }
     
-    @Test
-    func roomAliasLink() throws {
-        let roomAlias = "#room:matrix.org"
-        let string = "The room is \(roomAlias)."
-        let expectedLink = try #require(URL(string: "https://matrix.to/#/\(roomAlias)"), "The expected link should be valid.")
-        try checkLinkIn(attributedString: attributedStringBuilder.fromHTML(string), expectedLink: expectedLink.absoluteString, expectedRuns: 3)
-        try checkLinkIn(attributedString: attributedStringBuilder.fromPlain(string), expectedLink: expectedLink.absoluteString, expectedRuns: 3)
+    @Test("A room alias in the text is linked with the configured permalink type",
+          arguments: [(PermalinkType.matrixTo, "https://matrix.to/#/%23room:matrix.org"),
+                      (.uri, "matrix:r/room:matrix.org")])
+    func roomAliasLink(permalinkType: PermalinkType, expectedLink: String) throws {
+        userSettings.app.permalinkType = permalinkType
+        AttributedStringBuilder.invalidateCaches()
+        
+        let string = "The room is #room:matrix.org."
+        try checkLinkIn(attributedString: attributedStringBuilder.fromHTML(string), expectedLink: expectedLink, expectedRuns: 3)
+        try checkLinkIn(attributedString: attributedStringBuilder.fromPlain(string), expectedLink: expectedLink, expectedRuns: 3)
     }
     
     @Test
@@ -691,7 +699,7 @@ struct AttributedStringBuilderTests {
     
     @Test("Custom emoticons fall back to their alt text when attachments aren't supported")
     func emoticonsPlain() throws {
-        let builder = AttributedStringBuilder(cacheKey: "plain", mentionBuilder: PlainMentionBuilder(), rendersEmoticonsAsImages: false)
+        let builder = AttributedStringBuilder(cacheKey: "plain", mentionBuilder: PlainMentionBuilder(), permalinkBuilder: .mock, rendersEmoticonsAsImages: false)
         let htmlString = "Hey <img data-mx-emoticon src=\"mxc://example.org/wave\" alt=\":wave:\">!"
         
         let attributedString = try #require(builder.fromHTML(htmlString), "Could not build the attributed string")

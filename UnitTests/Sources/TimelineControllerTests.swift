@@ -143,7 +143,8 @@ struct TimelineControllerTests {
                                   timelineProxy: liveTimeline,
                                   initialFocussedEventID: initialFocussedEventID,
                                   timelineItemFactory: RoomTimelineItemFactory(userID: "@alice:matrix.org",
-                                                                               attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()),
+                                                                               attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(),
+                                                                                                                                permalinkBuilder: .mock),
                                                                                stateEventStringBuilder: RoomStateEventStringBuilder(userID: "@alice:matrix.org")),
                                   mediaProvider: MediaProviderMock(.init()),
                                   userSettings: .mock())

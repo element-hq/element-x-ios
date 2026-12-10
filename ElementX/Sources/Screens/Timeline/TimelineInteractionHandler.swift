@@ -177,7 +177,7 @@ class TimelineInteractionHandler {
             }
             
             Task {
-                guard case let .success(permalinkURL) = await roomProxy.matrixToEventPermalink(eventID) else {
+                guard case let .success(permalinkURL) = await roomProxy.eventPermalink(eventID) else {
                     actionsSubject.send(.displayErrorToast(L10n.errorFailedCreatingThePermalink))
                     return
                 }
@@ -703,7 +703,8 @@ class TimelineInteractionHandler {
         
         if let newTimelineFocus, let newTimelinePresentation {
             let timelineItemFactory = RoomTimelineItemFactory(userID: roomProxy.ownUserID,
-                                                              attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()),
+                                                              attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(),
+                                                                                                               permalinkBuilder: PermalinkBuilder(userSettings: userSession.userSettings)),
                                                               stateEventStringBuilder: RoomStateEventStringBuilder(userID: roomProxy.ownUserID))
             
             guard case let .success(timelineController) = await timelineControllerFactory.buildMessageFilteredTimelineController(focus: newTimelineFocus,

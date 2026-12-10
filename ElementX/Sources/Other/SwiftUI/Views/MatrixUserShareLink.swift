@@ -15,6 +15,8 @@ struct MatrixUserShareLink<Label: View>: View {
     
     init(userID: String, @ViewBuilder label: () -> Label) {
         self.label = label()
+        // Don't worry about the permalink type here and manually build a matrix.to link as
+        // a person not using Matrix is unlikely to have an app that opens a matrix: URI.
         permalink = try? URL(string: matrixToUserPermalink(userId: userID))
     }
     

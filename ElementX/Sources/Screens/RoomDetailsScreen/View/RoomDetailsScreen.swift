@@ -450,7 +450,7 @@ struct RoomDetailsScreen_Previews: PreviewProvider, TestablePreview {
                      analyticsService: AnalyticsServiceMock(.init()),
                      userIndicatorController: UserIndicatorControllerMock(),
                      notificationSettingsProxy: notificationSettingsProxy,
-                     attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()))
+                     attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock))
     }
     
     private static func makeSimpleRoomViewModel() -> RoomDetailsScreenViewModel {
@@ -477,7 +477,7 @@ struct RoomDetailsScreen_Previews: PreviewProvider, TestablePreview {
                      analyticsService: AnalyticsServiceMock(.init()),
                      userIndicatorController: UserIndicatorControllerMock(),
                      notificationSettingsProxy: notificationSettingsProxy,
-                     attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()))
+                     attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock))
     }
     
     private static func makeDMViewModel(verificationState: UserIdentityVerificationState) -> RoomDetailsScreenViewModel {
@@ -514,6 +514,6 @@ struct RoomDetailsScreen_Previews: PreviewProvider, TestablePreview {
                      analyticsService: AnalyticsServiceMock(.init()),
                      userIndicatorController: UserIndicatorControllerMock(),
                      notificationSettingsProxy: notificationSettingsProxy,
-                     attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()))
+                     attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock))
     }
 }

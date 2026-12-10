@@ -44,6 +44,7 @@ private extension AppSettings {
                  historySharingDetailsURL: historySharingDetailsURL,
                  elementWebHosts: elementWebHosts,
                  accountProvisioningHost: accountProvisioningHost,
+                 defaultPermalinkType: defaultPermalinkType,
                  bugReportApplicationID: bugReportApplicationID,
                  analyticsTermsURL: analyticsTermsURL,
                  bundledMapTilerConfiguration: bundledMapTilerConfiguration)

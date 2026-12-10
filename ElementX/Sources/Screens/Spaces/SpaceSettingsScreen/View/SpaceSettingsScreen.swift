@@ -135,7 +135,7 @@ struct SpaceSettingsScreen_Previews: PreviewProvider, TestablePreview {
                                    analyticsService: AnalyticsServiceMock(.init()),
                                    userIndicatorController: UserIndicatorControllerMock(),
                                    notificationSettingsProxy: NotificationSettingsProxyMock(with: NotificationSettingsProxyMockConfiguration()),
-                                   attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()))
+                                   attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock))
     }
     
     static var previews: some View {

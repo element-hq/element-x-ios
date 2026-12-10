@@ -16,6 +16,7 @@ class UserProfileScreenViewModel: UserProfileScreenViewModelType, UserProfileScr
     private let userSession: UserSessionProtocol
     private let analytics: AnalyticsServiceProtocol
     private let userIndicatorController: UserIndicatorControllerProtocol
+    private let permalinkBuilder: PermalinkBuilder
     
     private var actionsSubject: PassthroughSubject<UserProfileScreenViewModelAction, Never> = .init()
     var actionsPublisher: AnyPublisher<UserProfileScreenViewModelAction, Never> {
@@ -30,6 +31,7 @@ class UserProfileScreenViewModel: UserProfileScreenViewModelType, UserProfileScr
         self.userSession = userSession
         self.analytics = analytics
         self.userIndicatorController = userIndicatorController
+        permalinkBuilder = PermalinkBuilder(userSettings: userSession.userSettings)
         
         let initialViewState = UserProfileScreenViewState(userID: userID,
                                                           isOwnUser: userID == userSession.clientProxy.userID,
@@ -90,7 +92,7 @@ class UserProfileScreenViewModel: UserProfileScreenViewModelType, UserProfileScr
         switch await profileResult {
         case .success(let userProfile):
             state.userProfile = userProfile
-            state.permalink = (try? matrixToUserPermalink(userId: state.userID)).flatMap(URL.init(string:))
+            state.permalink = permalinkBuilder.fromUserID(state.userID)
             
             switch userSession.clientProxy.directRoomForUserID(userProfile.id) {
             case .success(let roomID):

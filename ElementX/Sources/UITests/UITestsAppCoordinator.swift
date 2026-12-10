@@ -175,6 +175,7 @@ class MockScreen: Identifiable {
                                      historySharingDetailsURL: appSettings.historySharingDetailsURL,
                                      elementWebHosts: appSettings.elementWebHosts,
                                      accountProvisioningHost: appSettings.accountProvisioningHost,
+                                     defaultPermalinkType: appSettings.defaultPermalinkType,
                                      bugReportApplicationID: appSettings.bugReportApplicationID,
                                      analyticsTermsURL: appSettings.analyticsTermsURL,
                                      bundledMapTilerConfiguration: appSettings.bundledMapTilerConfiguration)
@@ -923,7 +924,7 @@ class MockScreen: Identifiable {
                                                         timelineProxy: roomProxy.timeline,
                                                         initialFocussedEventID: nil,
                                                         timelineItemFactory: RoomTimelineItemFactory(userID: "@alice:matrix.org",
-                                                                                                     attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()),
+                                                                                                     attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock),
                                                                                                      stateEventStringBuilder: RoomStateEventStringBuilder(userID: "@alice:matrix.org")),
                                                         mediaProvider: MediaProviderMock(.init()),
                                                         userSettings: userSettings)
@@ -978,7 +979,7 @@ class MockScreen: Identifiable {
                                   timelineProxy: timelineProxy,
                                   initialFocussedEventID: nil,
                                   timelineItemFactory: RoomTimelineItemFactory(userID: "@alice:matrix.org",
-                                                                               attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()),
+                                                                               attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(), permalinkBuilder: .mock),
                                                                                stateEventStringBuilder: RoomStateEventStringBuilder(userID: "@alice:matrix.org")),
                                   mediaProvider: MediaProviderMock(.init()),
                                   userSettings: .mock())

@@ -18,7 +18,8 @@ struct TimelineItemFactoryTests {
         let senderUserID = "@bob:matrix.org"
         
         let factory = RoomTimelineItemFactory(userID: ownUserID,
-                                              attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder()),
+                                              attributedStringBuilder: AttributedStringBuilder(mentionBuilder: MentionBuilder(),
+                                                                                               permalinkBuilder: .mock),
                                               stateEventStringBuilder: RoomStateEventStringBuilder(userID: ownUserID))
         
         let eventTimelineItem = EventTimelineItem.mockCallInvite(sender: senderUserID)

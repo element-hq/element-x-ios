@@ -54,6 +54,11 @@ struct DeveloperOptionsScreen: View {
                     Text("Moves search to a separate tab")
                 }
                 
+                Toggle(isOn: $context.usesMatrixURIPermalinkType) {
+                    Text("Matrix URI permalinks")
+                    Text("The app will create `matrix:` URIs instead of `matrix.to` links.")
+                }
+                
                 context.viewState.screenHook.generalSectionRows()
             }
             

@@ -100,17 +100,23 @@ nonisolated struct RoomEventStringBuilder {
         return attributedSenderDisplayName + ": " + attributedEventSummary
     }
     
-    static func pinnedEventStringBuilder(userID: String) -> Self {
+    static func pinnedEventStringBuilder(userID: String, permalinkBuilder: PermalinkBuilder) -> Self {
         RoomEventStringBuilder(stateEventStringBuilder: .init(userID: userID),
-                               messageEventStringBuilder: .init(attributedStringBuilder: AttributedStringBuilder(cacheKey: "pinnedEvents", mentionBuilder: PlainMentionBuilder(), rendersEmoticonsAsImages: false),
+                               messageEventStringBuilder: .init(attributedStringBuilder: AttributedStringBuilder(cacheKey: "pinnedEvents",
+                                                                                                                 mentionBuilder: PlainMentionBuilder(),
+                                                                                                                 permalinkBuilder: permalinkBuilder,
+                                                                                                                 rendersEmoticonsAsImages: false),
                                                                 style: .typeBolded),
                                shouldPrefixSenderName: false)
     }
     
     // periphery:ignore - might be useful to have
-    static func threadListEventStringBuilder(userID: String) -> Self {
+    static func threadListEventStringBuilder(userID: String, permalinkBuilder: PermalinkBuilder) -> Self {
         RoomEventStringBuilder(stateEventStringBuilder: .init(userID: userID),
-                               messageEventStringBuilder: .init(attributedStringBuilder: AttributedStringBuilder(cacheKey: "threadList", mentionBuilder: PlainMentionBuilder(), rendersEmoticonsAsImages: false),
+                               messageEventStringBuilder: .init(attributedStringBuilder: AttributedStringBuilder(cacheKey: "threadList",
+                                                                                                                 mentionBuilder: PlainMentionBuilder(),
+                                                                                                                 permalinkBuilder: permalinkBuilder,
+                                                                                                                 rendersEmoticonsAsImages: false),
                                                                 style: .plain),
                                shouldPrefixSenderName: false)
     }
