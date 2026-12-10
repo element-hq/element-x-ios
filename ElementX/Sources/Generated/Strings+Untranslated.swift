@@ -14,10 +14,22 @@ internal nonisolated enum UntranslatedL10n {
   internal static var a11yVoiceMessagePauseRecordingIos: String { return UntranslatedL10n.tr("Untranslated", "a11y_voice_message_pause_recording_ios") }
   /// Resume recording
   internal static var a11yVoiceMessageResumeRecordingIos: String { return UntranslatedL10n.tr("Untranslated", "a11y_voice_message_resume_recording_ios") }
+  /// Choose photo
+  internal static var actionChooseLocalContactPhotoIos: String { return UntranslatedL10n.tr("Untranslated", "action_choose_local_contact_photo_ios") }
+  /// Use profile name
+  internal static var actionClearLocalContactNameIos: String { return UntranslatedL10n.tr("Untranslated", "action_clear_local_contact_name_ios") }
+  /// Use profile photo
+  internal static var actionClearLocalContactPhotoIos: String { return UntranslatedL10n.tr("Untranslated", "action_clear_local_contact_photo_ios") }
+  /// Edit local contact
+  internal static var actionEditLocalContactIos: String { return UntranslatedL10n.tr("Untranslated", "action_edit_local_contact_ios") }
   /// Summarise with Apple Intelligence
   internal static var actionSummariseWithAppleIntelligenceIos: String { return UntranslatedL10n.tr("Untranslated", "action_summarise_with_apple_intelligence_ios") }
   /// Transcribe
   internal static var actionTranscribeIos: String { return UntranslatedL10n.tr("Untranslated", "action_transcribe_ios") }
+  /// These changes are only visible to you on this device.
+  internal static var commonLocalContactExplanationIos: String { return UntranslatedL10n.tr("Untranslated", "common_local_contact_explanation_ios") }
+  /// Local name
+  internal static var commonLocalContactNameIos: String { return UntranslatedL10n.tr("Untranslated", "common_local_contact_name_ios") }
   /// Summarising…
   internal static var commonSummarisingVoiceMessageIos: String { return UntranslatedL10n.tr("Untranslated", "common_summarising_voice_message_ios") }
   /// Transcribing…
@@ -26,6 +38,8 @@ internal nonisolated enum UntranslatedL10n {
   internal static var commonVoiceMessageMainPointsIos: String { return UntranslatedL10n.tr("Untranslated", "common_voice_message_main_points_ios") }
   /// Generated on this device with Apple Intelligence.
   internal static var commonVoiceMessageSummaryAttributionIos: String { return UntranslatedL10n.tr("Untranslated", "common_voice_message_summary_attribution_ios") }
+  /// Couldn’t update the local contact.
+  internal static var errorLocalContactIos: String { return UntranslatedL10n.tr("Untranslated", "error_local_contact_ios") }
   /// Couldn’t summarise this transcript.
   internal static var errorVoiceMessageSummaryFailedIos: String { return UntranslatedL10n.tr("Untranslated", "error_voice_message_summary_failed_ios") }
   /// Apple Intelligence can’t summarise this language.

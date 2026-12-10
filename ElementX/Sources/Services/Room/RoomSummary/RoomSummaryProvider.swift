@@ -17,6 +17,12 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
     private let shouldUpdateVisibleRange: Bool
     private let notificationSettings: NotificationSettingsProxyProtocol
     private let appSettings: AppSettings
+    private let usesBeeperRoomPresentation: Bool
+    private var localContactStore: LocalContactStore?
+    private var localContactOwnerID = ""
+    private weak var searchIndex: RoomSummaryProvider?
+    private var searchRoomIDs: [String] = []
+    private var beeperPresentations: [String: BeeperRoomPresentation] = [:]
     
     private let roomListPageSize: UInt32
     /// Remember how many rooms we had on the previous requests so we can deduplicate
@@ -53,7 +59,7 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
     
     private var rooms: [RoomSummary] = [] {
         didSet {
-            roomListSubject.send(rooms)
+            publishRooms()
         }
     }
     
@@ -68,13 +74,15 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
          shouldUpdateVisibleRange: Bool = false,
          roomListPageSize: UInt32 = 100,
          notificationSettings: NotificationSettingsProxyProtocol,
-         appSettings: AppSettings) {
+         appSettings: AppSettings,
+         usesBeeperRoomPresentation: Bool = false) {
         self.roomListService = roomListService
         self.eventStringBuilder = eventStringBuilder
         self.name = name
         self.shouldUpdateVisibleRange = shouldUpdateVisibleRange
         self.notificationSettings = notificationSettings
         self.appSettings = appSettings
+        self.usesBeeperRoomPresentation = usesBeeperRoomPresentation
         self.roomListPageSize = roomListPageSize
         
         let (diffsStream, diffsContinuation) = AsyncStream<[RoomListEntriesUpdate]>.makeStream()
@@ -140,8 +148,25 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
         stateSubject.send(.loaded(totalNumberOfRooms: count))
     }
     
+    func setBeeperPresentations(_ presentations: [String: BeeperRoomPresentation]) {
+        guard beeperPresentations != presentations else { return }
+        beeperPresentations = presentations
+        publishRooms()
+    }
+    
     func updateVisibleRange(_ range: Range<Int>) {
         visibleItemRangePublisher.send(range)
+    }
+    
+    func configureLocalContacts(store: LocalContactStore, ownUserID: String, searchIndex: RoomSummaryProvider? = nil) {
+        localContactStore = store
+        localContactOwnerID = ownUserID
+        self.searchIndex = searchIndex
+        store.changes.sink { [weak self] in self?.publishRooms() }.store(in: &cancellables)
+        searchIndex?.roomListPublisher.sink { [weak self] summaries in
+            self?.refreshLocalSearch(using: summaries)
+        }.store(in: &cancellables)
+        publishRooms()
     }
     
     func setFilter(_ filter: RoomSummaryProviderFilter) {
@@ -150,6 +175,9 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
         }
         
         currentFilter = filter
+        if usesBeeperRoomPresentation {
+            publishRooms()
+        }
         
         let baseFilter: [RoomListEntriesDynamicFilterKind] = [.any(filters: [.all(filters: [.nonSpace, .nonLeft]),
                                                                              .all(filters: [.space, .invite])]),
@@ -159,14 +187,9 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
         case .excludeAll:
             _ = listUpdatesSubscriptionResult?.controller().setFilter(kind: .none)
         case let .search(query):
-            let filters = if appSettings.fuzzyRoomListSearchEnabled {
-                [.fuzzyMatchRoomName(pattern: query)] + baseFilter
-            } else {
-                [.normalizedMatchRoomName(pattern: query)] + baseFilter
-            }
-            _ = listUpdatesSubscriptionResult?.controller().setFilter(kind: .all(filters: filters))
+            applySearch(query, summaries: searchIndex?.roomListPublisher.value ?? [], force: true)
         case .rooms(let roomIDs, let filters):
-            var rustFilters = filters.map(\.rustFilter) + baseFilter
+            var rustFilters = filters.map(rustFilter(for:)) + baseFilter
             
             rustFilters.append(.identifiers(identifiers: Array(roomIDs)))
             
@@ -176,7 +199,7 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
             
             _ = listUpdatesSubscriptionResult?.controller().setFilter(kind: .all(filters: rustFilters))
         case let .all(filters):
-            var rustFilters = filters.map(\.rustFilter) + baseFilter
+            var rustFilters = filters.map(rustFilter(for:)) + baseFilter
             
             if !filters.contains(.lowPriority), appSettings.lowPriorityFilterEnabled {
                 rustFilters.append(.nonLowPriority)
@@ -187,6 +210,64 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
     }
     
     // MARK: - Private
+    
+    private func refreshLocalSearch(using summaries: [RoomSummary]) {
+        guard case let .search(query) = currentFilter else { return }
+        applySearch(query, summaries: summaries, force: false)
+    }
+    
+    private func applySearch(_ query: String, summaries: [RoomSummary], force: Bool) {
+        let matchingIDs = summaries.compactMap { summary in
+            guard let contact = summary.contact(ownUserID: localContactOwnerID),
+                  localContactStore?.contact(for: contact.id)?.name?.localizedStandardContains(query) == true else { return nil as String? }
+            return summary.id
+        }.sorted()
+        guard force || matchingIDs != searchRoomIDs else { return }
+        searchRoomIDs = matchingIDs
+        let nameFilter: RoomListEntriesDynamicFilterKind = appSettings.fuzzyRoomListSearchEnabled ? .fuzzyMatchRoomName(pattern: query) : .normalizedMatchRoomName(pattern: query)
+        let match: RoomListEntriesDynamicFilterKind = matchingIDs.isEmpty ? nameFilter : .any(filters: [nameFilter, .identifiers(identifiers: matchingIDs)])
+        let base: RoomListEntriesDynamicFilterKind = .any(filters: [.all(filters: [.nonSpace, .nonLeft]), .all(filters: [.space, .invite])])
+        _ = listUpdatesSubscriptionResult?.controller().setFilter(kind: .all(filters: [match, base, .deduplicateVersions]))
+    }
+    
+    private func rustFilter(for filter: RoomListFilter) -> RoomListEntriesDynamicFilterKind {
+        if usesBeeperRoomPresentation, filter == .people || filter == .rooms {
+            return .joined
+        }
+        return filter.rustFilter
+    }
+    
+    private func publishRooms() {
+        guard usesBeeperRoomPresentation || localContactStore != nil else {
+            roomListSubject.send(rooms)
+            return
+        }
+        if currentFilter == .excludeAll {
+            roomListSubject.send([])
+            return
+        }
+        let filters: Set<RoomListFilter> = switch currentFilter {
+        case .all(let filters), .rooms(_, let filters): filters
+        default: []
+        }
+        let expectedDM: Bool? = if filters.contains(.people) {
+            true
+        } else if filters.contains(.rooms) {
+            false
+        } else {
+            nil
+        }
+        let presentedRooms = rooms.compactMap { room -> RoomSummary? in
+            let summary = room.applying(beeperPresentations[room.id])
+            if let expectedDM, (summary.isDM ?? summary.isDirect) != expectedDM {
+                return nil
+            }
+            guard let contact = summary.contact(ownUserID: localContactOwnerID),
+                  let override = localContactStore?.contact(for: contact.id) else { return summary }
+            return summary.applying(override, to: contact)
+        }
+        roomListSubject.send(presentedRooms)
+    }
     
     private func setupVisibleRangeObservers() {
         // Unthrottled to add another page half way through the last one
@@ -375,6 +456,7 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
         }
         
         return RoomSummary(room: room,
+                           isDM: roomInfo.isDm,
                            id: roomInfo.id,
                            joinRequestType: joinRequestType,
                            name: roomInfo.displayName ?? roomInfo.id,
