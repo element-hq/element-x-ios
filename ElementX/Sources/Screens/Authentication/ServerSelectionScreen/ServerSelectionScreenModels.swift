@@ -10,7 +10,7 @@ import SwiftUI
 
 enum ServerSelectionScreenViewModelAction {
     /// Continue the flow using the provided OAuth parameters.
-    case continueWithOAuth(data: OAuthAuthorizationDataProxy, window: UIWindow)
+    case continueWithOAuth(data: OAuthAuthorizationDataProxy, window: UIWindow, continuation: OAuthAuthenticationPresenter.Continuation)
     /// Continue the flow using password authentication.
     case continueWithPassword
 }
@@ -127,6 +127,8 @@ enum ServerSelectionScreenErrorType: Hashable {
     case registrationAlert
     /// An alert that informs the user that Element Pro should be used for a particular server.
     case elementProAlert
+    /// An alert that informs the user that they're already signed in to this account.
+    case accountAlreadyLoggedInAlert
     /// An unknown error has occurred.
     case unknownError
 }

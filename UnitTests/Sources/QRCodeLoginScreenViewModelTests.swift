@@ -360,6 +360,7 @@ struct QRCodeLoginScreenViewModelTests {
         appMediator = AppMediatorMock(.init())
         viewModel = QRCodeLoginScreenViewModel(mode: screenMode,
                                                canSignInManually: true,
+                                               elementProAppStoreURL: "https://apps.apple.com",
                                                appMediator: appMediator,
                                                linkDesktopTimeout: linkDesktopTimeout)
     }

@@ -73,6 +73,8 @@ enum LoginScreenErrorType: Hashable {
     case elementProAlert
     /// An alert that informs the user that login failed due to a refresh token being returned.
     case refreshTokenAlert
+    /// An alert that informs the user that they're already signed in to this account.
+    case accountAlreadyLoggedInAlert
     /// The response from the homeserver was unexpected.
     case unknown
 }

@@ -173,7 +173,17 @@ class AuthenticationStartScreenViewModel: AuthenticationStartScreenViewModelType
         
         switch await authenticationService.urlForOAuthLogin(loginHint: loginHint) {
         case .success(let oAuthData):
-            actionsSubject.send(.loginDirectlyWithOAuth(data: oAuthData, window: window))
+            let (stream, continuation) = AsyncStream<Result<Never, OAuthAuthenticationPresenter.Error>>.makeStream()
+            actionsSubject.send(.loginDirectlyWithOAuth(data: oAuthData, window: window, continuation: continuation))
+            
+            Task { [weak self] in
+                let result = await stream.first()
+                if case .failure(.accountAlreadyLoggedIn(let userID)) = result {
+                    self?.state.bindings.alertInfo = AlertInfo(id: .accountAlreadyLoggedIn,
+                                                               title: L10n.errorAccountAlreadyLoggedInTitle,
+                                                               message: L10n.Error.accountAlreadyLoggedIn(userID))
+                }
+            }
         case .failure:
             displayError()
         }

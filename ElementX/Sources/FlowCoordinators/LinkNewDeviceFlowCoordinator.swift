@@ -102,6 +102,7 @@ class LinkNewDeviceFlowCoordinator: FlowCoordinatorProtocol {
     private func presentQRCodeScreen(mode: QRCodeLoginScreenMode) {
         let coordinator = QRCodeLoginScreenCoordinator(parameters: .init(mode: mode,
                                                                          canSignInManually: false, // No need to worry about this when linking a device.
+                                                                         elementProAppStoreURL: flowParameters.userSession.userSettings.app.elementProAppStoreURL,
                                                                          orientationManager: flowParameters.appMediator.windowManager,
                                                                          appMediator: flowParameters.appMediator))
         coordinator.actionsPublisher

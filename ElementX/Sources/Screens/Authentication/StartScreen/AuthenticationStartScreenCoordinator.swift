@@ -24,7 +24,7 @@ enum AuthenticationStartScreenCoordinatorAction {
     case login
     case register
     
-    case loginDirectlyWithOAuth(data: OAuthAuthorizationDataProxy, window: UIWindow)
+    case loginDirectlyWithOAuth(data: OAuthAuthorizationDataProxy, window: UIWindow, continuation: OAuthAuthenticationPresenter.Continuation)
     case loginDirectlyWithPassword(loginHint: String?)
     
     case cancelAddingAccount
@@ -67,8 +67,8 @@ final class AuthenticationStartScreenCoordinator: CoordinatorProtocol {
                 case .register:
                     actionsSubject.send(.register)
                     
-                case .loginDirectlyWithOAuth(let data, let window):
-                    actionsSubject.send(.loginDirectlyWithOAuth(data: data, window: window))
+                case .loginDirectlyWithOAuth(let data, let window, let continuation):
+                    actionsSubject.send(.loginDirectlyWithOAuth(data: data, window: window, continuation: continuation))
                 case .loginDirectlyWithPassword(let loginHint):
                     actionsSubject.send(.loginDirectlyWithPassword(loginHint: loginHint))
                     

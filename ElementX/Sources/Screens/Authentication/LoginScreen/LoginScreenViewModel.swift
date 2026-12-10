@@ -157,6 +157,10 @@ class LoginScreenViewModel: LoginScreenViewModelType, LoginScreenViewModelProtoc
             state.bindings.alertInfo = AlertInfo(id: .refreshTokenAlert,
                                                  title: L10n.commonServerNotSupported,
                                                  message: L10n.screenLoginErrorRefreshTokens)
+        case .accountAlreadyLoggedIn(let userID):
+            state.bindings.alertInfo = AlertInfo(id: .accountAlreadyLoggedInAlert,
+                                                 title: L10n.errorAccountAlreadyLoggedInTitle,
+                                                 message: L10n.Error.accountAlreadyLoggedIn(userID))
         default:
             state.bindings.alertInfo = AlertInfo(id: .unknown)
         }
