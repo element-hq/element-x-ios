@@ -27,6 +27,8 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
     private var identityStatusChangesObservationToken: TaskHandle?
     // periphery:ignore - required for instance retention in the rust codebase
     private var knockRequestsChangesObservationToken: TaskHandle?
+    // periphery:ignore - required for instance retention in the rust codebase
+    private var effectiveRetentionObservationToken: TaskHandle?
     
     private var innerPinnedEventsTimeline: TimelineProxyProtocol?
     private var innerPinnedEventsTimelineTask: Task<Result<TimelineProxyProtocol, RoomProxyError>, Never>?
@@ -73,6 +75,11 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
     private let knockRequestsStateSubject = CurrentValueSubject<KnockRequestsState, Never>(.loading)
     var knockRequestsStatePublisher: CurrentValuePublisher<KnockRequestsState, Never> {
         knockRequestsStateSubject.asCurrentValuePublisher()
+    }
+    
+    private let effectiveRetentionMaxLifetimeSubject = CurrentValueSubject<Duration?, Never>(nil)
+    var effectiveRetentionMaxLifetimePublisher: CurrentValuePublisher<Duration?, Never> {
+        effectiveRetentionMaxLifetimeSubject.asCurrentValuePublisher()
     }
     
     init(roomListService: RoomListServiceProtocol,
@@ -133,6 +140,8 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
             subscribeToMemberChanges()
             
             subscribeToTypingNotifications()
+            
+            subscribeToEffectiveRetention()
             
             await subscribeToKnockRequests()
             
@@ -820,6 +829,14 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
         })
     }
     
+    private func subscribeToEffectiveRetention() {
+        effectiveRetentionObservationToken = room.subscribeToEffectiveRetention(listener: SDKListener.onMainActor { [weak self] policy in
+            guard let self else { return }
+            
+            effectiveRetentionMaxLifetimeSubject.send(policy?.maxLifetime.flatMap(Self.duration(seconds:)))
+        })
+    }
+    
     private func subscribeToIdentityStatusChanges() async {
         do {
             identityStatusChangesObservationToken = try await room.subscribeToIdentityStatusChanges(listener: SDKListener.onMainActor { [weak self] changes in
@@ -863,4 +880,11 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
                                                       .policyRuleUser]
         return .exclude(stateEventFilters.map { TimelineEventCondition.eventType($0) })
     }()
+    
+    private static func duration(seconds: TimeInterval) -> Duration? {
+        guard seconds.isFinite else { return nil }
+        // Server values are unvalidated, so keep them well within the Int64 whole seconds a Duration's components hold.
+        let maximumSeconds = 1e18
+        return .seconds(min(max(seconds, -maximumSeconds), maximumSeconds))
+    }
 }

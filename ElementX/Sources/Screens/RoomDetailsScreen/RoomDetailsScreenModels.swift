@@ -74,6 +74,12 @@ struct RoomDetailsScreenViewState: BindableState {
     var reportRoomEnabled = false
     var hasImagePacks = false
     
+    var supplementarySecurityRows: AnyView?
+    
+    var hasSupplementarySecurityRows: Bool {
+        supplementarySecurityRows != nil
+    }
+    
     var canSeeKnockingRequests: Bool {
         dmRecipientInfo == nil && isKnockableRoom && (canInviteUsers || canKickUsers || canBanUsers)
     }

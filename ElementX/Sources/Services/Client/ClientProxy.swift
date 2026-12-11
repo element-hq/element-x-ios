@@ -985,6 +985,18 @@ class ClientProxy: ClientProxyProtocol {
         }
     }
     
+    // MARK: Retention
+    
+    func fetchRetentionConfiguration() async -> Result<Void, ClientProxyError> {
+        do {
+            _ = try await client.fetchRetentionConfiguration()
+            return .success(())
+        } catch {
+            MXLog.error("Failed fetching retention configuration with error: \(error)")
+            return .failure(.sdkError(error))
+        }
+    }
+    
     // MARK: Presence
     
     func configurePresence(_ presence: ClientProxyPresence, sendImmediately: Bool) async -> Result<Void, ClientProxyError> {

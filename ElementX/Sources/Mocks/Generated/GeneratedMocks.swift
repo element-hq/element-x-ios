@@ -4762,6 +4762,34 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
             return setHideInviteAvatarsReturnValue
         }
     }
+    //MARK: - fetchRetentionConfiguration
+
+    private let fetchRetentionConfigurationCallsCountLock = NSLock()
+    private nonisolated(unsafe) var fetchRetentionConfigurationUnderlyingCallsCount = 0
+    var fetchRetentionConfigurationCallsCount: Int {
+        get { fetchRetentionConfigurationCallsCountLock.withLock { fetchRetentionConfigurationUnderlyingCallsCount } }
+        set { fetchRetentionConfigurationCallsCountLock.withLock { fetchRetentionConfigurationUnderlyingCallsCount = newValue } }
+    }
+    var fetchRetentionConfigurationCalled: Bool {
+        return fetchRetentionConfigurationCallsCount > 0
+    }
+
+    private let fetchRetentionConfigurationReturnValueLock = NSLock()
+    private nonisolated(unsafe) var fetchRetentionConfigurationUnderlyingReturnValue: Result<Void, ClientProxyError>!
+    var fetchRetentionConfigurationReturnValue: Result<Void, ClientProxyError>! {
+        get { fetchRetentionConfigurationReturnValueLock.withLock { fetchRetentionConfigurationUnderlyingReturnValue } }
+        set { fetchRetentionConfigurationReturnValueLock.withLock { fetchRetentionConfigurationUnderlyingReturnValue = newValue } }
+    }
+    nonisolated(unsafe) var fetchRetentionConfigurationClosure: (() async -> Result<Void, ClientProxyError>)?
+
+    @concurrent func fetchRetentionConfiguration() async -> Result<Void, ClientProxyError> {
+        fetchRetentionConfigurationCallsCountLock.withLock { fetchRetentionConfigurationUnderlyingCallsCount += 1 }
+        if let fetchRetentionConfigurationClosure = fetchRetentionConfigurationClosure {
+            return await fetchRetentionConfigurationClosure()
+        } else {
+            return fetchRetentionConfigurationReturnValue
+        }
+    }
     //MARK: - configurePresence
 
     private let configurePresenceSendImmediatelyCallsCountLock = NSLock()
@@ -6228,6 +6256,11 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var underlyingTimeline: TimelineProxyProtocol!
     nonisolated(unsafe) var predecessorRoom: PredecessorRoom?
+    var effectiveRetentionMaxLifetimePublisher: CurrentValuePublisher<Duration?, Never> {
+        get { return underlyingEffectiveRetentionMaxLifetimePublisher }
+        set(value) { underlyingEffectiveRetentionMaxLifetimePublisher = value }
+    }
+    nonisolated(unsafe) var underlyingEffectiveRetentionMaxLifetimePublisher: CurrentValuePublisher<Duration?, Never>!
     var id: String {
         get { return underlyingId }
         set(value) { underlyingId = value }

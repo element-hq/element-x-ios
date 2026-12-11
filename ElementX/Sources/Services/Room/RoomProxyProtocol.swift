@@ -159,6 +159,10 @@ protocol JoinedRoomProxyProtocol: RoomProxyProtocol {
     func banUser(_ userID: String, reason: String?) async -> Result<Void, RoomProxyError>
     func unbanUser(_ userID: String) async -> Result<Void, RoomProxyError>
     
+    // MARK: - Retention
+    
+    var effectiveRetentionMaxLifetimePublisher: CurrentValuePublisher<Duration?, Never> { get }
+    
     // MARK: - Element Call
     
     func elementCallWidgetDriver(deviceID: String) -> ElementCallWidgetDriverProtocol

@@ -114,6 +114,7 @@ struct JoinedRoomProxyTests {
         room.encryptionStateReturnValue = .notEncrypted
         room.subscribeToRoomInfoUpdatesListenerReturnValue = TaskHandleSDKMock()
         room.subscribeToKnockRequestsListenerReturnValue = TaskHandleSDKMock()
+        room.subscribeToEffectiveRetentionListenerReturnValue = TaskHandleSDKMock()
         
         let roomProxy = try await JoinedRoomProxy(roomListService: RoomListServiceSDKMock(),
                                                   room: room,

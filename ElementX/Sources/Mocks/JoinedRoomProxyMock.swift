@@ -69,6 +69,7 @@ extension JoinedRoomProxyMock {
         knockRequestsStatePublisher = CurrentValueSubject(configuration.knockRequestsState).asCurrentValuePublisher()
         typingMembersPublisher = CurrentValueSubject([]).asCurrentValuePublisher()
         identityStatusChangesPublisher = CurrentValueSubject([]).asCurrentValuePublisher()
+        effectiveRetentionMaxLifetimePublisher = CurrentValueSubject(nil).asCurrentValuePublisher()
         
         makeLiveLocationServiceReturnValue = RoomLiveLocationServiceMock(.init())
         

@@ -2831,7 +2831,9 @@
                     "NSE/compile-sources",
                     "ShareExtension/compile-sources",
                   ],
-                }, {
+                },
+                { "path": "DurationFormatter.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                {
                   "path": "ExpiringTaskRunner.swift",
                   "target-membership": [
                     "ElementX/compile-sources",
@@ -4086,6 +4088,7 @@
             { "path": "DeactivateAccountScreenViewModelTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "DeclineAndBlockScreenViewModelTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "DeferredFulfillmentTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
+            { "path": "DurationFormatterTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "EditRoomAddressScreenViewModelTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "ElementCallManagerTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "ElementCallServiceTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },

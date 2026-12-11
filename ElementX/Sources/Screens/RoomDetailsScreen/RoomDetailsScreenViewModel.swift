@@ -273,6 +273,13 @@ class RoomDetailsScreenViewModel: RoomDetailsScreenViewModelType, RoomDetailsScr
                 Task { await self?.updateMemberIdentityVerificationStates() }
             }
             .store(in: &cancellables)
+        
+        userSession.userHooks.roomDetailsScreenHook.supplementarySecurityRowsPublisher(roomProxy: roomProxy)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] rows in
+                self?.state.supplementarySecurityRows = rows
+            }
+            .store(in: &cancellables)
     }
     
     private func updateRoomInfo(_ roomInfo: RoomInfoProxyProtocol) {
