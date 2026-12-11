@@ -27,6 +27,8 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
     private var identityStatusChangesObservationToken: TaskHandle?
     // periphery:ignore - required for instance retention in the rust codebase
     private var knockRequestsChangesObservationToken: TaskHandle?
+    // periphery:ignore - required for instance retention in the rust codebase
+    private var effectiveRetentionObservationToken: TaskHandle?
     
     private var innerPinnedEventsTimeline: TimelineProxyProtocol?
     private var innerPinnedEventsTimelineTask: Task<Result<TimelineProxyProtocol, RoomProxyError>, Never>?
@@ -75,20 +77,9 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
         knockRequestsStateSubject.asCurrentValuePublisher()
     }
     
-    var effectiveRetentionMaxLifetimePublisher: AnyPublisher<Duration?, Never> {
-        Deferred { [room] in
-            // The outer optional is nil until the SDK delivers its first value, which may itself be nil.
-            let maxLifetimeSubject = CurrentValueSubject<Duration??, Never>(nil)
-            let taskHandle = room.subscribeToEffectiveRetention(listener: SDKListener.onMainActor { policy in
-                maxLifetimeSubject.send(.some(policy?.maxLifetime.flatMap(Self.duration(seconds:))))
-            })
-            
-            return maxLifetimeSubject
-                .compactMap { $0 }
-                .removeDuplicates()
-                .handleEvents(receiveCancel: taskHandle.cancel)
-        }
-        .eraseToAnyPublisher()
+    private let effectiveRetentionMaxLifetimeSubject = CurrentValueSubject<Duration?, Never>(nil)
+    var effectiveRetentionMaxLifetimePublisher: CurrentValuePublisher<Duration?, Never> {
+        effectiveRetentionMaxLifetimeSubject.asCurrentValuePublisher()
     }
     
     init(roomListService: RoomListServiceProtocol,
@@ -149,6 +140,8 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
             subscribeToMemberChanges()
             
             subscribeToTypingNotifications()
+            
+            subscribeToEffectiveRetention()
             
             await subscribeToKnockRequests()
             
@@ -833,6 +826,14 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
             }
             
             typingMembersSubject.send(typingMembers)
+        })
+    }
+    
+    private func subscribeToEffectiveRetention() {
+        effectiveRetentionObservationToken = room.subscribeToEffectiveRetention(listener: SDKListener.onMainActor { [weak self] policy in
+            guard let self else { return }
+            
+            effectiveRetentionMaxLifetimeSubject.send(policy?.maxLifetime.flatMap(Self.duration(seconds:)))
         })
     }
     

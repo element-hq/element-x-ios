@@ -13,15 +13,12 @@ nonisolated protocol RoomDetailsScreenHookProtocol: Sendable {
     @MainActor func supplementarySecurityRowsPublisher(roomProxy: JoinedRoomProxyProtocol) -> AnyPublisher<AnyView?, Never>
 }
 
-@MainActor
-extension RoomDetailsScreenHookProtocol {
-    func supplementarySecurityRowsPublisher(roomProxy: JoinedRoomProxyProtocol) -> AnyPublisher<AnyView?, Never> {
-        Just(nil).eraseToAnyPublisher()
-    }
-}
-
 struct DefaultRoomDetailsScreenHook: RoomDetailsScreenHookProtocol {
     func update(_ viewState: RoomDetailsScreenViewState) -> RoomDetailsScreenViewState {
         viewState
+    }
+    
+    func supplementarySecurityRowsPublisher(roomProxy: JoinedRoomProxyProtocol) -> AnyPublisher<AnyView?, Never> {
+        Just(nil).eraseToAnyPublisher()
     }
 }

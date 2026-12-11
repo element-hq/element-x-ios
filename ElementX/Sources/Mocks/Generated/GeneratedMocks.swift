@@ -6256,11 +6256,11 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var underlyingTimeline: TimelineProxyProtocol!
     nonisolated(unsafe) var predecessorRoom: PredecessorRoom?
-    var effectiveRetentionMaxLifetimePublisher: AnyPublisher<Duration?, Never> {
+    var effectiveRetentionMaxLifetimePublisher: CurrentValuePublisher<Duration?, Never> {
         get { return underlyingEffectiveRetentionMaxLifetimePublisher }
         set(value) { underlyingEffectiveRetentionMaxLifetimePublisher = value }
     }
-    nonisolated(unsafe) var underlyingEffectiveRetentionMaxLifetimePublisher: AnyPublisher<Duration?, Never>!
+    nonisolated(unsafe) var underlyingEffectiveRetentionMaxLifetimePublisher: CurrentValuePublisher<Duration?, Never>!
     var id: String {
         get { return underlyingId }
         set(value) { underlyingId = value }
