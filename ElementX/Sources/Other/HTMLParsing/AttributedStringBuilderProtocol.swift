@@ -14,6 +14,12 @@ nonisolated struct AttributedStringBuilderComponent: Hashable, Identifiable {
         case blockquote
         case codeBlock
         case details(summary: String)
+        case table(cells: [TableCell])
+    }
+    
+    struct TableCell: Hashable {
+        let position: TableCellAttribute.Value
+        let text: AttributedString
     }
     
     /// Identifier for the `Identifiable` conformance, allows edits to the `FormattedBodyText` to animate seamlessly
