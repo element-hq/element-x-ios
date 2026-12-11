@@ -20,6 +20,7 @@ nonisolated enum HTMLFixtures: String, CaseIterable {
     case unorderedList
     case orderedList
     case details
+    case table
     
     var rawValue: String {
         switch self {
@@ -130,6 +131,16 @@ nonisolated enum HTMLFixtures: String, CaseIterable {
             <details><summary>Expand me</summary><p>Hidden <b>content</b> with a <a href="https://www.matrix.org">link</a> in it.</p></details>\
             <details><p>These details have no summary.</p></details>\
             Text after the details
+            """
+        case .table:
+            """
+            Text before the table\
+            <table><caption>Team status</caption><thead><tr><th>Name</th><th>Status</th><th>Notes</th></tr></thead>\
+            <tbody><tr><td rowspan="2"><a href="https://matrix.to/#/@alice:matrix.org">Alice</a></td><td><code>online</code></td>\
+            <td>A much longer note that should wrap onto multiple lines once it gets too wide for a single cell.</td></tr>\
+            <tr><td colspan="2"><s>Away</s> Back from lunch.</td></tr>\
+            <tr><td><b>Bob</b></td><td></td><td>Missing a status.</td></tr></tbody></table>\
+            Text after the table
             """
         }
     }
