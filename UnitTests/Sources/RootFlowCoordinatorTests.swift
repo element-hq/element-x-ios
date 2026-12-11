@@ -41,6 +41,8 @@ struct RootFlowCoordinatorTests {
     }
     
     private var userSessionManager: UserSessionManagerMock!
+    private var sessionsSubject: CurrentValueSubject<[UserSessionProtocol], Never>!
+    private var roomJoinedMemberIDs: [String] = []
     private var elementCallManager: ElementCallManagerMock!
     private var rootFlowCoordinator: RootFlowCoordinator!
     
@@ -200,6 +202,53 @@ struct RootFlowCoordinatorTests {
         #expect(navigationRootCoordinator.rootCoordinator === aliceRootCoordinator)
         let stackCoordinator = try #require(navigationRootCoordinator.sheetCoordinator as? NavigationStackCoordinator)
         #expect(stackCoordinator.rootCoordinator is RoomSelectionScreenCoordinator)
+    }
+    
+    // MARK: Permalinks
+    
+    @Test("A permalink switches to the user session that joined its room, then opens it there")
+    mutating func permalinkForInactiveUserSession() async throws {
+        // Given Alice's flow is shown, with only Bob having joined the room.
+        setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"], joinedUserIDs: ["@bob:matrix.org"])
+        rootFlowCoordinator.handleAppRoute(.roomList, animated: false)
+        let aliceRootCoordinator = navigationRootCoordinator.rootCoordinator
+        
+        // When a permalink to the room is opened.
+        let deferred = deferFulfillment(userSessionManagerCallbacks) { $0 == .didSelectAccount(userID: "@bob:matrix.org", animated: false) }
+        let permalinkAppRoute: AppRoute = .room(roomID: roomID, via: [])
+        rootFlowCoordinator.handleAppRoute(permalinkAppRoute, animated: false)
+        try await deferred.fulfill()
+        
+        // Then Bob's flow is shown, opening the room.
+        #expect(navigationRootCoordinator.rootCoordinator !== aliceRootCoordinator)
+        let splitCoordinator = try #require(chatsSplitCoordinator)
+        let roomDeferred = deferFulfillment(splitCoordinator.observe(\.detailRootCoordinatorID)) { $0 != nil }
+        try await roomDeferred.fulfill()
+        #expect((splitCoordinator.detailCoordinator as? NavigationStackCoordinator)?.rootCoordinator is RoomScreenCoordinator)
+    }
+    
+    @Test("Launching with a permalink shows nothing until the user session that joined its room restores, then opens it there")
+    mutating func launchWithPermalink() async throws {
+        // Given the app is launching, with only Bob having joined the room and Bob still restoring.
+        setupCoordinator(userIDs: ["@alice:matrix.org", "@bob:matrix.org"], restoringUserIDs: ["@bob:matrix.org"], joinedUserIDs: ["@bob:matrix.org"])
+        let permalinkAppRoute: AppRoute = .room(roomID: roomID, via: [])
+        rootFlowCoordinator.handleAppRoute(permalinkAppRoute, animated: false)
+        
+        // When Alice restores, then nothing is shown while waiting for Bob.
+        userSessionManagerCallbacks.send(.didRestoreSession(userID: "@alice:matrix.org"))
+        #expect(navigationRootCoordinator.rootCoordinator == nil)
+        
+        // When Bob restores.
+        let deferred = deferFulfillment(userSessionManagerCallbacks) { $0 == .didSelectAccount(userID: "@bob:matrix.org", animated: false) }
+        simulateRestoredSession(userID: "@bob:matrix.org")
+        try await deferred.fulfill()
+        
+        // Then Bob's flow is shown, opening the room.
+        #expect(userSessionManager.activeSession?.clientProxy.userID == "@bob:matrix.org")
+        let splitCoordinator = try #require(chatsSplitCoordinator)
+        let roomDeferred = deferFulfillment(splitCoordinator.observe(\.detailRootCoordinatorID)) { $0 != nil }
+        try await roomDeferred.fulfill()
+        #expect((splitCoordinator.detailCoordinator as? NavigationStackCoordinator)?.rootCoordinator is RoomScreenCoordinator)
     }
     
     // MARK: Routes while a flow is shown
@@ -792,13 +841,16 @@ struct RootFlowCoordinatorTests {
     ///
     /// Every account has a live session unless it's still restoring. The first account is the active one,
     /// though it has no active session while it's restoring.
-    private mutating func setupCoordinator(userIDs: [String] = ["@alice:matrix.org"], restoringUserIDs: [String] = []) {
+    private mutating func setupCoordinator(userIDs: [String] = ["@alice:matrix.org"], restoringUserIDs: [String] = [], joinedUserIDs: [String] = []) {
+        roomJoinedMemberIDs = joinedUserIDs
         let sessions = userIDs.filter { !restoringUserIDs.contains($0) }.map { makeUserSession(userID: $0) }
         let sessionsByUserID = Dictionary(uniqueKeysWithValues: sessions.map { ($0.clientProxy.userID, $0) })
+        sessionsSubject = .init(sessions)
         
         let userSessionManager = UserSessionManagerMock(.init(sessions: sessions,
                                                               callbacksPublisher: userSessionManagerCallbacks.eraseToAnyPublisher()))
         userSessionManager.userIDs = userIDs
+        userSessionManager.sessionsPublisher = sessionsSubject.asCurrentValuePublisher()
         userSessionManager.activeSession = userIDs.first.flatMap { sessionsByUserID[$0] }
         userSessionManager.sessionForClosure = { userID in sessionsByUserID[userID] }
         // Selecting an account switches the active session and tells the root about it, like the real manager does.
@@ -830,9 +882,12 @@ struct RootFlowCoordinatorTests {
     }
     
     private func makeUserSession(userID: String) -> UserSessionProtocol {
+        let overrides = ClientProxyMockConfiguration.Overrides()
+        overrides.joinedRoomIDs = roomJoinedMemberIDs.contains(userID) ? [roomID] : []
         let clientProxy = ClientProxyMock(.init(userID: userID,
                                                 deviceID: "\(userID)-device-id",
-                                                roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded([RoomSummary].mockRooms + .mockInvites)))))
+                                                roomSummaryProvider: RoomSummaryProviderMock(.init(state: .loaded([RoomSummary].mockRooms + .mockInvites))),
+                                                overrides: overrides))
         clientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock.invited())
         return UserSessionMock(.init(clientProxy: clientProxy))
     }
@@ -846,6 +901,7 @@ struct RootFlowCoordinatorTests {
             userSessionManager.activeSession = userSession
         }
         
+        sessionsSubject.send(sessionsSubject.value + [userSession])
         userSessionManagerCallbacks.send(.didRestoreSession(userID: userID))
     }
 }
