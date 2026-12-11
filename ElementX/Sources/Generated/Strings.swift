@@ -192,6 +192,8 @@ internal nonisolated enum L10n {
   internal static var a11yStateExpanded: String { return L10n.tr("Localizable", "a11y_state_expanded") }
   /// Status
   internal static var a11yStatus: String { return L10n.tr("Localizable", "a11y_status") }
+  /// Jumped to newest message
+  internal static var a11yTimelineJumpedToBottom: String { return L10n.tr("Localizable", "a11y_timeline_jumped_to_bottom") }
   /// Tombstoned room
   internal static var a11yTombstonedRoom: String { return L10n.tr("Localizable", "a11y_tombstoned_room") }
   /// User menu
@@ -610,6 +612,8 @@ internal nonisolated enum L10n {
   internal static var commonFileDeleted: String { return L10n.tr("Localizable", "common_file_deleted") }
   /// File saved
   internal static var commonFileSaved: String { return L10n.tr("Localizable", "common_file_saved") }
+  /// Forever
+  internal static var commonForever: String { return L10n.tr("Localizable", "common_forever") }
   /// Forward message
   internal static var commonForwardMessage: String { return L10n.tr("Localizable", "common_forward_message") }
   /// Forward to
@@ -3068,6 +3072,8 @@ internal nonisolated enum L10n {
   internal static var screenRoomDetailsLeaveRoomTitle: String { return L10n.tr("Localizable", "screen_room_details_leave_room_title") }
   /// Media and files
   internal static var screenRoomDetailsMediaGalleryTitle: String { return L10n.tr("Localizable", "screen_room_details_media_gallery_title") }
+  /// Message retention
+  internal static var screenRoomDetailsMessageRetentionTitle: String { return L10n.tr("Localizable", "screen_room_details_message_retention_title") }
   /// Custom
   internal static var screenRoomDetailsNotificationModeCustom: String { return L10n.tr("Localizable", "screen_room_details_notification_mode_custom") }
   /// Default
