@@ -21,6 +21,7 @@ nonisolated enum HTMLFixtures: String, CaseIterable {
     case orderedList
     case details
     case table
+    case wideTable
     
     var rawValue: String {
         switch self {
@@ -141,6 +142,11 @@ nonisolated enum HTMLFixtures: String, CaseIterable {
             <tr><td colspan="2"><s>Away</s> Back from lunch.</td></tr>\
             <tr><td><b>Bob</b></td><td></td><td>Missing a status.</td></tr></tbody></table>\
             Text after the table
+            """
+        case .wideTable:
+            """
+            <table><tr><th>Identifier</th><th>Homeserver</th><th>Display name</th><th>Device</th><th>Last seen</th></tr>\
+            <tr><td><code>@alice:matrix.org</code></td><td>matrix.org</td><td>Alice</td><td>iPhone</td><td>Yesterday</td></tr></table>
             """
         }
     }

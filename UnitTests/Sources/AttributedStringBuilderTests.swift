@@ -284,28 +284,74 @@ struct AttributedStringBuilderTests {
         #expect(attributedString.formattedComponents.map(\.type) == [.details(summary: L10n.a11yViewDetails)])
     }
     
-    @Test("A table is parsed row by row into tab separated cells that know their position in the grid")
+    @Test("A table is split into its own component with a cell per position in the grid, readable as plain text")
     func table() throws {
         let attributedString = try #require(attributedStringBuilder.fromHTML(HTMLFixtures.table.rawValue), "Could not build the attributed string")
         
         let longNote = "A much longer note that should wrap onto multiple lines once it gets too wide for a single cell."
         #expect(String(attributedString.characters) == "Text before the table\nTeam status\nName\tStatus\tNotes\nAlice\tonline\t\(longNote)\nAway Back from lunch.\nBob\t\tMissing a status.\nText after the table")
         
+        let components = attributedString.formattedComponents
+        #expect(components.count == 3)
+        #expect(components.first?.type == .plainText)
         // The caption is shown as text before the table.
-        let tableRun = try #require(attributedString.runs[\.table].first { $0.0 != nil }, "Expected a table")
-        #expect(String(attributedString[tableRun.1].characters).hasPrefix("Name"))
-        // The empty cell has no content to hold an attribute.
-        #expect(tableRun.0?.emptyCells == [TableCellAttribute.Value(row: 3, column: 1)])
+        #expect(components.first.map { String($0.attributedString.characters) } == "Text before the table\nTeam status")
+        #expect(components.last?.type == .plainText)
         
-        let cells = attributedString.runs[\.tableCell].compactMap(\.0).map { [$0.row, $0.column, $0.rowSpan, $0.columnSpan] }
-        #expect(cells == [[0, 0, 1, 1], [0, 1, 1, 1], [0, 2, 1, 1],
-                          [1, 0, 2, 1], [1, 1, 1, 1], [1, 2, 1, 1],
-                          [2, 1, 1, 2],
-                          [3, 0, 1, 1], [3, 2, 1, 1]])
+        guard case .table(let cells) = components[1].type else {
+            Issue.record("Expected a table component.")
+            return
+        }
         
-        // Rebuilding the same HTML gives an identical string.
+        #expect(cells.map { String($0.text.characters) } == ["Name", "Status", "Notes",
+                                                             "Alice", "online", longNote,
+                                                             "Away Back from lunch.",
+                                                             "Bob", "", "Missing a status."])
+        #expect(cells.map { [$0.position.row, $0.position.column, $0.position.rowSpan, $0.position.columnSpan] } == [[0, 0, 1, 1], [0, 1, 1, 1], [0, 2, 1, 1],
+                                                                                                                     [1, 0, 2, 1], [1, 1, 1, 1], [1, 2, 1, 1],
+                                                                                                                     [2, 1, 1, 2],
+                                                                                                                     [3, 0, 1, 1], [3, 1, 1, 1], [3, 2, 1, 1]])
+        // Mentions stay as plain links as `Text` can't render pills.
+        #expect(cells[3].text.runs.first?.link != nil)
+        #expect(cells[3].text.runs.first?.suppressedAttachment == nil)
+        // UIKit attributes are converted for `Text`.
+        #expect(cells[0].text.runs.first?.inlinePresentationIntent == .stronglyEmphasized)
+        #expect(cells[4].text.runs.first?.inlinePresentationIntent == .code)
+        #expect(cells[4].text.runs.first?.uiKit.font == nil)
+        #expect(cells[4].text.runs.first?.swiftUI.backgroundColor != nil)
+        #expect(cells[6].text.runs.first?.swiftUI.strikethroughStyle != nil)
+        
+        // Rebuilding the same HTML gives an identical component.
         AttributedStringBuilder.invalidateCaches()
-        #expect(attributedStringBuilder.fromHTML(HTMLFixtures.table.rawValue) == attributedString)
+        let rebuiltString = try #require(attributedStringBuilder.fromHTML(HTMLFixtures.table.rawValue), "Could not rebuild the attributed string")
+        #expect(rebuiltString.formattedComponents == components)
+    }
+    
+    @Test("Superscript, subscript and underlined table cells keep their formatting for `Text`")
+    func tableCellFormatting() throws {
+        let htmlString = "<table><tr><td>x<sup>2</sup></td><td>x<sub>i</sub></td><td><u>Underlined</u></td></tr></table>"
+        
+        let attributedString = try #require(attributedStringBuilder.fromHTML(htmlString), "Could not build the attributed string")
+        
+        guard case .table(let cells) = attributedString.formattedComponents.first?.type else {
+            Issue.record("Expected a table component.")
+            return
+        }
+        
+        #expect(cells[0].text.runs.last?.swiftUI.baselineOffset ?? 0 > 0)
+        #expect(cells[0].text.runs.last?.swiftUI.font != nil)
+        #expect(cells[1].text.runs.last?.swiftUI.baselineOffset ?? 0 < 0)
+        #expect(cells[2].text.runs.first?.swiftUI.underlineStyle != nil)
+    }
+    
+    @Test("A table inside a blockquote is flattened into the blockquote")
+    func tableInBlockquote() throws {
+        let htmlString = "<blockquote><table><tr><td>A</td><td>B</td></tr></table></blockquote>"
+        
+        let attributedString = try #require(attributedStringBuilder.fromHTML(htmlString), "Could not build the attributed string")
+        
+        #expect(String(attributedString.characters) == "A\tB")
+        #expect(attributedString.formattedComponents.map(\.type) == [.blockquote])
     }
     
     @Test("Table cells ignore the whitespace around their content and show the summary of any details")

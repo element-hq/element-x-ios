@@ -217,6 +217,8 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
             case "blockquote":
                 content = attributedString(element: childElement, documentBody: documentBody, preserveFormatting: preserveFormatting, listTag: listTag, listIndex: &childIndex, indentLevel: indentLevel)
                 content.addAttribute(.MatrixBlockquote, value: true, range: NSRange(location: 0, length: content.length))
+                // Nested tables are flattened into the blockquote's text.
+                content.removeAttribute(.MatrixTable, range: NSRange(location: 0, length: content.length))
                 
             case "details":
                 // Pull the summary out of the tree so that it isn't rendered inline with the content,
@@ -233,6 +235,8 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
                 // Browsers fall back to a default title when the summary is missing, match them.
                 let title = summary.isEmpty ? L10n.a11yViewDetails : summary
                 content.addAttribute(.MatrixDetails, value: title, range: NSRange(location: 0, length: content.length))
+                // Nested tables are flattened into the details' text.
+                content.removeAttribute(.MatrixTable, range: NSRange(location: 0, length: content.length))
                 
             case "code", "pre":
                 let isCodeBlock = tag == "pre"
