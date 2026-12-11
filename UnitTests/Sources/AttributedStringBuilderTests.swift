@@ -284,6 +284,77 @@ struct AttributedStringBuilderTests {
         #expect(attributedString.formattedComponents.map(\.type) == [.details(summary: L10n.a11yViewDetails)])
     }
     
+    @Test("A table is parsed row by row into tab separated cells that know their position in the grid")
+    func table() throws {
+        let attributedString = try #require(attributedStringBuilder.fromHTML(HTMLFixtures.table.rawValue), "Could not build the attributed string")
+        
+        let longNote = "A much longer note that should wrap onto multiple lines once it gets too wide for a single cell."
+        #expect(String(attributedString.characters) == "Text before the table\nTeam status\nName\tStatus\tNotes\nAlice\tonline\t\(longNote)\nAway Back from lunch.\nBob\t\tMissing a status.\nText after the table")
+        
+        // The caption is shown as text before the table.
+        let tableRun = try #require(attributedString.runs[\.table].first { $0.0 != nil }, "Expected a table")
+        #expect(String(attributedString[tableRun.1].characters).hasPrefix("Name"))
+        // The empty cell has no content to hold an attribute.
+        #expect(tableRun.0?.emptyCells == [TableCellAttribute.Value(row: 3, column: 1)])
+        
+        let cells = attributedString.runs[\.tableCell].compactMap(\.0).map { [$0.row, $0.column, $0.rowSpan, $0.columnSpan] }
+        #expect(cells == [[0, 0, 1, 1], [0, 1, 1, 1], [0, 2, 1, 1],
+                          [1, 0, 2, 1], [1, 1, 1, 1], [1, 2, 1, 1],
+                          [2, 1, 1, 2],
+                          [3, 0, 1, 1], [3, 2, 1, 1]])
+        
+        // Rebuilding the same HTML gives an identical string.
+        AttributedStringBuilder.invalidateCaches()
+        #expect(attributedStringBuilder.fromHTML(HTMLFixtures.table.rawValue) == attributedString)
+    }
+    
+    @Test("Table cells ignore the whitespace around their content and show the summary of any details")
+    func tableCellContent() throws {
+        let htmlString = "<table><tr><td>\n  Alice\n</td><td><details><summary>Logs</summary>Trace</details></td></tr></table>"
+        
+        let attributedString = try #require(attributedStringBuilder.fromHTML(htmlString), "Could not build the attributed string")
+        
+        #expect(String(attributedString.characters) == "Alice\tLogs\nTrace")
+        #expect(attributedString.runs[\.details].allSatisfy { $0.0 == nil })
+    }
+    
+    @Test("Empty table cells and the gaps in short rows are kept as empty cells, while rows without any cells are dropped")
+    func tableEmptyCells() throws {
+        let htmlString = "<table><tr><td>A</td><td>B</td></tr><tr></tr><tr><td></td></tr><tr><td>C</td></tr></table>"
+        
+        let attributedString = try #require(attributedStringBuilder.fromHTML(htmlString), "Could not build the attributed string")
+        
+        let table = try #require(attributedString.runs[\.table].compactMap(\.0).first, "Expected a table")
+        #expect(table.emptyCells == [TableCellAttribute.Value(row: 1, column: 0),
+                                     TableCellAttribute.Value(row: 1, column: 1),
+                                     TableCellAttribute.Value(row: 2, column: 1)])
+    }
+    
+    @Test("A table with more than 32 rows or columns is left as plain text",
+          arguments: [(rowCount: 32, columnCount: 32, isTable: true),
+                      (rowCount: 33, columnCount: 1, isTable: false),
+                      (rowCount: 1, columnCount: 33, isTable: false)])
+    func tableSizeLimit(rowCount: Int, columnCount: Int, isTable: Bool) throws {
+        let row = "<tr>" + String(repeating: "<td>A</td>", count: columnCount) + "</tr>"
+        let htmlString = "<table>" + String(repeating: row, count: rowCount) + "</table>"
+        
+        let attributedString = try #require(attributedStringBuilder.fromHTML(htmlString), "Could not build the attributed string")
+        
+        #expect(attributedString.runs[\.table].contains { $0.0 != nil } == isTable)
+        #expect(attributedString.runs[\.tableCell].contains { $0.0 != nil } == isTable)
+    }
+    
+    @Test("A cell spanning past the column limit leaves the table as plain text")
+    func tableSpanTooLarge() throws {
+        let htmlString = "<table><tr><td colspan=\"1000\">A</td></tr><tr><td>B</td></tr><tr><td>C</td></tr></table>"
+        
+        let attributedString = try #require(attributedStringBuilder.fromHTML(htmlString), "Could not build the attributed string")
+        
+        #expect(String(attributedString.characters) == "A\nB\nC")
+        #expect(attributedString.runs[\.table].allSatisfy { $0.0 == nil })
+        #expect(attributedString.runs[\.tableCell].allSatisfy { $0.0 == nil })
+    }
+    
     @Test
     func singleBlockquote() throws {
         let htmlString = "<blockquote>Blockquote</blockquote><p>Another paragraph</p>"

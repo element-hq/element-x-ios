@@ -86,6 +86,30 @@ enum DetailsAttribute: AttributedStringKey {
     static let name = "MXDetailsAttribute"
 }
 
+/// Marks the content of a `<table>` element.
+enum TableAttribute: AttributedStringKey {
+    struct Value: Hashable {
+        /// The table's index within the message, so adjacent tables don't get merged into a single run.
+        let index: Int
+        /// Cells without any content to hold a ``TableCellAttribute``, including the gaps left by short rows.
+        let emptyCells: [TableCellAttribute.Value]
+    }
+    
+    static let name = "MXTableAttribute"
+}
+
+/// Marks the content of a single table cell with its position in the table.
+enum TableCellAttribute: AttributedStringKey {
+    struct Value: Hashable {
+        let row: Int
+        let column: Int
+        var rowSpan = 1
+        var columnSpan = 1
+    }
+    
+    static let name = "MXTableCellAttribute"
+}
+
 enum CodeBlockAttribute: AttributedStringKey {
     typealias Value = Bool
     static let name = "MXCodeBlockAttribute"
@@ -100,6 +124,8 @@ nonisolated extension AttributeScopes {
     struct ElementXAttributes: AttributeScope {
         let blockquote: BlockquoteAttribute
         let details: DetailsAttribute
+        let table: TableAttribute
+        let tableCell: TableCellAttribute
         
         let userID: UserIDAttribute
         // periphery:ignore - required to make NSAttributedString to AttributedString conversion even if not used directly
