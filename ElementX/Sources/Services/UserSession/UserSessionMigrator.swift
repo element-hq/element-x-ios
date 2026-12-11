@@ -33,13 +33,6 @@ struct UserSessionMigrator: UserSessionMigratorProtocol {
         
         MXLog.info("Migrating user session from \(oldVersion)")
         
-        // Vacuuming can outlast a background task, getting the app killed before the migrations below run.
-        if appMediator.appState != .background {
-            MXLog.info("Performing client store optimizations.")
-            await userSession.clientProxy.optimizeStores()
-            MXLog.info("Finished optimizing client stores.")
-        }
-        
         if oldVersion < Version(1, 6, 0) {
             MXLog.info("Migrating to v1.6.0, marking identity confirmation onboarding as ran.")
             userSession.userSettings.account.hasRunIdentityConfirmationOnboarding = true
