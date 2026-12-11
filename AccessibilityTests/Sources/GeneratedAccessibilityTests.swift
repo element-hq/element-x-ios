@@ -803,6 +803,10 @@ extension AccessibilityTests {
         try await performAccessibilityAudit(named: "SwipeRightAction_Previews")
     }
 
+    func testTableLayout() async throws {
+        try await performAccessibilityAudit(named: "TableLayout_Previews")
+    }
+
     func testTextRoomTimelineView() async throws {
         try await performAccessibilityAudit(named: "TextRoomTimelineView_Previews")
     }
