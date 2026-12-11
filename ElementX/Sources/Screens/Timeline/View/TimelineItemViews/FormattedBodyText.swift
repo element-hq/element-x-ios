@@ -96,6 +96,10 @@ struct FormattedBodyText: View {
                                 UIPasteboard.general.string = component.attributedString.string
                             }
                         }
+                case .table(let cells):
+                    TableView(cells: cells)
+                        .padding(.horizontal, 4)
+                        .timelineBubbleLayoutSize(.natural)
                 case .details(let summary):
                     DetailsView(summary: summary, attributedString: component.attributedString)
                         .padding(.horizontal, 4)
@@ -121,7 +125,7 @@ struct FormattedBodyText: View {
                     CodeBlockView(attributedString: component.attributedString, mode: .layout)
                         .timelineBubbleLayoutSize(.bubbleWidth(mode: .layout))
                         .hidden()
-                case .details, .plainText:
+                case .details, .plainText, .table:
                     EmptyView()
                 }
             }
@@ -219,6 +223,103 @@ struct FormattedBodyText: View {
             .padding(.horizontal, 4)
         }
     }
+    
+    /// The view used to render a table component. Like a browser, the columns shrink to fit their content, wrapping
+    /// it when there isn't enough space, and the table only scrolls horizontally when even that isn't enough.
+    private struct TableView: View {
+        let cells: [AttributedStringBuilderComponent.TableCell]
+        
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+        @Environment(\.legibilityWeight) private var legibilityWeight
+        
+        private let cellHorizontalPadding: CGFloat = 8
+        
+        var body: some View {
+            // Measured once here as both layouts below need them.
+            let minimumWidths = cells.map { minimumWidth(of: $0.text) }
+            
+            // The table's ideal width is the narrowest it can be, so it only scrolls when that doesn't fit.
+            ViewThatFits(in: .horizontal) {
+                table(minimumWidths: minimumWidths)
+                
+                ScrollView(.horizontal) {
+                    table(minimumWidths: minimumWidths)
+                }
+                .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+                .scrollIndicatorsFlash(onAppear: true)
+            }
+        }
+        
+        private func table(minimumWidths: [CGFloat]) -> some View {
+            // The spacing lets the background show through as the cell borders.
+            TableLayout(spacing: 1) {
+                ForEach(cells.indices, id: \.self) { index in
+                    let position = cells[index].position
+                    cell(cells[index].text, isStriped: !position.row.isMultiple(of: 2), minimumWidth: minimumWidths[index])
+                        .tableCell(row: position.row, column: position.column, rowSpan: position.rowSpan, columnSpan: position.columnSpan)
+                }
+            }
+            .padding(1)
+            .background(.compound.borderInteractiveSecondary)
+        }
+        
+        private func cell(_ text: AttributedString, isStriped: Bool, minimumWidth: CGFloat) -> some View {
+            Text(text)
+                .font(.compound.bodyMD)
+                .foregroundStyle(.compound.textPrimary)
+                .padding(.horizontal, cellHorizontalPadding)
+                .padding(.vertical, 6)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .background(isStriped ? Color.compound.bgSubtleSecondary : .compound.bgCanvasDefault)
+                .tableCellMinimumWidth(minimumWidth + 2 * cellHorizontalPadding)
+        }
+        
+        /// The width of the widest segment of the text that can't be wrapped, measured with the same
+        /// line breaking rules that `Text` uses. Narrower than this and `Text` would break up words.
+        private func minimumWidth(of text: AttributedString) -> CGFloat {
+            let traitCollection = UITraitCollection { traits in
+                traits.preferredContentSizeCategory = UIContentSizeCategory(dynamicTypeSize)
+                traits.legibilityWeight = legibilityWeight == .bold ? .bold : .regular
+            }
+            // Matches Compound's bodyMD.
+            let baseFont = UIFont.preferredFont(forTextStyle: .subheadline, compatibleWith: traitCollection)
+            
+            let string = NSMutableAttributedString()
+            for run in text.runs {
+                string.append(NSAttributedString(string: String(text[run.range].characters),
+                                                 attributes: [.font: font(baseFont, for: run.inlinePresentationIntent)]))
+            }
+            
+            let tokenizer = CFStringTokenizerCreate(nil, string.string as CFString, CFRange(location: 0, length: string.length), kCFStringTokenizerUnitLineBreak, nil)
+            var width: CGFloat = 0
+            while CFStringTokenizerAdvanceToNextToken(tokenizer) != [] {
+                let range = CFStringTokenizerGetCurrentTokenRange(tokenizer)
+                let segment = string.attributedSubstring(from: NSRange(location: range.location, length: range.length))
+                // Trailing whitespace hangs off the end of a wrapped line so doesn't need to fit.
+                let trimmedLength = segment.string.lastIndex { !$0.isWhitespace }.map { segment.string[...$0].utf16.count } ?? 0
+                width = max(width, segment.attributedSubstring(from: NSRange(location: 0, length: trimmedLength)).size().width)
+            }
+            
+            // Rounded up with a point to spare as measuring with UIKit may not exactly match `Text`.
+            return width.rounded(.up) + 1
+        }
+        
+        private func font(_ baseFont: UIFont, for intent: InlinePresentationIntent?) -> UIFont {
+            guard let intent else { return baseFont }
+            
+            var descriptor = baseFont.fontDescriptor
+            if intent.contains(.code) {
+                descriptor = descriptor.withDesign(.monospaced) ?? descriptor
+            }
+            
+            var traits = descriptor.symbolicTraits
+            if intent.contains(.stronglyEmphasized) { traits.insert(.traitBold) }
+            if intent.contains(.emphasized) { traits.insert(.traitItalic) }
+            descriptor = descriptor.withSymbolicTraits(traits) ?? descriptor
+            
+            return UIFont(descriptor: descriptor, size: 0)
+        }
+    }
 }
 
 // MARK: - Previews
@@ -260,6 +361,7 @@ struct FormattedBodyText_Previews: PreviewProvider, TestablePreview {
         <pre><code>B</code></pre>
         <p>C</p>
         <details><summary>D</summary><p>E</p></details>
+        <table><tr><td>F</td></tr></table>
         """
         
         if let attributedString = attributedStringBuilder.fromHTML(html) {

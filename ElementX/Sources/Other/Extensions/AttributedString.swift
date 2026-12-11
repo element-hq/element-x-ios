@@ -6,7 +6,7 @@
 // Please see LICENSE files in the repository root for full details.
 //
 
-import Foundation
+import SwiftUI
 
 nonisolated extension AttributedString {
     /// faster than doing `String(characters)`: https://forums.swift.org/t/attributedstring-to-string/61667
@@ -17,11 +17,12 @@ nonisolated extension AttributedString {
     var formattedComponents: [AttributedStringBuilderComponent] {
         var components = [AttributedStringBuilderComponent]()
         
-        for run in runs[\.blockquote, \.codeBlock, \.details] {
+        for run in runs[\.blockquote, \.codeBlock, \.details, \.table] {
             let isBlockquote = run.0 != nil
             let isCodeBlock = run.1 != nil
             let details = run.2
-            var attributedString = AttributedString(self[run.3])
+            let table = run.3
+            var attributedString = AttributedString(self[run.4])
             
             // Remove trailing new lines if any
             if attributedString.characters.last?.isNewline ?? false,
@@ -29,14 +30,16 @@ nonisolated extension AttributedString {
                 attributedString.removeSubrange(range)
             }
             
-            let componentType: AttributedStringBuilderComponent.ComponentType = switch (details, isBlockquote, isCodeBlock) {
-            case (.some(let summary), _, _):
+            let componentType: AttributedStringBuilderComponent.ComponentType = switch (details, isBlockquote, isCodeBlock, table) {
+            case (.some(let summary), _, _, _):
                 .details(summary: summary)
-            case (_, true, _):
+            case (_, true, _, _):
                 .blockquote
-            case (_, false, true):
+            case (_, false, true, _):
                 .codeBlock
-            case (_, false, false):
+            case (_, false, false, .some(let table)):
+                .table(cells: attributedString.tableCells(of: table))
+            case (_, false, false, .none):
                 .plainText
             }
             
@@ -47,6 +50,52 @@ nonisolated extension AttributedString {
         }
         
         return components
+    }
+    
+    /// The cells of a table in reading order, converted for rendering with `Text`.
+    private func tableCells(of table: TableAttribute.Value) -> [AttributedStringBuilderComponent.TableCell] {
+        var cells = table.emptyCells.map { AttributedStringBuilderComponent.TableCell(position: $0, text: AttributedString()) }
+        
+        for run in runs[\.tableCell] {
+            guard let position = run.0 else { continue }
+            cells.append(AttributedStringBuilderComponent.TableCell(position: position, text: AttributedString(self[run.1]).convertedForText))
+        }
+        
+        return cells.sorted { ($0.position.row, $0.position.column) < ($1.position.row, $1.position.column) }
+    }
+    
+    /// `Text` ignores UIKit attributes, so this converts the ones that the builder sets. Fonts become
+    /// presentation intents so the view's Compound font and Dynamic Type still apply.
+    private var convertedForText: AttributedString {
+        var text = self
+        
+        for run in runs {
+            if let font = run.uiKit.font {
+                let traits = font.fontDescriptor.symbolicTraits
+                var intent = InlinePresentationIntent()
+                if traits.contains(.traitBold) { intent.insert(.stronglyEmphasized) }
+                if traits.contains(.traitItalic) { intent.insert(.emphasized) }
+                if traits.contains(.traitMonoSpace) { intent.insert(.code) }
+                text[run.range].inlinePresentationIntent = intent.isEmpty ? nil : intent
+                text[run.range].uiKit.font = nil
+                // Superscript and subscript need their smaller font.
+                if let baselineOffset = run.uiKit.baselineOffset {
+                    text[run.range].swiftUI.font = .system(size: font.pointSize)
+                    text[run.range].swiftUI.baselineOffset = baselineOffset
+                }
+            }
+            if let backgroundColor = run.uiKit.backgroundColor {
+                text[run.range].swiftUI.backgroundColor = Color(uiColor: backgroundColor)
+            }
+            if let underlineStyle = run.uiKit.underlineStyle {
+                text[run.range].swiftUI.underlineStyle = Text.LineStyle(nsUnderlineStyle: underlineStyle)
+            }
+            if let strikethroughStyle = run.uiKit.strikethroughStyle {
+                text[run.range].swiftUI.strikethroughStyle = Text.LineStyle(nsUnderlineStyle: strikethroughStyle)
+            }
+        }
+        
+        return text
     }
     
     /// Replaces the specified placeholder with the supplied attributed string.
