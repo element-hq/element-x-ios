@@ -74,10 +74,10 @@ struct RoomDetailsScreenViewState: BindableState {
     var reportRoomEnabled = false
     var hasImagePacks = false
     
-    var additionalSecurityRows: AnyView?
+    var supplementarySecurityRows: AnyView?
     
-    var hasAdditionalSecurityRows: Bool {
-        additionalSecurityRows != nil
+    var hasSupplementarySecurityRows: Bool {
+        supplementarySecurityRows != nil
     }
     
     var canSeeKnockingRequests: Bool {

@@ -161,7 +161,7 @@ protocol JoinedRoomProxyProtocol: RoomProxyProtocol {
     
     // MARK: - Retention
     
-    var effectiveRetentionMaxLifetimePublisher: AnyPublisher<TimeInterval?, Never> { get }
+    var effectiveRetentionMaxLifetimePublisher: AnyPublisher<Duration?, Never> { get }
     
     // MARK: - Element Call
     

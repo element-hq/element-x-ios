@@ -16,14 +16,14 @@ enum DurationFormatter {
     }
     
     /// Durations can come from the server unvalidated, so keep them within 1 second and 1000 years before converting to `Int`.
-    private static let maximumSeconds: TimeInterval = 1000 * 365 * 24 * 60 * 60
+    private static let maximumDuration: Duration = .seconds(1000 * 365 * 24 * 60 * 60)
     
     /// Formats a duration in the biggest of the given units that divides it exactly.
     /// - Parameters:
-    ///   - duration: The duration in seconds.
+    ///   - duration: The duration to format.
     ///   - units: The units to choose from. When none of them divides the duration exactly,
     ///   it's rounded up in the smallest one.
-    static func string(for duration: TimeInterval, in units: [Unit] = Unit.allCases) -> String {
+    static func string(for duration: Duration, in units: [Unit] = Unit.allCases) -> String {
         let seconds = wholeSeconds(duration)
         let units = Unit.allCases.filter(units.contains)
         
@@ -37,9 +37,9 @@ enum DurationFormatter {
     
     // MARK: - Private
     
-    private static func wholeSeconds(_ duration: TimeInterval) -> Int {
-        guard !duration.isNaN else { return 1 }
-        return Int(min(max(duration, 1), maximumSeconds).rounded(.up))
+    private static func wholeSeconds(_ duration: Duration) -> Int {
+        let (seconds, attoseconds) = min(max(duration, .seconds(1)), maximumDuration).components
+        return Int(seconds) + (attoseconds > 0 ? 1 : 0)
     }
 }
 

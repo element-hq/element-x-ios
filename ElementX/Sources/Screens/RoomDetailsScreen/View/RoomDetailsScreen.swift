@@ -290,9 +290,9 @@ struct RoomDetailsScreen: View {
     
     @ViewBuilder
     private var securitySection: some View {
-        if context.viewState.isEncrypted || context.viewState.hasAdditionalSecurityRows {
+        if context.viewState.isEncrypted || context.viewState.hasSupplementarySecurityRows {
             Section {
-                context.viewState.additionalSecurityRows
+                context.viewState.supplementarySecurityRows
                 
                 if context.viewState.isEncrypted {
                     ListRow(label: .default(title: L10n.screenRoomDetailsEncryptionEnabledTitle,

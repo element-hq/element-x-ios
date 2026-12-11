@@ -274,10 +274,10 @@ class RoomDetailsScreenViewModel: RoomDetailsScreenViewModelType, RoomDetailsScr
             }
             .store(in: &cancellables)
         
-        userSession.userHooks.roomDetailsScreenHook.additionalSecurityRowsPublisher(roomProxy: roomProxy)
+        userSession.userHooks.roomDetailsScreenHook.supplementarySecurityRowsPublisher(roomProxy: roomProxy)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] rows in
-                self?.state.additionalSecurityRows = rows
+                self?.state.supplementarySecurityRows = rows
             }
             .store(in: &cancellables)
     }

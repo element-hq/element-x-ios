@@ -10,12 +10,12 @@ import SwiftUI
 
 nonisolated protocol RoomDetailsScreenHookProtocol: Sendable {
     @MainActor func update(_ viewState: RoomDetailsScreenViewState) -> RoomDetailsScreenViewState
-    @MainActor func additionalSecurityRowsPublisher(roomProxy: JoinedRoomProxyProtocol) -> AnyPublisher<AnyView?, Never>
+    @MainActor func supplementarySecurityRowsPublisher(roomProxy: JoinedRoomProxyProtocol) -> AnyPublisher<AnyView?, Never>
 }
 
 @MainActor
 extension RoomDetailsScreenHookProtocol {
-    func additionalSecurityRowsPublisher(roomProxy: JoinedRoomProxyProtocol) -> AnyPublisher<AnyView?, Never> {
+    func supplementarySecurityRowsPublisher(roomProxy: JoinedRoomProxyProtocol) -> AnyPublisher<AnyView?, Never> {
         Just(nil).eraseToAnyPublisher()
     }
 }

@@ -282,7 +282,7 @@ class LocationSharingScreenViewModel: LocationSharingScreenViewModelType, Locati
                                      .seconds(60 * 60 * 8)] // 8 hours
         
         let durationButtons: [AlertInfo<LocationSharingViewAlert>.AlertButton] = durations.map { duration in
-            .init(title: DurationFormatter.string(for: duration.seconds, in: [.hour, .minute])) { [weak self] in
+            .init(title: DurationFormatter.string(for: duration, in: [.hour, .minute])) { [weak self] in
                 Task { [weak self] in await self?.startLiveLocationSharingInRoom(duration: duration) }
             }
         }

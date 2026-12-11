@@ -75,12 +75,12 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
         knockRequestsStateSubject.asCurrentValuePublisher()
     }
     
-    var effectiveRetentionMaxLifetimePublisher: AnyPublisher<TimeInterval?, Never> {
+    var effectiveRetentionMaxLifetimePublisher: AnyPublisher<Duration?, Never> {
         Deferred { [room] in
             // The outer optional is nil until the SDK delivers its first value, which may itself be nil.
-            let maxLifetimeSubject = CurrentValueSubject<TimeInterval??, Never>(nil)
+            let maxLifetimeSubject = CurrentValueSubject<Duration??, Never>(nil)
             let taskHandle = room.subscribeToEffectiveRetention(listener: SDKListener.onMainActor { policy in
-                maxLifetimeSubject.send(.some(policy?.maxLifetime))
+                maxLifetimeSubject.send(.some(policy?.maxLifetime.flatMap(Self.duration(seconds:))))
             })
             
             return maxLifetimeSubject
@@ -879,4 +879,11 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
                                                       .policyRuleUser]
         return .exclude(stateEventFilters.map { TimelineEventCondition.eventType($0) })
     }()
+    
+    private static func duration(seconds: TimeInterval) -> Duration? {
+        guard seconds.isFinite else { return nil }
+        // Server values are unvalidated, so keep them well within the Int64 whole seconds a Duration's components hold.
+        let maximumSeconds = 1e18
+        return .seconds(min(max(seconds, -maximumSeconds), maximumSeconds))
+    }
 }
