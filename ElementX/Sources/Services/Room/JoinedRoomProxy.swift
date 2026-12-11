@@ -759,7 +759,7 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
     // MARK: - Private
     
     private func subscribeToMemberChanges() {
-        memberChangesObservationToken = room.subscribeToMembersChanges(listener: SDKListener.onMainActor { [weak self] in
+        memberChangesObservationToken = room.subscribeToMembersUpdates(listener: SDKListener.onMainActor { [weak self] in
             guard let self else { return }
             
             MXLog.info("Received room member changes")

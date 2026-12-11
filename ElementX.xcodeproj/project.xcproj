@@ -164,7 +164,7 @@
       "kind": "remote",
       "repository": "https://github.com/element-hq/matrix-rust-components-swift",
       "version": {
-        "version": "26.12.04",
+        "version": "26.12.11",
       },
     }, {
       "kind": "remote",
