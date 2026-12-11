@@ -1522,6 +1522,53 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
         }
     }
 
+    //MARK: - getMutualRooms
+
+    open var getMutualRoomsUserIdFromThrowableError: Error?
+    private let getMutualRoomsUserIdFromCallsCountLock = NSLock()
+    private var getMutualRoomsUserIdFromUnderlyingCallsCount = 0
+    open var getMutualRoomsUserIdFromCallsCount: Int {
+        get { getMutualRoomsUserIdFromCallsCountLock.withLock { getMutualRoomsUserIdFromUnderlyingCallsCount } }
+        set { getMutualRoomsUserIdFromCallsCountLock.withLock { getMutualRoomsUserIdFromUnderlyingCallsCount = newValue } }
+    }
+    open var getMutualRoomsUserIdFromCalled: Bool {
+        return getMutualRoomsUserIdFromCallsCount > 0
+    }
+    private let getMutualRoomsUserIdFromReceivedArgumentsLock = NSLock()
+    private var getMutualRoomsUserIdFromUnderlyingReceivedArguments: (userId: String, from: String?)?
+    open var getMutualRoomsUserIdFromReceivedArguments: (userId: String, from: String?)? {
+        get { getMutualRoomsUserIdFromReceivedArgumentsLock.withLock { getMutualRoomsUserIdFromUnderlyingReceivedArguments } }
+        set { getMutualRoomsUserIdFromReceivedArgumentsLock.withLock { getMutualRoomsUserIdFromUnderlyingReceivedArguments = newValue } }
+    }
+    private let getMutualRoomsUserIdFromReceivedInvocationsLock = NSLock()
+    private var getMutualRoomsUserIdFromUnderlyingReceivedInvocations: [(userId: String, from: String?)] = []
+    open var getMutualRoomsUserIdFromReceivedInvocations: [(userId: String, from: String?)] {
+        get { getMutualRoomsUserIdFromReceivedInvocationsLock.withLock { getMutualRoomsUserIdFromUnderlyingReceivedInvocations } }
+        set { getMutualRoomsUserIdFromReceivedInvocationsLock.withLock { getMutualRoomsUserIdFromUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let getMutualRoomsUserIdFromReturnValueLock = NSLock()
+    open var getMutualRoomsUserIdFromUnderlyingReturnValue: MutualRooms!
+    open var getMutualRoomsUserIdFromReturnValue: MutualRooms! {
+        get { getMutualRoomsUserIdFromReturnValueLock.withLock { getMutualRoomsUserIdFromUnderlyingReturnValue } }
+        set { getMutualRoomsUserIdFromReturnValueLock.withLock { getMutualRoomsUserIdFromUnderlyingReturnValue = newValue } }
+    }
+    open var getMutualRoomsUserIdFromClosure: ((String, String?) async throws -> MutualRooms)?
+
+    open override func getMutualRooms(userId: String, from: String?) async throws -> MutualRooms {
+        if let error = getMutualRoomsUserIdFromThrowableError {
+            throw error
+        }
+        getMutualRoomsUserIdFromCallsCountLock.withLock { getMutualRoomsUserIdFromUnderlyingCallsCount += 1 }
+        getMutualRoomsUserIdFromReceivedArguments = (userId: userId, from: from)
+        getMutualRoomsUserIdFromReceivedInvocationsLock.withLock { getMutualRoomsUserIdFromUnderlyingReceivedInvocations.append((userId: userId, from: from)) }
+        if let getMutualRoomsUserIdFromClosure = getMutualRoomsUserIdFromClosure {
+            return try await getMutualRoomsUserIdFromClosure(userId, from)
+        } else {
+            return getMutualRoomsUserIdFromReturnValue
+        }
+    }
+
     //MARK: - getNotificationSettings
 
     private let getNotificationSettingsCallsCountLock = NSLock()
@@ -2147,6 +2194,39 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
             return try await isLivekitRtcSupportedClosure()
         } else {
             return isLivekitRtcSupportedReturnValue
+        }
+    }
+
+    //MARK: - isMutualRoomsApiSupported
+
+    open var isMutualRoomsApiSupportedThrowableError: Error?
+    private let isMutualRoomsApiSupportedCallsCountLock = NSLock()
+    private var isMutualRoomsApiSupportedUnderlyingCallsCount = 0
+    open var isMutualRoomsApiSupportedCallsCount: Int {
+        get { isMutualRoomsApiSupportedCallsCountLock.withLock { isMutualRoomsApiSupportedUnderlyingCallsCount } }
+        set { isMutualRoomsApiSupportedCallsCountLock.withLock { isMutualRoomsApiSupportedUnderlyingCallsCount = newValue } }
+    }
+    open var isMutualRoomsApiSupportedCalled: Bool {
+        return isMutualRoomsApiSupportedCallsCount > 0
+    }
+
+    private let isMutualRoomsApiSupportedReturnValueLock = NSLock()
+    open var isMutualRoomsApiSupportedUnderlyingReturnValue: Bool!
+    open var isMutualRoomsApiSupportedReturnValue: Bool! {
+        get { isMutualRoomsApiSupportedReturnValueLock.withLock { isMutualRoomsApiSupportedUnderlyingReturnValue } }
+        set { isMutualRoomsApiSupportedReturnValueLock.withLock { isMutualRoomsApiSupportedUnderlyingReturnValue = newValue } }
+    }
+    open var isMutualRoomsApiSupportedClosure: (() async throws -> Bool)?
+
+    open override func isMutualRoomsApiSupported() async throws -> Bool {
+        if let error = isMutualRoomsApiSupportedThrowableError {
+            throw error
+        }
+        isMutualRoomsApiSupportedCallsCountLock.withLock { isMutualRoomsApiSupportedUnderlyingCallsCount += 1 }
+        if let isMutualRoomsApiSupportedClosure = isMutualRoomsApiSupportedClosure {
+            return try await isMutualRoomsApiSupportedClosure()
+        } else {
+            return isMutualRoomsApiSupportedReturnValue
         }
     }
 
@@ -13910,46 +13990,46 @@ open class RoomSDKMock: MatrixRustSDK.Room, @unchecked Sendable {
         }
     }
 
-    //MARK: - subscribeToMembersChanges
+    //MARK: - subscribeToMembersUpdates
 
-    private let subscribeToMembersChangesListenerCallsCountLock = NSLock()
-    private var subscribeToMembersChangesListenerUnderlyingCallsCount = 0
-    open var subscribeToMembersChangesListenerCallsCount: Int {
-        get { subscribeToMembersChangesListenerCallsCountLock.withLock { subscribeToMembersChangesListenerUnderlyingCallsCount } }
-        set { subscribeToMembersChangesListenerCallsCountLock.withLock { subscribeToMembersChangesListenerUnderlyingCallsCount = newValue } }
+    private let subscribeToMembersUpdatesListenerCallsCountLock = NSLock()
+    private var subscribeToMembersUpdatesListenerUnderlyingCallsCount = 0
+    open var subscribeToMembersUpdatesListenerCallsCount: Int {
+        get { subscribeToMembersUpdatesListenerCallsCountLock.withLock { subscribeToMembersUpdatesListenerUnderlyingCallsCount } }
+        set { subscribeToMembersUpdatesListenerCallsCountLock.withLock { subscribeToMembersUpdatesListenerUnderlyingCallsCount = newValue } }
     }
-    open var subscribeToMembersChangesListenerCalled: Bool {
-        return subscribeToMembersChangesListenerCallsCount > 0
+    open var subscribeToMembersUpdatesListenerCalled: Bool {
+        return subscribeToMembersUpdatesListenerCallsCount > 0
     }
-    private let subscribeToMembersChangesListenerReceivedListenerLock = NSLock()
-    private var subscribeToMembersChangesListenerUnderlyingReceivedListener: RoomMembersChangesListener?
-    open var subscribeToMembersChangesListenerReceivedListener: RoomMembersChangesListener? {
-        get { subscribeToMembersChangesListenerReceivedListenerLock.withLock { subscribeToMembersChangesListenerUnderlyingReceivedListener } }
-        set { subscribeToMembersChangesListenerReceivedListenerLock.withLock { subscribeToMembersChangesListenerUnderlyingReceivedListener = newValue } }
+    private let subscribeToMembersUpdatesListenerReceivedListenerLock = NSLock()
+    private var subscribeToMembersUpdatesListenerUnderlyingReceivedListener: RoomMembersUpdatesListener?
+    open var subscribeToMembersUpdatesListenerReceivedListener: RoomMembersUpdatesListener? {
+        get { subscribeToMembersUpdatesListenerReceivedListenerLock.withLock { subscribeToMembersUpdatesListenerUnderlyingReceivedListener } }
+        set { subscribeToMembersUpdatesListenerReceivedListenerLock.withLock { subscribeToMembersUpdatesListenerUnderlyingReceivedListener = newValue } }
     }
-    private let subscribeToMembersChangesListenerReceivedInvocationsLock = NSLock()
-    private var subscribeToMembersChangesListenerUnderlyingReceivedInvocations: [RoomMembersChangesListener] = []
-    open var subscribeToMembersChangesListenerReceivedInvocations: [RoomMembersChangesListener] {
-        get { subscribeToMembersChangesListenerReceivedInvocationsLock.withLock { subscribeToMembersChangesListenerUnderlyingReceivedInvocations } }
-        set { subscribeToMembersChangesListenerReceivedInvocationsLock.withLock { subscribeToMembersChangesListenerUnderlyingReceivedInvocations = newValue } }
+    private let subscribeToMembersUpdatesListenerReceivedInvocationsLock = NSLock()
+    private var subscribeToMembersUpdatesListenerUnderlyingReceivedInvocations: [RoomMembersUpdatesListener] = []
+    open var subscribeToMembersUpdatesListenerReceivedInvocations: [RoomMembersUpdatesListener] {
+        get { subscribeToMembersUpdatesListenerReceivedInvocationsLock.withLock { subscribeToMembersUpdatesListenerUnderlyingReceivedInvocations } }
+        set { subscribeToMembersUpdatesListenerReceivedInvocationsLock.withLock { subscribeToMembersUpdatesListenerUnderlyingReceivedInvocations = newValue } }
     }
 
-    private let subscribeToMembersChangesListenerReturnValueLock = NSLock()
-    open var subscribeToMembersChangesListenerUnderlyingReturnValue: TaskHandle!
-    open var subscribeToMembersChangesListenerReturnValue: TaskHandle! {
-        get { subscribeToMembersChangesListenerReturnValueLock.withLock { subscribeToMembersChangesListenerUnderlyingReturnValue } }
-        set { subscribeToMembersChangesListenerReturnValueLock.withLock { subscribeToMembersChangesListenerUnderlyingReturnValue = newValue } }
+    private let subscribeToMembersUpdatesListenerReturnValueLock = NSLock()
+    open var subscribeToMembersUpdatesListenerUnderlyingReturnValue: TaskHandle!
+    open var subscribeToMembersUpdatesListenerReturnValue: TaskHandle! {
+        get { subscribeToMembersUpdatesListenerReturnValueLock.withLock { subscribeToMembersUpdatesListenerUnderlyingReturnValue } }
+        set { subscribeToMembersUpdatesListenerReturnValueLock.withLock { subscribeToMembersUpdatesListenerUnderlyingReturnValue = newValue } }
     }
-    open var subscribeToMembersChangesListenerClosure: ((RoomMembersChangesListener) -> TaskHandle)?
+    open var subscribeToMembersUpdatesListenerClosure: ((RoomMembersUpdatesListener) -> TaskHandle)?
 
-    open override func subscribeToMembersChanges(listener: RoomMembersChangesListener) -> TaskHandle {
-        subscribeToMembersChangesListenerCallsCountLock.withLock { subscribeToMembersChangesListenerUnderlyingCallsCount += 1 }
-        subscribeToMembersChangesListenerReceivedListener = listener
-        subscribeToMembersChangesListenerReceivedInvocationsLock.withLock { subscribeToMembersChangesListenerUnderlyingReceivedInvocations.append(listener) }
-        if let subscribeToMembersChangesListenerClosure = subscribeToMembersChangesListenerClosure {
-            return subscribeToMembersChangesListenerClosure(listener)
+    open override func subscribeToMembersUpdates(listener: RoomMembersUpdatesListener) -> TaskHandle {
+        subscribeToMembersUpdatesListenerCallsCountLock.withLock { subscribeToMembersUpdatesListenerUnderlyingCallsCount += 1 }
+        subscribeToMembersUpdatesListenerReceivedListener = listener
+        subscribeToMembersUpdatesListenerReceivedInvocationsLock.withLock { subscribeToMembersUpdatesListenerUnderlyingReceivedInvocations.append(listener) }
+        if let subscribeToMembersUpdatesListenerClosure = subscribeToMembersUpdatesListenerClosure {
+            return subscribeToMembersUpdatesListenerClosure(listener)
         } else {
-            return subscribeToMembersChangesListenerReturnValue
+            return subscribeToMembersUpdatesListenerReturnValue
         }
     }
 
@@ -18984,35 +19064,6 @@ open class SqliteStoreBuilderSDKMock: MatrixRustSDK.SqliteStoreBuilder, @uncheck
             return poolMaxSizePoolMaxSizeClosure(poolMaxSize)
         } else {
             return poolMaxSizePoolMaxSizeReturnValue
-        }
-    }
-
-    //MARK: - systemIsMemoryConstrained
-
-    private let systemIsMemoryConstrainedCallsCountLock = NSLock()
-    private var systemIsMemoryConstrainedUnderlyingCallsCount = 0
-    open var systemIsMemoryConstrainedCallsCount: Int {
-        get { systemIsMemoryConstrainedCallsCountLock.withLock { systemIsMemoryConstrainedUnderlyingCallsCount } }
-        set { systemIsMemoryConstrainedCallsCountLock.withLock { systemIsMemoryConstrainedUnderlyingCallsCount = newValue } }
-    }
-    open var systemIsMemoryConstrainedCalled: Bool {
-        return systemIsMemoryConstrainedCallsCount > 0
-    }
-
-    private let systemIsMemoryConstrainedReturnValueLock = NSLock()
-    open var systemIsMemoryConstrainedUnderlyingReturnValue: SqliteStoreBuilder!
-    open var systemIsMemoryConstrainedReturnValue: SqliteStoreBuilder! {
-        get { systemIsMemoryConstrainedReturnValueLock.withLock { systemIsMemoryConstrainedUnderlyingReturnValue } }
-        set { systemIsMemoryConstrainedReturnValueLock.withLock { systemIsMemoryConstrainedUnderlyingReturnValue = newValue } }
-    }
-    open var systemIsMemoryConstrainedClosure: (() -> SqliteStoreBuilder)?
-
-    open override func systemIsMemoryConstrained() -> SqliteStoreBuilder {
-        systemIsMemoryConstrainedCallsCountLock.withLock { systemIsMemoryConstrainedUnderlyingCallsCount += 1 }
-        if let systemIsMemoryConstrainedClosure = systemIsMemoryConstrainedClosure {
-            return systemIsMemoryConstrainedClosure()
-        } else {
-            return systemIsMemoryConstrainedReturnValue
         }
     }
 }

@@ -25,7 +25,7 @@ struct JoinedRoomProxyTests {
         
         setMembers([.mock(userID: "@alice:matrix.org", displayName: "Alicia")])
         let renamedMembers = deferFulfillment(roomProxy.membersPublisher.map { $0.map(\.displayName) }) { $0 == ["Alicia"] }
-        subscribedRoom.memberChangesListener.onChange()
+        subscribedRoom.membersUpdatesListener.onUpdate()
         try await renamedMembers.fulfill()
         
         let typingAfterRename = deferFulfillment(roomProxy.typingMembersPublisher) { $0 == ["Alicia"] }
@@ -45,7 +45,7 @@ struct JoinedRoomProxyTests {
         let syncedReadsBefore = room.membersFetchingGlobalProfilesCallsCount
         
         let republished = deferFailure(subscribedRoom.proxy.membersPublisher.dropFirst().map { $0.map(\.userID) }, timeout: .seconds(1)) { _ in true }
-        subscribedRoom.memberChangesListener.onChange()
+        subscribedRoom.membersUpdatesListener.onUpdate()
         try await republished.fulfill()
         
         #expect(room.membersNoSyncCallsCount == storeReadsBefore + 1)
@@ -97,7 +97,7 @@ struct JoinedRoomProxyTests {
     
     private struct SubscribedRoom {
         let proxy: JoinedRoomProxy
-        let memberChangesListener: RoomMembersChangesListener
+        let membersUpdatesListener: RoomMembersUpdatesListener
         let typingListener: TypingNotificationsListener
     }
     
@@ -125,7 +125,7 @@ struct JoinedRoomProxyTests {
         try await loadedMembers.fulfill()
         
         await waitForConfirmation("Subscribed to member changes and typing notifications", expectedCount: 2, timeout: .seconds(10)) { confirmation in
-            room.subscribeToMembersChangesListenerClosure = { _ in
+            room.subscribeToMembersUpdatesListenerClosure = { _ in
                 confirmation()
                 return TaskHandleSDKMock()
             }
@@ -137,7 +137,7 @@ struct JoinedRoomProxyTests {
         }
         
         return try SubscribedRoom(proxy: roomProxy,
-                                  memberChangesListener: #require(room.subscribeToMembersChangesListenerReceivedListener),
+                                  membersUpdatesListener: #require(room.subscribeToMembersUpdatesListenerReceivedListener),
                                   typingListener: #require(room.subscribeToTypingNotificationsListenerReceivedListener))
     }
     

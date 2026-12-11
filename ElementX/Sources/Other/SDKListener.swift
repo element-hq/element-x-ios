@@ -226,8 +226,8 @@ nonisolated extension SDKListener: CallDeclineListener where T == String {
     }
 }
 
-nonisolated extension SDKListener: RoomMembersChangesListener where T == Void {
-    func onChange() {
+nonisolated extension SDKListener: RoomMembersUpdatesListener where T == Void {
+    func onUpdate() {
         onUpdateClosure(())
     }
 }
