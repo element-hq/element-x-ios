@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "跳至底部";
 "a11y_jump_to_unread" = "跳至未讀訊息";
 "a11y_jump_to_unread_messages" = "跳到第一則未讀訊息";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "僅限提及";
 "a11y_notifications_muted" = "已關閉通知";
 "a11y_notifications_new_mentions" = "新提及";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "已折疊";
 "a11y_state_expanded" = "已展開";
 "a11y_status" = "狀態";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "墓碑聊天室";
 "a11y_user_menu" = "使用者選單";
 "a11y_video_preview" = "影片預覽";
@@ -271,6 +273,7 @@
 "common_file" = "檔案";
 "common_file_deleted" = "檔案已刪除";
 "common_file_saved" = "檔案已儲存";
+"common_forever" = "Forever";
 "common_forward_message" = "轉寄訊息";
 "common_forward_to" = "轉發至";
 "common_frequently_used" = "經常使用";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "正在離開聊天室";
 "common_leaving_space" = "離開空間";
 "common_line_copied_to_clipboard" = "行已複製到剪貼簿";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "連結已複製到剪貼簿";
 "common_link_new_device" = "連結新裝置";
 "common_live_location" = "即時位置";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "切換引用";
 "rich_text_editor_remove_link" = "移除連結";
 "rich_text_editor_unindent" = "減少縮排";
-"rich_text_editor_url_placeholder" = "連結";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "您即將登入 %@";
 "screen_advanced_settings_element_call_base_url" = "自訂 Element 通話基礎 URL";
 "screen_advanced_settings_element_call_base_url_description" = "設定 Element 通話的自訂基礎 URL。";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "離開對話";
 "screen_room_details_leave_room_title" = "離開聊天室";
 "screen_room_details_media_gallery_title" = "媒體與檔案";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "自訂";
 "screen_room_details_notification_mode_default" = "預設";
 "screen_room_details_notification_title" = "通知";
@@ -1683,7 +1688,7 @@
 "state_event_demoted_to_member" = "%1$@ 已降級為成員";
 "state_event_demoted_to_moderator" = "%1$@ 已降級為版主";
 "state_event_display_name_changed_from" = "%1$@ 將他的顯示名稱從 %2$@ 變更為 %3$@";
-"state_event_display_name_changed_from_by_you" = "您將您的顯示名稱從 %1$@1 變更為 %2$@";
+"state_event_display_name_changed_from_by_you" = "您將您的顯示名稱從 %1$@ 變更為 %2$@";
 "state_event_display_name_removed" = "%1$@ 的顯示名稱已被本人移除（原為 %2$@）";
 "state_event_display_name_removed_by_you" = "您的顯示名稱已被您移除（原為 %1$@）";
 "state_event_display_name_set" = "%1$@ 將他的顯示名稱設為 %2$@";

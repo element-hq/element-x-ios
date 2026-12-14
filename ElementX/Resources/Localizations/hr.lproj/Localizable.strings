@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Idi na dno";
 "a11y_jump_to_unread" = "Skoči na nepročitano";
 "a11y_jump_to_unread_messages" = "Skoči na prvu nepročitanu poruku.";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Samo spominjanja";
 "a11y_notifications_muted" = "Bez zvuka";
 "a11y_notifications_new_mentions" = "Nova spominjanja";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Sažeto";
 "a11y_state_expanded" = "Prošireno";
 "a11y_status" = "Stanje";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Soba označena za uklanjanje";
 "a11y_user_menu" = "Korisnički izbornik";
 "a11y_video_preview" = "Pretpregled videozapisa";
@@ -271,6 +273,7 @@
 "common_file" = "Datoteka";
 "common_file_deleted" = "Datoteka je izbrisana";
 "common_file_saved" = "Datoteka je spremljena";
+"common_forever" = "Forever";
 "common_forward_message" = "Proslijedi poruku";
 "common_forward_to" = "Proslijedi na";
 "common_frequently_used" = "Često korišteno";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Izlazak iz sobe";
 "common_leaving_space" = "Napuštanje prostora";
 "common_line_copied_to_clipboard" = "Redak je kopiran u međuspremnik";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Poveznica je kopirana u međuspremnik.";
 "common_link_new_device" = "Poveži novi uređaj";
 "common_live_location" = "Lokacija uživo";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Uključi/isključi citat";
 "rich_text_editor_remove_link" = "Ukloni poveznicu";
 "rich_text_editor_unindent" = "Poništi uvlaku";
-"rich_text_editor_url_placeholder" = "Poveznica";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Prijavit ćete se na %@";
 "screen_advanced_settings_element_call_base_url" = "Prilagođeni osnovni URL za Element Call";
 "screen_advanced_settings_element_call_base_url_description" = "Postavite prilagođeni osnovni URL za Element Call.";
@@ -706,7 +710,7 @@
 "screen_change_server_error_element_pro_required_title" = "Potreban je Element Pro";
 "screen_change_server_error_invalid_homeserver" = "Nismo mogli kontaktirati ovog davatelja računa. Provjerite jeste li ispravno unijeli URL davatelja računa. Ako je URL ispravan, obratite se administratoru davatelja računa za daljnju pomoć.";
 "screen_change_server_error_invalid_well_known" = "Poslužitelj nije dostupan zbog problema u .well-known datoteci:\n%1$@";
-"screen_change_server_error_no_sliding_sync_message" = "Odabrani davatelj usluga računa ne podržava sliding sync. Za korištenje je potrebna nadogradnja poslužitelja %1$@sliding sync.";
+"screen_change_server_error_no_sliding_sync_message" = "Odabrani davatelj usluga računa ne podržava sliding sync. Za korištenje je potrebna nadogradnja poslužitelja %1$@ sliding sync.";
 "screen_change_server_error_unauthorized_homeserver" = "%1$@ nije dopušteno povezivanje s %2$@.";
 "screen_change_server_error_unauthorized_homeserver_content" = "Ova je aplikacija konfigurirana tako da dopušta: %1$@.";
 "screen_change_server_error_unauthorized_homeserver_title" = "Davatelj usluga računa %1$@ nije dopušten.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Napusti razgovor";
 "screen_room_details_leave_room_title" = "Napusti sobu";
 "screen_room_details_media_gallery_title" = "Mediji i datoteke";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Prilagođeno";
 "screen_room_details_notification_mode_default" = "Zadano";
 "screen_room_details_notification_title" = "Obavijesti";
@@ -1744,7 +1749,7 @@
 "state_event_room_topic_changed_by_you" = "Promijenili ste temu na: %1$@";
 "state_event_room_topic_removed" = "%1$@ uklonio/la je temu sobe";
 "state_event_room_topic_removed_by_you" = "Uklonili ste temu sobe";
-"state_event_room_unban" = "%1$@ uklonio/la je zabranu pristupa za %2$@ban";
+"state_event_room_unban" = "%1$@ uklonio/la je zabranu pristupa za %2$@";
 "state_event_room_unban_by_you" = "Uklonili ste zabranu pristupa za %1$@";
 "state_event_room_unknown_membership_change" = "%1$@ napravio/la je nepoznatu promjenu u svom članstvu";
 "test_language_identifier" = "hr";

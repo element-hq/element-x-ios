@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Prejsť na spodok";
 "a11y_jump_to_unread" = "Jump to unread";
 "a11y_jump_to_unread_messages" = "Jump to first unread message";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Iba zmienky";
 "a11y_notifications_muted" = "Stlmené";
 "a11y_notifications_new_mentions" = "Nové zmienky";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Stav";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Opustená miestnosť";
 "a11y_user_menu" = "Používateľské menu";
 "a11y_video_preview" = "Video preview";
@@ -271,6 +273,7 @@
 "common_file" = "Súbor";
 "common_file_deleted" = "Súbor bol vymazaný";
 "common_file_saved" = "Súbor bol uložený";
+"common_forever" = "Forever";
 "common_forward_message" = "Preposlať správu";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "Často používané";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Opustenie miestnosti";
 "common_leaving_space" = "Opúšťanie priestoru";
 "common_line_copied_to_clipboard" = "Riadok skopírovaný do schránky";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Odkaz bol skopírovaný do schránky";
 "common_link_new_device" = "Prepojiť nové zariadenie";
 "common_live_location" = "Live location";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Prepnúť citáciu";
 "rich_text_editor_remove_link" = "Odstrániť odkaz";
 "rich_text_editor_unindent" = "Zrušiť odsadenie";
-"rich_text_editor_url_placeholder" = "Odkaz";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Chystáte sa prihlásiť do %@";
 "screen_advanced_settings_element_call_base_url" = "Vlastná Element Call základná URL adresa";
 "screen_advanced_settings_element_call_base_url_description" = "Nastaviť vlastnú základnú URL adresu pre Element Call.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Opustiť konverzáciu";
 "screen_room_details_leave_room_title" = "Opustiť miestnosť";
 "screen_room_details_media_gallery_title" = "Médiá a súbory";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Vlastné";
 "screen_room_details_notification_mode_default" = "Predvolené";
 "screen_room_details_notification_title" = "Oznámenia";

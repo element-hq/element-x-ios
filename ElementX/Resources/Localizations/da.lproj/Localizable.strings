@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Hop til bunden";
 "a11y_jump_to_unread" = "Jump to unread";
 "a11y_jump_to_unread_messages" = "Jump to first unread message";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Kun omtaler";
 "a11y_notifications_muted" = "Lyd slået fra";
 "a11y_notifications_new_mentions" = "Nye omtaler";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Deaktiveret rum";
 "a11y_user_menu" = "Brugermenu";
 "a11y_video_preview" = "Video preview";
@@ -271,6 +273,7 @@
 "common_file" = "Fil";
 "common_file_deleted" = "Fil slettet";
 "common_file_saved" = "Fil gemt";
+"common_forever" = "Forever";
 "common_forward_message" = "Videresend besked";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "Ofte brugt";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Forlader rummet";
 "common_leaving_space" = "Forlader klynge";
 "common_line_copied_to_clipboard" = "Linje kopieret til udklipsholder";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Linket er kopieret til udklipsholderen";
 "common_link_new_device" = "Forbind ny enhed";
 "common_live_location" = "Aktuel position";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Forlad samtalen";
 "screen_room_details_leave_room_title" = "Forlad rum";
 "screen_room_details_media_gallery_title" = "Medier og filer";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Brugerdefineret";
 "screen_room_details_notification_mode_default" = "Standard";
 "screen_room_details_notification_title" = "Notifikationer";

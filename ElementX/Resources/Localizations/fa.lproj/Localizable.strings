@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "به پایین بروید";
 "a11y_jump_to_unread" = "پرش به خوانده نشده";
 "a11y_jump_to_unread_messages" = "پرش به اولین پیام خوانده نشده";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "فقط اشاره‌ها";
 "a11y_notifications_muted" = "خموش";
 "a11y_notifications_new_mentions" = "اشاره‌های جدید";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "وضعیت";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "اتاق سنگ قبر";
 "a11y_user_menu" = "فهرست کاربر";
 "a11y_video_preview" = "پیش‌نمایش ویدیو";
@@ -271,6 +273,7 @@
 "common_file" = "پرونده";
 "common_file_deleted" = "پرونده حذف شد";
 "common_file_saved" = "پرونده ذخیره شد";
+"common_forever" = "Forever";
 "common_forward_message" = "هدایت پیام";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "پراستفاده";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "ترک کردن اتاق";
 "common_leaving_space" = "ترک کردن فضا";
 "common_line_copied_to_clipboard" = "خط در تخته‌گیره رونوشت شد";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "پیوند در تخته‌گیره رونوشت شد";
 "common_link_new_device" = "اتصال دستگاه جدید";
 "common_live_location" = "مکان زنده";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "تغییر حالت نقل قول";
 "rich_text_editor_remove_link" = "برداشتن پیوند";
 "rich_text_editor_unindent" = "تونرفتگی";
-"rich_text_editor_url_placeholder" = "پیوند";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "دارید وارد %@ می‌شوید";
 "screen_advanced_settings_element_call_base_url" = "نشانی پایهٔ تماس المنتی سفارشی";
 "screen_advanced_settings_element_call_base_url_description" = "تنظمی نشانی پایه‌‌ای سفارشی برای تماس المنتی.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "ترک گفت‌وگو";
 "screen_room_details_leave_room_title" = "ترک اتاق";
 "screen_room_details_media_gallery_title" = "رسانه‌ها و پرونده‌ها";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "سفارشی";
 "screen_room_details_notification_mode_default" = "پیش‌گزیده";
 "screen_room_details_notification_title" = "آگاهی‌ها";

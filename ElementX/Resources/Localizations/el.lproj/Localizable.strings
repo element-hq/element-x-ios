@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Άλμα προς τα κάτω";
 "a11y_jump_to_unread" = "Μετάβαση σε μη αναγνωσμένα";
 "a11y_jump_to_unread_messages" = "Μετάβαση στο πρώτο μη αναγνωσμένο μήνυμα";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Αναφορές μόνο";
 "a11y_notifications_muted" = "Σε σίγαση";
 "a11y_notifications_new_mentions" = "Νέες αναφορές";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Κατάσταση";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Θαμένη αίθουσα";
 "a11y_user_menu" = "Μενού χρήστη";
 "a11y_video_preview" = "Προεπισκόπηση βίντεο";
@@ -271,6 +273,7 @@
 "common_file" = "Αρχείο";
 "common_file_deleted" = "Το αρχείο διαγράφηκε";
 "common_file_saved" = "Το αρχείο αποθηκεύτηκε";
+"common_forever" = "Forever";
 "common_forward_message" = "Προώθηση μηνύματος";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "Χρησιμοποιείται συχνά";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Αποχώρηση από την αίθουσα";
 "common_leaving_space" = "Αποχωρείτε από τον χώρο";
 "common_line_copied_to_clipboard" = "Η γραμμή αντιγράφηκε στο πρόχειρο";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Ο σύνδεσμος αντιγράφηκε στο πρόχειρο";
 "common_link_new_device" = "Σύνδεση νέας συσκευής";
 "common_live_location" = "Ζωντανή τοποθεσία";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Διακόπτης παράθεσης";
 "rich_text_editor_remove_link" = "Κατάργηση συνδέσμου";
 "rich_text_editor_unindent" = "Χωρίς εσοχή";
-"rich_text_editor_url_placeholder" = "Σύνδεσμος";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Πρόκειται να συνδεθείς στο %@";
 "screen_advanced_settings_element_call_base_url" = "Προσαρμοσμένο URL βάσης κλήσεων Element";
 "screen_advanced_settings_element_call_base_url_description" = "Όρισε μια προσαρμοσμένη διεύθυνση βάσης URL για κλήση Element.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Αποχώρηση από τη συζήτηση";
 "screen_room_details_leave_room_title" = "Αποχώρηση από την αίθουσα";
 "screen_room_details_media_gallery_title" = "Πολυμέσα και αρχεία";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Προσαρμοσμένο";
 "screen_room_details_notification_mode_default" = "Προεπιλογή";
 "screen_room_details_notification_title" = "Ειδοποιήσεις";

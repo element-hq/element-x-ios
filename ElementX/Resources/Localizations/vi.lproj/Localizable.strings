@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Xuống cuối";
 "a11y_jump_to_unread" = "Jump to unread";
 "a11y_jump_to_unread_messages" = "Jump to first unread message";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Chỉ khi được đề cập tới";
 "a11y_notifications_muted" = "Tắt thông báo";
 "a11y_notifications_new_mentions" = "Đề cập mới";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Phòng Tombstone";
 "a11y_user_menu" = "Menu người dùng";
 "a11y_video_preview" = "Video preview";
@@ -271,6 +273,7 @@
 "common_file" = "Tập tin";
 "common_file_deleted" = "Tệp đã bị xóa";
 "common_file_saved" = "Tệp đã được lưu";
+"common_forever" = "Forever";
 "common_forward_message" = "Chuyển tiếp tin nhắn";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "Thường được sử dụng";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Rời khỏi phòng";
 "common_leaving_space" = "Rời khỏi không gian";
 "common_line_copied_to_clipboard" = "Đã sao chép dòng";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Đã chép liên kết vào bộ nhớ tạm";
 "common_link_new_device" = "Liên kết thiết bị mới";
 "common_live_location" = "Vị trí trong thời gian thực";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Chuyển sang Trích dẫn";
 "rich_text_editor_remove_link" = "Xóa liên kết";
 "rich_text_editor_unindent" = "Bỏ thụt lề";
-"rich_text_editor_url_placeholder" = "Liên kết";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Bạn sắp đăng nhập vào %@";
 "screen_advanced_settings_element_call_base_url" = "Địa chỉ tùy chỉnh máy chủ cuộc gọi Element";
 "screen_advanced_settings_element_call_base_url_description" = "Đặt địa chỉ máy chủ cuộc gọi tùy chỉnh cho Element.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Rời khỏi cuộc trò chuyện";
 "screen_room_details_leave_room_title" = "Rời phòng";
 "screen_room_details_media_gallery_title" = "Media and files";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Tùy chỉnh";
 "screen_room_details_notification_mode_default" = "Mặc định";
 "screen_room_details_notification_title" = "Thông báo";

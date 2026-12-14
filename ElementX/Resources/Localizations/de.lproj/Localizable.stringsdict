@@ -91,9 +91,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d Anhang…</string>
+			<string>%1$d Anhang …</string>
 			<key>other</key>
-			<string>%1$d Anhänge…</string>
+			<string>%1$d Anhänge …</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>
@@ -107,9 +107,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d Mediendatei…</string>
+			<string>%1$d Mediendatei …</string>
 			<key>other</key>
-			<string>%1$d Mediendateien…</string>
+			<string>%1$d Mediendateien …</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>
@@ -539,9 +539,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Sent to %1$d chat</string>
+			<string>An %1$d Chat gesendet</string>
 			<key>other</key>
-			<string>Sent to %1$d chats</string>
+			<string>An %1$d Chats gesendet</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>
@@ -635,9 +635,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$@ schreibt…</string>
+			<string>%1$@ schreibt</string>
 			<key>other</key>
-			<string>%1$@ schreiben…</string>
+			<string>%1$@ schreiben</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>

@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Перейти вниз";
 "a11y_jump_to_unread" = "Перейти до непрочитаних";
 "a11y_jump_to_unread_messages" = "Перейти до першого непрочитаного повідомлення";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Тільки згадки";
 "a11y_notifications_muted" = "Звук вимкнено";
 "a11y_notifications_new_mentions" = "Нові згадки";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Згорнуто";
 "a11y_state_expanded" = "Розгорнуто";
 "a11y_status" = "Статус";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Кімната більше не використовується";
 "a11y_user_menu" = "Меню користувача";
 "a11y_video_preview" = "Попередній перегляд відео";
@@ -271,6 +273,7 @@
 "common_file" = "Файл";
 "common_file_deleted" = "Файл видалено";
 "common_file_saved" = "Файл збережено";
+"common_forever" = "Forever";
 "common_forward_message" = "Переслати повідомлення";
 "common_forward_to" = "Переслати";
 "common_frequently_used" = "Частовживані";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Вихід з кімнати";
 "common_leaving_space" = "Вихід з простору";
 "common_line_copied_to_clipboard" = "Рядок скопійовано до буфера обміну";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Посилання скопійовано в буфер обміну";
 "common_link_new_device" = "Під'єднати новий пристрій";
 "common_live_location" = "Місцезнаходження в реальному часі";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Перемкнути цитату";
 "rich_text_editor_remove_link" = "Видалити посилання";
 "rich_text_editor_unindent" = "Без відступу";
-"rich_text_editor_url_placeholder" = "Посилання";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Ви збираєтесь увійти в %@";
 "screen_advanced_settings_element_call_base_url" = "Користувацька URL-адреса Element Call";
 "screen_advanced_settings_element_call_base_url_description" = "Встановіть URL-адресу для Element Call.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Залишити розмову";
 "screen_room_details_leave_room_title" = "Вийти з кімнати";
 "screen_room_details_media_gallery_title" = "Медіа та файли";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Власні";
 "screen_room_details_notification_mode_default" = "Типово";
 "screen_room_details_notification_title" = "Сповіщення";

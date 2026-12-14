@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Hoppa till botten";
 "a11y_jump_to_unread" = "Jump to unread";
 "a11y_jump_to_unread_messages" = "Jump to first unread message";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Endast omnämningar";
 "a11y_notifications_muted" = "Tystad";
 "a11y_notifications_new_mentions" = "Nya omnämnanden";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Gravstensmärkt rum";
 "a11y_user_menu" = "Användarmeny";
 "a11y_video_preview" = "Video preview";
@@ -271,6 +273,7 @@
 "common_file" = "Fil";
 "common_file_deleted" = "Fil borttagen";
 "common_file_saved" = "Fil sparad";
+"common_forever" = "Forever";
 "common_forward_message" = "Vidarebefordra meddelande";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "Används ofta";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Lämnar rummet";
 "common_leaving_space" = "Leaving space";
 "common_line_copied_to_clipboard" = "Rad kopierad till klippbordet";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Länk kopierad till klippbordet";
 "common_link_new_device" = "Link new device";
 "common_live_location" = "Live location";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Växla citat";
 "rich_text_editor_remove_link" = "Ta bort länk";
 "rich_text_editor_unindent" = "Ta bort indrag";
-"rich_text_editor_url_placeholder" = "Länk";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Du är på väg att logga in på %@";
 "screen_advanced_settings_element_call_base_url" = "Anpassad bas-URL för Element Call";
 "screen_advanced_settings_element_call_base_url_description" = "Ange en anpassad bas-URL för Element Call.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Lämna konversation";
 "screen_room_details_leave_room_title" = "Lämna rum";
 "screen_room_details_media_gallery_title" = "Media och filer";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Anpassad";
 "screen_room_details_notification_mode_default" = "Förval";
 "screen_room_details_notification_title" = "Aviseringar";

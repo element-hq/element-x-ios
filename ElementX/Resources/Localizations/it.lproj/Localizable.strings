@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Vai alla fine";
 "a11y_jump_to_unread" = "Vai ai messaggi non letti";
 "a11y_jump_to_unread_messages" = "Vai al primo messaggio non letto";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Solo menzioni";
 "a11y_notifications_muted" = "Silenziato";
 "a11y_notifications_new_mentions" = "Nuove menzioni";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Stato";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Stanza obsoleta";
 "a11y_user_menu" = "Menu utente";
 "a11y_video_preview" = "Anteprima video";
@@ -271,6 +273,7 @@
 "common_file" = "File";
 "common_file_deleted" = "File eliminato";
 "common_file_saved" = "File salvato";
+"common_forever" = "Forever";
 "common_forward_message" = "Inoltra messaggio";
 "common_forward_to" = "Inoltra a";
 "common_frequently_used" = "Usati di frequente";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Lascio la stanza";
 "common_leaving_space" = "Uscendo dallo spazio";
 "common_line_copied_to_clipboard" = "Riga copiata negli appunti";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Collegamento copiato negli appunti";
 "common_link_new_device" = "Collega un nuovo dispositivo";
 "common_live_location" = "Posizione in tempo reale";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Attiva/disattiva citazione";
 "rich_text_editor_remove_link" = "Rimuovi collegamento";
 "rich_text_editor_unindent" = "Rientro a sinistra";
-"rich_text_editor_url_placeholder" = "Collegamento";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Stai per accedere a %@";
 "screen_advanced_settings_element_call_base_url" = "URL base di Element Call personalizzato";
 "screen_advanced_settings_element_call_base_url_description" = "Imposta un URL di base personalizzato per Element Call.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Abbandona la conversazione";
 "screen_room_details_leave_room_title" = "Esci dalla stanza";
 "screen_room_details_media_gallery_title" = "File e contenuti multimediali";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Personalizzato";
 "screen_room_details_notification_mode_default" = "Predefinito";
 "screen_room_details_notification_title" = "Notifiche";

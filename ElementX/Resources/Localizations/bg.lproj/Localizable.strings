@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Скок към най-долу";
 "a11y_jump_to_unread" = "Jump to unread";
 "a11y_jump_to_unread_messages" = "Jump to first unread message";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Само споменавания";
 "a11y_notifications_muted" = "Заглушено";
 "a11y_notifications_new_mentions" = "Нови споменавания";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Tombstoned room";
 "a11y_user_menu" = "Потребителско меню";
 "a11y_video_preview" = "Video preview";
@@ -271,6 +273,7 @@
 "common_file" = "Файл";
 "common_file_deleted" = "Файлът е изтрит";
 "common_file_saved" = "Файлът е запазен";
+"common_forever" = "Forever";
 "common_forward_message" = "Препращане на съобщението";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "Frequently used";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Стаята се напуска";
 "common_leaving_space" = "Пространството се напуска";
 "common_line_copied_to_clipboard" = "Line copied to clipboard";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Връзката е копирана в клипборда";
 "common_link_new_device" = "Link new device";
 "common_live_location" = "Live location";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Превключване на цитат";
 "rich_text_editor_remove_link" = "Премахване на връзката";
 "rich_text_editor_unindent" = "Отстъп навън";
-"rich_text_editor_url_placeholder" = "Връзка";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "На път сте да влезете в %@";
 "screen_advanced_settings_element_call_base_url" = "Custom Element Call base URL";
 "screen_advanced_settings_element_call_base_url_description" = "Set a custom base URL for Element Call.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Напускане на разговора";
 "screen_room_details_leave_room_title" = "Напускане на стаята";
 "screen_room_details_media_gallery_title" = "Медия и файлове";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Персонализирани";
 "screen_room_details_notification_mode_default" = "По подразбиране";
 "screen_room_details_notification_title" = "Известия";

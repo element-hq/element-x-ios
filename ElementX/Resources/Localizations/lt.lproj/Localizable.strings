@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Jump to bottom";
 "a11y_jump_to_unread" = "Jump to unread";
 "a11y_jump_to_unread_messages" = "Jump to first unread message";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Mentions only";
 "a11y_notifications_muted" = "Muted";
 "a11y_notifications_new_mentions" = "New mentions";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Tombstoned room";
 "a11y_user_menu" = "Vartotojo meniu";
 "a11y_video_preview" = "Video preview";
@@ -271,6 +273,7 @@
 "common_file" = "Failas";
 "common_file_deleted" = "File deleted";
 "common_file_saved" = "File saved";
+"common_forever" = "Forever";
 "common_forward_message" = "Persiųsti žinutę";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "Frequently used";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Paliekamas kambarys";
 "common_leaving_space" = "Leaving space";
 "common_line_copied_to_clipboard" = "Line copied to clipboard";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Nuoroda nukopijuota į iškarpinę";
 "common_link_new_device" = "Link new device";
 "common_live_location" = "Live location";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Palikti pokalbį";
 "screen_room_details_leave_room_title" = "Išeiti iš kambario";
 "screen_room_details_media_gallery_title" = "Media and files";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Pasirinktinis";
 "screen_room_details_notification_mode_default" = "Numatytasis";
 "screen_room_details_notification_title" = "Pranešimai";

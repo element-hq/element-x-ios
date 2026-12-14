@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Retourner à la fin de la conversation";
 "a11y_jump_to_unread" = "Aller aux messages non lus";
 "a11y_jump_to_unread_messages" = "Aller au premier message non lu";
+"a11y_link" = "Lien";
 "a11y_notifications_mentions_only" = "Mentions uniquement";
 "a11y_notifications_muted" = "En sourdine";
 "a11y_notifications_new_mentions" = "Nouvelles mentions";
@@ -52,7 +53,7 @@
 "a11y_remove_reaction" = "Supprimer la réaction avec %1$@";
 "a11y_remove_reaction_with" = "Supprimer la réaction avec %1$@";
 "a11y_send_files" = "Envoyer des fichiers";
-"a11y_send_sticker" = "Send sticker: %1$@";
+"a11y_send_sticker" = "Envoyer un autocollant: %1$@";
 "a11y_sender_location" = "Position de l'expéditeur";
 "a11y_session_verification_time_limited_action_required" = "Action limitée dans le temps requise, vous avez une minute pour effectuer la vérification";
 "a11y_settings_with_required_action" = "Paramètres, action requise";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Réduit";
 "a11y_state_expanded" = "Développé";
 "a11y_status" = "Statut";
+"a11y_timeline_jumped_to_bottom" = "Le dernier message est maintenant affiché";
 "a11y_tombstoned_room" = "Salon clôturé";
 "a11y_user_menu" = "Menu utilisateur";
 "a11y_video_preview" = "Aperçu vidéo";
@@ -196,7 +198,7 @@
 "action_tap_for_options" = "Appuyez pour afficher les options";
 "action_translate" = "Traduire";
 "action_try_again" = "Essayer à nouveau";
-"action_undo" = "Undo";
+"action_undo" = "Annuler";
 "action_unpin" = "Désépingler";
 "action_video_call" = "Appel vidéo";
 "action_view" = "Voir";
@@ -271,6 +273,7 @@
 "common_file" = "Fichier";
 "common_file_deleted" = "Fichier supprimé";
 "common_file_saved" = "Fichier enregistré";
+"common_forever" = "Forever";
 "common_forward_message" = "Transférer le message";
 "common_forward_to" = "Transférer à";
 "common_frequently_used" = "Fréquemment utilisé";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Quitter le salon…";
 "common_leaving_space" = "En train de quitter l'espace";
 "common_line_copied_to_clipboard" = "Ligne copiée dans le presse-papiers";
+"common_link" = "Lien";
 "common_link_copied_to_clipboard" = "Lien copié dans le presse-papiers";
 "common_link_new_device" = "Associer un nouvel appareil";
 "common_live_location" = "Position en direct";
@@ -380,7 +384,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Création de la discussion…";
 "common_sticker" = "Autocollant";
-"common_stickers" = "Stickers";
+"common_stickers" = "Autocollants";
 "common_success" = "Succès";
 "common_suggested" = "Recommandé";
 "common_suggestions" = "Suggestions";
@@ -948,8 +952,8 @@
 "screen_labs_enable_gallery_description" = "Envoyez plusieurs images ou vidéos en un seul message. Fonctionne parfaitement sur mobile, mais pas encore supporté sur le web.";
 "screen_labs_enable_knocking" = "Demander à rejoindre";
 "screen_labs_enable_knocking_description" = "Les utilisateurs peuvent demander l'accès à un salon privé. Stable sur mobile, une version web existe mais est encore expérimentale.";
-"screen_labs_enable_native_calls" = "Enable native Element Call";
-"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
+"screen_labs_enable_native_calls" = "Activer Element Call natif";
+"screen_labs_enable_native_calls_description_ios" = "Bénéficiez des dernières fonctionnalités d'appel et d'une interface mise à jour, développée spécifiquement pour iOS.";
 "screen_labs_enable_threads" = "Activez les fils de discussion.";
 "screen_labs_enable_threads_description" = "Un changement entraînera le redémarrage de l'application.";
 "screen_labs_header_description" = "Découvrez nos dernières idées en cours de développement. Ces fonctionnalités ne sont pas encore finalisées; elles peuvent être instables et évoluer.";
@@ -1033,12 +1037,12 @@
 "screen_media_details_uploaded_on" = "Envoyé le";
 "screen_media_picker_error_failed_selection" = "Échec de la sélection du média, veuillez réessayer.";
 "screen_media_upload_preview_a11y_draw" = "Dessiner";
-"screen_media_upload_preview_a11y_markup_blur" = "Blur";
-"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
-"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
-"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
-"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
-"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
+"screen_media_upload_preview_a11y_markup_blur" = "Flou";
+"screen_media_upload_preview_a11y_markup_color" = "Choisissez une couleur";
+"screen_media_upload_preview_a11y_markup_open" = "Dessiner sur l'image";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Stylo";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Stylo à pointe épaisse";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Stylo fin";
 "screen_media_upload_preview_caption_warning" = "Les légendes peuvent ne pas être visibles pour les utilisateurs d'anciennes applications.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Cliquez pour modifier la qualité d'envoi de la vidéo";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Le fichier n'a pas pu être envoyé.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Quitter la discussion";
 "screen_room_details_leave_room_title" = "Quitter le salon";
 "screen_room_details_media_gallery_title" = "Médias et fichiers";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Personnalisé";
 "screen_room_details_notification_mode_default" = "Défaut";
 "screen_room_details_notification_title" = "Notifications";
@@ -1348,9 +1353,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Impossible de récupérer les détails de l’utilisateur";
 "screen_room_grouped_state_events_expand" = "Développer";
 "screen_room_grouped_state_events_reduce" = "Réduire";
-"screen_room_image_packs_title" = "Emoji and stickers";
-"screen_room_image_packs_usage_emoji" = "Emoji";
-"screen_room_image_packs_usage_stickers" = "Stickers";
+"screen_room_image_packs_title" = "Émojis et autocollants";
+"screen_room_image_packs_usage_emoji" = "Émojis";
+"screen_room_image_packs_usage_stickers" = "Autocollants";
 "screen_room_invite_again_alert_message" = "Souhaitez-vous inviter l’ancien membre à revenir ?";
 "screen_room_invite_again_alert_title" = "Vous êtes seul dans cette discussion";
 "screen_room_live_location_banner" = "Partage de la position en direct";
@@ -1422,7 +1427,7 @@
 "screen_room_roles_and_permissions_space_details" = "Détails de l'espace";
 "screen_room_roles_and_permissions_title" = "Rôles & autorisations";
 "screen_room_select_error_cannot_load_rooms" = "Les salons de ce compte ne peuvent pas être chargés.";
-"screen_room_select_search_placeholder" = "Search chats…";
+"screen_room_select_search_placeholder" = "Rechercher des discussions…";
 "screen_room_single_knock_request_accept_button_title" = "Accepter";
 "screen_room_single_knock_request_title" = "%1$@ souhaite rejoindre ce salon";
 "screen_room_single_knock_request_view_button_title" = "Voir";
@@ -1565,7 +1570,7 @@
 "screen_settings_user_status_away" = "Absent";
 "screen_settings_user_status_be_right_back" = "Je reviens tout de suite";
 "screen_settings_user_status_custom" = "Personnalisé…";
-"screen_settings_user_status_custom_hint" = "Statut personnalisé…";
+"screen_settings_user_status_custom_hint" = "Statut (obligatoire)";
 "screen_settings_user_status_focus_time" = "Concentré";
 "screen_settings_user_status_in_a_meeting" = "En réunion";
 "screen_settings_user_status_on_the_road" = "Sur la route";
@@ -1638,7 +1643,7 @@
 "screen_view_location_title" = "Position";
 "settings_rageshake" = "Rageshake";
 "settings_rageshake_detection_threshold" = "Seuil de détection";
-"settings_version_number" = "Version : %1$@ ( %2$@ )";
+"settings_version_number" = "Version : %1$@ (%2$@)";
 "slash_command_description_avatar" = "Modifier votre image de profil dans tous les salons";
 "slash_command_description_avatar_for_room" = "Modifie votre avatar uniquement dans ce salon";
 "slash_command_description_ban_user" = "Bannit l’utilisateur à partir de son identifiant";

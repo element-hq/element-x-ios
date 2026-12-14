@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Mine lõppu";
 "a11y_jump_to_unread" = "Mine lugemata sõnumite juurde";
 "a11y_jump_to_unread_messages" = "Suundu esimese lugemata sõnumi juurde";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Ainult mainimised";
 "a11y_notifications_muted" = "Summutatud";
 "a11y_notifications_new_mentions" = "Uued mainimised";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Ahendatud";
 "a11y_state_expanded" = "Laiendatud";
 "a11y_status" = "Olek";
+"a11y_timeline_jumped_to_bottom" = "Suundusid ajaliselt viimase sõnumi juurde";
 "a11y_tombstoned_room" = "Lõpetatuks märgitud jututuba";
 "a11y_user_menu" = "Kasutajamenüü";
 "a11y_video_preview" = "Video eelvaade";
@@ -271,6 +273,7 @@
 "common_file" = "Fail";
 "common_file_deleted" = "Fail on kustutatud";
 "common_file_saved" = "Fail on salvestatud";
+"common_forever" = "Igavesti";
 "common_forward_message" = "Edasta sõnum";
 "common_forward_to" = "Edasta saajale";
 "common_frequently_used" = "Sagedasti kasutatud";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Oled lahkumas jututoast";
 "common_leaving_space" = "Oled lahkumas kogukonnast";
 "common_line_copied_to_clipboard" = "Rida on kopeeritud lõikelauale";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Link on kopeeritud lõikelauale";
 "common_link_new_device" = "Seo uus seade";
 "common_live_location" = "Asukoha jagamine reaalajas";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Lahku vestlusest";
 "screen_room_details_leave_room_title" = "Lahku jututoast";
 "screen_room_details_media_gallery_title" = "Meedia ja failid";
+"screen_room_details_message_retention_title" = "Sõnumite säilitamine";
 "screen_room_details_notification_mode_custom" = "Kohandatud";
 "screen_room_details_notification_mode_default" = "Vaikimisi";
 "screen_room_details_notification_title" = "Teavitused";

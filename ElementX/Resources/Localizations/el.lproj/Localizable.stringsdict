@@ -699,7 +699,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%Βρέθηκε %1$d διανομέας: %2$@.</string>
+			<string>Βρέθηκε %1$d διανομέας: %2$@.</string>
 			<key>other</key>
 			<string>Βρέθηκαν %1$d διανομείς: %2$@.</string>
 		</dict>

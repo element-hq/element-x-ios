@@ -472,10 +472,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
-			<key>one</key>
-			<string>Sent to %1$d chat</string>
 			<key>other</key>
-			<string>Sent to %1$d chats</string>
+			<string>%1$dのチャットに送信</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>

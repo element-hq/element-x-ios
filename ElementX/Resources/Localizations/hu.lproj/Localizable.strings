@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Ugrás az aljára";
 "a11y_jump_to_unread" = "Ugrás az olvasatlanhoz";
 "a11y_jump_to_unread_messages" = "Ugrás az első olvasatlan üzenetre";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Csak megemlítések";
 "a11y_notifications_muted" = "Némítva";
 "a11y_notifications_new_mentions" = "Új említések";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Összecsukva";
 "a11y_state_expanded" = "Kibontva";
 "a11y_status" = "Állapot";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Elévült szoba";
 "a11y_user_menu" = "Felhasználói menü";
 "a11y_video_preview" = "Videó előnézete";
@@ -271,6 +273,7 @@
 "common_file" = "Fájl";
 "common_file_deleted" = "Fájl törölve";
 "common_file_saved" = "A fájl mentve";
+"common_forever" = "Forever";
 "common_forward_message" = "Üzenet továbbítása";
 "common_forward_to" = "Továbbítás:";
 "common_frequently_used" = "Gyakran használt";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Szoba elhagyása";
 "common_leaving_space" = "Tér elhagyása";
 "common_line_copied_to_clipboard" = "A sor a vágólapra másolva";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Hivatkozás a vágólapra másolva";
 "common_link_new_device" = "Új eszköz összekapcsolása";
 "common_live_location" = "Élő helymeghatározás";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Idézet be/ki";
 "rich_text_editor_remove_link" = "Hivatkozás eltávolítása";
 "rich_text_editor_unindent" = "Behúzás nélkül";
-"rich_text_editor_url_placeholder" = "Hivatkozás";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Hamarosan bejelentkezik ide: %@";
 "screen_advanced_settings_element_call_base_url" = "Egyéni Element Call alapwebcím";
 "screen_advanced_settings_element_call_base_url_description" = "Egyéni alapwebcím beállítása az Element Callhoz.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Beszélgetés elhagyása";
 "screen_room_details_leave_room_title" = "Szoba elhagyása";
 "screen_room_details_media_gallery_title" = "Média és fájlok";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Egyéni";
 "screen_room_details_notification_mode_default" = "Alapértelmezett";
 "screen_room_details_notification_title" = "Értesítések";

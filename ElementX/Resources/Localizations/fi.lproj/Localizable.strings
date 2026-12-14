@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Siirry loppuun";
 "a11y_jump_to_unread" = "Siirry lukemattomiin";
 "a11y_jump_to_unread_messages" = "Siirry ensimmäiseen lukemattomaan viestiin";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Vain maininnat";
 "a11y_notifications_muted" = "Mykistetty";
 "a11y_notifications_new_mentions" = "Uusia mainintoja";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Tila";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Haudattu huone";
 "a11y_user_menu" = "Käyttäjävalikko";
 "a11y_video_preview" = "Videon esikatselu";
@@ -271,6 +273,7 @@
 "common_file" = "Tiedosto";
 "common_file_deleted" = "Tiedosto poistettu";
 "common_file_saved" = "Tiedosto tallennettu";
+"common_forever" = "Forever";
 "common_forward_message" = "Välitä viesti";
 "common_forward_to" = "Välitä";
 "common_frequently_used" = "Usein käytetyt";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Poistutaan huoneesta";
 "common_leaving_space" = "Poistutaan tilasta";
 "common_line_copied_to_clipboard" = "Rivi kopioitu leikepöydälle";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Linkki kopioitu leikepöydälle";
 "common_link_new_device" = "Yhdistä uusi laite";
 "common_live_location" = "Reaaliaikainen sijainti";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Lainaus päälle/pois";
 "rich_text_editor_remove_link" = "Poista linkki";
 "rich_text_editor_unindent" = "Poista sisennys";
-"rich_text_editor_url_placeholder" = "Linkki";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Olet kirjautumassa sisään %@-palvelimelle";
 "screen_advanced_settings_element_call_base_url" = "Mukautettu Element Call URL-osoite";
 "screen_advanced_settings_element_call_base_url_description" = "Aseta mukautettu URL-osoite Element Callille.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Poistu keskustelusta";
 "screen_room_details_leave_room_title" = "Poistu huoneesta";
 "screen_room_details_media_gallery_title" = "Media ja tiedostot";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Mukautettu";
 "screen_room_details_notification_mode_default" = "Oletus";
 "screen_room_details_notification_title" = "Ilmoitukset";
