@@ -28,14 +28,10 @@ final class PillContext: ObservableObject {
             .mention(isOwnMention: false, displayText: userID, statusEmoji: nil)
         case .allUsers:
             .mention(isOwnMention: true, displayText: PillUtilities.atRoom, statusEmoji: nil)
-        case .event(.roomAlias(let alias)):
-            .reference(displayText: PillUtilities.eventPillDisplayText(roomName: nil, rawRoomText: alias))
-        case .event(.roomID(let roomID)):
-            .reference(displayText: PillUtilities.eventPillDisplayText(roomName: nil, rawRoomText: roomID))
-        case .roomAlias(let alias):
-            .reference(displayText: PillUtilities.roomPillDisplayText(roomName: nil, rawRoomText: alias))
-        case .roomID(let roomID):
-            .reference(displayText: PillUtilities.roomPillDisplayText(roomName: nil, rawRoomText: roomID))
+        case .event(.roomAlias(let rawText)), .event(.roomID(let rawText)):
+            .reference(displayText: PillUtilities.eventPillDisplayText(roomName: nil, rawRoomText: rawText))
+        case .roomAlias(let rawText), .roomID(let rawText):
+            .reference(displayText: PillUtilities.roomPillDisplayText(roomName: nil, rawRoomText: rawText))
         }
     }
 }
