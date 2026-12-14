@@ -38,7 +38,7 @@ nonisolated extension AttributedString {
             case (_, false, true, _):
                 .codeBlock
             case (_, false, false, .some(let table)):
-                .table(cells: attributedString.tableCells(of: table))
+                .table(cells: AttributedStringBuilderComponent.TableCell.cells(of: table, in: attributedString))
             case (_, false, false, .none):
                 .plainText
             }
@@ -52,21 +52,9 @@ nonisolated extension AttributedString {
         return components
     }
     
-    /// The cells of a table in reading order, converted for rendering with `Text`.
-    private func tableCells(of table: TableAttribute.Value) -> [AttributedStringBuilderComponent.TableCell] {
-        var cells = table.emptyCells.map { AttributedStringBuilderComponent.TableCell(position: $0, text: AttributedString()) }
-        
-        for run in runs[\.tableCell] {
-            guard let position = run.0 else { continue }
-            cells.append(AttributedStringBuilderComponent.TableCell(position: position, text: AttributedString(self[run.1]).convertedForText))
-        }
-        
-        return cells.sorted { ($0.position.row, $0.position.column) < ($1.position.row, $1.position.column) }
-    }
-    
     /// `Text` ignores UIKit attributes, so this converts the ones that the builder sets. Fonts become
     /// presentation intents so the view's Compound font and Dynamic Type still apply.
-    private var convertedForText: AttributedString {
+    fileprivate var convertedForText: AttributedString {
         var text = self
         
         for run in runs {
@@ -132,5 +120,19 @@ nonisolated extension AttributedString {
     /// line up with the semibold → bold font switch used by compound.
     mutating func bold() {
         self[startIndex..<endIndex].inlinePresentationIntent = .stronglyEmphasized
+    }
+}
+
+nonisolated extension AttributedStringBuilderComponent.TableCell {
+    /// The cells of a table in reading order, converted for rendering with `Text`.
+    static func cells(of table: TableAttribute.Value, in attributedString: AttributedString) -> [Self] {
+        var cells = table.emptyCells.map { Self(position: $0, text: AttributedString()) }
+        
+        for run in attributedString.runs[\.tableCell] {
+            guard let position = run.0 else { continue }
+            cells.append(Self(position: position, text: AttributedString(attributedString[run.1]).convertedForText))
+        }
+        
+        return cells.sorted { ($0.position.row, $0.position.column) < ($1.position.row, $1.position.column) }
     }
 }
