@@ -78,20 +78,12 @@ struct RoomMembersListScreen: View {
                     }
                 }
                 .background(.compound.bgCanvasDefaultLevel1)
-                .clipShape(sectionShape)
+                .clipShape(.rect(cornerRadius: Compound.supportsGlass ? 26 : 8))
                 .padding(.bottom, 32)
             } header: {
                 section.header(count: entries.count)
             }
             .padding(.horizontal, 16)
-        }
-    }
-    
-    private var sectionShape: AnyShape {
-        if #available(iOS 26, *) {
-            AnyShape(ConcentricRectangle(corners: .concentric(minimum: 26)))
-        } else {
-            AnyShape(RoundedRectangle(cornerRadius: 8))
         }
     }
     

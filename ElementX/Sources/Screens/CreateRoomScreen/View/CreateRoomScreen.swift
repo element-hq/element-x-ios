@@ -60,14 +60,6 @@ struct CreateRoomScreen: View {
         }
     }
     
-    private var nameTextFieldShape: AnyShape {
-        if #available(iOS 26, *) {
-            AnyShape(ConcentricRectangle(corners: .concentric(minimum: 26)))
-        } else {
-            AnyShape(RoundedRectangle(cornerRadius: 12))
-        }
-    }
-    
     private var roomSection: some View {
         Section {
             EmptyView()
@@ -97,7 +89,7 @@ struct CreateRoomScreen: View {
                         .accessibilityIdentifier(A11yIdentifiers.createRoomScreen.roomName)
                         .padding(.horizontal, ListRowPadding.horizontal)
                         .padding(.vertical, ListRowPadding.vertical)
-                        .background(.compound.bgCanvasDefaultLevel1, in: nameTextFieldShape)
+                        .background(.compound.bgCanvasDefaultLevel1, in: .rect(cornerRadius: Compound.supportsGlass ? 26 : 12))
                 }
             }
             .listRowInsets(.init())
