@@ -279,9 +279,9 @@ private final class SceneAttachingView: UIView {
 private extension Diffing where Value == UIImage {
     static func prefireImage(preferences: SnapshotPreferences, scale: CGFloat?) -> Diffing {
         lazy var originalDiffing = Diffing.image(precision: preferences.precision, perceptualPrecision: preferences.perceptualPrecision, scale: scale)
-        return Diffing(toData: { originalDiffing.toData($0) },
-                       fromData: { originalDiffing.fromData($0) },
-                       diff: { originalDiffing.diff($0, $1) })
+        return .diff(toData: { originalDiffing.toData($0) },
+                     fromData: { originalDiffing.fromData($0) },
+                     diffV2: { originalDiffing.diffV2($0, $1) })
     }
 }
 
