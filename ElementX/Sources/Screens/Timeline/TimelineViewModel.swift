@@ -1229,16 +1229,18 @@ private extension TimelineViewModel {
     static let reactionEffects: [String: ParticleEmitterType] = [
         "🎉": .confetti, "🎊": .confetti, "🥳": .confetti,
         "❤": .hearts(colors: [.systemRed, .systemPink]), "❣": .hearts(colors: [.systemRed, .systemPink]), "♥": .hearts(colors: [.systemRed, .systemPink]),
+        "❤\u{200D}🩹": .hearts(colors: [.systemRed, .systemPink]), "😍": .hearts(colors: [.systemRed, .systemPink]), "🥰": .hearts(colors: [.systemRed, .systemPink]),
+        "😘": .hearts(colors: [.systemRed, .systemPink]),
         "🩷": .hearts(colors: [.systemPink]), "💖": .hearts(colors: [.systemPink]), "💗": .hearts(colors: [.systemPink]), "💓": .hearts(colors: [.systemPink]),
         "💞": .hearts(colors: [.systemPink]), "💕": .hearts(colors: [.systemPink]), "💘": .hearts(colors: [.systemPink]), "💝": .hearts(colors: [.systemPink]),
         "🧡": .hearts(colors: [.systemOrange]), "💛": .hearts(colors: [.systemYellow]), "💚": .hearts(colors: [.systemGreen]),
-        "💙": .hearts(colors: [.systemBlue]), "🩵": .hearts(colors: [.systemCyan]), "💜": .hearts(colors: [.systemPurple]),
+        "💙": .hearts(colors: [.systemBlue]), "🩵": .hearts(colors: [.systemCyan]), "💜": .hearts(colors: [.systemPurple]), "💟": .hearts(colors: [.systemPurple]),
         "🤎": .hearts(colors: [.brown]), "🩶": .hearts(colors: [.systemGray]),
         // Paired with a contrasting shade so that they still show on a background of the same colour.
         "🖤": .hearts(colors: [.black, .darkGray]), "🤍": .hearts(colors: [.white, .lightGray]),
-        "❄": .snowfall, "🌧": .rainfall, "⛈": .rainfall, "🌦": .rainfall, "☔": .rainfall,
+        "❄": .snowfall, "☃": .snowfall, "⛄": .snowfall, "🌨": .snowfall, "🌧": .rainfall, "⛈": .rainfall, "🌦": .rainfall, "☔": .rainfall,
         "🔥": .fire,
-        "✨": .sparkles, "❇": .sparkles, "🌟": .sparkles, "🎆": .fireworks, "🎇": .fireworks, "🧨": .fireworks
+        "✨": .sparkles, "❇": .sparkles, "🌟": .sparkles, "💫": .sparkles, "⭐": .sparkles, "🎆": .fireworks, "🎇": .fireworks, "🧨": .fireworks
     ]
     
     func prepareIncomingReactionEffects(in timelineItems: [RoomTimelineItemProtocol]) {
