@@ -9,7 +9,9 @@
 import Foundation
 import Testing
 
-struct DurationFormatterTests {
+struct DurationFormatStyleTests {
+    private let locale = Locale(identifier: "en_GB")
+    
     @Test("Durations use the biggest exact unit",
           arguments: [(Duration.seconds(60), "1 minute"),
                       (.seconds(3600), "1 hour"),
@@ -26,11 +28,11 @@ struct DurationFormatterTests {
                       (.seconds(5400), "90 minutes"),
                       (.seconds(2_851_200), "33 days")])
     func biggestUnit(duration: Duration, expected: String) {
-        #expect(DurationFormatter.string(for: duration) == expected)
+        #expect(duration.formatted(.duration.locale(locale)) == expected)
     }
     
     @Test("Only the given units are used, rounding up in the smallest one",
-          arguments: [(Duration.seconds(31_536_000), [DurationFormatter.Unit.day], "365 days"),
+          arguments: [(Duration.seconds(31_536_000), [DurationFormatStyle.Unit.day], "365 days"),
                       (.seconds(604_800), [.day], "7 days"),
                       (.seconds(129_600), [.day], "2 days"),
                       (.seconds(900), [.hour, .minute], "15 minutes"),
@@ -38,17 +40,26 @@ struct DurationFormatterTests {
                       (.seconds(129_600), [.hour, .minute], "36 hours"),
                       (.seconds(90), [.hour, .minute], "2 minutes"),
                       (.seconds(60.5), [.hour, .minute], "2 minutes")])
-    func givenUnits(duration: Duration, units: [DurationFormatter.Unit], expected: String) {
-        #expect(DurationFormatter.string(for: duration, in: units) == expected)
+    func givenUnits(duration: Duration, units: [DurationFormatStyle.Unit], expected: String) {
+        #expect(duration.formatted(.duration(units: units).locale(locale)) == expected)
     }
     
     @Test("Odd values are kept between 1 second and 1000 years",
           arguments: [(Duration.seconds(-60), "1 minute", "1 day"),
                       (.zero, "1 minute", "1 day"),
-                      // The thousands separator depends on the locale.
-                      (.seconds(1e18), "\(1000.formatted()) years", "\(365_000.formatted()) days")])
+                      (.seconds(1e18), "1,000 years", "365,000 days")])
     func oddValues(duration: Duration, expected: String, expectedInDays: String) {
-        #expect(DurationFormatter.string(for: duration) == expected)
-        #expect(DurationFormatter.string(for: duration, in: [.day]) == expectedInDays)
+        #expect(duration.formatted(.duration.locale(locale)) == expected)
+        #expect(duration.formatted(.duration(units: [.day]).locale(locale)) == expectedInDays)
+    }
+    
+    @Test("Whole years stay exact across leap years",
+          arguments: [(4, "4 years"),
+                      (100, "100 years"),
+                      (400, "400 years"),
+                      (1000, "1,000 years")])
+    func leapYears(years: Int, expected: String) {
+        let duration = Duration.seconds(years * 365 * 24 * 60 * 60)
+        #expect(duration.formatted(.duration.locale(locale)) == expected)
     }
 }
