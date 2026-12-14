@@ -236,7 +236,7 @@ struct FormattedBodyText: View {
             // Measured once here as both layouts below need them.
             let minimumWidths = cells.map { minimumWidth(of: $0.text) }
             
-            // The table's ideal width is the narrowest it can be, so it only scrolls when that doesn't fit.
+            // Before letting the table scroll at its narrowest width, try a layout pass constrained by the current width.
             ViewThatFits(in: .horizontal) {
                 TableGridView(cells: cells, minimumWidths: minimumWidths)
                 
