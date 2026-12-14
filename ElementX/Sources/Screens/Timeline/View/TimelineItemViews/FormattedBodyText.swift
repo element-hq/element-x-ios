@@ -232,46 +232,20 @@ struct FormattedBodyText: View {
         @Environment(\.dynamicTypeSize) private var dynamicTypeSize
         @Environment(\.legibilityWeight) private var legibilityWeight
         
-        private let cellHorizontalPadding: CGFloat = 8
-        
         var body: some View {
             // Measured once here as both layouts below need them.
             let minimumWidths = cells.map { minimumWidth(of: $0.text) }
             
             // The table's ideal width is the narrowest it can be, so it only scrolls when that doesn't fit.
             ViewThatFits(in: .horizontal) {
-                table(minimumWidths: minimumWidths)
+                TableGridView(cells: cells, minimumWidths: minimumWidths)
                 
                 ScrollView(.horizontal) {
-                    table(minimumWidths: minimumWidths)
+                    TableGridView(cells: cells, minimumWidths: minimumWidths)
                 }
                 .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
                 .scrollIndicatorsFlash(onAppear: true)
             }
-        }
-        
-        private func table(minimumWidths: [CGFloat]) -> some View {
-            // The spacing lets the background show through as the cell borders.
-            TableLayout(spacing: 1) {
-                ForEach(cells.indices, id: \.self) { index in
-                    let position = cells[index].position
-                    cell(cells[index].text, isStriped: !position.row.isMultiple(of: 2), minimumWidth: minimumWidths[index])
-                        .tableCell(row: position.row, column: position.column, rowSpan: position.rowSpan, columnSpan: position.columnSpan)
-                }
-            }
-            .padding(1)
-            .background(.compound.borderInteractiveSecondary)
-        }
-        
-        private func cell(_ text: AttributedString, isStriped: Bool, minimumWidth: CGFloat) -> some View {
-            Text(text)
-                .font(.compound.bodyMD)
-                .foregroundStyle(.compound.textPrimary)
-                .padding(.horizontal, cellHorizontalPadding)
-                .padding(.vertical, 6)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                .background(isStriped ? Color.compound.bgSubtleSecondary : .compound.bgCanvasDefault)
-                .tableCellMinimumWidth(minimumWidth + 2 * cellHorizontalPadding)
         }
         
         /// The width of the widest segment of the text that can't be wrapped, measured with the same
@@ -318,6 +292,46 @@ struct FormattedBodyText: View {
             descriptor = descriptor.withSymbolicTraits(traits) ?? descriptor
             
             return UIFont(descriptor: descriptor, size: 0)
+        }
+    }
+    
+    /// The cells of a table laid out in a grid, with borders between them.
+    private struct TableGridView: View {
+        let cells: [AttributedStringBuilderComponent.TableCell]
+        let minimumWidths: [CGFloat]
+        
+        var body: some View {
+            // The spacing lets the background show through as the cell borders.
+            TableLayout(spacing: 1) {
+                ForEach(cells.indices, id: \.self) { index in
+                    let position = cells[index].position
+                    TableCellView(text: cells[index].text, isStriped: !position.row.isMultiple(of: 2), minimumWidth: minimumWidths[index])
+                        .tableCell(row: position.row, column: position.column, rowSpan: position.rowSpan, columnSpan: position.columnSpan)
+                }
+            }
+            .padding(1)
+            .background(.compound.borderInteractiveSecondary)
+        }
+    }
+    
+    /// A single table cell, striped on alternate rows.
+    private struct TableCellView: View {
+        let text: AttributedString
+        let isStriped: Bool
+        /// The width of the text's widest segment that can't be wrapped.
+        let minimumWidth: CGFloat
+        
+        private let horizontalPadding: CGFloat = 8
+        
+        var body: some View {
+            Text(text)
+                .font(.compound.bodyMD)
+                .foregroundStyle(.compound.textPrimary)
+                .padding(.horizontal, horizontalPadding)
+                .padding(.vertical, 6)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .background(isStriped ? Color.compound.bgSubtleSecondary : .compound.bgCanvasDefault)
+                .tableCellMinimumWidth(minimumWidth + 2 * horizontalPadding)
         }
     }
 }
