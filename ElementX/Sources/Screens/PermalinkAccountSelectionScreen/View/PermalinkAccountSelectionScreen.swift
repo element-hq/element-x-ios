@@ -44,10 +44,12 @@ struct PermalinkAccountSelectionScreen: View {
                 
                 PillView(context: context.viewState.pillContext) { }
                 
-                Text(L10n.screenSelectAccountPermalinkRoomSubtitle)
-                    .font(.compound.bodyMD)
-                    .foregroundStyle(.compound.textSecondary)
-                    .multilineTextAlignment(.center)
+                if context.viewState.isRoomPermalink {
+                    Text(L10n.screenSelectAccountPermalinkRoomSubtitle)
+                        .font(.compound.bodyMD)
+                        .foregroundStyle(.compound.textSecondary)
+                        .multilineTextAlignment(.center)
+                }
             }
         }
         .padding(.horizontal, 24)

@@ -26,14 +26,14 @@ struct PermalinkAccountSelectionScreenViewModelTests {
                                                              availableSessionsPublisher: sessionsSubject.asCurrentValuePublisher())
     }
     
-    @Test("The active user session is chosen to begin with, with the other user sessions to choose instead")
+    @Test("The active user session is chosen to begin with")
     func initialState() {
         #expect(context.viewState.selectedUserSession.userID == dan.userID)
         #expect(context.viewState.otherUserSessions.map(\.userID) == [bob.userID, erin.userID])
         #expect(context.isAccountPickerExpanded)
     }
     
-    @Test("Choosing another user session swaps it with the chosen one and keeps the picker expanded")
+    @Test("Choosing another user session swaps it with the chosen one")
     func selectUserSession() {
         #expect(context.viewState.selectedUserSession.userID == dan.userID)
         

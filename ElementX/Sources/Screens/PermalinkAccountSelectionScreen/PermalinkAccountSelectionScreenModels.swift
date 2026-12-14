@@ -21,6 +21,14 @@ struct PermalinkAccountSelectionScreenViewState: BindableState {
     /// The other user sessions that can be chosen instead.
     var otherUserSessions: [UserSessionDetails] = []
     var bindings = PermalinkAccountSelectionScreenViewStateBindings()
+    
+    /// Whether the permalink is for a room (or an event within one).
+    var isRoomPermalink: Bool {
+        switch pillContext.data.type {
+        case .roomID, .roomAlias, .event: true
+        case .user, .allUsers: false
+        }
+    }
 }
 
 struct PermalinkAccountSelectionScreenViewStateBindings {
