@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Pastga o'tish";
 "a11y_jump_to_unread" = "Oʻqilmaganlarga oʻtish";
 "a11y_jump_to_unread_messages" = "Jump to first unread message";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Faqat eslatmalar";
 "a11y_notifications_muted" = "Ovozsiz";
 "a11y_notifications_new_mentions" = "Yangi eslatmalar";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Arxivlangan xona";
 "a11y_user_menu" = "Foydalanuvchi menyusi";
 "a11y_video_preview" = "Video preview";
@@ -271,6 +273,7 @@
 "common_file" = "Fayl";
 "common_file_deleted" = "Fayl o'chirildi";
 "common_file_saved" = "Fayl saqlandi";
+"common_forever" = "Forever";
 "common_forward_message" = "Xabarni yo'naltirish";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "Tez-tez ishlatiladigan";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Xonadan chiqish";
 "common_leaving_space" = "Maydonni tark etish";
 "common_line_copied_to_clipboard" = "Satr vaqtinchalik xotiraga nusxalandi";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Havola vaqtinchalik xotiraga nusxalandi";
 "common_link_new_device" = "Yangi qurilmani ulang";
 "common_live_location" = "Jonli joylashuv";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Iqtibosni almashtirish";
 "rich_text_editor_remove_link" = "Havolani olib tashlang";
 "rich_text_editor_unindent" = "Paragrafni bekor qilish";
-"rich_text_editor_url_placeholder" = "Havola";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Siz %@ga kirmoqchisiz";
 "screen_advanced_settings_element_call_base_url" = "Maxsus element qo‘ng‘iroqlar bazasi URL manzili";
 "screen_advanced_settings_element_call_base_url_description" = "Element qo'ng'irog'iga maxsus asosiy url or'natish";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Suhbatni tark etish";
 "screen_room_details_leave_room_title" = "Xonani tark etish";
 "screen_room_details_media_gallery_title" = "Media va fayllar";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Maxsus";
 "screen_room_details_notification_mode_default" = "Standart";
 "screen_room_details_notification_title" = "Bildirishnomalar";

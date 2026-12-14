@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Lompat ke bawah";
 "a11y_jump_to_unread" = "Lompat ke pesan yang belum dibaca";
 "a11y_jump_to_unread_messages" = "Pergi ke pesan pertama yang belum dibaca.";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Hanya sebutan";
 "a11y_notifications_muted" = "Dibisukan";
 "a11y_notifications_new_mentions" = "Sebutan baru";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Diciutkan";
 "a11y_state_expanded" = "Diperluas";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Ruangan yang ditandai";
 "a11y_user_menu" = "Menu pengguna";
 "a11y_video_preview" = "Preview video";
@@ -271,6 +273,7 @@
 "common_file" = "Berkas";
 "common_file_deleted" = "Berkas dihapus";
 "common_file_saved" = "Berkas disimpan";
+"common_forever" = "Forever";
 "common_forward_message" = "Teruskan pesan";
 "common_forward_to" = "Teruskan ke";
 "common_frequently_used" = "Sering digunakan";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Meninggalkan ruangan";
 "common_leaving_space" = "Meninggalkan ruang";
 "common_line_copied_to_clipboard" = "Baris disalin ke papan klip";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Tautan disalin ke papan klip";
 "common_link_new_device" = "Tautkan perangkat baru";
 "common_live_location" = "Lokasi langsung";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Alihkan kutipan";
 "rich_text_editor_remove_link" = "Hapus tautan";
 "rich_text_editor_unindent" = "Hapus indentasi";
-"rich_text_editor_url_placeholder" = "Tautan";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Anda akan masuk ke %@";
 "screen_advanced_settings_element_call_base_url" = "URL dasar Element Call khusus";
 "screen_advanced_settings_element_call_base_url_description" = "Tetapkan URL dasar khusus untuk Element Call.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Tinggalkan percakapan";
 "screen_room_details_leave_room_title" = "Tinggalkan ruangan";
 "screen_room_details_media_gallery_title" = "Media dan berkas";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Khusus";
 "screen_room_details_notification_mode_default" = "Bawaan";
 "screen_room_details_notification_title" = "Notifikasi";

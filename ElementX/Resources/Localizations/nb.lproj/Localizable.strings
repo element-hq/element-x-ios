@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Hopp til bunnen";
 "a11y_jump_to_unread" = "Gå til uleste";
 "a11y_jump_to_unread_messages" = "Gå til første uleste melding";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Bare omtaler";
 "a11y_notifications_muted" = "Dempet";
 "a11y_notifications_new_mentions" = "Nye omtaler";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Deaktivert rom";
 "a11y_user_menu" = "Brukermeny";
 "a11y_video_preview" = "Videoforhåndsvisning";
@@ -271,6 +273,7 @@
 "common_file" = "Fil";
 "common_file_deleted" = "Fil slettet";
 "common_file_saved" = "Fil lagret";
+"common_forever" = "Forever";
 "common_forward_message" = "Videresend melding";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "Ofte brukt";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Forlater rommet";
 "common_leaving_space" = "Forlater området";
 "common_line_copied_to_clipboard" = "Linje kopiert til utklippstavlen";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Lenke kopiert til utklippstavlen";
 "common_link_new_device" = "Koble til ny enhet";
 "common_live_location" = "Sanntidslokasjon";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Slå på sitat";
 "rich_text_editor_remove_link" = "Fjern lenke";
 "rich_text_editor_unindent" = "Fjern innrykk";
-"rich_text_editor_url_placeholder" = "Lenke";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Du er i ferd med å logge inn på %@";
 "screen_advanced_settings_element_call_base_url" = "Egendefinert Element Call base URL";
 "screen_advanced_settings_element_call_base_url_description" = "Angi en egendefinert base URL for Element Call.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Forlat samtalen";
 "screen_room_details_leave_room_title" = "Forlat rommet";
 "screen_room_details_media_gallery_title" = "Medier og filer";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Tilpasset";
 "screen_room_details_notification_mode_default" = "Standard";
 "screen_room_details_notification_title" = "Varslinger";

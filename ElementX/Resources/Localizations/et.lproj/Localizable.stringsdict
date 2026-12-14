@@ -315,9 +315,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d eemaldas sõnumi</string>
+			<string>%1$d eemaldatud sõnum</string>
 			<key>other</key>
-			<string>%1$d eemaldas sõnumid</string>
+			<string>%1$d eemaldatud sõnumit</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>

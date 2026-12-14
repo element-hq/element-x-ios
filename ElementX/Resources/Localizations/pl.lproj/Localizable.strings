@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Przejdź na dół";
 "a11y_jump_to_unread" = "Skocz do nieprzeczytanych";
 "a11y_jump_to_unread_messages" = "Skocz do pierwszej nieprzeczytanej wiadomości";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Tylko wzmianki";
 "a11y_notifications_muted" = "Wyciszone";
 "a11y_notifications_new_mentions" = "Nowe wzmianki";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Zwinięto";
 "a11y_state_expanded" = "Rozwinięto";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Pokój nagrobkowy";
 "a11y_user_menu" = "Menu użytkownika";
 "a11y_video_preview" = "Podgląd wideo";
@@ -271,6 +273,7 @@
 "common_file" = "Plik";
 "common_file_deleted" = "Plik usunięty";
 "common_file_saved" = "Plik zapisany";
+"common_forever" = "Forever";
 "common_forward_message" = "Przekaż wiadomość";
 "common_forward_to" = "Przekaż do";
 "common_frequently_used" = "Często używane";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Opuszczanie pokoju";
 "common_leaving_space" = "Opuszczam przestrzeń";
 "common_line_copied_to_clipboard" = "Wiersz skopiowany do schowka";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Link został skopiowany do schowka";
 "common_link_new_device" = "Powiąż nowe urządzenie";
 "common_live_location" = "Lokalizacja na żywo";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Opuść rozmowę";
 "screen_room_details_leave_room_title" = "Opuść pokój";
 "screen_room_details_media_gallery_title" = "Media i pliki";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Niestandardowe";
 "screen_room_details_notification_mode_default" = "Domyślny";
 "screen_room_details_notification_title" = "Powiadomienia";

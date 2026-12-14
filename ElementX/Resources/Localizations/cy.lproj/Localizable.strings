@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Symud i'r gwaelod";
 "a11y_jump_to_unread" = "Jump to unread";
 "a11y_jump_to_unread_messages" = "Jump to first unread message";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Crybwylliadau'n unig";
 "a11y_notifications_muted" = "Wedi'i Dewi";
 "a11y_notifications_new_mentions" = "Crybwylliadau newydd";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "Ystafell Tombstoned";
 "a11y_user_menu" = "Dewislen defnyddiwr";
 "a11y_video_preview" = "Video preview";
@@ -271,6 +273,7 @@
 "common_file" = "Ffeil";
 "common_file_deleted" = "Ffeil wedi'i dileu";
 "common_file_saved" = "Ffeil wedi'i chadw";
+"common_forever" = "Forever";
 "common_forward_message" = "Anfonwyd neges ymlaen";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "Defnydd cyffredin";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Gadael ystafell";
 "common_leaving_space" = "Leaving space";
 "common_line_copied_to_clipboard" = "Llinell wedi'i chopïo i'r clipfwrdd";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Dolen wedi'i chopïo i'r clipfwrdd";
 "common_link_new_device" = "Link new device";
 "common_live_location" = "Live location";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "Toglo'r dyfyniad";
 "rich_text_editor_remove_link" = "Dileu dolen";
 "rich_text_editor_unindent" = "Dadmewnoli";
-"rich_text_editor_url_placeholder" = "Dolen";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "Rydych ar fin mewngofnodi i %@";
 "screen_advanced_settings_element_call_base_url" = "URL sylfaen Galwad Element Cyfaddas";
 "screen_advanced_settings_element_call_base_url_description" = "Gosod URL sylfaen cyfaddas ar gyfer Galwad Element.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Gadael y sgwrs";
 "screen_room_details_leave_room_title" = "Gadael yr ystafell";
 "screen_room_details_media_gallery_title" = "Cyfryngau a ffeiliau";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Cyfaddas";
 "screen_room_details_notification_mode_default" = "Rhagosodiad";
 "screen_room_details_notification_title" = "Hysbysiadau";

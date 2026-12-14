@@ -47,11 +47,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>few</key>
-			<string>%1$d % din totalul voturilor</string>
+			<string>%1$d %% din totalul voturilor</string>
 			<key>one</key>
-			<string>%1$d % din totalul voturilor</string>
+			<string>%1$d %% din totalul voturilor</string>
 			<key>other</key>
-			<string>%1$d % din totalul voturilor</string>
+			<string>%1$d %% din totalul voturilor</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>
@@ -604,10 +604,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>few</key>
+			<string>Trimis către chat-urile %1$d</string>
 			<key>one</key>
-			<string>Sent to %1$d chat</string>
+			<string>Trimis către chatul %1$d</string>
 			<key>other</key>
-			<string>Sent to %1$d chats</string>
+			<string>Trimis către chat-urile %1$d</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>

@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "맨 아래로 이동";
 "a11y_jump_to_unread" = "읽지 않은 항목으로 이동";
 "a11y_jump_to_unread_messages" = "Jump to first unread message";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "멘션만";
 "a11y_notifications_muted" = "음소거함";
 "a11y_notifications_new_mentions" = "새로운 언급";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "묘비 방";
 "a11y_user_menu" = "사용자 메뉴";
 "a11y_video_preview" = "Video preview";
@@ -271,6 +273,7 @@
 "common_file" = "파일";
 "common_file_deleted" = "파일 삭제됨";
 "common_file_saved" = "파일 저장됨";
+"common_forever" = "Forever";
 "common_forward_message" = "메시지 전달";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "자주 사용되는";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "방을 떠나는 중";
 "common_leaving_space" = "스페이스 떠나는 중";
 "common_line_copied_to_clipboard" = "줄이 클립보드에 복사되었습니다.";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "링크가 클립보드에 복사됨";
 "common_link_new_device" = "새 기기 연결";
 "common_live_location" = "실시간 위치";
@@ -588,7 +592,7 @@
 "rich_text_editor_quote" = "인용 전환";
 "rich_text_editor_remove_link" = "링크 제거";
 "rich_text_editor_unindent" = "들여쓰기 취소";
-"rich_text_editor_url_placeholder" = "링크";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "%@에 로그인합니다";
 "screen_advanced_settings_element_call_base_url" = "사용자 정의 요소 호출 베이스 URL";
 "screen_advanced_settings_element_call_base_url_description" = "Element Call에 대한 사용자 지정 기본 URL을 설정하세요.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "대화에서 나가기";
 "screen_room_details_leave_room_title" = "방 떠나기";
 "screen_room_details_media_gallery_title" = "미디어 및 파일";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "맞춤형";
 "screen_room_details_notification_mode_default" = "기본값";
 "screen_room_details_notification_title" = "알림";

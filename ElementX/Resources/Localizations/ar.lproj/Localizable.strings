@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "الانتقال للأسفل";
 "a11y_jump_to_unread" = "الانتقال إلى الرسائل غير المقروءة";
 "a11y_jump_to_unread_messages" = "الانتقال إلى أول رسالة غير مقروءة";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "الإشارات فقط";
 "a11y_notifications_muted" = "مكتوم";
 "a11y_notifications_new_mentions" = "إشارات جديدة";
@@ -62,6 +63,7 @@
 "a11y_state_collapsed" = "Collapsed";
 "a11y_state_expanded" = "Expanded";
 "a11y_status" = "حالة";
+"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
 "a11y_tombstoned_room" = "غرفة مستبدلة";
 "a11y_user_menu" = "قائمة المستخدم";
 "a11y_video_preview" = "معاينة الفيديو";
@@ -270,6 +272,7 @@
 "common_file" = "ملف";
 "common_file_deleted" = "تمت إزالة الملف";
 "common_file_saved" = "تم حفظ الملف";
+"common_forever" = "Forever";
 "common_forward_message" = "إعادة توجيه الرسالة";
 "common_forward_to" = "Forward to";
 "common_frequently_used" = "المستخدمة بكثرة";
@@ -283,6 +286,7 @@
 "common_leaving_room" = "تتم مغادرة المجموعة";
 "common_leaving_space" = "جارٍ مغادرة المساحة";
 "common_line_copied_to_clipboard" = "تم نسخ السطر إلى الحافظة";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "تم نسخ الرابط إلى الحافظة";
 "common_link_new_device" = "ربط جهاز جديد";
 "common_live_location" = "الموقع المباشر";
@@ -587,7 +591,7 @@
 "rich_text_editor_quote" = "تبديل الاقتباس";
 "rich_text_editor_remove_link" = "حذف الرابط";
 "rich_text_editor_unindent" = "إزالة المسافة البادئة";
-"rich_text_editor_url_placeholder" = "الرابط";
+"rich_text_editor_url_placeholder" = "Link";
 "screen_account_provider_signin_title" = "أنت على وشك تسجيل الدخول إلى %@";
 "screen_advanced_settings_element_call_base_url" = "عنوان URL الأساسي المخصص لـ Element Call";
 "screen_advanced_settings_element_call_base_url_description" = "عيّن عنوان URL أساسيًا مخصصًا لـ Element Call.";
@@ -1325,6 +1329,7 @@
 "screen_room_details_leave_conversation_title" = "مغادرة المحادثة";
 "screen_room_details_leave_room_title" = "مغادرة الغرفة";
 "screen_room_details_media_gallery_title" = "الوسائط والملفات";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "مخصص";
 "screen_room_details_notification_mode_default" = "افتراضي";
 "screen_room_details_notification_title" = "الإشعارات";

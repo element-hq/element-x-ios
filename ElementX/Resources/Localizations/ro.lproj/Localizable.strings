@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "Mergeți în jos";
 "a11y_jump_to_unread" = "Mergeți la necitite";
 "a11y_jump_to_unread_messages" = "Mergeți la primul mesaj necitit";
+"a11y_link" = "Link";
 "a11y_notifications_mentions_only" = "Doar mențiuni";
 "a11y_notifications_muted" = "Notificări dezactivate";
 "a11y_notifications_new_mentions" = "Mențiuni noi";
@@ -52,7 +53,7 @@
 "a11y_remove_reaction" = "Îndepărtați reacția cu %1$@";
 "a11y_remove_reaction_with" = "Îndepărtați reacția: %1$@";
 "a11y_send_files" = "Trimiteți fișiere";
-"a11y_send_sticker" = "Send sticker: %1$@";
+"a11y_send_sticker" = "Trimiteți un sticker: %1$@";
 "a11y_sender_location" = "Locația expeditorului";
 "a11y_session_verification_time_limited_action_required" = "Acțiune limitată în timp necesară, aveți un minut pentru a verifica";
 "a11y_settings_with_required_action" = "Setări, acțiune necesară";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "Stare: restrâns";
 "a11y_state_expanded" = "Stare: extins";
 "a11y_status" = "Status";
+"a11y_timeline_jumped_to_bottom" = "Săriți la cel mai recent mesaj";
 "a11y_tombstoned_room" = "Cameră arhivată";
 "a11y_user_menu" = "Meniu utilizator";
 "a11y_video_preview" = "Previzualizare video";
@@ -196,7 +198,7 @@
 "action_tap_for_options" = "Atingeți pentru opțiuni";
 "action_translate" = "Traduceți";
 "action_try_again" = "Încercați din nou";
-"action_undo" = "Undo";
+"action_undo" = "Anulați";
 "action_unpin" = "Anulați fixarea";
 "action_video_call" = "Apel video";
 "action_view" = "Vizualizați";
@@ -271,6 +273,7 @@
 "common_file" = "Fișier";
 "common_file_deleted" = "Fișier șters";
 "common_file_saved" = "Fișier salvat";
+"common_forever" = "Forever";
 "common_forward_message" = "Redirecționați mesajul";
 "common_forward_to" = "Redirecționați către";
 "common_frequently_used" = "Utilizate frecvent";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "Se părăsește camera";
 "common_leaving_space" = "Se părăsește spațiul";
 "common_line_copied_to_clipboard" = "Rând copiat în clipboard";
+"common_link" = "Link";
 "common_link_copied_to_clipboard" = "Linkul a fost copiat în clipboard";
 "common_link_new_device" = "Conectați un dispozitiv nou";
 "common_live_location" = "Locație în timp real";
@@ -380,7 +384,7 @@
 "common_spoiler" = "Spoiler";
 "common_starting_chat" = "Se începe conversația…";
 "common_sticker" = "Sticker";
-"common_stickers" = "Stickers";
+"common_stickers" = "Stickere";
 "common_success" = "Succes";
 "common_suggested" = "Sugerat";
 "common_suggestions" = "Sugestii";
@@ -841,7 +845,7 @@
 "screen_edit_room_address_title" = "Editați adresa";
 "screen_encryption_reset_action_continue_reset" = "Continuați";
 "screen_encryption_reset_bullet_1" = "Detaliile contului, contactele, preferințele și lista de conversații vor fi păstrate";
-"screen_encryption_reset_bullet_2" = "Veți pierde orice istoric de mesaje care este stocat doar pe server";
+"screen_encryption_reset_bullet_2" = "Veți pierde orice istoric de mesaje criptate care este stocat doar pe server";
 "screen_encryption_reset_bullet_3" = "Alți utilizatori vor vedea că identitatea dvs. digitală a fost resetată";
 "screen_encryption_reset_bullet_4" = "Orice dispozitive la care sunteți conectat(ă) vor trebui reconfirmate.";
 "screen_encryption_reset_footer" = "Resetați-vă identitatea digitală numai dacă nu aveți acces la un alt dispozitiv conectat și ați pierdut cheia de recuperare.";
@@ -948,8 +952,8 @@
 "screen_labs_enable_gallery_description" = "Trimiteți mai multe imagini sau videoclipuri simultan. Funcționează stabil pe dispozitivele mobile, dar nu este încă acceptat pe web.";
 "screen_labs_enable_knocking" = "Solicitați să vă alăturați";
 "screen_labs_enable_knocking_description" = "Utilizatorii pot solicita accesul la o cameră care nu este deschisă tuturor. Funcționează stabil pe dispozitive mobile; versiunea web există, dar este încă în stadiu experimental.";
-"screen_labs_enable_native_calls" = "Enable native Element Call";
-"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
+"screen_labs_enable_native_calls" = "Activați Element Call nativ";
+"screen_labs_enable_native_calls_description_ios" = "Obțineți cele mai recente funcții de apelare și o interfață actualizată, dezvoltată special pentru iOS.";
 "screen_labs_enable_threads" = "Activați răspunsurile în fir";
 "screen_labs_enable_threads_description" = "Aplicația va reporni pentru a aplica această modificare.";
 "screen_labs_header_description" = "Încercați cele mai noi idei în curs de dezvoltare. Aceste funcții nu sunt finalizate; pot fi instabile și pot suferi modificări.";
@@ -1034,11 +1038,11 @@
 "screen_media_picker_error_failed_selection" = "Nu s-au putut selecta fișierele media, încercați din nou.";
 "screen_media_upload_preview_a11y_draw" = "Desen";
 "screen_media_upload_preview_a11y_markup_blur" = "Blur";
-"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
-"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
-"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
-"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
-"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
+"screen_media_upload_preview_a11y_markup_color" = "Alegeți o culoare";
+"screen_media_upload_preview_a11y_markup_open" = "Desenați pe imagine";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Stilou normal";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Stilou gros";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Stilou subțire";
 "screen_media_upload_preview_caption_warning" = "Este posibil ca descrierile să nu fie vizibile pentru persoanele care folosesc aplicații mai vechi.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Atingeți pentru a modifica calitatea încărcării videoclipului";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Fișierul nu a putut fi încărcat.";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "Părăsiți conversația";
 "screen_room_details_leave_room_title" = "Părăsiți camera";
 "screen_room_details_media_gallery_title" = "Media și fișiere";
+"screen_room_details_message_retention_title" = "Message retention";
 "screen_room_details_notification_mode_custom" = "Personalizat";
 "screen_room_details_notification_mode_default" = "Implicit";
 "screen_room_details_notification_title" = "Notificări";
@@ -1348,9 +1353,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Nu am putut găsi detaliile utilizatorului";
 "screen_room_grouped_state_events_expand" = "Extindeți";
 "screen_room_grouped_state_events_reduce" = "Reduceți";
-"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_title" = "Emoji și stickere";
 "screen_room_image_packs_usage_emoji" = "Emoji";
-"screen_room_image_packs_usage_stickers" = "Stickers";
+"screen_room_image_packs_usage_stickers" = "Stickere";
 "screen_room_invite_again_alert_message" = "Doriți să îi invitați înapoi?";
 "screen_room_invite_again_alert_title" = "Sunteți singura persoană din această conversație";
 "screen_room_live_location_banner" = "Se partajează locația în timp real";
@@ -1422,7 +1427,7 @@
 "screen_room_roles_and_permissions_space_details" = "Detaliile spațiului";
 "screen_room_roles_and_permissions_title" = "Roluri și permisiuni";
 "screen_room_select_error_cannot_load_rooms" = "Lista de camere asociată acestui cont nu poate fi încărcată.";
-"screen_room_select_search_placeholder" = "Search chats…";
+"screen_room_select_search_placeholder" = "Căutați conversații…";
 "screen_room_single_knock_request_accept_button_title" = "Acceptați";
 "screen_room_single_knock_request_title" = "%1$@ dorește să se alăture acestei camere";
 "screen_room_single_knock_request_view_button_title" = "Vizualizați";
@@ -1559,13 +1564,13 @@
 "screen_session_verification_waiting_subtitle" = "După acceptare, veți putea continua verificarea.";
 "screen_session_verification_waiting_to_accept_title" = "Se așteaptă acceptarea cererii";
 "screen_settings_add_account" = "Adăugați un cont";
-"screen_settings_message_text_size_adjust_size" = "Adjust size";
-"screen_settings_message_text_size_default_description" = "Default text size is %1$d.";
-"screen_settings_message_text_size_title" = "Message text size";
+"screen_settings_message_text_size_adjust_size" = "Ajustați dimensiunea";
+"screen_settings_message_text_size_default_description" = "Dimensiunea implicită a textului este %1$d.";
+"screen_settings_message_text_size_title" = "Dimensiunea textului mesajelor";
 "screen_settings_user_status_away" = "Plecat(ă)";
 "screen_settings_user_status_be_right_back" = "Revin imediat";
 "screen_settings_user_status_custom" = "Personalizat…";
-"screen_settings_user_status_custom_hint" = "Status personalizat…";
+"screen_settings_user_status_custom_hint" = "Status (obligatoriu)";
 "screen_settings_user_status_focus_time" = "Timp de concentrare";
 "screen_settings_user_status_in_a_meeting" = "Într-o ședință";
 "screen_settings_user_status_on_the_road" = "Pe drum";
@@ -1596,7 +1601,7 @@
 "screen_signout_key_backup_ongoing_subtitle" = "Vă rugăm să așteptați până la finalizarea acestui proces înainte de a elimina acest dispozitiv.";
 "screen_signout_key_backup_ongoing_title" = "Backupul cheilor dvs. încă nu s-a finalizat";
 "screen_signout_other_verified_device_dialog_content" = "Asigurați-vă că aveți întotdeauna acces la un alt dispozitiv verificat sau la cheia de recuperare pentru a evita pierderea istoricului conversațiilor criptate.";
-"screen_signout_other_verified_device_dialog_title" = "Sigur doriți să eliminați acest dispozitiv?";
+"screen_signout_other_verified_device_dialog_title" = "Eliminați acest dispozitiv din contul dumneavoastră?";
 "screen_signout_preference_item" = "Eliminați acest dispozitiv";
 "screen_signout_recovery_disabled_subtitle" = "Acesta este singurul dvs. dispozitiv. Dacă îl eliminați, veți avea nevoie de o cheie de recuperare pentru a vă confirma identitatea digitală și a restabili conversațiile criptate data viitoare când vă conectați.";
 "screen_signout_recovery_disabled_title" = "Sunteți pe cale să pierdeți accesul la conversațiile dvs. criptate";
@@ -1631,8 +1636,8 @@
 "screen_timeline_item_menu_send_failure_changed_identity" = "Mesajul nu a fost trimis deoarece identitatea digitală verificată a lui %1$@ a fost resetată.";
 "screen_timeline_item_menu_send_failure_unsigned_device" = "Mesajul nu a fost trimis deoarece %1$@ nu și-a verificat toate dispozitivele.";
 "screen_timeline_item_menu_send_failure_you_unsigned_device" = "Mesajul nu a fost trimis deoarece nu ați verificat unul sau mai multe dispozitive.";
-"screen_timeline_sample_answer" = "That’s because I ate one 🍪";
-"screen_timeline_sample_question" = "I baked a dozen cookies, but there are only 11 here 👀";
+"screen_timeline_sample_answer" = "Asta pentru că am mâncat unul 🍪";
+"screen_timeline_sample_question" = "Am copt o duzină de fursecuri, dar sunt doar 11 aici 👀";
 "screen_timeline_sample_recipient" = "Sally";
 "screen_timeline_sample_sender" = "Bob";
 "screen_view_location_title" = "Locație";

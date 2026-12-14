@@ -25,6 +25,7 @@
 "a11y_jump_to_bottom" = "一番下へ";
 "a11y_jump_to_unread" = "未読に移動";
 "a11y_jump_to_unread_messages" = "最初の未読のメッセージに移動";
+"a11y_link" = "リンク";
 "a11y_notifications_mentions_only" = "メンションのみ";
 "a11y_notifications_muted" = "ミュート有効";
 "a11y_notifications_new_mentions" = "新規メンション";
@@ -38,7 +39,7 @@
 "a11y_pinned_location" = "ピン留めした位置情報";
 "a11y_play" = "再生";
 "a11y_playback_speed" = "再生速度";
-"a11y_poll" = "Poll";
+"a11y_poll" = "投票";
 "a11y_poll_end" = "投票終了";
 "a11y_polls_will_remove_selection" = "前の項目を削除します";
 "a11y_polls_winning_answer" = "投票の勝者はこちらです";
@@ -52,7 +53,7 @@
 "a11y_remove_reaction" = "%1$@ リアクションを削除";
 "a11y_remove_reaction_with" = "%1$@ リアクションを削除";
 "a11y_send_files" = "ファイルを送信";
-"a11y_send_sticker" = "Send sticker: %1$@";
+"a11y_send_sticker" = "ステッカーを送信: %1$@";
 "a11y_sender_location" = "送信者の位置情報";
 "a11y_session_verification_time_limited_action_required" = "1分以内に検証を完了してください";
 "a11y_settings_with_required_action" = "処置が必要な設定";
@@ -63,6 +64,7 @@
 "a11y_state_collapsed" = "最小";
 "a11y_state_expanded" = "最大";
 "a11y_status" = "ステータス";
+"a11y_timeline_jumped_to_bottom" = "最新のメッセージに移動";
 "a11y_tombstoned_room" = "埋没したルーム";
 "a11y_user_menu" = "ユーザーメニュー";
 "a11y_video_preview" = "動画のプレビュー";
@@ -196,7 +198,7 @@
 "action_tap_for_options" = "タップしてオプションを表示";
 "action_translate" = "翻訳";
 "action_try_again" = "もう一度やり直してください";
-"action_undo" = "Undo";
+"action_undo" = "元に戻す";
 "action_unpin" = "ピン留めを解除";
 "action_video_call" = "ビデオ通話";
 "action_view" = "表示";
@@ -271,6 +273,7 @@
 "common_file" = "ファイル";
 "common_file_deleted" = "ファイルを削除しました";
 "common_file_saved" = "ファイルを保存しました";
+"common_forever" = "永遠に";
 "common_forward_message" = "メッセージを転送";
 "common_forward_to" = "転送先";
 "common_frequently_used" = "頻繁に使用";
@@ -284,6 +287,7 @@
 "common_leaving_room" = "ルームを退出しています";
 "common_leaving_space" = "スペースを退出しています";
 "common_line_copied_to_clipboard" = "行をクリップボードにコピーしました";
+"common_link" = "リンク";
 "common_link_copied_to_clipboard" = "リンクをクリップボードにコピーしました";
 "common_link_new_device" = "新しい端末から接続";
 "common_live_location" = "ライブ位置情報";
@@ -322,7 +326,7 @@
 "common_please_wait" = "お待ちください...";
 "common_poll_end_confirmation" = "本当に投票を終了しますか？";
 "common_poll_summary" = "投票: %1$@";
-"common_poll_summary_prefix" = "Poll";
+"common_poll_summary_prefix" = "投票";
 "common_poll_total_votes" = "総投票数:%1$@";
 "common_poll_undisclosed_text" = "結果は投票終了後に表示されます";
 "common_preparing" = "準備中…";
@@ -380,7 +384,7 @@
 "common_spoiler" = "ネタバレ";
 "common_starting_chat" = "チャットを開始しています…";
 "common_sticker" = "ステッカー";
-"common_stickers" = "Stickers";
+"common_stickers" = "ステッカー";
 "common_success" = "成功";
 "common_suggested" = "推奨される";
 "common_suggestions" = "提案";
@@ -948,8 +952,8 @@
 "screen_labs_enable_gallery_description" = "複数の画像や動画を一度に送信できます。モバイルアプリでは安定して動作しますが、web版では対応していません。";
 "screen_labs_enable_knocking" = "参加の申請";
 "screen_labs_enable_knocking_description" = "招待制のルームにおいて、参加したいユーザーが申請を送信できるようになります。モバイルアプリでは安定して動作しますが、web版では試験的にのみ実装されています。";
-"screen_labs_enable_native_calls" = "Enable native Element Call";
-"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
+"screen_labs_enable_native_calls" = "Element Call のネイティブ対応";
+"screen_labs_enable_native_calls_description_ios" = "iOS 専用に開発された最新の通話機能や刷新されたインターフェースを利用できます。";
 "screen_labs_enable_threads" = "スレッドへの返信を有効化";
 "screen_labs_enable_threads_description" = "変更を適用するためにアプリケーションは再起動します。";
 "screen_labs_header_description" = "開発段階の最新機能を試すことができます。未完成のため、変更や不安定な挙動が生じる可能性があります。";
@@ -1033,12 +1037,12 @@
 "screen_media_details_uploaded_on" = "アップロード先";
 "screen_media_picker_error_failed_selection" = "ファイルの選択に失敗しました。再試行してください。";
 "screen_media_upload_preview_a11y_draw" = "描画";
-"screen_media_upload_preview_a11y_markup_blur" = "Blur";
-"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
-"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
-"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
-"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
-"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
+"screen_media_upload_preview_a11y_markup_blur" = "ぼかし";
+"screen_media_upload_preview_a11y_markup_color" = "色を選択";
+"screen_media_upload_preview_a11y_markup_open" = "画像に描画";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "普通のペン";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "太いペン";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "細いペン";
 "screen_media_upload_preview_caption_warning" = "古いアプリケーションを使用しているユーザーはキャプションを見られない可能性があります。";
 "screen_media_upload_preview_change_video_quality_prompt" = "動画のアップロード画質を変更するにはタップしてください";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "ファイルをアップロードに失敗しました。";
@@ -1263,7 +1267,7 @@
 "screen_room_attachment_source_files" = "ファイルを添付";
 "screen_room_attachment_source_gallery" = "アルバムの写真と動画";
 "screen_room_attachment_source_location" = "場所を共有";
-"screen_room_attachment_source_poll" = "Poll";
+"screen_room_attachment_source_poll" = "投票";
 "screen_room_attachment_text_formatting" = "書式設定";
 "screen_room_change_permissions_administrators" = "管理者";
 "screen_room_change_permissions_ban_people" = "ユーザーの追放";
@@ -1326,6 +1330,7 @@
 "screen_room_details_leave_conversation_title" = "会話を退出";
 "screen_room_details_leave_room_title" = "ルームを退出";
 "screen_room_details_media_gallery_title" = "ファイルとメディア";
+"screen_room_details_message_retention_title" = "メッセージの保持";
 "screen_room_details_notification_mode_custom" = "カスタム";
 "screen_room_details_notification_mode_default" = "デフォルト";
 "screen_room_details_notification_title" = "通知";
@@ -1348,9 +1353,9 @@
 "screen_room_error_failed_retrieving_user_details" = "ユーザーの詳細を取得できませんでした";
 "screen_room_grouped_state_events_expand" = "展開";
 "screen_room_grouped_state_events_reduce" = "縮小";
-"screen_room_image_packs_title" = "Emoji and stickers";
-"screen_room_image_packs_usage_emoji" = "Emoji";
-"screen_room_image_packs_usage_stickers" = "Stickers";
+"screen_room_image_packs_title" = "絵文字とステッカー";
+"screen_room_image_packs_usage_emoji" = "絵文字";
+"screen_room_image_packs_usage_stickers" = "ステッカー";
 "screen_room_invite_again_alert_message" = "招待し直しますか？";
 "screen_room_invite_again_alert_title" = "このチャットにはあなた一人だけです";
 "screen_room_live_location_banner" = "ライブ位置情報を共有中";
@@ -1422,7 +1427,7 @@
 "screen_room_roles_and_permissions_space_details" = "スペースの詳細";
 "screen_room_roles_and_permissions_title" = "役割と権限";
 "screen_room_select_error_cannot_load_rooms" = "このアカウントに関連付けられているルーム一覧を読み込むことができません。";
-"screen_room_select_search_placeholder" = "Search chats…";
+"screen_room_select_search_placeholder" = "チャットを検索…";
 "screen_room_single_knock_request_accept_button_title" = "承諾";
 "screen_room_single_knock_request_title" = "%1$@ がこのルームの参加を要求しています";
 "screen_room_single_knock_request_view_button_title" = "表示";
@@ -1565,7 +1570,7 @@
 "screen_settings_user_status_away" = "離席中";
 "screen_settings_user_status_be_right_back" = "すぐに戻る";
 "screen_settings_user_status_custom" = "任意...";
-"screen_settings_user_status_custom_hint" = "任意のステータス...";
+"screen_settings_user_status_custom_hint" = "ステータス (必須)";
 "screen_settings_user_status_focus_time" = "集中タイム";
 "screen_settings_user_status_in_a_meeting" = "会議中";
 "screen_settings_user_status_on_the_road" = "移動中";

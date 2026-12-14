@@ -539,9 +539,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Sent to %1$d chat</string>
+			<string>Envoyé salon %1$d</string>
 			<key>other</key>
-			<string>Sent to %1$d chats</string>
+			<string>Envoyé aux salons %1$d</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>

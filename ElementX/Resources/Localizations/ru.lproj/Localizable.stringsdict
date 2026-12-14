@@ -569,9 +569,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>few</key>
-			<string>%1$ сообщения пересланы</string>
+			<string>%1$d сообщения пересланы</string>
 			<key>many</key>
-			<string>%1$ сообщений пересланы</string>
+			<string>%1$d сообщений пересланы</string>
 			<key>one</key>
 			<string>%1$d сообщение переслано</string>
 		</dict>
