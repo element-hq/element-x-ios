@@ -44,7 +44,7 @@ struct RoomSelectionScreen: View {
         AccountPicker(currentAccount: context.viewState.selectedAccount,
                       otherAccounts: context.viewState.otherAccounts,
                       isExpanded: $context.isAccountPickerExpanded) { userID in
-            withAnimation {
+            withAnimation(.elementDefault) {
                 context.send(viewAction: .selectAccount(userID: userID))
             }
         }
@@ -117,7 +117,7 @@ struct RoomSelectionScreen: View {
                     }
             }
             .background(.compound.bgCanvasDefaultLevel1)
-            .clipShape(roomsShape)
+            .clipShape(.rect(cornerRadius: Compound.supportsGlass ? 26 : 10))
             .padding(.horizontal, 16)
         }
         .padding(.top, context.viewState.selectedRooms.isEmpty ? 8 : 24)
@@ -158,14 +158,6 @@ struct RoomSelectionScreen: View {
         Rectangle()
             .frame(width: 0, height: 0)
             .accessibilityHidden(true)
-    }
-    
-    private var roomsShape: AnyShape {
-        if #available(iOS 26, *) {
-            AnyShape(ConcentricRectangle(corners: .concentric(minimum: 26)))
-        } else {
-            AnyShape(RoundedRectangle(cornerRadius: 10))
-        }
     }
     
     @ToolbarContentBuilder

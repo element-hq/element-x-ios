@@ -796,6 +796,13 @@ extension PreviewTests {
     }
 
     @Test
+    func permalinkAccountSelectionScreen() async throws {
+        for (index, preview) in PermalinkAccountSelectionScreen_Previews._allPreviews.enumerated() {
+            try await assertSnapshots(matching: preview, step: index)
+        }
+    }
+
+    @Test
     func pillViewOnBubble() async throws {
         for (index, preview) in PillViewOnBubble_Previews._allPreviews.enumerated() {
             try await assertSnapshots(matching: preview, step: index)

@@ -532,6 +532,8 @@ internal nonisolated enum L10n {
   internal static var commonChatBackup: String { return L10n.tr("Localizable", "common_chat_backup") }
   /// Chats
   internal static var commonChats: String { return L10n.tr("Localizable", "common_chats") }
+  /// Choose account
+  internal static var commonChooseAccount: String { return L10n.tr("Localizable", "common_choose_account") }
   /// Code block
   internal static var commonCodeBlock: String { return L10n.tr("Localizable", "common_code_block") }
   /// Copied to clipboard

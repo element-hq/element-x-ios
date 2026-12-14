@@ -42,3 +42,31 @@ extension UserSessionDetails: Equatable {
         lhs.userProfile == rhs.userProfile && lhs.unreadCount == rhs.unreadCount
     }
 }
+
+// MARK: - Mocks
+
+extension UserSessionDetails {
+    static var mockAlice: UserSessionDetails {
+        .init(userProfile: .mockAlice, unreadCount: 0, mediaProvider: MediaProviderMock(.init()))
+    }
+    
+    static var mockBob: UserSessionDetails {
+        .init(userProfile: .mockBob, unreadCount: 5, mediaProvider: MediaProviderMock(.init()))
+    }
+    
+    static var mockCharlie: UserSessionDetails {
+        .init(userProfile: .mockCharlie, unreadCount: 42, mediaProvider: MediaProviderMock(.init()))
+    }
+    
+    static var mockDan: UserSessionDetails {
+        .init(userProfile: .mockDan, unreadCount: 0, mediaProvider: MediaProviderMock(.init()))
+    }
+    
+    static var mockErin: UserSessionDetails {
+        .init(userProfile: .mockErin, unreadCount: 100, mediaProvider: MediaProviderMock(.init()))
+    }
+    
+    static var mockFrank: UserSessionDetails {
+        .init(userProfile: .mockFrank, unreadCount: 0, mediaProvider: MediaProviderMock(.init()))
+    }
+}

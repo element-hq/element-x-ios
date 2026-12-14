@@ -20,11 +20,13 @@ struct AccountPicker: View {
     
     @ScaledMetric private var otherAccountAvatarSize = Avatars.Size.user(on: .settingsOtherAccount).value
     
+    private let cornerRadius: CGFloat = Compound.supportsGlass ? 26 : 10
+    
     var body: some View {
         VStack(spacing: 4) {
             CurrentAccountRow(profile: currentAccount.userProfile, mediaProvider: currentAccount.mediaProvider)
                 .background(.compound.bgCanvasDefaultLevel1)
-                .clipShape(partShape(isTop: true))
+                .clipShape(.rect(topLeadingRadius: cornerRadius, topTrailingRadius: cornerRadius))
             
             VStack(spacing: 0) {
                 HeaderRow(otherAccounts: otherAccounts, isExpanded: isExpanded) {
@@ -44,7 +46,7 @@ struct AccountPicker: View {
                 }
             }
             .background(.compound.bgCanvasDefaultLevel1)
-            .clipShape(partShape(isTop: false))
+            .clipShape(.rect(bottomLeadingRadius: cornerRadius, bottomTrailingRadius: cornerRadius))
         }
         // List rows otherwise grow to fill the height they're offered outside of a list.
         .fixedSize(horizontal: false, vertical: true)
@@ -58,21 +60,6 @@ struct AccountPicker: View {
         ListRowColor.separatorTint
             .frame(height: pixelLength)
             .padding(.leading, leadingInset)
-    }
-    
-    /// The shape of the picker's top or bottom part, rounded on the outer corners only.
-    private func partShape(isTop: Bool) -> AnyShape {
-        if #available(iOS 26, *) {
-            let rounded = Edge.Corner.Style.concentric(minimum: 26)
-            return AnyShape(ConcentricRectangle(uniformTopCorners: isTop ? rounded : .fixed(0),
-                                                uniformBottomCorners: isTop ? .fixed(0) : rounded))
-        } else {
-            let radius: CGFloat = 10
-            return AnyShape(UnevenRoundedRectangle(topLeadingRadius: isTop ? radius : 0,
-                                                   bottomLeadingRadius: isTop ? 0 : radius,
-                                                   bottomTrailingRadius: isTop ? 0 : radius,
-                                                   topTrailingRadius: isTop ? radius : 0))
-        }
     }
 }
 

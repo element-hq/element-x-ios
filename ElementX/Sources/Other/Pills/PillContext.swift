@@ -7,7 +7,7 @@
 //
 
 import Combine
-import Foundation
+import SwiftUI
 
 final class PillContext: ObservableObject {
     @Published var viewState: PillViewState = .undefined
@@ -18,6 +18,21 @@ final class PillContext: ObservableObject {
     init(timelineContext: TimelineViewModel.Context, data: PillTextAttachmentData) {
         self.data = data
         timelineContext.viewState.pillContextUpdater?(self)
+    }
+    
+    /// Creates a context without a data source, showing the pill's raw identifiers.
+    init(type: PillType, textStyle: UIFont.TextStyle = .body) {
+        data = PillTextAttachmentData(type: type, font: .preferredFont(forTextStyle: textStyle))
+        viewState = switch type {
+        case .user(let userID):
+            .mention(isOwnMention: false, displayText: userID, statusEmoji: nil)
+        case .allUsers:
+            .mention(isOwnMention: true, displayText: PillUtilities.atRoom, statusEmoji: nil)
+        case .event(.roomAlias(let rawText)), .event(.roomID(let rawText)):
+            .reference(displayText: PillUtilities.eventPillDisplayText(roomName: nil, rawRoomText: rawText))
+        case .roomAlias(let rawText), .roomID(let rawText):
+            .reference(displayText: PillUtilities.roomPillDisplayText(roomName: nil, rawRoomText: rawText))
+        }
     }
 }
 
