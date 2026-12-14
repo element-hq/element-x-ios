@@ -172,6 +172,7 @@ struct RoomSelectionScreen: View {
             ToolbarButton(role: .confirm(title: L10n.actionShare)) {
                 context.send(viewAction: .confirm)
             }
+            .accessibilityIdentifier(A11yIdentifiers.roomSelectionScreen.share)
             .disabled(context.viewState.selectedRooms.isEmpty)
         }
     }

@@ -71,6 +71,10 @@ Prefer UI tests over unit tests.
 - Test flow only — what present, push, pop, dismiss. No screen state asserts — unit + preview tests cover that.
 - No screenshot needed if preview snapshot already cover screen. Moving away from flow snapshots.
 
+Find elements by `A11yIdentifiers`, never label — `app.buttons["Continue"]` match any Continue.
+- Missing? Add to screen struct in `AccessibilityIdentifiers.swift`, apply via `.accessibilityIdentifier(…)`.
+- Label OK only when identifier impossible (system back button, web content) or asserting content (shown user ID, composer text).
+
 ## Running
 
 ### Xcode Tools

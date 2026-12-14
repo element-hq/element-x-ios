@@ -139,6 +139,7 @@ struct MediaUploadPreviewScreen: View {
                 context.send(viewAction: .send)
             }
             .accessibilityLabel(L10n.actionSend)
+            .accessibilityIdentifier(A11yIdentifiers.mediaUploadPreviewScreen.send)
         }
     }
     
@@ -190,6 +191,7 @@ struct MediaUploadPreviewScreen: View {
             Button { context.send(viewAction: .cancel) } label: {
                 Text(L10n.actionCancel)
             }
+            .accessibilityIdentifier(A11yIdentifiers.mediaUploadPreviewScreen.cancel)
         }
         
         if isCurrentMediaImage {
