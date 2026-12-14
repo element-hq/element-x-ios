@@ -5,6 +5,7 @@
 // Please see LICENSE files in the repository root for full details.
 //
 
+@testable import ElementX
 import Testing
 
 @MainActor
@@ -13,15 +14,11 @@ final class ManualClockTests {
     
     @Test
     func sleepFinishesOnlyOnceItsDeadlineHasPassed() async throws {
-        let (sleepFinished, sleepFinishedContinuation) = AsyncStream<Void>.makeStream()
-        let sleeper = Task {
-            try await clock.sleep(for: .seconds(10))
-            sleepFinishedContinuation.yield()
-        }
+        let sleeper = Task { try await clock.sleep(for: .seconds(10)) }
         
         await clock.waitForScheduledSleep()
         
-        let deferredFailure = deferFailure(sleepFinished, timeout: .milliseconds(200)) { _ in true }
+        let deferredFailure = deferFailure(sleeper.resultStream, timeout: .milliseconds(200)) { _ in true }
         clock.advance(by: .seconds(9))
         try await deferredFailure.fulfill()
         

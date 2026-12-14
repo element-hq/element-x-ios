@@ -601,6 +601,15 @@ class ClientProxy: ClientProxyProtocol {
         }
     }
     
+    func hasJoinedRoom(_ roomID: String) -> Bool {
+        do {
+            return try client.getRoom(roomId: roomID)?.membership() == .joined
+        } catch {
+            MXLog.error("Failed checking membership of room: \(roomID), with error: \(error)")
+            return false
+        }
+    }
+    
     func roomSummaryForIdentifier(_ identifier: String) -> RoomSummary? {
         staticRoomSummaryProvider.roomListPublisher.value.first { $0.id == identifier }
     }

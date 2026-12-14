@@ -99,6 +99,7 @@ extension ClientProxyMock {
             return .success(())
         }
         joinRoomAliasReturnValue = .success(())
+        hasJoinedRoomClosure = { roomID in configuration.overrides.joinedRoomIDs.contains(roomID) }
         uploadMediaReturnValue = .failure(.sdkError(ClientProxyMockError.generic))
         loadUserProfileIfNeededReturnValue = .success(())
         setUserDisplayNameReturnValue = .failure(.sdkError(ClientProxyMockError.generic))

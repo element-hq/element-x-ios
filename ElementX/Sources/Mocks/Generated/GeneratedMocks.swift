@@ -3271,6 +3271,48 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
             return roomForIdentifierReturnValue
         }
     }
+    //MARK: - hasJoinedRoom
+
+    private let hasJoinedRoomCallsCountLock = NSLock()
+    private nonisolated(unsafe) var hasJoinedRoomUnderlyingCallsCount = 0
+    var hasJoinedRoomCallsCount: Int {
+        get { hasJoinedRoomCallsCountLock.withLock { hasJoinedRoomUnderlyingCallsCount } }
+        set { hasJoinedRoomCallsCountLock.withLock { hasJoinedRoomUnderlyingCallsCount = newValue } }
+    }
+    var hasJoinedRoomCalled: Bool {
+        return hasJoinedRoomCallsCount > 0
+    }
+    private let hasJoinedRoomReceivedRoomIDLock = NSLock()
+    private nonisolated(unsafe) var hasJoinedRoomUnderlyingReceivedRoomID: String?
+    var hasJoinedRoomReceivedRoomID: String? {
+        get { hasJoinedRoomReceivedRoomIDLock.withLock { hasJoinedRoomUnderlyingReceivedRoomID } }
+        set { hasJoinedRoomReceivedRoomIDLock.withLock { hasJoinedRoomUnderlyingReceivedRoomID = newValue } }
+    }
+    private let hasJoinedRoomReceivedInvocationsLock = NSLock()
+    private nonisolated(unsafe) var hasJoinedRoomUnderlyingReceivedInvocations: [String] = []
+    var hasJoinedRoomReceivedInvocations: [String] {
+        get { hasJoinedRoomReceivedInvocationsLock.withLock { hasJoinedRoomUnderlyingReceivedInvocations } }
+        set { hasJoinedRoomReceivedInvocationsLock.withLock { hasJoinedRoomUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let hasJoinedRoomReturnValueLock = NSLock()
+    private nonisolated(unsafe) var hasJoinedRoomUnderlyingReturnValue: Bool!
+    var hasJoinedRoomReturnValue: Bool! {
+        get { hasJoinedRoomReturnValueLock.withLock { hasJoinedRoomUnderlyingReturnValue } }
+        set { hasJoinedRoomReturnValueLock.withLock { hasJoinedRoomUnderlyingReturnValue = newValue } }
+    }
+    nonisolated(unsafe) var hasJoinedRoomClosure: ((String) -> Bool)?
+
+    func hasJoinedRoom(_ roomID: String) -> Bool {
+        hasJoinedRoomCallsCountLock.withLock { hasJoinedRoomUnderlyingCallsCount += 1 }
+        hasJoinedRoomReceivedRoomID = roomID
+        hasJoinedRoomReceivedInvocationsLock.withLock { hasJoinedRoomUnderlyingReceivedInvocations.append(roomID) }
+        if let hasJoinedRoomClosure = hasJoinedRoomClosure {
+            return hasJoinedRoomClosure(roomID)
+        } else {
+            return hasJoinedRoomReturnValue
+        }
+    }
     //MARK: - roomPreviewForIdentifier
 
     private let roomPreviewForIdentifierViaCallsCountLock = NSLock()

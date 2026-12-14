@@ -64,4 +64,28 @@ extension Task {
     func asCancellable() -> AnyCancellable {
         AnyCancellable(cancel)
     }
+    
+    /// A stream that yields the task's result once it finishes, whether it returned or threw.
+    var resultStream: AsyncStream<Result<Success, Failure>> {
+        AsyncStream { continuation in
+            let forwardingTask = Task<Void, Never> {
+                await continuation.yield(result)
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in forwardingTask.cancel() }
+        }
+    }
+}
+
+extension Task where Failure == Never {
+    /// A stream that yields the task's value once it finishes.
+    var valueStream: AsyncStream<Success> {
+        AsyncStream { continuation in
+            let forwardingTask = Task<Void, Never> {
+                await continuation.yield(value)
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in forwardingTask.cancel() }
+        }
+    }
 }

@@ -222,6 +222,9 @@ protocol ClientProxyProtocol: AnyObject {
     
     func roomForIdentifier(_ identifier: String) async -> RoomProxyType?
     
+    /// Whether the user has joined the given room, read from the store without waiting for the room list to load.
+    func hasJoinedRoom(_ roomID: String) -> Bool
+    
     func roomPreviewForIdentifier(_ identifier: String, via: [String]) async -> Result<RoomPreviewProxyProtocol, ClientProxyError>
     
     func roomSummaryForIdentifier(_ identifier: String) -> RoomSummary?
