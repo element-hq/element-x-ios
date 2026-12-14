@@ -1879,6 +1879,22 @@
                   ],
                 }, {
                   "kind": "group",
+                  "path": "PermalinkAccountSelectionScreen",
+                  "children": [
+                    { "path": "PermalinkAccountSelectionScreenCoordinator.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                    { "path": "PermalinkAccountSelectionScreenModels.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                    { "path": "PermalinkAccountSelectionScreenViewModel.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                    { "path": "PermalinkAccountSelectionScreenViewModelProtocol.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                    {
+                      "kind": "group",
+                      "path": "View",
+                      "children": [
+                        { "path": "PermalinkAccountSelectionScreen.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
                   "path": "PinnedEventsTimelineScreen",
                   "children": [
                     { "path": "PinnedEventsTimelineScreenCoordinator.swift", "target-membership": [ "ElementX/compile-sources" ] },
@@ -4146,6 +4162,7 @@
             { "path": "NotificationToneManagerTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "NSItemProviderTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "OnboardingFlowCoordinatorTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
+            { "path": "PermalinkAccountSelectionScreenViewModelTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "PermalinkBuilderTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "PermalinkTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "PillContextTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },

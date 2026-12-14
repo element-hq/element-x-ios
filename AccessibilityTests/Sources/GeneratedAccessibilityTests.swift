@@ -455,6 +455,10 @@ extension AccessibilityTests {
         try await performAccessibilityAudit(named: "PaginationIndicatorRoomTimelineView_Previews")
     }
 
+    func testPermalinkAccountSelectionScreen() async throws {
+        try await performAccessibilityAudit(named: "PermalinkAccountSelectionScreen_Previews")
+    }
+
     func testPillViewOnBubble() async throws {
         try await performAccessibilityAudit(named: "PillViewOnBubble_Previews")
     }

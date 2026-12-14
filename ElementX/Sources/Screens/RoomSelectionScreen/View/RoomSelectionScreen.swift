@@ -44,7 +44,7 @@ struct RoomSelectionScreen: View {
         AccountPicker(currentAccount: context.viewState.selectedAccount,
                       otherAccounts: context.viewState.otherAccounts,
                       isExpanded: $context.isAccountPickerExpanded) { userID in
-            withAnimation {
+            withAnimation(.elementDefault) {
                 context.send(viewAction: .selectAccount(userID: userID))
             }
         }

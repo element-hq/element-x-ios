@@ -117,6 +117,7 @@ enum TestablePreviewsDictionary {
             "NotificationSettingsEditScreen_Previews" : NotificationSettingsEditScreen_Previews.self,
             "PINTextField_Previews" : PINTextField_Previews.self,
             "PaginationIndicatorRoomTimelineView_Previews" : PaginationIndicatorRoomTimelineView_Previews.self,
+            "PermalinkAccountSelectionScreen_Previews" : PermalinkAccountSelectionScreen_Previews.self,
             "PillViewOnBubble_Previews" : PillViewOnBubble_Previews.self,
             "PillView_Previews" : PillView_Previews.self,
             "PinnedEventsTimelineScreen_Previews" : PinnedEventsTimelineScreen_Previews.self,
