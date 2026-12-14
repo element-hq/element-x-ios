@@ -42,6 +42,7 @@ struct AccountPicker: View {
                         AccountRow(account: account) {
                             selectAction(account.userID)
                         }
+                        .accessibilityIdentifier(A11yIdentifiers.accountPicker.otherAccount(account.userID))
                     }
                 }
             }

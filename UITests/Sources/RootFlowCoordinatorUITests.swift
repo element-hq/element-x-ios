@@ -168,6 +168,36 @@ class RootFlowCoordinatorUITests: XCTestCase {
         XCTAssertTrue(rooms[0].exists, "Cancelling the preview shouldn't close the share sheet.")
     }
     
+    func testPermalinkWithAnotherAccount() {
+        let app = Application.launch(.rootFlowPermalink)
+        
+        let continueButton = app.buttons[A11yIdentifiers.permalinkAccountSelectionScreen.continue]
+        XCTAssertTrue(continueButton.waitForExistence(timeout: 5.0), "A permalink no account has joined should ask which account to open it with.")
+        app.buttons[A11yIdentifiers.accountPicker.otherAccount("@bob:client.com")].tap()
+        continueButton.tap()
+        
+        XCTAssertTrue(app.buttons[A11yIdentifiers.roomScreen.name].waitForExistence(timeout: 5.0), "Continuing should open the permalink's room.")
+        XCTAssertFalse(continueButton.exists, "Opening the permalink should close the account selection.")
+        
+        app.navigationBars.buttons["Chats"].firstMatch.tap(.center)
+        let userAvatar = app.buttons[A11yIdentifiers.homeScreen.userAvatar]
+        XCTAssertTrue(userAvatar.waitForExistence(timeout: 5.0))
+        userAvatar.tap(.center)
+        XCTAssertTrue(app.staticTexts["@bob:client.com"].waitForExistence(timeout: 2.0), "The permalink should open with the chosen account.")
+    }
+    
+    func testPermalinkCancelled() {
+        let app = Application.launch(.rootFlowPermalink)
+        
+        let continueButton = app.buttons[A11yIdentifiers.permalinkAccountSelectionScreen.continue]
+        XCTAssertTrue(continueButton.waitForExistence(timeout: 5.0), "A permalink no account has joined should ask which account to open it with.")
+        app.buttons[A11yIdentifiers.permalinkAccountSelectionScreen.close].tap()
+        
+        XCTAssertTrue(continueButton.waitForNonExistence(timeout: 5.0), "Closing should dismiss the account selection.")
+        XCTAssertTrue(app.buttons[A11yIdentifiers.homeScreen.userAvatar].exists, "Closing should return to the shown account's screens.")
+        XCTAssertFalse(app.buttons[A11yIdentifiers.roomScreen.name].exists, "Closing shouldn't open the permalink's room.")
+    }
+    
     func testSessionVerificationRequestFromAnotherAccount() async throws {
         let client = try UITestsSignalling.Client(mode: .tests)
         let app = Application.launch(.rootFlowSessionVerification)
