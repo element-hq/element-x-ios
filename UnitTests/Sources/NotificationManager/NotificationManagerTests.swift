@@ -8,11 +8,9 @@
 
 import Combine
 @testable import ElementX
-import MatrixRustSDKMocks
 import NotificationCenter
 import Testing
 
-@MainActor
 final class NotificationManagerTests {
     var notificationManager: NotificationManager!
     private var notificationCenter: UserNotificationCenterMock!

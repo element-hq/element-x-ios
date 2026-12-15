@@ -278,14 +278,6 @@ final nonisolated class ContinuationMessageSenderProxy: Equatable, Sendable {
             MXLog.error("Failed to confirm the continuation of the login grant: \(error)")
         }
     }
-    
-    func cancel() async {
-        do {
-            try await underlyingSender.cancel()
-        } catch {
-            MXLog.error("Failed to cancel the login grant: \(error)")
-        }
-    }
 }
 
 extension UIImage {

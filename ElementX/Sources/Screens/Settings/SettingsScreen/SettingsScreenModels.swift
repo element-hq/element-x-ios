@@ -93,8 +93,6 @@ struct SettingsScreenViewStateBindings {
         }
     }
     
-    var isPresentingAccountDeactivationConfirmation = false
-    
     var appAppearance: AppAppearance {
         get { userSettings.app.appAppearance }
         set { userSettings.app.appAppearance = newValue }

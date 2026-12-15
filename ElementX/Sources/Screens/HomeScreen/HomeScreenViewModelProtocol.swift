@@ -12,7 +12,4 @@ protocol HomeScreenViewModelProtocol {
     var actions: AnyPublisher<HomeScreenViewModelAction, Never> { get }
     
     var context: HomeScreenViewModelType.Context { get }
-    
-    // periphery: ignore - used in release mode
-    func presentCrashedLastRunAlert()
 }

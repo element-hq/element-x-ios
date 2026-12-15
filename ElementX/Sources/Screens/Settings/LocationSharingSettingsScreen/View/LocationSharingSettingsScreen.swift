@@ -90,11 +90,3 @@ struct LocationSharingSettingsScreen_Previews: PreviewProvider, TestablePreview 
         }
     }
 }
-
-private extension TimelineMediaVisibility {
-    static var items: [(title: String, tag: TimelineMediaVisibility)] {
-        [(title: L10n.screenAdvancedSettingsShowMediaTimelineAlwaysHide, tag: .never),
-         (title: L10n.screenAdvancedSettingsShowMediaTimelinePrivateRooms, tag: .privateOnly),
-         (title: L10n.screenAdvancedSettingsShowMediaTimelineAlwaysShow, tag: .always)]
-    }
-}

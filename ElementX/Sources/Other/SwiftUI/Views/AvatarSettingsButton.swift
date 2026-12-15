@@ -163,6 +163,7 @@ struct AvatarSettingsButton: View {
     private nonisolated struct ScrollID: Hashable {
         nonisolated enum Position { case above, current, below }
         
+        // periphery:ignore - used via the synthesized Hashable conformance
         /// Keeps the IDs unique when the same session is both above and below.
         let position: Position
         let userID: String

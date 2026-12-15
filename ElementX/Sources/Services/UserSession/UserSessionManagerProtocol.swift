@@ -66,8 +66,6 @@ protocol UserSessionManagerProtocol: AnyObject {
     func logout(userID: String) async
     /// Logs out every account.
     func logoutAll() async
-    /// Deletes an account's credentials and data, and forgets its session.
-    func remove(userID: String)
     /// Deletes every account's credentials and data.
     func reset()
     

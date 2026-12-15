@@ -4186,35 +4186,6 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
             return clearCachesReturnValue
         }
     }
-    //MARK: - optimizeStores
-
-    private let optimizeStoresCallsCountLock = NSLock()
-    private nonisolated(unsafe) var optimizeStoresUnderlyingCallsCount = 0
-    var optimizeStoresCallsCount: Int {
-        get { optimizeStoresCallsCountLock.withLock { optimizeStoresUnderlyingCallsCount } }
-        set { optimizeStoresCallsCountLock.withLock { optimizeStoresUnderlyingCallsCount = newValue } }
-    }
-    var optimizeStoresCalled: Bool {
-        return optimizeStoresCallsCount > 0
-    }
-
-    private let optimizeStoresReturnValueLock = NSLock()
-    private nonisolated(unsafe) var optimizeStoresUnderlyingReturnValue: Result<Void, ClientProxyError>!
-    var optimizeStoresReturnValue: Result<Void, ClientProxyError>! {
-        get { optimizeStoresReturnValueLock.withLock { optimizeStoresUnderlyingReturnValue } }
-        set { optimizeStoresReturnValueLock.withLock { optimizeStoresUnderlyingReturnValue = newValue } }
-    }
-    nonisolated(unsafe) var optimizeStoresClosure: (() async -> Result<Void, ClientProxyError>)?
-
-    @discardableResult
-    @concurrent func optimizeStores() async -> Result<Void, ClientProxyError> {
-        optimizeStoresCallsCountLock.withLock { optimizeStoresUnderlyingCallsCount += 1 }
-        if let optimizeStoresClosure = optimizeStoresClosure {
-            return await optimizeStoresClosure()
-        } else {
-            return optimizeStoresReturnValue
-        }
-    }
     //MARK: - markAllRoomsAsRead
 
     private let markAllRoomsAsReadCallsCountLock = NSLock()
@@ -5396,37 +5367,6 @@ nonisolated class ElementCallManagerMock: ElementCallManagerProtocol, @unchecked
         requestCallUserIDRoomIDIsVoiceCallAnsweredFromCallKitReceivedArguments = (userID: userID, roomID: roomID, isVoiceCall: isVoiceCall, answeredFromCallKit: answeredFromCallKit)
         requestCallUserIDRoomIDIsVoiceCallAnsweredFromCallKitReceivedInvocationsLock.withLock { requestCallUserIDRoomIDIsVoiceCallAnsweredFromCallKitUnderlyingReceivedInvocations.append((userID: userID, roomID: roomID, isVoiceCall: isVoiceCall, answeredFromCallKit: answeredFromCallKit)) }
         requestCallUserIDRoomIDIsVoiceCallAnsweredFromCallKitClosure?(userID, roomID, isVoiceCall, answeredFromCallKit)
-    }
-    //MARK: - dropAnsweredCall
-
-    private let dropAnsweredCallUserIDRoomIDCallsCountLock = NSLock()
-    private nonisolated(unsafe) var dropAnsweredCallUserIDRoomIDUnderlyingCallsCount = 0
-    var dropAnsweredCallUserIDRoomIDCallsCount: Int {
-        get { dropAnsweredCallUserIDRoomIDCallsCountLock.withLock { dropAnsweredCallUserIDRoomIDUnderlyingCallsCount } }
-        set { dropAnsweredCallUserIDRoomIDCallsCountLock.withLock { dropAnsweredCallUserIDRoomIDUnderlyingCallsCount = newValue } }
-    }
-    var dropAnsweredCallUserIDRoomIDCalled: Bool {
-        return dropAnsweredCallUserIDRoomIDCallsCount > 0
-    }
-    private let dropAnsweredCallUserIDRoomIDReceivedArgumentsLock = NSLock()
-    private nonisolated(unsafe) var dropAnsweredCallUserIDRoomIDUnderlyingReceivedArguments: (userID: String, roomID: String)?
-    var dropAnsweredCallUserIDRoomIDReceivedArguments: (userID: String, roomID: String)? {
-        get { dropAnsweredCallUserIDRoomIDReceivedArgumentsLock.withLock { dropAnsweredCallUserIDRoomIDUnderlyingReceivedArguments } }
-        set { dropAnsweredCallUserIDRoomIDReceivedArgumentsLock.withLock { dropAnsweredCallUserIDRoomIDUnderlyingReceivedArguments = newValue } }
-    }
-    private let dropAnsweredCallUserIDRoomIDReceivedInvocationsLock = NSLock()
-    private nonisolated(unsafe) var dropAnsweredCallUserIDRoomIDUnderlyingReceivedInvocations: [(userID: String, roomID: String)] = []
-    var dropAnsweredCallUserIDRoomIDReceivedInvocations: [(userID: String, roomID: String)] {
-        get { dropAnsweredCallUserIDRoomIDReceivedInvocationsLock.withLock { dropAnsweredCallUserIDRoomIDUnderlyingReceivedInvocations } }
-        set { dropAnsweredCallUserIDRoomIDReceivedInvocationsLock.withLock { dropAnsweredCallUserIDRoomIDUnderlyingReceivedInvocations = newValue } }
-    }
-    nonisolated(unsafe) var dropAnsweredCallUserIDRoomIDClosure: ((String, String) -> Void)?
-
-    func dropAnsweredCall(userID: String, roomID: String) {
-        dropAnsweredCallUserIDRoomIDCallsCountLock.withLock { dropAnsweredCallUserIDRoomIDUnderlyingCallsCount += 1 }
-        dropAnsweredCallUserIDRoomIDReceivedArguments = (userID: userID, roomID: roomID)
-        dropAnsweredCallUserIDRoomIDReceivedInvocationsLock.withLock { dropAnsweredCallUserIDRoomIDUnderlyingReceivedInvocations.append((userID: userID, roomID: roomID)) }
-        dropAnsweredCallUserIDRoomIDClosure?(userID, roomID)
     }
 }
 nonisolated class ElementCallServiceMock: ElementCallServiceProtocol, @unchecked Sendable {
@@ -16268,37 +16208,6 @@ nonisolated class UserSessionManagerMock: UserSessionManagerProtocol, @unchecked
         logoutAllCallsCountLock.withLock { logoutAllUnderlyingCallsCount += 1 }
         await logoutAllClosure?()
     }
-    //MARK: - remove
-
-    private let removeUserIDCallsCountLock = NSLock()
-    private nonisolated(unsafe) var removeUserIDUnderlyingCallsCount = 0
-    var removeUserIDCallsCount: Int {
-        get { removeUserIDCallsCountLock.withLock { removeUserIDUnderlyingCallsCount } }
-        set { removeUserIDCallsCountLock.withLock { removeUserIDUnderlyingCallsCount = newValue } }
-    }
-    var removeUserIDCalled: Bool {
-        return removeUserIDCallsCount > 0
-    }
-    private let removeUserIDReceivedUserIDLock = NSLock()
-    private nonisolated(unsafe) var removeUserIDUnderlyingReceivedUserID: String?
-    var removeUserIDReceivedUserID: String? {
-        get { removeUserIDReceivedUserIDLock.withLock { removeUserIDUnderlyingReceivedUserID } }
-        set { removeUserIDReceivedUserIDLock.withLock { removeUserIDUnderlyingReceivedUserID = newValue } }
-    }
-    private let removeUserIDReceivedInvocationsLock = NSLock()
-    private nonisolated(unsafe) var removeUserIDUnderlyingReceivedInvocations: [String] = []
-    var removeUserIDReceivedInvocations: [String] {
-        get { removeUserIDReceivedInvocationsLock.withLock { removeUserIDUnderlyingReceivedInvocations } }
-        set { removeUserIDReceivedInvocationsLock.withLock { removeUserIDUnderlyingReceivedInvocations = newValue } }
-    }
-    nonisolated(unsafe) var removeUserIDClosure: ((String) -> Void)?
-
-    func remove(userID: String) {
-        removeUserIDCallsCountLock.withLock { removeUserIDUnderlyingCallsCount += 1 }
-        removeUserIDReceivedUserID = userID
-        removeUserIDReceivedInvocationsLock.withLock { removeUserIDUnderlyingReceivedInvocations.append(userID) }
-        removeUserIDClosure?(userID)
-    }
     //MARK: - reset
 
     private let resetCallsCountLock = NSLock()
@@ -16550,11 +16459,6 @@ nonisolated class UserSessionMock: UserSessionProtocol, @unchecked Sendable {
 
 }
 nonisolated class UserSessionStoreMock: UserSessionStoreProtocol, @unchecked Sendable {
-    var hasSessions: Bool {
-        get { return underlyingHasSessions }
-        set(value) { underlyingHasSessions = value }
-    }
-    nonisolated(unsafe) var underlyingHasSessions: Bool!
     nonisolated(unsafe) var userIDs: [String] = []
     var clientSessionDelegate: ClientSessionDelegate {
         get { return underlyingClientSessionDelegate }

@@ -9,6 +9,7 @@ import MapLibre
 import MapLibreInterface
 import SwiftUI
 
+// periphery:ignore - looked up by name through the ObjC runtime
 /// The shim's entry point: the app looks this class up by name through the ObjC runtime
 /// after `dlopen`-ing the framework, keeping MapLibre off the app's launch path.
 @objc(MapLibreShim)

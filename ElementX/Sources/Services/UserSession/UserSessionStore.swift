@@ -19,11 +19,6 @@ class UserSessionStore: UserSessionStoreProtocol {
     private let networkMonitor: NetworkMonitorProtocol
     private let targetContext: Target.Context
     
-    /// Whether or not there are sessions in the store.
-    var hasSessions: Bool {
-        !keychainController.restorationTokens().isEmpty
-    }
-    
     /// All the user IDs managed by the store.
     var userIDs: [String] {
         keychainController.restorationTokens().map(\.userID)

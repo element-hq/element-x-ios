@@ -20,7 +20,6 @@ struct UserSessionMigrator: UserSessionMigratorProtocol {
     let newVersion: Version
     let oldAppVersion: Version?
     let appSettings: AppSettings
-    let appMediator: AppMediatorProtocol
     
     // swiftlint:disable:next cyclomatic_complexity
     func migrate(_ userSession: UserSessionProtocol) async {

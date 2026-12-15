@@ -9,7 +9,7 @@
 import Compound
 import SwiftUI
 
-struct NoticeRoomTimelineView: View, TextBasedRoomTimelineViewProtocol {
+struct NoticeRoomTimelineView: View {
     let timelineItem: NoticeRoomTimelineItem
     
     var body: some View {

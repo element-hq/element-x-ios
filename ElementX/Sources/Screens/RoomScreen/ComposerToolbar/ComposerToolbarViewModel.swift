@@ -44,7 +44,9 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
     private var currentLinkData: WysiwygLinkData?
     
     private struct ComposerContent: Equatable {
+        // periphery:ignore - used via the synthesized Equatable conformance
         let plain: String
+        // periphery:ignore - used via the synthesized Equatable conformance
         let html: String?
     }
     

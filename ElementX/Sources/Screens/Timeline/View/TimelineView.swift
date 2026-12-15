@@ -12,7 +12,6 @@ import WysiwygComposer
 
 struct TimelineView: View {
     @ObservedObject var timelineContext: TimelineViewModel.Context
-    @State private var dragOver = false
     
     var body: some View {
         TimelineViewRepresentable()
@@ -67,7 +66,7 @@ struct TimelineView: View {
                     timelineContext.textToBeTranslated = nil
                 }
             }
-            .onDrop(of: ["public.item", "public.file-url"], isTargeted: $dragOver) { providers -> Bool in
+            .onDrop(of: ["public.item", "public.file-url"], isTargeted: nil) { providers -> Bool in
                 let supportedProviders = providers.filter(\.isSupportedForPasteOrDrop)
                 
                 guard !supportedProviders.isEmpty else {

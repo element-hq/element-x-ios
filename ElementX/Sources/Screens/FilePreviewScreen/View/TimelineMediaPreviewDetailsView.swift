@@ -175,6 +175,7 @@ struct TimelineMediaPreviewDetailsView_Previews: PreviewProvider, TestablePrevie
     static let unknownTypeViewModel = makeViewModel()
     static let presentedOnRoomViewModel = makeViewModel(isPresentedOnRoomScreen: true)
     
+    // periphery:ignore - property wrappers generate false positives
     @State static var sheetHeight: CGFloat = .zero
     
     static var previews: some View {

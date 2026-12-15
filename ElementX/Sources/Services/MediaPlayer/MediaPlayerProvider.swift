@@ -12,6 +12,7 @@ import Foundation
 class MediaPlayerProvider: MediaPlayerProviderProtocol {
     private lazy var audioPlayer = AudioPlayer()
     private var audioPlayerStates: [String: AudioPlayerState] = [:]
+    // periphery:ignore - retaining purpose
     /// Held onto for the duration of the playback, an unowned player is silent.
     private var soundEffectPlayer: AVAudioPlayer?
     
