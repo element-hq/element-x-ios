@@ -181,6 +181,7 @@ actor NotificationServiceExtensionActor {
             await notificationHandler?.processEvent(eventID, roomID: roomID)
         } catch {
             MXLog.error("Failed creating user session with error: \(error)")
+            contentHandler(request.content)
         }
     }
     
