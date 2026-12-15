@@ -53,6 +53,14 @@ class ScrollViewAdapter: NSObject, UIScrollViewDelegate {
     
     func scrollViewDidScrollToTop(_ scrollView: UIScrollView) {
         updateDidScroll(scrollView)
+        
+        // Large LazyVStacks use estimated row heights, so scroll-to-top can land short and leave the
+        // navigation bar mid-transition. Re-snap once layout settles, nudging so the bar re-evaluates.
+        DispatchQueue.main.async {
+            let top = CGPoint(x: scrollView.contentOffset.x, y: -scrollView.adjustedContentInset.top)
+            scrollView.setContentOffset(CGPoint(x: top.x, y: top.y + 1), animated: false)
+            scrollView.setContentOffset(top, animated: false)
+        }
     }
     
     func scrollViewShouldScrollToTop(_ scrollView: UIScrollView) -> Bool {
