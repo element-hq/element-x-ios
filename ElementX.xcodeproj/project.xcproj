@@ -501,6 +501,12 @@
                   ],
                 }, {
                   "kind": "group",
+                  "path": "AppRoute",
+                  "children": [
+                    { "path": "PendingAppRouteService.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                  ],
+                }, {
+                  "kind": "group",
                   "path": "Audio",
                   "children": [
                     { "path": "AudioConverter.swift", "target-membership": [ "ElementX/compile-sources" ] },
@@ -798,12 +804,6 @@
                     { "path": "RoomNotificationModeProxy.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "RoomNotificationSettingsProxy.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "RoomNotificationSettingsProxyProtocol.swift", "target-membership": [ "ElementX/compile-sources" ] },
-                  ],
-                }, {
-                  "kind": "group",
-                  "path": "AppRoute",
-                  "children": [
-                    { "path": "PendingAppRouteService.swift", "target-membership": [ "ElementX/compile-sources" ] },
                   ],
                 }, {
                   "kind": "group",
@@ -4162,6 +4162,7 @@
             { "path": "NotificationToneManagerTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "NSItemProviderTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "OnboardingFlowCoordinatorTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
+            { "path": "PendingAppRouteServiceTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "PermalinkAccountSelectionScreenViewModelTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "PermalinkBuilderTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "PermalinkTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
@@ -4312,7 +4313,6 @@
                 { "path": "UserDiscoveryServiceTest.swift", "target-membership": [ "UnitTests/compile-sources" ] },
               ],
             },
-            { "path": "PendingAppRouteServiceTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
           ],
         }, {
           "kind": "group",
