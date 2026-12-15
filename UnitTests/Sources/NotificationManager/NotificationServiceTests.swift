@@ -13,16 +13,20 @@ import SwiftUI
 import Testing
 import UserNotifications
 
-@MainActor
 final class NotificationServiceTests {
     private let clientProxy = ClientProxyMock(.init(userID: "@alice:example.com"))
     private let appSettings = AppSettings.volatile()
     private let userSettings: UserSettings
+    private let roomListSubject = CurrentValueSubject<[RoomSummary], Never>([])
     private var actions: [NotificationServiceAction] = []
     private var cancellables = Set<AnyCancellable>()
     
     init() {
         userSettings = appSettings.userSettings(for: "@alice:example.com")
+        
+        let roomSummaryProvider = RoomSummaryProviderMock(.init())
+        roomSummaryProvider.roomListPublisher = roomListSubject.asCurrentValuePublisher()
+        clientProxy.staticRoomSummaryProvider = roomSummaryProvider
     }
     
     // MARK: - Pushers
@@ -149,10 +153,6 @@ final class NotificationServiceTests {
     
     @Test("Room list changes update the badge count")
     func badgeCountUpdates() async throws {
-        let roomListSubject = CurrentValueSubject<[RoomSummary], Never>([])
-        let roomSummaryProvider = RoomSummaryProviderMock(.init())
-        roomSummaryProvider.roomListPublisher = roomListSubject.asCurrentValuePublisher()
-        clientProxy.staticRoomSummaryProvider = roomSummaryProvider
         let service = makeService()
         
         let deferred = deferFulfillment(service.badgeCountPublisher) { $0 == 7 }
@@ -163,10 +163,6 @@ final class NotificationServiceTests {
     
     @Test("Room list changes republish an unchanged badge count")
     func unchangedBadgeCount() async throws {
-        let roomListSubject = CurrentValueSubject<[RoomSummary], Never>([])
-        let roomSummaryProvider = RoomSummaryProviderMock(.init())
-        roomSummaryProvider.roomListPublisher = roomListSubject.asCurrentValuePublisher()
-        clientProxy.staticRoomSummaryProvider = roomSummaryProvider
         clientProxy.totalUnreadNotifications = 3
         let service = makeService()
         
@@ -174,6 +170,34 @@ final class NotificationServiceTests {
         let deferred = deferFulfillment(service.badgeCountPublisher.dropFirst()) { $0 == 3 }
         roomListSubject.send([])
         try await deferred.fulfill()
+    }
+    
+    // MARK: - Joined rooms
+    
+    @Test("Room list changes save the rooms the account has joined")
+    func joinedRoomsUpdates() async throws {
+        let service = makeService()
+        #expect(userSettings.account.joinedRoomIDs.isEmpty)
+        
+        let deferred = deferFulfillment(userSettings.account.joinedRoomIDsPublisher) { $0 == ["!joined:example.com"] }
+        roomListSubject.send([.mock(id: "!joined:example.com", name: "Joined"),
+                              .mock(id: "!invited:example.com", name: "Invited", isJoined: false)])
+        try await deferred.fulfill()
+        
+        withExtendedLifetime(service) { }
+    }
+    
+    @Test("A saved room missing from the room list is kept until the account has left it")
+    func joinedRoomsMissingFromRoomList() async throws {
+        userSettings.account.joinedRoomIDs = ["!joined:example.com", "!left:example.com"]
+        clientProxy.hasJoinedRoomClosure = { $0 == "!joined:example.com" }
+        
+        // The room list is empty until it has loaded.
+        let deferred = deferFulfillment(userSettings.account.joinedRoomIDsPublisher) { $0 == ["!joined:example.com"] }
+        let service = makeService()
+        try await deferred.fulfill()
+        
+        withExtendedLifetime(service) { }
     }
     
     // MARK: - Delivered notifications

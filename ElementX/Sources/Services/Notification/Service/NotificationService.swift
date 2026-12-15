@@ -18,6 +18,8 @@ final class NotificationService: NotificationServiceProtocol {
     
     /// Unknown until the app registers with APNs for remote notifications.
     private var registrationParameters: RegistrationParameters?
+    /// The account's joined rooms as last saved to its settings, so they're only read back once.
+    private var joinedRoomIDs: Set<String>
     private var cancellables = Set<AnyCancellable>()
     
     private let actionsSubject = PassthroughSubject<NotificationServiceAction, Never>()
@@ -42,6 +44,7 @@ final class NotificationService: NotificationServiceProtocol {
         self.clientProxy = clientProxy
         self.userSettings = userSettings
         badgeCountSubject = .init(Int(clientProxy.totalUnreadNotifications))
+        joinedRoomIDs = userSettings.account.joinedRoomIDs
         
         setupSubscriptions()
     }
@@ -102,6 +105,7 @@ final class NotificationService: NotificationServiceProtocol {
                 // Sent even when unchanged as the extension may have moved the app badge since.
                 badgeCountSubject.send(Int(clientProxy.totalUnreadNotifications))
                 removeDeliveredNotificationsForFullyReadRooms(roomSummaries)
+                updateJoinedRoomIDs(with: roomSummaries)
             }
         }
         .store(in: &cancellables)
@@ -113,6 +117,18 @@ final class NotificationService: NotificationServiceProtocol {
                 self?.enableNotificationsChanged(to: isEnabled)
             }
             .store(in: &cancellables)
+    }
+    
+    /// Saves the rooms the account has joined for the notification extension, which only loads the room a notification is for.
+    private func updateJoinedRoomIDs(with roomSummaries: [RoomSummary]) {
+        let listedRoomIDs = Set(roomSummaries.filter(\.isJoined).map(\.id))
+        // The room list starts out empty on every launch, so a room missing from it is only dropped once the account has left it.
+        let unlistedRoomIDs = joinedRoomIDs.subtracting(listedRoomIDs).filter { clientProxy.hasJoinedRoom($0) }
+        let updatedRoomIDs = listedRoomIDs.union(unlistedRoomIDs)
+        guard updatedRoomIDs != joinedRoomIDs else { return }
+        
+        joinedRoomIDs = updatedRoomIDs
+        userSettings.account.joinedRoomIDs = updatedRoomIDs
     }
     
     private func enableNotificationsChanged(to isEnabled: Bool) {

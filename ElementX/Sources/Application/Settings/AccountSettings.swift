@@ -36,6 +36,10 @@ final nonisolated class AccountSettings: @unchecked Sendable {
     @UserPreference(defaultValue: Set<String>())
     var seenInvites: Set<String>
     
+    /// The rooms this account has joined, which tells the notification extension when another account shares a notification's room.
+    @UserPreference(defaultValue: Set<String>())
+    var joinedRoomIDs: Set<String>
+    
     /// The rooms this account is sharing its live location in.
     @UserPreference(key: "liveLocationSharingTimeoutDatesByRoomID", defaultValue: [String: LiveLocationSession]())
     var liveLocationSharingSessionsByRoomID: [String: LiveLocationSession]

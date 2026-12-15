@@ -24,11 +24,9 @@ import Synchronization
 //      terminated
 //
 // Note that the NSE does *not* always spawn a new process to
-// handle a new notification and will also try and process notifications
-// in parallel. `didReceive` could be called twice for the same process,
-// but it will always be called on different threads. It may or may not be
-// called on the same instance of `NotificationService` as a previous
-// notification.
+// handle a new notification. `didReceive` could be called twice for
+// the same process, and it may or may not be called on the same
+// instance of `NotificationService` as a previous notification.
 
 final nonisolated class NotificationServiceExtension: UNNotificationServiceExtension {
     let actor: NotificationServiceExtensionActor
@@ -148,7 +146,8 @@ actor NotificationServiceExtensionActor {
             return contentHandler(request.content)
         }
         
-        guard let credentials = keychainController.restorationTokens().first(where: { $0.restorationToken.pusherNotificationClientIdentifier == clientID }) else {
+        let signedInCredentials = keychainController.restorationTokens()
+        guard let credentials = signedInCredentials.first(where: { $0.restorationToken.pusherNotificationClientIdentifier == clientID }) else {
             MXLog.error("Credentials not found, bailing out.")
             return contentHandler(request.content)
         }
@@ -163,6 +162,12 @@ actor NotificationServiceExtensionActor {
         
         MXLog.info("\(tag) Received payload: \(request.content.userInfo)")
         
+        // Only the receiver's session is restored, so the other accounts' rooms come from what the app saved for them.
+        let isRoomJoinedByOtherAccounts = signedInCredentials.contains { otherCredentials in
+            otherCredentials.userID != credentials.userID && appSettings.userSettings(for: otherCredentials.userID).account.joinedRoomIDs.contains(roomID)
+        }
+        MXLog.info("\(tag) Room joined by other accounts: \(isRoomJoinedByOtherAccounts)")
+        
         do {
             let userSession = try await NSEUserSession(credentials: credentials,
                                                        roomID: roomID,
@@ -173,6 +178,7 @@ actor NotificationServiceExtensionActor {
             notificationHandler = NotificationHandler(userSession: userSession,
                                                       contentHandler: contentHandler,
                                                       notificationContent: mutableContent,
+                                                      isRoomJoinedByOtherAccounts: isRoomJoinedByOtherAccounts,
                                                       tag: tag)
             
             ExtensionLogger.logMemory(with: tag)

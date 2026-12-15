@@ -16,6 +16,8 @@ import Version
 nonisolated struct NotificationContentBuilder {
     let messageEventStringBuilder: RoomMessageEventStringBuilder
     let userSession: NSEUserSessionProtocol
+    /// Whether another signed in account has joined the notification's room too.
+    let isRoomJoinedByOtherAccounts: Bool
     
     /// Process the given notification item proxy
     /// - Parameters:
@@ -92,6 +94,16 @@ nonisolated struct NotificationContentBuilder {
                 }
             case .none:
                 processEmpty(&notificationContent)
+            }
+        }
+        
+        switch notificationItem.event {
+        case .invite:
+            break // Its receiver hasn't joined the room yet.
+        case .timeline, .none:
+            if isRoomJoinedByOtherAccounts {
+                // The room alone doesn't tell which of the accounts in it received the notification.
+                notificationContent.body = "\(notificationItem.receiverID)\n\(notificationContent.body)"
             }
         }
     }
