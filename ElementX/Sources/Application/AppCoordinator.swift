@@ -408,7 +408,7 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
         }
         
         let animated = appMediator.appState == .active
-        Task { await handleAppRoute(appRoute, userID: receiverID, awaitsRoom: isInvite, windowType: nil, animated: animated) }
+        Task { await handleAppRoute(appRoute, userID: receiverID, awaitsRoom: true, windowType: nil, animated: animated) }
     }
     
     func handleInlineReply(_ service: NotificationManagerProtocol, content: UNNotificationContent, replyText: String) async {

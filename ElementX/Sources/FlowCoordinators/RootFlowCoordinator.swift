@@ -741,8 +741,13 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             }
         }
         
-        if awaitsRoom, case .room(let roomID, _) = appRoute {
-            userSession.clientProxy.roomsToAwait.insert(roomID)
+        if awaitsRoom {
+            switch appRoute {
+            case .room(let roomID, _), .event(_, let roomID, _), .thread(let roomID, _, _):
+                userSession.clientProxy.roomsToAwait.insert(roomID)
+            default:
+                break
+            }
         }
         
         if case .share(let payload) = appRoute, payload.roomID == nil {
