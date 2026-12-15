@@ -173,6 +173,9 @@ class JoinRoomScreenViewModel: JoinRoomScreenViewModelType, JoinRoomScreenViewMo
         // tapped, matching Android's RoomFlowNode.
         if case .joined = room {
             await finishJoinAction()
+        } else if roomPreview?.info.membership == .joined {
+            // The server says we're in the room but it hasn't come down the sync yet.
+            await finishJoinAction()
         }
     }
     
@@ -266,6 +269,8 @@ class JoinRoomScreenViewModel: JoinRoomScreenViewModelType, JoinRoomScreenViewMo
             let membershipDetails = await roomPreview.ownMembershipDetails
             
             switch roomPreview.info.membership {
+            case .joined:
+                state.mode = .loading // Advancing into the room, see updateRoomDetails.
             case .invited:
                 state.mode = .invited(isDM: state.roomDetails?.isDirect == true && state.roomDetails?.memberCount == 1)
             case .knocked:

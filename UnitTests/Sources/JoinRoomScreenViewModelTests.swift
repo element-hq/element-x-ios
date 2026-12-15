@@ -19,6 +19,7 @@ final class JoinRoomScreenViewModelTests {
         case invited
         case banned
         case alreadyJoined
+        case joinedOnServer
     }
     
     var viewModel: JoinRoomScreenViewModelProtocol!
@@ -133,6 +134,16 @@ final class JoinRoomScreenViewModelTests {
         try await deferred.fulfill()
     }
     
+    @Test("A room the server says is joined shows loading and advances the screen")
+    func joinedOnServer() async throws {
+        setupViewModel(mode: .joinedOnServer)
+        
+        let deferred = deferFulfillment(viewModel.actionsPublisher) { $0 == .joined(.roomID("1")) }
+        try await deferred.fulfill()
+        
+        #expect(context.viewState.mode == .loading)
+    }
+    
     @Test("A server side join while invited advances the screen")
     func membershipChangeWhileInvited() async throws {
         setupViewModel(mode: .invited)
@@ -242,6 +253,8 @@ final class JoinRoomScreenViewModelTests {
             clientProxy.roomForIdentifierClosure = { roomID in
                 .joined(JoinedRoomProxyMock(.init(id: roomID)))
             }
+        case .joinedOnServer:
+            clientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock(.init(membership: .joined, joinRule: .public)))
         }
         
         viewModel = JoinRoomScreenViewModel(source: .generic(roomID: "1", via: []),
