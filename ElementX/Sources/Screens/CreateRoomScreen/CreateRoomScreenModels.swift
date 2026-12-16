@@ -98,6 +98,8 @@ struct CreateRoomScreenViewStateBindings {
     var roomTopic: String
     var selectedAccessType: CreateRoomScreenAccessType
     var selectedSpace: SpaceServiceRoom?
+    /// Whether to create an invisible chat (Hadron) instead of a room on the server.
+    var isInvisible = false
     
     var showAttachmentConfirmationDialog = false
     var showSpaceSelectionSheet = false

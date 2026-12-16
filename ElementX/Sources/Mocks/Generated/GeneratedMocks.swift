@@ -1,4 +1,4 @@
-// Generated using Sourcery 2.4.1 — https://github.com/krzysztofzablocki/Sourcery
+// Generated using Sourcery 2.3.0 — https://github.com/krzysztofzablocki/Sourcery
 // DO NOT EDIT
 
 // swiftlint:disable all
@@ -6207,6 +6207,11 @@ nonisolated class InvitedRoomProxyMock: InvitedRoomProxyProtocol, @unchecked Sen
     }
 }
 nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Sendable {
+    var isInvisible: Bool {
+        get { return underlyingIsInvisible }
+        set(value) { underlyingIsInvisible = value }
+    }
+    nonisolated(unsafe) var underlyingIsInvisible: Bool!
     var infoPublisher: CurrentValuePublisher<RoomInfoProxyProtocol, Never> {
         get { return underlyingInfoPublisher }
         set(value) { underlyingInfoPublisher = value }

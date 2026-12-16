@@ -1,4 +1,4 @@
-// Generated using Sourcery 2.4.1 — https://github.com/krzysztofzablocki/Sourcery
+// Generated using Sourcery 2.3.0 — https://github.com/krzysztofzablocki/Sourcery
 // DO NOT EDIT
 
 // swiftlint:disable all
@@ -5456,6 +5456,746 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
         }
     }
 
+    //MARK: - photonAtprotoPublishIdentity
+
+    open var photonAtprotoPublishIdentityThrowableError: Error?
+    private let photonAtprotoPublishIdentityCallsCountLock = NSLock()
+    private var photonAtprotoPublishIdentityUnderlyingCallsCount = 0
+    open var photonAtprotoPublishIdentityCallsCount: Int {
+        get { photonAtprotoPublishIdentityCallsCountLock.withLock { photonAtprotoPublishIdentityUnderlyingCallsCount } }
+        set { photonAtprotoPublishIdentityCallsCountLock.withLock { photonAtprotoPublishIdentityUnderlyingCallsCount = newValue } }
+    }
+    open var photonAtprotoPublishIdentityCalled: Bool {
+        return photonAtprotoPublishIdentityCallsCount > 0
+    }
+    open var photonAtprotoPublishIdentityClosure: (() async throws -> Void)?
+
+    open override func photonAtprotoPublishIdentity() async throws {
+        if let error = photonAtprotoPublishIdentityThrowableError {
+            throw error
+        }
+        photonAtprotoPublishIdentityCallsCountLock.withLock { photonAtprotoPublishIdentityUnderlyingCallsCount += 1 }
+        try await photonAtprotoPublishIdentityClosure?()
+    }
+
+    //MARK: - photonConnectAtproto
+
+    open var photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyThrowableError: Error?
+    private let photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyCallsCountLock = NSLock()
+    private var photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingCallsCount = 0
+    open var photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyCallsCount: Int {
+        get { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyCallsCountLock.withLock { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingCallsCount } }
+        set { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyCallsCountLock.withLock { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingCallsCount = newValue } }
+    }
+    open var photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyCalled: Bool {
+        return photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyCallsCount > 0
+    }
+    private let photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyReceivedArgumentsLock = NSLock()
+    private var photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingReceivedArguments: (pds: String, plc: String, did: String, accessJwt: String, bridge: String?, notify: String?)?
+    open var photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyReceivedArguments: (pds: String, plc: String, did: String, accessJwt: String, bridge: String?, notify: String?)? {
+        get { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyReceivedArgumentsLock.withLock { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingReceivedArguments } }
+        set { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyReceivedArgumentsLock.withLock { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingReceivedArguments = newValue } }
+    }
+    private let photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyReceivedInvocationsLock = NSLock()
+    private var photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingReceivedInvocations: [(pds: String, plc: String, did: String, accessJwt: String, bridge: String?, notify: String?)] = []
+    open var photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyReceivedInvocations: [(pds: String, plc: String, did: String, accessJwt: String, bridge: String?, notify: String?)] {
+        get { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyReceivedInvocationsLock.withLock { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingReceivedInvocations } }
+        set { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyReceivedInvocationsLock.withLock { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingReceivedInvocations = newValue } }
+    }
+    open var photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyClosure: ((String, String, String, String, String?, String?) async throws -> Void)?
+
+    open override func photonConnectAtproto(pds: String, plc: String, did: String, accessJwt: String, bridge: String?, notify: String?) async throws {
+        if let error = photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyThrowableError {
+            throw error
+        }
+        photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyCallsCountLock.withLock { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingCallsCount += 1 }
+        photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyReceivedArguments = (pds: pds, plc: plc, did: did, accessJwt: accessJwt, bridge: bridge, notify: notify)
+        photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyReceivedInvocationsLock.withLock { photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyUnderlyingReceivedInvocations.append((pds: pds, plc: plc, did: did, accessJwt: accessJwt, bridge: bridge, notify: notify)) }
+        try await photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyClosure?(pds, plc, did, accessJwt, bridge, notify)
+    }
+
+    //MARK: - photonConnectDirect
+
+    open var photonConnectDirectRelayThrowableError: Error?
+    private let photonConnectDirectRelayCallsCountLock = NSLock()
+    private var photonConnectDirectRelayUnderlyingCallsCount = 0
+    open var photonConnectDirectRelayCallsCount: Int {
+        get { photonConnectDirectRelayCallsCountLock.withLock { photonConnectDirectRelayUnderlyingCallsCount } }
+        set { photonConnectDirectRelayCallsCountLock.withLock { photonConnectDirectRelayUnderlyingCallsCount = newValue } }
+    }
+    open var photonConnectDirectRelayCalled: Bool {
+        return photonConnectDirectRelayCallsCount > 0
+    }
+    private let photonConnectDirectRelayReceivedRelayLock = NSLock()
+    private var photonConnectDirectRelayUnderlyingReceivedRelay: Bool?
+    open var photonConnectDirectRelayReceivedRelay: Bool? {
+        get { photonConnectDirectRelayReceivedRelayLock.withLock { photonConnectDirectRelayUnderlyingReceivedRelay } }
+        set { photonConnectDirectRelayReceivedRelayLock.withLock { photonConnectDirectRelayUnderlyingReceivedRelay = newValue } }
+    }
+    private let photonConnectDirectRelayReceivedInvocationsLock = NSLock()
+    private var photonConnectDirectRelayUnderlyingReceivedInvocations: [Bool] = []
+    open var photonConnectDirectRelayReceivedInvocations: [Bool] {
+        get { photonConnectDirectRelayReceivedInvocationsLock.withLock { photonConnectDirectRelayUnderlyingReceivedInvocations } }
+        set { photonConnectDirectRelayReceivedInvocationsLock.withLock { photonConnectDirectRelayUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let photonConnectDirectRelayReturnValueLock = NSLock()
+    open var photonConnectDirectRelayUnderlyingReturnValue: String!
+    open var photonConnectDirectRelayReturnValue: String! {
+        get { photonConnectDirectRelayReturnValueLock.withLock { photonConnectDirectRelayUnderlyingReturnValue } }
+        set { photonConnectDirectRelayReturnValueLock.withLock { photonConnectDirectRelayUnderlyingReturnValue = newValue } }
+    }
+    open var photonConnectDirectRelayClosure: ((Bool) async throws -> String)?
+
+    open override func photonConnectDirect(relay: Bool) async throws -> String {
+        if let error = photonConnectDirectRelayThrowableError {
+            throw error
+        }
+        photonConnectDirectRelayCallsCountLock.withLock { photonConnectDirectRelayUnderlyingCallsCount += 1 }
+        photonConnectDirectRelayReceivedRelay = relay
+        photonConnectDirectRelayReceivedInvocationsLock.withLock { photonConnectDirectRelayUnderlyingReceivedInvocations.append(relay) }
+        if let photonConnectDirectRelayClosure = photonConnectDirectRelayClosure {
+            return try await photonConnectDirectRelayClosure(relay)
+        } else {
+            return photonConnectDirectRelayReturnValue
+        }
+    }
+
+    //MARK: - photonConnectFolder
+
+    open var photonConnectFolderRootThrowableError: Error?
+    private let photonConnectFolderRootCallsCountLock = NSLock()
+    private var photonConnectFolderRootUnderlyingCallsCount = 0
+    open var photonConnectFolderRootCallsCount: Int {
+        get { photonConnectFolderRootCallsCountLock.withLock { photonConnectFolderRootUnderlyingCallsCount } }
+        set { photonConnectFolderRootCallsCountLock.withLock { photonConnectFolderRootUnderlyingCallsCount = newValue } }
+    }
+    open var photonConnectFolderRootCalled: Bool {
+        return photonConnectFolderRootCallsCount > 0
+    }
+    private let photonConnectFolderRootReceivedRootLock = NSLock()
+    private var photonConnectFolderRootUnderlyingReceivedRoot: String?
+    open var photonConnectFolderRootReceivedRoot: String? {
+        get { photonConnectFolderRootReceivedRootLock.withLock { photonConnectFolderRootUnderlyingReceivedRoot } }
+        set { photonConnectFolderRootReceivedRootLock.withLock { photonConnectFolderRootUnderlyingReceivedRoot = newValue } }
+    }
+    private let photonConnectFolderRootReceivedInvocationsLock = NSLock()
+    private var photonConnectFolderRootUnderlyingReceivedInvocations: [String] = []
+    open var photonConnectFolderRootReceivedInvocations: [String] {
+        get { photonConnectFolderRootReceivedInvocationsLock.withLock { photonConnectFolderRootUnderlyingReceivedInvocations } }
+        set { photonConnectFolderRootReceivedInvocationsLock.withLock { photonConnectFolderRootUnderlyingReceivedInvocations = newValue } }
+    }
+    open var photonConnectFolderRootClosure: ((String) async throws -> Void)?
+
+    open override func photonConnectFolder(root: String) async throws {
+        if let error = photonConnectFolderRootThrowableError {
+            throw error
+        }
+        photonConnectFolderRootCallsCountLock.withLock { photonConnectFolderRootUnderlyingCallsCount += 1 }
+        photonConnectFolderRootReceivedRoot = root
+        photonConnectFolderRootReceivedInvocationsLock.withLock { photonConnectFolderRootUnderlyingReceivedInvocations.append(root) }
+        try await photonConnectFolderRootClosure?(root)
+    }
+
+    //MARK: - photonConnectXmpp
+
+    open var photonConnectXmppWsUrlJidPasswordThrowableError: Error?
+    private let photonConnectXmppWsUrlJidPasswordCallsCountLock = NSLock()
+    private var photonConnectXmppWsUrlJidPasswordUnderlyingCallsCount = 0
+    open var photonConnectXmppWsUrlJidPasswordCallsCount: Int {
+        get { photonConnectXmppWsUrlJidPasswordCallsCountLock.withLock { photonConnectXmppWsUrlJidPasswordUnderlyingCallsCount } }
+        set { photonConnectXmppWsUrlJidPasswordCallsCountLock.withLock { photonConnectXmppWsUrlJidPasswordUnderlyingCallsCount = newValue } }
+    }
+    open var photonConnectXmppWsUrlJidPasswordCalled: Bool {
+        return photonConnectXmppWsUrlJidPasswordCallsCount > 0
+    }
+    private let photonConnectXmppWsUrlJidPasswordReceivedArgumentsLock = NSLock()
+    private var photonConnectXmppWsUrlJidPasswordUnderlyingReceivedArguments: (wsUrl: String, jid: String, password: String)?
+    open var photonConnectXmppWsUrlJidPasswordReceivedArguments: (wsUrl: String, jid: String, password: String)? {
+        get { photonConnectXmppWsUrlJidPasswordReceivedArgumentsLock.withLock { photonConnectXmppWsUrlJidPasswordUnderlyingReceivedArguments } }
+        set { photonConnectXmppWsUrlJidPasswordReceivedArgumentsLock.withLock { photonConnectXmppWsUrlJidPasswordUnderlyingReceivedArguments = newValue } }
+    }
+    private let photonConnectXmppWsUrlJidPasswordReceivedInvocationsLock = NSLock()
+    private var photonConnectXmppWsUrlJidPasswordUnderlyingReceivedInvocations: [(wsUrl: String, jid: String, password: String)] = []
+    open var photonConnectXmppWsUrlJidPasswordReceivedInvocations: [(wsUrl: String, jid: String, password: String)] {
+        get { photonConnectXmppWsUrlJidPasswordReceivedInvocationsLock.withLock { photonConnectXmppWsUrlJidPasswordUnderlyingReceivedInvocations } }
+        set { photonConnectXmppWsUrlJidPasswordReceivedInvocationsLock.withLock { photonConnectXmppWsUrlJidPasswordUnderlyingReceivedInvocations = newValue } }
+    }
+    open var photonConnectXmppWsUrlJidPasswordClosure: ((String, String, String) async throws -> Void)?
+
+    open override func photonConnectXmpp(wsUrl: String, jid: String, password: String) async throws {
+        if let error = photonConnectXmppWsUrlJidPasswordThrowableError {
+            throw error
+        }
+        photonConnectXmppWsUrlJidPasswordCallsCountLock.withLock { photonConnectXmppWsUrlJidPasswordUnderlyingCallsCount += 1 }
+        photonConnectXmppWsUrlJidPasswordReceivedArguments = (wsUrl: wsUrl, jid: jid, password: password)
+        photonConnectXmppWsUrlJidPasswordReceivedInvocationsLock.withLock { photonConnectXmppWsUrlJidPasswordUnderlyingReceivedInvocations.append((wsUrl: wsUrl, jid: jid, password: password)) }
+        try await photonConnectXmppWsUrlJidPasswordClosure?(wsUrl, jid, password)
+    }
+
+    //MARK: - photonCreateAxionOnlyRoom
+
+    open var photonCreateAxionOnlyRoomNameThrowableError: Error?
+    private let photonCreateAxionOnlyRoomNameCallsCountLock = NSLock()
+    private var photonCreateAxionOnlyRoomNameUnderlyingCallsCount = 0
+    open var photonCreateAxionOnlyRoomNameCallsCount: Int {
+        get { photonCreateAxionOnlyRoomNameCallsCountLock.withLock { photonCreateAxionOnlyRoomNameUnderlyingCallsCount } }
+        set { photonCreateAxionOnlyRoomNameCallsCountLock.withLock { photonCreateAxionOnlyRoomNameUnderlyingCallsCount = newValue } }
+    }
+    open var photonCreateAxionOnlyRoomNameCalled: Bool {
+        return photonCreateAxionOnlyRoomNameCallsCount > 0
+    }
+    private let photonCreateAxionOnlyRoomNameReceivedNameLock = NSLock()
+    private var photonCreateAxionOnlyRoomNameUnderlyingReceivedName: String?
+    open var photonCreateAxionOnlyRoomNameReceivedName: String? {
+        get { photonCreateAxionOnlyRoomNameReceivedNameLock.withLock { photonCreateAxionOnlyRoomNameUnderlyingReceivedName } }
+        set { photonCreateAxionOnlyRoomNameReceivedNameLock.withLock { photonCreateAxionOnlyRoomNameUnderlyingReceivedName = newValue } }
+    }
+    private let photonCreateAxionOnlyRoomNameReceivedInvocationsLock = NSLock()
+    private var photonCreateAxionOnlyRoomNameUnderlyingReceivedInvocations: [String?] = []
+    open var photonCreateAxionOnlyRoomNameReceivedInvocations: [String?] {
+        get { photonCreateAxionOnlyRoomNameReceivedInvocationsLock.withLock { photonCreateAxionOnlyRoomNameUnderlyingReceivedInvocations } }
+        set { photonCreateAxionOnlyRoomNameReceivedInvocationsLock.withLock { photonCreateAxionOnlyRoomNameUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let photonCreateAxionOnlyRoomNameReturnValueLock = NSLock()
+    open var photonCreateAxionOnlyRoomNameUnderlyingReturnValue: String!
+    open var photonCreateAxionOnlyRoomNameReturnValue: String! {
+        get { photonCreateAxionOnlyRoomNameReturnValueLock.withLock { photonCreateAxionOnlyRoomNameUnderlyingReturnValue } }
+        set { photonCreateAxionOnlyRoomNameReturnValueLock.withLock { photonCreateAxionOnlyRoomNameUnderlyingReturnValue = newValue } }
+    }
+    open var photonCreateAxionOnlyRoomNameClosure: ((String?) async throws -> String)?
+
+    open override func photonCreateAxionOnlyRoom(name: String?) async throws -> String {
+        if let error = photonCreateAxionOnlyRoomNameThrowableError {
+            throw error
+        }
+        photonCreateAxionOnlyRoomNameCallsCountLock.withLock { photonCreateAxionOnlyRoomNameUnderlyingCallsCount += 1 }
+        photonCreateAxionOnlyRoomNameReceivedName = name
+        photonCreateAxionOnlyRoomNameReceivedInvocationsLock.withLock { photonCreateAxionOnlyRoomNameUnderlyingReceivedInvocations.append(name) }
+        if let photonCreateAxionOnlyRoomNameClosure = photonCreateAxionOnlyRoomNameClosure {
+            return try await photonCreateAxionOnlyRoomNameClosure(name)
+        } else {
+            return photonCreateAxionOnlyRoomNameReturnValue
+        }
+    }
+
+    //MARK: - photonCreateRoom
+
+    open var photonCreateRoomNameThrowableError: Error?
+    private let photonCreateRoomNameCallsCountLock = NSLock()
+    private var photonCreateRoomNameUnderlyingCallsCount = 0
+    open var photonCreateRoomNameCallsCount: Int {
+        get { photonCreateRoomNameCallsCountLock.withLock { photonCreateRoomNameUnderlyingCallsCount } }
+        set { photonCreateRoomNameCallsCountLock.withLock { photonCreateRoomNameUnderlyingCallsCount = newValue } }
+    }
+    open var photonCreateRoomNameCalled: Bool {
+        return photonCreateRoomNameCallsCount > 0
+    }
+    private let photonCreateRoomNameReceivedNameLock = NSLock()
+    private var photonCreateRoomNameUnderlyingReceivedName: String?
+    open var photonCreateRoomNameReceivedName: String? {
+        get { photonCreateRoomNameReceivedNameLock.withLock { photonCreateRoomNameUnderlyingReceivedName } }
+        set { photonCreateRoomNameReceivedNameLock.withLock { photonCreateRoomNameUnderlyingReceivedName = newValue } }
+    }
+    private let photonCreateRoomNameReceivedInvocationsLock = NSLock()
+    private var photonCreateRoomNameUnderlyingReceivedInvocations: [String?] = []
+    open var photonCreateRoomNameReceivedInvocations: [String?] {
+        get { photonCreateRoomNameReceivedInvocationsLock.withLock { photonCreateRoomNameUnderlyingReceivedInvocations } }
+        set { photonCreateRoomNameReceivedInvocationsLock.withLock { photonCreateRoomNameUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let photonCreateRoomNameReturnValueLock = NSLock()
+    open var photonCreateRoomNameUnderlyingReturnValue: String!
+    open var photonCreateRoomNameReturnValue: String! {
+        get { photonCreateRoomNameReturnValueLock.withLock { photonCreateRoomNameUnderlyingReturnValue } }
+        set { photonCreateRoomNameReturnValueLock.withLock { photonCreateRoomNameUnderlyingReturnValue = newValue } }
+    }
+    open var photonCreateRoomNameClosure: ((String?) async throws -> String)?
+
+    open override func photonCreateRoom(name: String?) async throws -> String {
+        if let error = photonCreateRoomNameThrowableError {
+            throw error
+        }
+        photonCreateRoomNameCallsCountLock.withLock { photonCreateRoomNameUnderlyingCallsCount += 1 }
+        photonCreateRoomNameReceivedName = name
+        photonCreateRoomNameReceivedInvocationsLock.withLock { photonCreateRoomNameUnderlyingReceivedInvocations.append(name) }
+        if let photonCreateRoomNameClosure = photonCreateRoomNameClosure {
+            return try await photonCreateRoomNameClosure(name)
+        } else {
+            return photonCreateRoomNameReturnValue
+        }
+    }
+
+    //MARK: - photonCreateRoomWith
+
+    open var photonCreateRoomWithNameVanillaMlsThrowableError: Error?
+    private let photonCreateRoomWithNameVanillaMlsCallsCountLock = NSLock()
+    private var photonCreateRoomWithNameVanillaMlsUnderlyingCallsCount = 0
+    open var photonCreateRoomWithNameVanillaMlsCallsCount: Int {
+        get { photonCreateRoomWithNameVanillaMlsCallsCountLock.withLock { photonCreateRoomWithNameVanillaMlsUnderlyingCallsCount } }
+        set { photonCreateRoomWithNameVanillaMlsCallsCountLock.withLock { photonCreateRoomWithNameVanillaMlsUnderlyingCallsCount = newValue } }
+    }
+    open var photonCreateRoomWithNameVanillaMlsCalled: Bool {
+        return photonCreateRoomWithNameVanillaMlsCallsCount > 0
+    }
+    private let photonCreateRoomWithNameVanillaMlsReceivedArgumentsLock = NSLock()
+    private var photonCreateRoomWithNameVanillaMlsUnderlyingReceivedArguments: (name: String?, vanillaMls: Bool)?
+    open var photonCreateRoomWithNameVanillaMlsReceivedArguments: (name: String?, vanillaMls: Bool)? {
+        get { photonCreateRoomWithNameVanillaMlsReceivedArgumentsLock.withLock { photonCreateRoomWithNameVanillaMlsUnderlyingReceivedArguments } }
+        set { photonCreateRoomWithNameVanillaMlsReceivedArgumentsLock.withLock { photonCreateRoomWithNameVanillaMlsUnderlyingReceivedArguments = newValue } }
+    }
+    private let photonCreateRoomWithNameVanillaMlsReceivedInvocationsLock = NSLock()
+    private var photonCreateRoomWithNameVanillaMlsUnderlyingReceivedInvocations: [(name: String?, vanillaMls: Bool)] = []
+    open var photonCreateRoomWithNameVanillaMlsReceivedInvocations: [(name: String?, vanillaMls: Bool)] {
+        get { photonCreateRoomWithNameVanillaMlsReceivedInvocationsLock.withLock { photonCreateRoomWithNameVanillaMlsUnderlyingReceivedInvocations } }
+        set { photonCreateRoomWithNameVanillaMlsReceivedInvocationsLock.withLock { photonCreateRoomWithNameVanillaMlsUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let photonCreateRoomWithNameVanillaMlsReturnValueLock = NSLock()
+    open var photonCreateRoomWithNameVanillaMlsUnderlyingReturnValue: String!
+    open var photonCreateRoomWithNameVanillaMlsReturnValue: String! {
+        get { photonCreateRoomWithNameVanillaMlsReturnValueLock.withLock { photonCreateRoomWithNameVanillaMlsUnderlyingReturnValue } }
+        set { photonCreateRoomWithNameVanillaMlsReturnValueLock.withLock { photonCreateRoomWithNameVanillaMlsUnderlyingReturnValue = newValue } }
+    }
+    open var photonCreateRoomWithNameVanillaMlsClosure: ((String?, Bool) async throws -> String)?
+
+    open override func photonCreateRoomWith(name: String?, vanillaMls: Bool) async throws -> String {
+        if let error = photonCreateRoomWithNameVanillaMlsThrowableError {
+            throw error
+        }
+        photonCreateRoomWithNameVanillaMlsCallsCountLock.withLock { photonCreateRoomWithNameVanillaMlsUnderlyingCallsCount += 1 }
+        photonCreateRoomWithNameVanillaMlsReceivedArguments = (name: name, vanillaMls: vanillaMls)
+        photonCreateRoomWithNameVanillaMlsReceivedInvocationsLock.withLock { photonCreateRoomWithNameVanillaMlsUnderlyingReceivedInvocations.append((name: name, vanillaMls: vanillaMls)) }
+        if let photonCreateRoomWithNameVanillaMlsClosure = photonCreateRoomWithNameVanillaMlsClosure {
+            return try await photonCreateRoomWithNameVanillaMlsClosure(name, vanillaMls)
+        } else {
+            return photonCreateRoomWithNameVanillaMlsReturnValue
+        }
+    }
+
+    //MARK: - photonDeviceGroup
+
+    private let photonDeviceGroupCallsCountLock = NSLock()
+    private var photonDeviceGroupUnderlyingCallsCount = 0
+    open var photonDeviceGroupCallsCount: Int {
+        get { photonDeviceGroupCallsCountLock.withLock { photonDeviceGroupUnderlyingCallsCount } }
+        set { photonDeviceGroupCallsCountLock.withLock { photonDeviceGroupUnderlyingCallsCount = newValue } }
+    }
+    open var photonDeviceGroupCalled: Bool {
+        return photonDeviceGroupCallsCount > 0
+    }
+
+    private let photonDeviceGroupReturnValueLock = NSLock()
+    open var photonDeviceGroupUnderlyingReturnValue: String?
+    open var photonDeviceGroupReturnValue: String? {
+        get { photonDeviceGroupReturnValueLock.withLock { photonDeviceGroupUnderlyingReturnValue } }
+        set { photonDeviceGroupReturnValueLock.withLock { photonDeviceGroupUnderlyingReturnValue = newValue } }
+    }
+    open var photonDeviceGroupClosure: (() async -> String?)?
+
+    open override func photonDeviceGroup() async -> String? {
+        photonDeviceGroupCallsCountLock.withLock { photonDeviceGroupUnderlyingCallsCount += 1 }
+        if let photonDeviceGroupClosure = photonDeviceGroupClosure {
+            return await photonDeviceGroupClosure()
+        } else {
+            return photonDeviceGroupReturnValue
+        }
+    }
+
+    //MARK: - photonDirectNearby
+
+    private let photonDirectNearbyCallsCountLock = NSLock()
+    private var photonDirectNearbyUnderlyingCallsCount = 0
+    open var photonDirectNearbyCallsCount: Int {
+        get { photonDirectNearbyCallsCountLock.withLock { photonDirectNearbyUnderlyingCallsCount } }
+        set { photonDirectNearbyCallsCountLock.withLock { photonDirectNearbyUnderlyingCallsCount = newValue } }
+    }
+    open var photonDirectNearbyCalled: Bool {
+        return photonDirectNearbyCallsCount > 0
+    }
+
+    private let photonDirectNearbyReturnValueLock = NSLock()
+    open var photonDirectNearbyUnderlyingReturnValue: [String]!
+    open var photonDirectNearbyReturnValue: [String]! {
+        get { photonDirectNearbyReturnValueLock.withLock { photonDirectNearbyUnderlyingReturnValue } }
+        set { photonDirectNearbyReturnValueLock.withLock { photonDirectNearbyUnderlyingReturnValue = newValue } }
+    }
+    open var photonDirectNearbyClosure: (() -> [String])?
+
+    open override func photonDirectNearby() -> [String] {
+        photonDirectNearbyCallsCountLock.withLock { photonDirectNearbyUnderlyingCallsCount += 1 }
+        if let photonDirectNearbyClosure = photonDirectNearbyClosure {
+            return photonDirectNearbyClosure()
+        } else {
+            return photonDirectNearbyReturnValue
+        }
+    }
+
+    //MARK: - photonDisconnectDirect
+
+    private let photonDisconnectDirectCallsCountLock = NSLock()
+    private var photonDisconnectDirectUnderlyingCallsCount = 0
+    open var photonDisconnectDirectCallsCount: Int {
+        get { photonDisconnectDirectCallsCountLock.withLock { photonDisconnectDirectUnderlyingCallsCount } }
+        set { photonDisconnectDirectCallsCountLock.withLock { photonDisconnectDirectUnderlyingCallsCount = newValue } }
+    }
+    open var photonDisconnectDirectCalled: Bool {
+        return photonDisconnectDirectCallsCount > 0
+    }
+    open var photonDisconnectDirectClosure: (() async -> Void)?
+
+    open override func photonDisconnectDirect() async {
+        photonDisconnectDirectCallsCountLock.withLock { photonDisconnectDirectUnderlyingCallsCount += 1 }
+        await photonDisconnectDirectClosure?()
+    }
+
+    //MARK: - photonEnable
+
+    open var photonEnableRequireCrossSignedDevicesThrowableError: Error?
+    private let photonEnableRequireCrossSignedDevicesCallsCountLock = NSLock()
+    private var photonEnableRequireCrossSignedDevicesUnderlyingCallsCount = 0
+    open var photonEnableRequireCrossSignedDevicesCallsCount: Int {
+        get { photonEnableRequireCrossSignedDevicesCallsCountLock.withLock { photonEnableRequireCrossSignedDevicesUnderlyingCallsCount } }
+        set { photonEnableRequireCrossSignedDevicesCallsCountLock.withLock { photonEnableRequireCrossSignedDevicesUnderlyingCallsCount = newValue } }
+    }
+    open var photonEnableRequireCrossSignedDevicesCalled: Bool {
+        return photonEnableRequireCrossSignedDevicesCallsCount > 0
+    }
+    private let photonEnableRequireCrossSignedDevicesReceivedRequireCrossSignedDevicesLock = NSLock()
+    private var photonEnableRequireCrossSignedDevicesUnderlyingReceivedRequireCrossSignedDevices: Bool?
+    open var photonEnableRequireCrossSignedDevicesReceivedRequireCrossSignedDevices: Bool? {
+        get { photonEnableRequireCrossSignedDevicesReceivedRequireCrossSignedDevicesLock.withLock { photonEnableRequireCrossSignedDevicesUnderlyingReceivedRequireCrossSignedDevices } }
+        set { photonEnableRequireCrossSignedDevicesReceivedRequireCrossSignedDevicesLock.withLock { photonEnableRequireCrossSignedDevicesUnderlyingReceivedRequireCrossSignedDevices = newValue } }
+    }
+    private let photonEnableRequireCrossSignedDevicesReceivedInvocationsLock = NSLock()
+    private var photonEnableRequireCrossSignedDevicesUnderlyingReceivedInvocations: [Bool] = []
+    open var photonEnableRequireCrossSignedDevicesReceivedInvocations: [Bool] {
+        get { photonEnableRequireCrossSignedDevicesReceivedInvocationsLock.withLock { photonEnableRequireCrossSignedDevicesUnderlyingReceivedInvocations } }
+        set { photonEnableRequireCrossSignedDevicesReceivedInvocationsLock.withLock { photonEnableRequireCrossSignedDevicesUnderlyingReceivedInvocations = newValue } }
+    }
+    open var photonEnableRequireCrossSignedDevicesClosure: ((Bool) async throws -> Void)?
+
+    open override func photonEnable(requireCrossSignedDevices: Bool) async throws {
+        if let error = photonEnableRequireCrossSignedDevicesThrowableError {
+            throw error
+        }
+        photonEnableRequireCrossSignedDevicesCallsCountLock.withLock { photonEnableRequireCrossSignedDevicesUnderlyingCallsCount += 1 }
+        photonEnableRequireCrossSignedDevicesReceivedRequireCrossSignedDevices = requireCrossSignedDevices
+        photonEnableRequireCrossSignedDevicesReceivedInvocationsLock.withLock { photonEnableRequireCrossSignedDevicesUnderlyingReceivedInvocations.append(requireCrossSignedDevices) }
+        try await photonEnableRequireCrossSignedDevicesClosure?(requireCrossSignedDevices)
+    }
+
+    //MARK: - photonExportMls
+
+    open var photonExportMlsRoomIdThrowableError: Error?
+    private let photonExportMlsRoomIdCallsCountLock = NSLock()
+    private var photonExportMlsRoomIdUnderlyingCallsCount = 0
+    open var photonExportMlsRoomIdCallsCount: Int {
+        get { photonExportMlsRoomIdCallsCountLock.withLock { photonExportMlsRoomIdUnderlyingCallsCount } }
+        set { photonExportMlsRoomIdCallsCountLock.withLock { photonExportMlsRoomIdUnderlyingCallsCount = newValue } }
+    }
+    open var photonExportMlsRoomIdCalled: Bool {
+        return photonExportMlsRoomIdCallsCount > 0
+    }
+    private let photonExportMlsRoomIdReceivedRoomIdLock = NSLock()
+    private var photonExportMlsRoomIdUnderlyingReceivedRoomId: String?
+    open var photonExportMlsRoomIdReceivedRoomId: String? {
+        get { photonExportMlsRoomIdReceivedRoomIdLock.withLock { photonExportMlsRoomIdUnderlyingReceivedRoomId } }
+        set { photonExportMlsRoomIdReceivedRoomIdLock.withLock { photonExportMlsRoomIdUnderlyingReceivedRoomId = newValue } }
+    }
+    private let photonExportMlsRoomIdReceivedInvocationsLock = NSLock()
+    private var photonExportMlsRoomIdUnderlyingReceivedInvocations: [String] = []
+    open var photonExportMlsRoomIdReceivedInvocations: [String] {
+        get { photonExportMlsRoomIdReceivedInvocationsLock.withLock { photonExportMlsRoomIdUnderlyingReceivedInvocations } }
+        set { photonExportMlsRoomIdReceivedInvocationsLock.withLock { photonExportMlsRoomIdUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let photonExportMlsRoomIdReturnValueLock = NSLock()
+    open var photonExportMlsRoomIdUnderlyingReturnValue: String?
+    open var photonExportMlsRoomIdReturnValue: String? {
+        get { photonExportMlsRoomIdReturnValueLock.withLock { photonExportMlsRoomIdUnderlyingReturnValue } }
+        set { photonExportMlsRoomIdReturnValueLock.withLock { photonExportMlsRoomIdUnderlyingReturnValue = newValue } }
+    }
+    open var photonExportMlsRoomIdClosure: ((String) async throws -> String?)?
+
+    open override func photonExportMls(roomId: String) async throws -> String? {
+        if let error = photonExportMlsRoomIdThrowableError {
+            throw error
+        }
+        photonExportMlsRoomIdCallsCountLock.withLock { photonExportMlsRoomIdUnderlyingCallsCount += 1 }
+        photonExportMlsRoomIdReceivedRoomId = roomId
+        photonExportMlsRoomIdReceivedInvocationsLock.withLock { photonExportMlsRoomIdUnderlyingReceivedInvocations.append(roomId) }
+        if let photonExportMlsRoomIdClosure = photonExportMlsRoomIdClosure {
+            return try await photonExportMlsRoomIdClosure(roomId)
+        } else {
+            return photonExportMlsRoomIdReturnValue
+        }
+    }
+
+    //MARK: - photonExportRoom
+
+    open var photonExportRoomRoomIdThrowableError: Error?
+    private let photonExportRoomRoomIdCallsCountLock = NSLock()
+    private var photonExportRoomRoomIdUnderlyingCallsCount = 0
+    open var photonExportRoomRoomIdCallsCount: Int {
+        get { photonExportRoomRoomIdCallsCountLock.withLock { photonExportRoomRoomIdUnderlyingCallsCount } }
+        set { photonExportRoomRoomIdCallsCountLock.withLock { photonExportRoomRoomIdUnderlyingCallsCount = newValue } }
+    }
+    open var photonExportRoomRoomIdCalled: Bool {
+        return photonExportRoomRoomIdCallsCount > 0
+    }
+    private let photonExportRoomRoomIdReceivedRoomIdLock = NSLock()
+    private var photonExportRoomRoomIdUnderlyingReceivedRoomId: String?
+    open var photonExportRoomRoomIdReceivedRoomId: String? {
+        get { photonExportRoomRoomIdReceivedRoomIdLock.withLock { photonExportRoomRoomIdUnderlyingReceivedRoomId } }
+        set { photonExportRoomRoomIdReceivedRoomIdLock.withLock { photonExportRoomRoomIdUnderlyingReceivedRoomId = newValue } }
+    }
+    private let photonExportRoomRoomIdReceivedInvocationsLock = NSLock()
+    private var photonExportRoomRoomIdUnderlyingReceivedInvocations: [String] = []
+    open var photonExportRoomRoomIdReceivedInvocations: [String] {
+        get { photonExportRoomRoomIdReceivedInvocationsLock.withLock { photonExportRoomRoomIdUnderlyingReceivedInvocations } }
+        set { photonExportRoomRoomIdReceivedInvocationsLock.withLock { photonExportRoomRoomIdUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let photonExportRoomRoomIdReturnValueLock = NSLock()
+    open var photonExportRoomRoomIdUnderlyingReturnValue: String!
+    open var photonExportRoomRoomIdReturnValue: String! {
+        get { photonExportRoomRoomIdReturnValueLock.withLock { photonExportRoomRoomIdUnderlyingReturnValue } }
+        set { photonExportRoomRoomIdReturnValueLock.withLock { photonExportRoomRoomIdUnderlyingReturnValue = newValue } }
+    }
+    open var photonExportRoomRoomIdClosure: ((String) async throws -> String)?
+
+    open override func photonExportRoom(roomId: String) async throws -> String {
+        if let error = photonExportRoomRoomIdThrowableError {
+            throw error
+        }
+        photonExportRoomRoomIdCallsCountLock.withLock { photonExportRoomRoomIdUnderlyingCallsCount += 1 }
+        photonExportRoomRoomIdReceivedRoomId = roomId
+        photonExportRoomRoomIdReceivedInvocationsLock.withLock { photonExportRoomRoomIdUnderlyingReceivedInvocations.append(roomId) }
+        if let photonExportRoomRoomIdClosure = photonExportRoomRoomIdClosure {
+            return try await photonExportRoomRoomIdClosure(roomId)
+        } else {
+            return photonExportRoomRoomIdReturnValue
+        }
+    }
+
+    //MARK: - photonRestoreRooms
+
+    open var photonRestoreRoomsThrowableError: Error?
+    private let photonRestoreRoomsCallsCountLock = NSLock()
+    private var photonRestoreRoomsUnderlyingCallsCount = 0
+    open var photonRestoreRoomsCallsCount: Int {
+        get { photonRestoreRoomsCallsCountLock.withLock { photonRestoreRoomsUnderlyingCallsCount } }
+        set { photonRestoreRoomsCallsCountLock.withLock { photonRestoreRoomsUnderlyingCallsCount = newValue } }
+    }
+    open var photonRestoreRoomsCalled: Bool {
+        return photonRestoreRoomsCallsCount > 0
+    }
+
+    private let photonRestoreRoomsReturnValueLock = NSLock()
+    open var photonRestoreRoomsUnderlyingReturnValue: UInt32!
+    open var photonRestoreRoomsReturnValue: UInt32! {
+        get { photonRestoreRoomsReturnValueLock.withLock { photonRestoreRoomsUnderlyingReturnValue } }
+        set { photonRestoreRoomsReturnValueLock.withLock { photonRestoreRoomsUnderlyingReturnValue = newValue } }
+    }
+    open var photonRestoreRoomsClosure: (() async throws -> UInt32)?
+
+    open override func photonRestoreRooms() async throws -> UInt32 {
+        if let error = photonRestoreRoomsThrowableError {
+            throw error
+        }
+        photonRestoreRoomsCallsCountLock.withLock { photonRestoreRoomsUnderlyingCallsCount += 1 }
+        if let photonRestoreRoomsClosure = photonRestoreRoomsClosure {
+            return try await photonRestoreRoomsClosure()
+        } else {
+            return photonRestoreRoomsReturnValue
+        }
+    }
+
+    //MARK: - photonResync
+
+    open var photonResyncThrowableError: Error?
+    private let photonResyncCallsCountLock = NSLock()
+    private var photonResyncUnderlyingCallsCount = 0
+    open var photonResyncCallsCount: Int {
+        get { photonResyncCallsCountLock.withLock { photonResyncUnderlyingCallsCount } }
+        set { photonResyncCallsCountLock.withLock { photonResyncUnderlyingCallsCount = newValue } }
+    }
+    open var photonResyncCalled: Bool {
+        return photonResyncCallsCount > 0
+    }
+    open var photonResyncClosure: (() async throws -> Void)?
+
+    open override func photonResync() async throws {
+        if let error = photonResyncThrowableError {
+            throw error
+        }
+        photonResyncCallsCountLock.withLock { photonResyncUnderlyingCallsCount += 1 }
+        try await photonResyncClosure?()
+    }
+
+    //MARK: - photonSetArbiterRooms
+
+    private let photonSetArbiterRoomsArbiterCallsCountLock = NSLock()
+    private var photonSetArbiterRoomsArbiterUnderlyingCallsCount = 0
+    open var photonSetArbiterRoomsArbiterCallsCount: Int {
+        get { photonSetArbiterRoomsArbiterCallsCountLock.withLock { photonSetArbiterRoomsArbiterUnderlyingCallsCount } }
+        set { photonSetArbiterRoomsArbiterCallsCountLock.withLock { photonSetArbiterRoomsArbiterUnderlyingCallsCount = newValue } }
+    }
+    open var photonSetArbiterRoomsArbiterCalled: Bool {
+        return photonSetArbiterRoomsArbiterCallsCount > 0
+    }
+    private let photonSetArbiterRoomsArbiterReceivedArbiterLock = NSLock()
+    private var photonSetArbiterRoomsArbiterUnderlyingReceivedArbiter: Bool?
+    open var photonSetArbiterRoomsArbiterReceivedArbiter: Bool? {
+        get { photonSetArbiterRoomsArbiterReceivedArbiterLock.withLock { photonSetArbiterRoomsArbiterUnderlyingReceivedArbiter } }
+        set { photonSetArbiterRoomsArbiterReceivedArbiterLock.withLock { photonSetArbiterRoomsArbiterUnderlyingReceivedArbiter = newValue } }
+    }
+    private let photonSetArbiterRoomsArbiterReceivedInvocationsLock = NSLock()
+    private var photonSetArbiterRoomsArbiterUnderlyingReceivedInvocations: [Bool] = []
+    open var photonSetArbiterRoomsArbiterReceivedInvocations: [Bool] {
+        get { photonSetArbiterRoomsArbiterReceivedInvocationsLock.withLock { photonSetArbiterRoomsArbiterUnderlyingReceivedInvocations } }
+        set { photonSetArbiterRoomsArbiterReceivedInvocationsLock.withLock { photonSetArbiterRoomsArbiterUnderlyingReceivedInvocations = newValue } }
+    }
+    open var photonSetArbiterRoomsArbiterClosure: ((Bool) -> Void)?
+
+    open override func photonSetArbiterRooms(arbiter: Bool) {
+        photonSetArbiterRoomsArbiterCallsCountLock.withLock { photonSetArbiterRoomsArbiterUnderlyingCallsCount += 1 }
+        photonSetArbiterRoomsArbiterReceivedArbiter = arbiter
+        photonSetArbiterRoomsArbiterReceivedInvocationsLock.withLock { photonSetArbiterRoomsArbiterUnderlyingReceivedInvocations.append(arbiter) }
+        photonSetArbiterRoomsArbiterClosure?(arbiter)
+    }
+
+    //MARK: - photonSetAtprotoToken
+
+    private let photonSetAtprotoTokenAccessJwtCallsCountLock = NSLock()
+    private var photonSetAtprotoTokenAccessJwtUnderlyingCallsCount = 0
+    open var photonSetAtprotoTokenAccessJwtCallsCount: Int {
+        get { photonSetAtprotoTokenAccessJwtCallsCountLock.withLock { photonSetAtprotoTokenAccessJwtUnderlyingCallsCount } }
+        set { photonSetAtprotoTokenAccessJwtCallsCountLock.withLock { photonSetAtprotoTokenAccessJwtUnderlyingCallsCount = newValue } }
+    }
+    open var photonSetAtprotoTokenAccessJwtCalled: Bool {
+        return photonSetAtprotoTokenAccessJwtCallsCount > 0
+    }
+    private let photonSetAtprotoTokenAccessJwtReceivedAccessJwtLock = NSLock()
+    private var photonSetAtprotoTokenAccessJwtUnderlyingReceivedAccessJwt: String?
+    open var photonSetAtprotoTokenAccessJwtReceivedAccessJwt: String? {
+        get { photonSetAtprotoTokenAccessJwtReceivedAccessJwtLock.withLock { photonSetAtprotoTokenAccessJwtUnderlyingReceivedAccessJwt } }
+        set { photonSetAtprotoTokenAccessJwtReceivedAccessJwtLock.withLock { photonSetAtprotoTokenAccessJwtUnderlyingReceivedAccessJwt = newValue } }
+    }
+    private let photonSetAtprotoTokenAccessJwtReceivedInvocationsLock = NSLock()
+    private var photonSetAtprotoTokenAccessJwtUnderlyingReceivedInvocations: [String] = []
+    open var photonSetAtprotoTokenAccessJwtReceivedInvocations: [String] {
+        get { photonSetAtprotoTokenAccessJwtReceivedInvocationsLock.withLock { photonSetAtprotoTokenAccessJwtUnderlyingReceivedInvocations } }
+        set { photonSetAtprotoTokenAccessJwtReceivedInvocationsLock.withLock { photonSetAtprotoTokenAccessJwtUnderlyingReceivedInvocations = newValue } }
+    }
+    open var photonSetAtprotoTokenAccessJwtClosure: ((String) -> Void)?
+
+    open override func photonSetAtprotoToken(accessJwt: String) {
+        photonSetAtprotoTokenAccessJwtCallsCountLock.withLock { photonSetAtprotoTokenAccessJwtUnderlyingCallsCount += 1 }
+        photonSetAtprotoTokenAccessJwtReceivedAccessJwt = accessJwt
+        photonSetAtprotoTokenAccessJwtReceivedInvocationsLock.withLock { photonSetAtprotoTokenAccessJwtUnderlyingReceivedInvocations.append(accessJwt) }
+        photonSetAtprotoTokenAccessJwtClosure?(accessJwt)
+    }
+
+    //MARK: - photonSetDirectDiscoverable
+
+    private let photonSetDirectDiscoverableOnCallsCountLock = NSLock()
+    private var photonSetDirectDiscoverableOnUnderlyingCallsCount = 0
+    open var photonSetDirectDiscoverableOnCallsCount: Int {
+        get { photonSetDirectDiscoverableOnCallsCountLock.withLock { photonSetDirectDiscoverableOnUnderlyingCallsCount } }
+        set { photonSetDirectDiscoverableOnCallsCountLock.withLock { photonSetDirectDiscoverableOnUnderlyingCallsCount = newValue } }
+    }
+    open var photonSetDirectDiscoverableOnCalled: Bool {
+        return photonSetDirectDiscoverableOnCallsCount > 0
+    }
+    private let photonSetDirectDiscoverableOnReceivedOnLock = NSLock()
+    private var photonSetDirectDiscoverableOnUnderlyingReceivedOn: Bool?
+    open var photonSetDirectDiscoverableOnReceivedOn: Bool? {
+        get { photonSetDirectDiscoverableOnReceivedOnLock.withLock { photonSetDirectDiscoverableOnUnderlyingReceivedOn } }
+        set { photonSetDirectDiscoverableOnReceivedOnLock.withLock { photonSetDirectDiscoverableOnUnderlyingReceivedOn = newValue } }
+    }
+    private let photonSetDirectDiscoverableOnReceivedInvocationsLock = NSLock()
+    private var photonSetDirectDiscoverableOnUnderlyingReceivedInvocations: [Bool] = []
+    open var photonSetDirectDiscoverableOnReceivedInvocations: [Bool] {
+        get { photonSetDirectDiscoverableOnReceivedInvocationsLock.withLock { photonSetDirectDiscoverableOnUnderlyingReceivedInvocations } }
+        set { photonSetDirectDiscoverableOnReceivedInvocationsLock.withLock { photonSetDirectDiscoverableOnUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let photonSetDirectDiscoverableOnReturnValueLock = NSLock()
+    open var photonSetDirectDiscoverableOnUnderlyingReturnValue: Bool!
+    open var photonSetDirectDiscoverableOnReturnValue: Bool! {
+        get { photonSetDirectDiscoverableOnReturnValueLock.withLock { photonSetDirectDiscoverableOnUnderlyingReturnValue } }
+        set { photonSetDirectDiscoverableOnReturnValueLock.withLock { photonSetDirectDiscoverableOnUnderlyingReturnValue = newValue } }
+    }
+    open var photonSetDirectDiscoverableOnClosure: ((Bool) -> Bool)?
+
+    open override func photonSetDirectDiscoverable(on: Bool) -> Bool {
+        photonSetDirectDiscoverableOnCallsCountLock.withLock { photonSetDirectDiscoverableOnUnderlyingCallsCount += 1 }
+        photonSetDirectDiscoverableOnReceivedOn = on
+        photonSetDirectDiscoverableOnReceivedInvocationsLock.withLock { photonSetDirectDiscoverableOnUnderlyingReceivedInvocations.append(on) }
+        if let photonSetDirectDiscoverableOnClosure = photonSetDirectDiscoverableOnClosure {
+            return photonSetDirectDiscoverableOnClosure(on)
+        } else {
+            return photonSetDirectDiscoverableOnReturnValue
+        }
+    }
+
+    //MARK: - photonSetPusher
+
+    open var photonSetPusherGatewayGatewayKeyAppIdPushkeyDataThrowableError: Error?
+    private let photonSetPusherGatewayGatewayKeyAppIdPushkeyDataCallsCountLock = NSLock()
+    private var photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingCallsCount = 0
+    open var photonSetPusherGatewayGatewayKeyAppIdPushkeyDataCallsCount: Int {
+        get { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataCallsCountLock.withLock { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingCallsCount } }
+        set { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataCallsCountLock.withLock { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingCallsCount = newValue } }
+    }
+    open var photonSetPusherGatewayGatewayKeyAppIdPushkeyDataCalled: Bool {
+        return photonSetPusherGatewayGatewayKeyAppIdPushkeyDataCallsCount > 0
+    }
+    private let photonSetPusherGatewayGatewayKeyAppIdPushkeyDataReceivedArgumentsLock = NSLock()
+    private var photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingReceivedArguments: (gateway: String, gatewayKey: String, appId: String, pushkey: String?, data: String?)?
+    open var photonSetPusherGatewayGatewayKeyAppIdPushkeyDataReceivedArguments: (gateway: String, gatewayKey: String, appId: String, pushkey: String?, data: String?)? {
+        get { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataReceivedArgumentsLock.withLock { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingReceivedArguments } }
+        set { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataReceivedArgumentsLock.withLock { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingReceivedArguments = newValue } }
+    }
+    private let photonSetPusherGatewayGatewayKeyAppIdPushkeyDataReceivedInvocationsLock = NSLock()
+    private var photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingReceivedInvocations: [(gateway: String, gatewayKey: String, appId: String, pushkey: String?, data: String?)] = []
+    open var photonSetPusherGatewayGatewayKeyAppIdPushkeyDataReceivedInvocations: [(gateway: String, gatewayKey: String, appId: String, pushkey: String?, data: String?)] {
+        get { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataReceivedInvocationsLock.withLock { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingReceivedInvocations } }
+        set { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataReceivedInvocationsLock.withLock { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingReceivedInvocations = newValue } }
+    }
+    open var photonSetPusherGatewayGatewayKeyAppIdPushkeyDataClosure: ((String, String, String, String?, String?) async throws -> Void)?
+
+    open override func photonSetPusher(gateway: String, gatewayKey: String, appId: String, pushkey: String?, data: String?) async throws {
+        if let error = photonSetPusherGatewayGatewayKeyAppIdPushkeyDataThrowableError {
+            throw error
+        }
+        photonSetPusherGatewayGatewayKeyAppIdPushkeyDataCallsCountLock.withLock { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingCallsCount += 1 }
+        photonSetPusherGatewayGatewayKeyAppIdPushkeyDataReceivedArguments = (gateway: gateway, gatewayKey: gatewayKey, appId: appId, pushkey: pushkey, data: data)
+        photonSetPusherGatewayGatewayKeyAppIdPushkeyDataReceivedInvocationsLock.withLock { photonSetPusherGatewayGatewayKeyAppIdPushkeyDataUnderlyingReceivedInvocations.append((gateway: gateway, gatewayKey: gatewayKey, appId: appId, pushkey: pushkey, data: data)) }
+        try await photonSetPusherGatewayGatewayKeyAppIdPushkeyDataClosure?(gateway, gatewayKey, appId, pushkey, data)
+    }
+
+    //MARK: - photonShareLeaf
+
+    private let photonShareLeafCallsCountLock = NSLock()
+    private var photonShareLeafUnderlyingCallsCount = 0
+    open var photonShareLeafCallsCount: Int {
+        get { photonShareLeafCallsCountLock.withLock { photonShareLeafUnderlyingCallsCount } }
+        set { photonShareLeafCallsCountLock.withLock { photonShareLeafUnderlyingCallsCount = newValue } }
+    }
+    open var photonShareLeafCalled: Bool {
+        return photonShareLeafCallsCount > 0
+    }
+    open var photonShareLeafClosure: (() -> Void)?
+
+    open override func photonShareLeaf() {
+        photonShareLeafCallsCountLock.withLock { photonShareLeafUnderlyingCallsCount += 1 }
+        photonShareLeafClosure?()
+    }
+
     //MARK: - searchService
 
     private let searchServiceCallsCountLock = NSLock()
@@ -10799,6 +11539,35 @@ open class RoomSDKMock: MatrixRustSDK.Room, @unchecked Sendable {
         set(value) { underlyingHandle = value }
     }
     fileprivate var underlyingHandle: UInt64!
+
+    //MARK: - isPhoton
+
+    private let isPhotonCallsCountLock = NSLock()
+    private var isPhotonUnderlyingCallsCount = 0
+    open var isPhotonCallsCount: Int {
+        get { isPhotonCallsCountLock.withLock { isPhotonUnderlyingCallsCount } }
+        set { isPhotonCallsCountLock.withLock { isPhotonUnderlyingCallsCount = newValue } }
+    }
+    open var isPhotonCalled: Bool {
+        return isPhotonCallsCount > 0
+    }
+
+    private let isPhotonReturnValueLock = NSLock()
+    open var isPhotonUnderlyingReturnValue: Bool!
+    open var isPhotonReturnValue: Bool! {
+        get { isPhotonReturnValueLock.withLock { isPhotonUnderlyingReturnValue } }
+        set { isPhotonReturnValueLock.withLock { isPhotonUnderlyingReturnValue = newValue } }
+    }
+    open var isPhotonClosure: (() -> Bool)?
+
+    open override func isPhoton() -> Bool {
+        isPhotonCallsCountLock.withLock { isPhotonUnderlyingCallsCount += 1 }
+        if let isPhotonClosure = isPhotonClosure {
+            return isPhotonClosure()
+        } else {
+            return isPhotonReturnValue
+        }
+    }
 
     //MARK: - activeHumanMemberIds
 

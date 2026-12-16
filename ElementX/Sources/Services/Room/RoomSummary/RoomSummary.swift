@@ -57,6 +57,9 @@ nonisolated struct RoomSummary {
     let isFavourite: Bool
     let isTombstoned: Bool
     
+    /// An invisible chat (Hadron): held by its members' devices, with no room on the server.
+    var isInvisible = false
+    
     var hasUnreadMessages: Bool {
         unreadMessagesCount > 0
     }

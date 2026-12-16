@@ -81,6 +81,10 @@ struct HomeScreenRoomCell: View {
                 if let statusEmoji = room.statusEmoji {
                     Text(String(statusEmoji))
                 }
+                
+                if room.isInvisible {
+                    InvisibleBadge(relativeTo: .compound.bodyLGSemibold)
+                }
             }
             .font(.compound.bodyLGSemibold)
             .foregroundColor(.compound.textPrimary)

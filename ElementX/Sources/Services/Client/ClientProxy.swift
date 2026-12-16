@@ -190,6 +190,14 @@ class ClientProxy: ClientProxyProtocol {
         
         capabilities = HomeserverCapabilitiesProxy(underlyingCapabilities: client.homeserverCapabilities())
         
+        // Invisible chats (Hadron) live on their members' devices and arrive as to-device
+        // messages, so start handling them before the first sync delivers any.
+        do {
+            try await client.photonEnable(requireCrossSignedDevices: true)
+        } catch {
+            MXLog.error("Failed enabling invisible chats: \(error)")
+        }
+        
         let configuredAppService = try await ClientProxyServices(client: client,
                                                                  notificationSettings: notificationSettings,
                                                                  userSettings: userSettings)
@@ -253,6 +261,24 @@ class ClientProxy: ClientProxyProtocol {
         
         Task {
             mediaPreviewConfigListenerTaskHandle = await createMediaPreviewConfigObserver()
+        }
+        
+        Task { [weak self] in
+            // A direct route to the devices in our invisible chats, on the local network only.
+            do {
+                _ = try await client.photonConnectDirect(relay: false)
+            } catch {
+                MXLog.error("Failed opening the direct route: \(error)")
+                return
+            }
+            guard let self else { return }
+            _ = client.photonSetDirectDiscoverable(on: userSettings.account.p2pDiscoverable)
+            userSettings.account.p2pDiscoverablePublisher
+                .sink { [client] isDiscoverable in
+                    MXLog.info("P2P discoverable: \(isDiscoverable)")
+                    _ = client.photonSetDirectDiscoverable(on: isDiscoverable)
+                }
+                .store(in: &cancellables)
         }
         
         Task {
@@ -460,6 +486,11 @@ class ClientProxy: ClientProxyProtocol {
     
     func createRoom(_ parameters: CreateRoomParameters) async -> Result<String, ClientProxyError> {
         do {
+            if parameters.isInvisible {
+                // Nothing to wait for: the room is made on this device, not by the server.
+                return try await .success(client.photonCreateRoom(name: parameters.name))
+            }
+            
             let roomID = try await client.createRoom(request: parameters.rustValue)
             
             await waitForRoomToSync(roomID: roomID)

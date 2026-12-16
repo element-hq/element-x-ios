@@ -57,6 +57,7 @@ extension JoinedRoomProxyMock {
         self.init()
         
         id = configuration.id
+        isInvisible = false
         
         timeline = TimelineProxyMock(.init(isAutoUpdating: configuration.shouldUseAutoUpdatingTimeline,
                                            timelineStartReached: configuration.timelineStartReached))

@@ -42,6 +42,8 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
     /// multiple times over FFI
     lazy var id: String = room.id()
     
+    lazy var isInvisible = room.isPhoton()
+    
     var ownUserID: String {
         room.ownUserId()
     }

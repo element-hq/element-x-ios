@@ -35,6 +35,11 @@ struct ModerationAndSafetySettingsScreenViewStateBindings {
         get { userSettings.account.sharePresence }
         set { userSettings.account.sharePresence = newValue }
     }
+    
+    var p2pDiscoverable: Bool {
+        get { userSettings.account.p2pDiscoverable }
+        set { userSettings.account.p2pDiscoverable = newValue }
+    }
 }
 
 enum ModerationAndSafetySettingsScreenViewAction {

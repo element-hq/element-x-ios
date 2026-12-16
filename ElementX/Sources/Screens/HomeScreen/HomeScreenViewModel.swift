@@ -383,8 +383,8 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
         
         let roomListMode: HomeScreenRoomListMode = if !roomSummaryProviderState.isLoaded {
             .skeletons // Still loading.
-        } else if roomSummaryProviderState.totalNumberOfRooms == 0 {
-            .empty // Loaded, there are no rooms at all.
+        } else if roomSummaryProviderState.totalNumberOfRooms == 0, !hasRooms {
+            .empty // Loaded, there are no rooms at all (the server's count leaves out invisible chats, which it never sees).
         } else if hasRooms || isFiltering {
             .rooms // Loaded and the summaries have published (or filtered down to nothing).
         } else if state.roomListMode == .skeletons || state.roomListMode == .awaitingCachedRooms {

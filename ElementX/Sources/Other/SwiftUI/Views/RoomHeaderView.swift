@@ -22,6 +22,7 @@ struct RoomHeaderView: View {
     let roomAvatar: RoomAvatar
     var dmRecipientDetails = DMRecipientDetails()
     var roomHistorySharingState: RoomHistorySharingState?
+    var isInvisible = false
     
     let mediaProvider: MediaProviderProtocol?
     
@@ -83,6 +84,10 @@ struct RoomHeaderView: View {
             }
             if let verificationState = dmRecipientDetails.verification {
                 VerificationBadge(verificationState: verificationState, size: .xSmall, relativeTo: .compound.bodyMDSemibold)
+            }
+            
+            if isInvisible {
+                InvisibleBadge(relativeTo: .compound.bodyMDSemibold)
             }
             
             if let historySharingIcon {

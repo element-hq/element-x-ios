@@ -38,13 +38,18 @@ struct CreateRoomScreen: View {
     var body: some View {
         Form {
             roomSection
-            topicSection
-            if context.viewState.canSelectSpace {
-                selectSpaceSection
+            if !context.viewState.isSpace {
+                roomTypeSection
             }
-            roomAccessSection
-            if !context.viewState.roomAccessType.isVisibilityPrivate {
-                roomAliasSection
+            if !context.isInvisible {
+                topicSection
+                if context.viewState.canSelectSpace {
+                    selectSpaceSection
+                }
+                roomAccessSection
+                if !context.viewState.roomAccessType.isVisibilityPrivate {
+                    roomAliasSection
+                }
             }
         }
         .compoundList()
@@ -149,6 +154,22 @@ struct CreateRoomScreen: View {
                     context.send(viewAction: .removeImage)
                 }
             }
+        }
+    }
+    
+    private var roomTypeSection: some View {
+        Section {
+            ListRow(label: .default(title: "Standard",
+                                    description: "A room on your homeserver.",
+                                    icon: \.chat),
+                    kind: .selection(isSelected: !context.isInvisible) { context.isInvisible = false })
+            ListRow(label: .default(title: "Invisible chats (Hadron)",
+                                    description: "Kept only on its members' devices. No server sees the room, or who is in it.",
+                                    icon: CompoundIcon(asset: Asset.Images.invisible)),
+                    kind: .selection(isSelected: context.isInvisible) { context.isInvisible = true })
+        } header: {
+            Text("Room type")
+                .compoundListSectionHeader()
         }
     }
     

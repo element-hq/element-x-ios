@@ -56,6 +56,10 @@ final nonisolated class AccountSettings: @unchecked Sendable {
     @UserPreference(defaultValue: true)
     var sharePresence: Bool
     
+    /// Whether this device advertises its user ID on the local network, and meets others that do, as on Bluetooth.
+    @UserPreference(defaultValue: false)
+    var p2pDiscoverable: Bool
+    
     // MARK: Configuration
     
     /// The tone played when the user hasn't selected one, which the homeserver can configure remotely.

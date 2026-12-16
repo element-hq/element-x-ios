@@ -24,6 +24,8 @@ struct CreateRoomParameters: Equatable {
     var historyVisibilityOverride: RoomHistoryVisibility?
     var aliasLocalPart: String?
     var isSpace: Bool
+    /// An invisible chat (Hadron): held by its members' devices, with no room on the server.
+    var isInvisible = false
     
     var rustValue: MatrixRustSDK.CreateRoomParameters {
         .init(name: name,

@@ -63,6 +63,9 @@ enum KnockRequestsState {
 
 // sourcery: AutoMockable
 protocol JoinedRoomProxyProtocol: RoomProxyProtocol {
+    /// An invisible chat (Hadron): held by its members' devices, with no room on the server.
+    var isInvisible: Bool { get }
+    
     var infoPublisher: CurrentValuePublisher<RoomInfoProxyProtocol, Never> { get }
     
     var membersPublisher: CurrentValuePublisher<[RoomMemberProxyProtocol], Never> { get }

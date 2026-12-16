@@ -225,6 +225,14 @@ class CreateRoomScreenViewModel: CreateRoomScreenViewModelType, CreateRoomScreen
         }
         showLoadingIndicator()
         
+        if state.bindings.isInvisible {
+            // Topic, avatar, access and address belong to rooms on the server.
+            var parameters = CreateRoomParameters.room(name: state.roomName, topic: nil, accessType: .private, avatarURL: nil, aliasLocalPart: nil)
+            parameters.isInvisible = true
+            await finishCreatingRoom(parameters)
+            return
+        }
+        
         // Better to double check the errors also when trying to create the room
         if !state.roomAccessType.isVisibilityPrivate {
             guard let canonicalAlias = String.makeCanonicalAlias(aliasLocalPart: state.aliasLocalPart,
@@ -290,6 +298,10 @@ class CreateRoomScreenViewModel: CreateRoomScreenViewModelType, CreateRoomScreen
                   aliasLocalPart: aliasLocalPart)
         }
         
+        await finishCreatingRoom(parameters)
+    }
+    
+    private func finishCreatingRoom(_ parameters: CreateRoomParameters) async {
         switch await userSession.clientProxy.createRoom(userSession.userHooks.createRoomScreenHook.update(parameters)) {
         case .success(let roomID):
             guard case let .joined(roomProxy) = await userSession.clientProxy.roomForIdentifier(roomID) else {

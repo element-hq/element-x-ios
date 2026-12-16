@@ -84,7 +84,7 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
         attributedStringBuilder = AttributedStringBuilder(cacheKey: "Composer", mentionBuilder: mentionBuilder, permalinkBuilder: permalinkBuilder)
         
         super.init(initialViewState: ComposerToolbarViewState(wysiwygViewModel: wysiwygViewModel,
-                                                              isRoomEncrypted: roomProxy.infoPublisher.value.isEncrypted,
+                                                              isRoomEncrypted: roomProxy.isInvisible || roomProxy.infoPublisher.value.isEncrypted,
                                                               isLocationSharingEnabled: userSettings.account.mapTilerConfiguration.publisher.value.isEnabled,
                                                               bindings: .init()),
                    mediaProvider: mediaProvider)
@@ -103,7 +103,7 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
         }
         
         roomProxy.infoPublisher
-            .map(\.isEncrypted)
+            .map { [isInvisible = roomProxy.isInvisible] in isInvisible || $0.isEncrypted } // Hadron encrypts beneath the room, with no state event.
             .receive(on: DispatchQueue.main)
             .removeDuplicates()
             .weakAssign(to: \.state.isRoomEncrypted, on: self)

@@ -213,6 +213,9 @@ struct HomeScreenRoom: Identifiable, Equatable {
     
     let isDirect: Bool
     
+    /// An invisible chat (Hadron).
+    var isInvisible = false
+    
     let isHighlighted: Bool
     
     let isFavourite: Bool
@@ -310,6 +313,7 @@ extension HomeScreenRoom {
                   statusEmoji: summary.statusEmoji,
                   canonicalAlias: summary.canonicalAlias,
                   isTombstoned: summary.isTombstoned)
+        isInvisible = summary.isInvisible
     }
 }
 

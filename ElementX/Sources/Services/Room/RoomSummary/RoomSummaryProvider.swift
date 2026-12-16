@@ -372,7 +372,7 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
             nil
         }
         
-        return RoomSummary(room: room,
+        var summary = RoomSummary(room: room,
                            id: roomInfo.id,
                            joinRequestType: joinRequestType,
                            isJoined: roomInfo.membership == .joined,
@@ -396,6 +396,8 @@ class RoomSummaryProvider: RoomSummaryProviderProtocol {
                            isMarkedUnread: roomInfo.isMarkedUnread,
                            isFavourite: roomInfo.isFavourite,
                            isTombstoned: roomInfo.successorRoom != nil)
+        summary.isInvisible = room.isPhoton()
+        return summary
     }
     
     private nonisolated static func buildDiff(from diff: RoomListEntriesUpdate, on rooms: [RoomSummary], eventStringBuilder: RoomEventStringBuilder) async -> CollectionDifference<RoomSummary>? {

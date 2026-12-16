@@ -56,10 +56,16 @@
 	<false/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_hadron._udp</string>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>To take pictures or videos and send them as a message $(APP_DISPLAY_NAME) needs access to the camera.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Face ID is used to access your app.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>$(APP_DISPLAY_NAME) talks directly to devices on your local network when it can, instead of through a server.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>To share your live location, $(APP_DISPLAY_NAME) needs location access when the app is in the background.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
@@ -125,14 +131,6 @@
 	<string>$(APP_GROUP_IDENTIFIER)</string>
 	<key>baseBundleIdentifier</key>
 	<string>$(BASE_BUNDLE_IDENTIFIER)</string>
-	<key>classicAppDeepLinkURL</key>
-	<string>$(CLASSIC_APP_DEEP_LINK_URL)</string>
-	<key>classicAppGroupIdentifier</key>
-	<string>$(CLASSIC_APP_GROUP_IDENTIFIER)</string>
-	<key>classicAppKeychainAccessGroupIdentifier</key>
-	<string>$(CLASSIC_APP_KEYCHAIN_ACCESS_GROUP_IDENTIFIER)</string>
-	<key>classicAppKeychainServiceIdentifier</key>
-	<string>$(CLASSIC_APP_KEYCHAIN_SERVICE_IDENTIFIER)</string>
 	<key>isNightlyBuild</key>
 	<string>$(IS_NIGHTLY_BUILD)</string>
 	<key>keychainAccessGroupIdentifier</key>
