@@ -74,7 +74,7 @@
       "kind": "remote",
       "repository": "https://github.com/apple/swift-collections",
       "version": {
-        "version": "1.7.6",
+        "version": "1.7.7",
       },
     }, {
       "kind": "remote",
@@ -134,7 +134,7 @@
       "kind": "remote",
       "repository": "https://github.com/onevcat/Kingfisher",
       "version": {
-        "version": "8.16.0",
+        "version": "8.17.1",
       },
     }, {
       "kind": "remote",
@@ -176,7 +176,7 @@
       "kind": "remote",
       "repository": "https://github.com/getsentry/sentry-apple-binaries",
       "version": {
-        "version": "9.36.0",
+        "version": "9.36.1",
       },
     }, {
       "kind": "remote",
@@ -200,7 +200,7 @@
       "kind": "remote",
       "repository": "https://github.com/scinfu/SwiftSoup.git",
       "version": {
-        "version": "2.14.4",
+        "version": "2.14.8",
       },
     }, {
       "kind": "remote",
