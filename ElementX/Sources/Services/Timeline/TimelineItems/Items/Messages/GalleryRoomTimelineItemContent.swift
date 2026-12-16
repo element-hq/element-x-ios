@@ -81,14 +81,6 @@ nonisolated enum GalleryItem: Hashable, Identifiable {
         }
     }
     
-    var isFile: Bool {
-        if case .file = self {
-            true
-        } else {
-            false
-        }
-    }
-    
     var filename: String {
         switch self {
         case .image(_, let content): content.filename

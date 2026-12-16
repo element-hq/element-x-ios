@@ -18,7 +18,6 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
     private let availableSessionsPublisher: CurrentValuePublisher<[UserSessionDetails], Never>
     private let spaceFilterSubject: CurrentValueSubject<SpaceServiceFilter?, Never>
     private let analyticsService: AnalyticsServiceProtocol
-    private let bugReportService: BugReportServiceProtocol
     private let userSettings: UserSettings
     private let userIndicatorController: UserIndicatorControllerProtocol
     
@@ -39,7 +38,6 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
         self.userSession = userSession
         self.availableSessionsPublisher = availableSessionsPublisher
         self.analyticsService = analyticsService
-        self.bugReportService = bugReportService
         userSettings = userSession.userSettings
         self.userIndicatorController = userIndicatorController
         
@@ -314,8 +312,7 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
         }
     }
     
-    // perphery: ignore - used in release mode
-    func presentCrashedLastRunAlert() {
+    private func presentCrashedLastRunAlert() {
         guard userSettings.account.bugReportRageshakeConfiguration.publisher.value.isEnabled else { return }
         
         // Delay setting the alert otherwise it automatically gets dismissed. Same as the force logout one.

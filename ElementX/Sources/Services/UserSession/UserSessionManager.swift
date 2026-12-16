@@ -16,7 +16,6 @@ import OrderedCollections
 /// to its callbacks, rather than changing accounts themselves. Flows only receive the `UserSessionDetails` of its sessions.
 final class UserSessionManager: UserSessionManagerProtocol {
     private let userSessionStore: UserSessionStoreProtocol
-    private let appSettings: AppSettings
     private let notificationManager: NotificationManagerProtocol
     private let liveLocationManager: LiveLocationManagerProtocol
     private let elementCallManager: ElementCallManagerProtocol
@@ -84,7 +83,6 @@ final class UserSessionManager: UserSessionManagerProtocol {
          signposter: Signposter) {
         self.userSessionStore = userSessionStore
         self.userIDsSubject = userIDsSubject
-        self.appSettings = appSettings
         self.notificationManager = notificationManager
         self.liveLocationManager = liveLocationManager
         self.elementCallManager = elementCallManager
@@ -268,7 +266,8 @@ final class UserSessionManager: UserSessionManagerProtocol {
         }
     }
     
-    func remove(userID: String) {
+    /// Deletes an account's credentials and data, and forgets its session.
+    private func remove(userID: String) {
         guard accounts.keys.contains(userID) else {
             MXLog.error("Tried to remove \(userID), which isn't signed in.")
             return

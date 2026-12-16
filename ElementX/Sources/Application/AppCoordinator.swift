@@ -19,7 +19,6 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
     private let stateMachine: AppCoordinatorStateMachine
     private let navigationRootCoordinator: NavigationRootCoordinator
     private let userSessionManager: UserSessionManagerProtocol
-    // periphery:ignore - retaining purpose
     private let targetConfiguration: Target.ConfigurationResult
     private let appMediator: AppMediator
     private let appSettings: AppSettings
@@ -27,7 +26,6 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
     private let userIndicatorController: UserIndicatorControllerProtocol
     
     private let appDelegate: AppDelegate
-    private let appHooks: AppHooks
     private let bugReportService: BugReportServiceProtocol
     private let elementCallManager: ElementCallManagerProtocol
     
@@ -42,8 +40,6 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
     
     private let rootFlowCoordinator: RootFlowCoordinator
     private let appLockFlowCoordinator: AppLockFlowCoordinator
-    // periphery:ignore - used to avoid deallocation
-    private var appLockSetupFlowCoordinator: AppLockSetupFlowCoordinator?
     
     private var appDelegateObserver: AnyCancellable?
     /// Becomes `true` once the app is no longer waiting on a session restore, whatever the outcome.
@@ -100,7 +96,6 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
         let previousVersion = appSettings.lastVersionLaunched.flatMap(Version.init)
         
         self.appDelegate = appDelegate
-        self.appHooks = appHooks
         
         appRouteURLParser = AppRouteURLParser(appSettings: appSettings)
         
@@ -143,7 +138,7 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
                                                 liveLocationManager: LiveLocationManager(appSettings: appSettings),
                                                 elementCallManager: elementCallManager,
                                                 sessionVerificationManager: sessionVerificationManager,
-                                                userSessionMigrator: UserSessionMigrator(newVersion: currentVersion, oldAppVersion: previousVersion, appSettings: appSettings, appMediator: appMediator),
+                                                userSessionMigrator: UserSessionMigrator(newVersion: currentVersion, oldAppVersion: previousVersion, appSettings: appSettings),
                                                 signposter: analyticsService.signpost)
         
         let appLockService = AppLockService(keychainController: keychainController, appSettings: appSettings)

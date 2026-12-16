@@ -32,6 +32,7 @@ extension View {
         }
     }
     
+    // periphery:ignore - might be useful to have
     /// Reads the width of the view and stores it in the `width` binding.
     /// - Parameters:
     ///   - width: a `CGFloat` binding

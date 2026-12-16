@@ -33,9 +33,4 @@ extension LoginHomeserver {
     static var mockOAuth: LoginHomeserver {
         LoginHomeserver(accountProvider: .generic("company.com"), loginMode: .oAuth(supportsCreatePrompt: false))
     }
-    
-    /// A mock homeserver that only with no supported login flows.
-    static var mockUnsupported: LoginHomeserver {
-        LoginHomeserver(accountProvider: .generic("server.net"), loginMode: .unsupported)
-    }
 }

@@ -2793,7 +2793,6 @@
                             { "path": "SeparatorRoomTimelineView.swift", "target-membership": [ "ElementX/compile-sources" ] },
                             { "path": "StateRoomTimelineView.swift", "target-membership": [ "ElementX/compile-sources" ] },
                             { "path": "StickerRoomTimelineView.swift", "target-membership": [ "ElementX/compile-sources" ] },
-                            { "path": "TextBasedRoomTimelineViewProtocol.swift", "target-membership": [ "ElementX/compile-sources" ] },
                             { "path": "TextRoomTimelineView.swift", "target-membership": [ "ElementX/compile-sources" ] },
                             { "path": "TimelineStartRoomTimelineView.swift", "target-membership": [ "ElementX/compile-sources" ] },
                             { "path": "UnsupportedRoomTimelineView.swift", "target-membership": [ "ElementX/compile-sources" ] },
@@ -2845,7 +2844,6 @@
                 { "path": "BlurHashEncode.swift", "target-membership": [ "ElementX/compile-sources" ] },
                 { "path": "CallIntent.swift", "target-membership": [ "ElementX/compile-sources" ] },
                 { "path": "CancellableTask.swift", "target-membership": [ "ElementX/compile-sources" ] },
-                { "path": "Consumable.swift", "target-membership": [ "ElementX/compile-sources" ] },
                 {
                   "path": "CurrentValuePublisher.swift",
                   "target-membership": [

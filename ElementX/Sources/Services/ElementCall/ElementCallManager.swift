@@ -401,7 +401,8 @@ final class ElementCallManager: NSObject, ElementCallManagerProtocol, PKPushRegi
         dropAnsweredCall(userID: userID, roomID: roomID)
     }
     
-    func dropAnsweredCall(userID: String, roomID: String) {
+    /// Forgets a call that was answered but never opened, which would otherwise count as a call in progress.
+    private func dropAnsweredCall(userID: String, roomID: String) {
         // Answered and handed over, but the stack couldn't take it. Ending it here rather than
         // waiting for the watchdog takes the system call UI away straight away.
         if let answeredNativeCallID, answeredNativeCallID.userID == userID, answeredNativeCallID.roomID == roomID {

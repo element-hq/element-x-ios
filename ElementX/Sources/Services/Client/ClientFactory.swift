@@ -29,7 +29,6 @@ nonisolated struct ClientFactory: ClientFactoryProtocol {
         let builder = makeBaseBuilder(httpProxy: appSettings.websiteURL.globalProxy,
                                       discoverSlidingSync: true,
                                       sessionDelegate: clientSessionDelegate,
-                                      appHooks: appHooks,
                                       enableOnlySignedDeviceIsolationMode: appSettings.enableOnlySignedDeviceIsolationMode,
                                       threadsEnabled: appSettings.threadsEnabled)
             .enableAutomaticBackPagination(enableAutomaticBackPagination: true)
@@ -49,7 +48,6 @@ nonisolated struct ClientFactory: ClientFactoryProtocol {
         let builder = makeBaseBuilder(httpProxy: appSettings.websiteURL.globalProxy,
                                       discoverSlidingSync: true,
                                       sessionDelegate: clientSessionDelegate,
-                                      appHooks: appHooks,
                                       enableOnlySignedDeviceIsolationMode: appSettings.enableOnlySignedDeviceIsolationMode,
                                       threadsEnabled: appSettings.threadsEnabled)
             .inMemoryStore()
@@ -69,7 +67,6 @@ nonisolated struct ClientFactory: ClientFactoryProtocol {
         let builder = makeBaseBuilder(httpProxy: URL(string: homeserverURL)?.globalProxy,
                                       discoverSlidingSync: false,
                                       sessionDelegate: clientSessionDelegate,
-                                      appHooks: appHooks,
                                       enableOnlySignedDeviceIsolationMode: appSettings.enableOnlySignedDeviceIsolationMode,
                                       threadsEnabled: appSettings.threadsEnabled)
             .enableAutomaticBackPagination(enableAutomaticBackPagination: true)
@@ -95,7 +92,6 @@ nonisolated struct ClientFactory: ClientFactoryProtocol {
                                       httpProxy: URL(string: homeserverURL)?.globalProxy,
                                       discoverSlidingSync: false,
                                       sessionDelegate: clientSessionDelegate,
-                                      appHooks: appHooks,
                                       enableOnlySignedDeviceIsolationMode: userSettings.app.enableOnlySignedDeviceIsolationMode,
                                       requestTimeout: 15000,
                                       maxRequestRetryTime: 5000,
@@ -116,7 +112,6 @@ nonisolated struct ClientFactory: ClientFactoryProtocol {
                                  httpProxy: String? = nil,
                                  discoverSlidingSync: Bool,
                                  sessionDelegate: ClientSessionDelegate,
-                                 appHooks: AppHooks,
                                  enableOnlySignedDeviceIsolationMode: Bool,
                                  requestTimeout: UInt64? = 30000,
                                  maxRequestRetryTime: UInt64? = nil,

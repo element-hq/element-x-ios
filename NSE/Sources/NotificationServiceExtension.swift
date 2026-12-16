@@ -119,7 +119,7 @@ actor NotificationServiceExtensionActor {
                 return contentHandler(request.content)
             } else {
                 await MainActor.run { Self.hasHandledFirstNotificationSinceBoot = true }
-                deliverReceivedWhileOfflineNotification(for: request)
+                deliverReceivedWhileOfflineNotification()
                 return contentHandler(.init())
             }
         }
@@ -129,7 +129,7 @@ actor NotificationServiceExtensionActor {
         
         guard await !shouldDeliverReceivedWhileOfflineNotification() else {
             MXLog.info("Device is unlocked but may have missed notifications while offline.")
-            deliverReceivedWhileOfflineNotification(for: request)
+            deliverReceivedWhileOfflineNotification()
             return contentHandler(.init())
         }
         
@@ -240,7 +240,7 @@ actor NotificationServiceExtensionActor {
     ///
     /// Note: it is safe to call this method multiple times as it simply replaces any existing instance of the notification
     /// with a fresh copy, meaning it won't queue multiple copies but will still re-play the notification sound.
-    private func deliverReceivedWhileOfflineNotification(for originalRequest: UNNotificationRequest) {
+    private func deliverReceivedWhileOfflineNotification() {
         // This can be called before the target has been configured, so don't log:
         // swiftlint:disable:next print_deprecation
         print("Delivering the 'received while offline' notification.")

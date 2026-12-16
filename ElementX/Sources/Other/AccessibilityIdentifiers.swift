@@ -100,7 +100,6 @@ enum A11yIdentifiers {
     struct ChangeServer {
         let server = "change_server-server"
         let `continue` = "change_server-continue"
-        let dismiss = "change_server-dismiss"
     }
     
     struct EncryptionResetScreen {
@@ -269,8 +268,6 @@ enum A11yIdentifiers {
     }
     
     struct ServerConfirmationScreen {
-        let `continue` = "server_confirmation-continue"
-        let changeServer = "server_confirmation-change_server"
         let serverPicker = "server_confirmation-server_picker"
     }
     
@@ -300,8 +297,6 @@ enum A11yIdentifiers {
         let screenLock = "settings-screen_lock"
         let reportBug = "settings-report_bug"
         let about = "settings_about"
-        let blockedUsers = "settings_blocked-users"
-        let advancedSettings = "settings_advanced-settings"
         let developerOptions = "settings_developer-options"
         let logout = "settings-logout"
     }

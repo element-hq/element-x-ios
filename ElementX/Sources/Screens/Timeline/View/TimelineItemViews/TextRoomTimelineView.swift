@@ -10,7 +10,7 @@ import Foundation
 import OrderedCollections
 import SwiftUI
 
-struct TextRoomTimelineView: View, TextBasedRoomTimelineViewProtocol {
+struct TextRoomTimelineView: View {
     static let maxLinkPreviewsToRender = 2
     
     @Environment(\.timelineContext) private var context

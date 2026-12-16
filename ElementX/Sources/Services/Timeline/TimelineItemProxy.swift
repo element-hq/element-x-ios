@@ -283,7 +283,6 @@ nonisolated struct SendHandleProxy: Hashable {
 nonisolated struct TimelineVideoInfo: Hashable {
     let source: MediaSourceProxy
     private(set) var duration: TimeInterval
-    // periphery:ignore - used via the synthesized Hashable conformance
     private(set) var size: CGSize?
     // periphery:ignore - used via the synthesized Hashable conformance
     private(set) var aspectRatio: CGFloat?

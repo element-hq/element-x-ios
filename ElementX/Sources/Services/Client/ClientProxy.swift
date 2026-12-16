@@ -33,7 +33,6 @@ class ClientProxy: ClientProxyProtocol {
     // periphery: ignore - only for retain
     private var syncServiceStateUpdateTaskHandle: TaskHandle?
     
-    // periphery:ignore - required for instance retention in the rust codebase
     private var userProfileListenerTaskHandle: TaskHandle?
     
     // periphery:ignore - required for instance retention in the rust codebase
@@ -832,15 +831,6 @@ class ClientProxy: ClientProxyProtocol {
             return try await .success(client.clearCaches(syncService: syncService))
         } catch {
             MXLog.error("Failed clearing client caches with error: \(error)")
-            return .failure(.sdkError(error))
-        }
-    }
-    
-    func optimizeStores() async -> Result<Void, ClientProxyError> {
-        do {
-            return try await .success(client.optimizeStores())
-        } catch {
-            MXLog.error("Failed optimizing client stores with error: \(error)")
             return .failure(.sdkError(error))
         }
     }

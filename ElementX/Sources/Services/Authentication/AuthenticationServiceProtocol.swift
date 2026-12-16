@@ -44,8 +44,6 @@ protocol AuthenticationServiceProtocol: QRCodeLoginServiceProtocol {
     ///
     /// **Note:** The value's `accountProvider` will always be `.generic` after calling `configure(for:flow:)`.
     var homeserver: CurrentValuePublisher<LoginHomeserver, Never> { get }
-    /// The type of flow the service is currently configured with.
-    var flow: AuthenticationFlow { get }
     
     /// Sets up the service for login or registration using the supplied server name or base URL.
     func configure(for serverNameOrBaseURL: String, flow: AuthenticationFlow) async -> Result<Void, AuthenticationServiceError>
@@ -80,8 +78,6 @@ enum OAuthError: Error {
     case urlFailure
     /// The user cancelled the login.
     case userCancellation
-    /// OAuth isn't supported on the currently configured server.
-    case notSupported
     /// An unknown error occurred.
     case unknown
 }

@@ -9,7 +9,7 @@
 import Foundation
 import SwiftUI
 
-struct EmoteRoomTimelineView: View, TextBasedRoomTimelineViewProtocol {
+struct EmoteRoomTimelineView: View {
     let timelineItem: EmoteRoomTimelineItem
     
     var body: some View {

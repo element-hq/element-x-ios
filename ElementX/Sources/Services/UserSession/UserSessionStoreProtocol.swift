@@ -21,9 +21,6 @@ protocol UserSessionStoreProtocol {
     /// Deletes all data stored in the shared container and keychain
     func reset()
     
-    /// Whether or not there are sessions in the store.
-    var hasSessions: Bool { get }
-    
     /// All the user IDs managed by the store.
     var userIDs: [String] { get }
     

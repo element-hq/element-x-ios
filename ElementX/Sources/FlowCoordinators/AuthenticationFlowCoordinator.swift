@@ -183,13 +183,13 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
     
     private func configureStateMachine() {
         stateMachine.addRoutes(event: .start, transitions: [.initial => .startScreen]) { [weak self] _ in
-            self?.showStartScreen(fromState: .initial)
+            self?.showStartScreen()
         }
         
         stateMachine.addRoutes(event: .applyProvisioningParameters, transitions: [.initial => .startScreen,
                                                                                   .startScreen => .startScreen]) { [weak self] context in
             guard let provisioningParameters = context.userInfo as? AccountProvisioningParameters else { fatalError("The authentication configuration is missing.") }
-            self?.showStartScreen(fromState: context.fromState, applying: provisioningParameters)
+            self?.showStartScreen(applying: provisioningParameters)
         }
         
         // QR Code
@@ -263,7 +263,7 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
         }
     }
     
-    private func showStartScreen(fromState: State, applying provisioningParameters: AccountProvisioningParameters? = nil) {
+    private func showStartScreen(applying provisioningParameters: AccountProvisioningParameters? = nil) {
         let mediaProvider = authenticationService.classicAppAccount.map { account in
             MediaProvider(mediaLoader: ClassicAppMediaLoader(classicAppAccount: account),
                           imageCache: .onlyInMemory,

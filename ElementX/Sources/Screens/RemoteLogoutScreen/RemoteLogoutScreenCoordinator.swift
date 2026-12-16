@@ -17,7 +17,6 @@ enum RemoteLogoutScreenCoordinatorAction {
 }
 
 final class RemoteLogoutScreenCoordinator: CoordinatorProtocol {
-    private let parameters: RemoteLogoutScreenCoordinatorParameters
     private let viewModel: RemoteLogoutScreenViewModelProtocol
     
     private var cancellables = Set<AnyCancellable>()
@@ -28,8 +27,6 @@ final class RemoteLogoutScreenCoordinator: CoordinatorProtocol {
     }
     
     init(parameters: RemoteLogoutScreenCoordinatorParameters) {
-        self.parameters = parameters
-        
         viewModel = RemoteLogoutScreenViewModel(userSessionDetails: parameters.userSessionDetails)
     }
     

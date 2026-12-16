@@ -127,7 +127,6 @@ nonisolated extension UserStatus.Raw {
         emoji = rustStatus.emoji.first ?? .space
     }
     
-    // periphery:ignore - might be useful to have
     var rustValue: MatrixRustSDK.UserStatus {
         .init(emoji: String(emoji), text: text)
     }
@@ -138,7 +137,6 @@ nonisolated extension UserStatus.Call {
         joinedDate = rustCall.callJoinedTs.map { Date(timeIntervalSince1970: Double($0)) }
     }
     
-    // periphery:ignore - might be useful to have
     var rustValue: MatrixRustSDK.UserCall {
         .init(callJoinedTs: joinedDate.map { UInt64($0.timeIntervalSince1970) })
     }

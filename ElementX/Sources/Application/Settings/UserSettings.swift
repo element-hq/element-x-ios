@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import Macros
 
 /// The settings for a signed in account, composed of the app wide settings and the settings
 /// specific to that account.

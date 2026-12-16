@@ -9,7 +9,6 @@
 import Testing
 import Version
 
-@MainActor
 struct UserSessionMigratorTests {
     var clientProxy: ClientProxyMock!
     var userSession: UserSessionMock!
@@ -84,7 +83,6 @@ struct UserSessionMigratorTests {
         
         migrator = UserSessionMigrator(newVersion: newVersion,
                                        oldAppVersion: oldAppVersion,
-                                       appSettings: .volatile(),
-                                       appMediator: AppMediatorMock(.init()))
+                                       appSettings: .volatile())
     }
 }

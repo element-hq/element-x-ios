@@ -123,6 +123,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     /// Manages routes that can't be shown straight away.
     private let pendingAppRouteService: PendingAppRouteService
     
+    // periphery:ignore - retaining purpose
     private var shareSheetFlowCoordinator: ShareSheetFlowCoordinator?
     private var remoteLogoutFlowCoordinator: RemoteLogoutFlowCoordinator?
     
