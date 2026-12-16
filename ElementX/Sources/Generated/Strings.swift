@@ -74,6 +74,8 @@ internal nonisolated enum L10n {
   internal static func a11yGalleryVideo(_ p1: Int) -> String {
     return L10n.tr("Localizable", "a11y_gallery_video", p1)
   }
+  /// Go to the replied message
+  internal static var a11yGoToRepliedMessage: String { return L10n.tr("Localizable", "a11y_go_to_replied_message") }
   /// Hide password
   internal static var a11yHidePassword: String { return L10n.tr("Localizable", "a11y_hide_password") }
   /// Inactive
@@ -106,6 +108,8 @@ internal nonisolated enum L10n {
   }
   /// Pause
   internal static var a11yPause: String { return L10n.tr("Localizable", "a11y_pause") }
+  /// Paused
+  internal static var a11yPaused: String { return L10n.tr("Localizable", "a11y_paused") }
   /// Voice message, duration: %1$@, current position: %2$@
   internal static func a11yPausedVoiceMessage(_ p1: Any, _ p2: Any) -> String {
     return L10n.tr("Localizable", "a11y_paused_voice_message", String(describing: p1), String(describing: p2))
@@ -120,6 +124,8 @@ internal nonisolated enum L10n {
   internal static var a11yPlay: String { return L10n.tr("Localizable", "a11y_play") }
   /// Playback speed
   internal static var a11yPlaybackSpeed: String { return L10n.tr("Localizable", "a11y_playback_speed") }
+  /// Playing
+  internal static var a11yPlaying: String { return L10n.tr("Localizable", "a11y_playing") }
   /// Poll
   internal static var a11yPoll: String { return L10n.tr("Localizable", "a11y_poll") }
   /// Ended poll
@@ -1622,6 +1628,8 @@ internal nonisolated enum L10n {
   internal static func screenBottomSheetManageRoomMemberUnbanningUser(_ p1: Any) -> String {
     return L10n.tr("Localizable", "screen_bottom_sheet_manage_room_member_unbanning_user", String(describing: p1))
   }
+  /// Remove screenshot
+  internal static var screenBugReportA11yRemoveScreenshot: String { return L10n.tr("Localizable", "screen_bug_report_a11y_remove_screenshot") }
   /// Screenshot
   internal static var screenBugReportA11yScreenshot: String { return L10n.tr("Localizable", "screen_bug_report_a11y_screenshot") }
   /// Attach screenshot
