@@ -149,11 +149,6 @@ class InviteUsersScreenViewModel: InviteUsersScreenViewModelType, InviteUsersScr
         let users = users.filter { ![.join, .invite].contains(state.membershipState[$0]) }
         
         Task {
-            defer {
-                hideLoadingIndicator()
-                actionsSubject.send(.dismiss)
-            }
-            
             let result: Result<Void, RoomProxyError> = await withTaskGroup(of: Result<Void, RoomProxyError>.self) { group in
                 for user in users {
                     group.addTask {
@@ -168,13 +163,19 @@ class InviteUsersScreenViewModel: InviteUsersScreenViewModelType, InviteUsersScr
                 return .success(())
             }
             
+            hideLoadingIndicator()
+            
             guard case .failure = result else {
+                actionsSubject.send(.dismiss)
                 return
             }
             
+            // Stay on the screen: an alert shown from a screen that is being dismissed crashes UIKit.
             state.bindings.alertInfo = .init(id: .unknown,
                                              title: L10n.commonUnableToInviteTitle,
-                                             message: L10n.commonUnableToInviteMessage)
+                                             message: roomProxy.isInvisible
+                                                 ? "An invisible chat can only be joined from an app that supports them with the same encryption, such as Element Tachyon."
+                                                 : L10n.commonUnableToInviteMessage)
         }
     }
     

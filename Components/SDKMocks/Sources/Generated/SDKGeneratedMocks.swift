@@ -11569,6 +11569,35 @@ open class RoomSDKMock: MatrixRustSDK.Room, @unchecked Sendable {
         }
     }
 
+    //MARK: - photonKeyAgreement
+
+    private let photonKeyAgreementCallsCountLock = NSLock()
+    private var photonKeyAgreementUnderlyingCallsCount = 0
+    open var photonKeyAgreementCallsCount: Int {
+        get { photonKeyAgreementCallsCountLock.withLock { photonKeyAgreementUnderlyingCallsCount } }
+        set { photonKeyAgreementCallsCountLock.withLock { photonKeyAgreementUnderlyingCallsCount = newValue } }
+    }
+    open var photonKeyAgreementCalled: Bool {
+        return photonKeyAgreementCallsCount > 0
+    }
+
+    private let photonKeyAgreementReturnValueLock = NSLock()
+    open var photonKeyAgreementUnderlyingReturnValue: String?
+    open var photonKeyAgreementReturnValue: String? {
+        get { photonKeyAgreementReturnValueLock.withLock { photonKeyAgreementUnderlyingReturnValue } }
+        set { photonKeyAgreementReturnValueLock.withLock { photonKeyAgreementUnderlyingReturnValue = newValue } }
+    }
+    open var photonKeyAgreementClosure: (() -> String?)?
+
+    open override func photonKeyAgreement() -> String? {
+        photonKeyAgreementCallsCountLock.withLock { photonKeyAgreementUnderlyingCallsCount += 1 }
+        if let photonKeyAgreementClosure = photonKeyAgreementClosure {
+            return photonKeyAgreementClosure()
+        } else {
+            return photonKeyAgreementReturnValue
+        }
+    }
+
     //MARK: - activeHumanMemberIds
 
     open var activeHumanMemberIdsThrowableError: Error?

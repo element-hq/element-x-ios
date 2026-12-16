@@ -18,6 +18,7 @@ struct AvatarHeaderView<Footer: View>: View {
     
     private enum Badge: Hashable {
         case encrypted(Bool)
+        case hadron(String)
         case historySharingState(RoomHistorySharingState)
         case `public`
         case verified
@@ -59,7 +60,11 @@ struct AvatarHeaderView<Footer: View>: View {
         self.footer = footer
         
         var badges = [Badge]()
-        badges.append(.encrypted(room.isEncrypted))
+        if let keyAgreement = room.invisibleKeyAgreement {
+            badges.append(.hadron(keyAgreement))
+        } else {
+            badges.append(.encrypted(room.isEncrypted))
+        }
         if room.isPublic {
             badges.append(.public)
         }
@@ -232,6 +237,10 @@ struct AvatarHeaderView<Footer: View>: View {
                     BadgeLabel(title: L10n.screenRoomDetailsBadgeNotEncrypted,
                                icon: \.lockOff,
                                style: .info)
+                case .hadron(let keyAgreement):
+                    BadgeLabel(title: "Encrypted (Hadron, \(keyAgreement))",
+                               icon: \.lockSolid,
+                               style: .accent)
                 case .public:
                     BadgeLabel(title: L10n.screenRoomDetailsBadgePublic,
                                icon: \.public,

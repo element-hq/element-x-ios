@@ -17,4 +17,6 @@ struct RoomDetails {
     let isPublic: Bool
     let isDirect: Bool
     var historySharingState: RoomHistorySharingState?
+    /// Set for an invisible chat (Hadron), which is encrypted by MLS rather than as a room on the server.
+    var invisibleKeyAgreement: String?
 }

@@ -6212,6 +6212,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
         set(value) { underlyingIsInvisible = value }
     }
     nonisolated(unsafe) var underlyingIsInvisible: Bool!
+    nonisolated(unsafe) var invisibleKeyAgreement: String?
     var infoPublisher: CurrentValuePublisher<RoomInfoProxyProtocol, Never> {
         get { return underlyingInfoPublisher }
         set(value) { underlyingInfoPublisher = value }

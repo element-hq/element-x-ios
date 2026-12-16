@@ -43,6 +43,7 @@ class JoinedRoomProxy: JoinedRoomProxyProtocol {
     lazy var id: String = room.id()
     
     lazy var isInvisible = room.isPhoton()
+    lazy var invisibleKeyAgreement = room.photonKeyAgreement()
     
     var ownUserID: String {
         room.ownUserId()

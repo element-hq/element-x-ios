@@ -65,6 +65,8 @@ enum KnockRequestsState {
 protocol JoinedRoomProxyProtocol: RoomProxyProtocol {
     /// An invisible chat (Hadron): held by its members' devices, with no room on the server.
     var isInvisible: Bool { get }
+    /// The key agreement an invisible chat is encrypted with (e.g. X-Wing), nil for any other room.
+    var invisibleKeyAgreement: String? { get }
     
     var infoPublisher: CurrentValuePublisher<RoomInfoProxyProtocol, Never> { get }
     
@@ -207,7 +209,8 @@ extension JoinedRoomProxyProtocol {
                            isEncrypted: infoPublisher.value.isEncrypted,
                            isPublic: !(infoPublisher.value.isPrivate ?? false),
                            isDirect: infoPublisher.value.isDirect,
-                           historySharingState: historySharingState)
+                           historySharingState: historySharingState,
+                           invisibleKeyAgreement: invisibleKeyAgreement)
     }
     
     func members() async -> [RoomMemberProxyProtocol]? {

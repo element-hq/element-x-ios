@@ -290,11 +290,18 @@ struct RoomDetailsScreen: View {
     
     @ViewBuilder
     private var securitySection: some View {
-        if context.viewState.isEncrypted || context.viewState.hasSupplementarySecurityRows {
+        let keyAgreement = context.viewState.details.invisibleKeyAgreement
+        if context.viewState.isEncrypted || keyAgreement != nil || context.viewState.hasSupplementarySecurityRows {
             Section {
                 context.viewState.supplementarySecurityRows
                 
-                if context.viewState.isEncrypted {
+                if let keyAgreement {
+                    ListRow(label: .default(title: "Encrypted with Hadron",
+                                            description: "Messages are end-to-end encrypted with MLS between the members' devices, using \(keyAgreement) key agreement.",
+                                            icon: \.lock),
+                            kind: .label)
+                        .accessibilityAddTraits(.isHeader)
+                } else if context.viewState.isEncrypted {
                     ListRow(label: .default(title: L10n.screenRoomDetailsEncryptionEnabledTitle,
                                             description: L10n.screenRoomDetailsEncryptionEnabledSubtitle,
                                             icon: \.lock),
