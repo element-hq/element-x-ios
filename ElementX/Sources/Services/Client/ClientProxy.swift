@@ -83,6 +83,7 @@ class ClientProxy: ClientProxyProtocol {
     let eventStringBuilder: RoomEventStringBuilder
     
     private var loadCachedAvatarURLTask: Task<Void, Never>?
+    @CancellableTask private var photonResyncTask: Task<Void, Never>?
     private let userProfileSubject: CurrentValueSubject<UserProfile, Never>
     var userProfilePublisher: CurrentValuePublisher<UserProfile, Never> {
         userProfileSubject.asCurrentValuePublisher()
@@ -279,6 +280,20 @@ class ClientProxy: ClientProxyProtocol {
                     _ = client.photonSetDirectDiscoverable(on: isDiscoverable)
                 }
                 .store(in: &cancellables)
+        }
+        
+        // Invisible chats have no server to catch a device up: each device tells the others
+        // what it holds, publishes its key packages and (once it has the recovery key) takes up
+        // the account's saved rooms. Every minute, like the web client.
+        photonResyncTask = Task { [client] in
+            while !Task.isCancelled {
+                do {
+                    try await client.photonResync()
+                } catch {
+                    MXLog.warning("Invisible chats resync failed: \(error)")
+                }
+                try? await Task.sleep(for: .seconds(60))
+            }
         }
         
         Task {
