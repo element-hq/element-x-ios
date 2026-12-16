@@ -47,7 +47,8 @@ struct SettingsScreenViewState: BindableState {
     var userProfile: UserProfile
     var showUserStatusInput = false
     var showLinkNewDeviceButton: Bool
-    var showAddAccountRow: Bool
+    var isMultiAccountEnabled: Bool
+    let multiAccountUserSessionLimit: Int
     /// Every other account with a live session, most recently used first.
     var otherAccounts: [UserSessionDetails] = []
     var accountProfileURL: URL?
@@ -75,8 +76,25 @@ struct SettingsScreenViewState: BindableState {
         }
     }
     
+    var showAddAccountRow: Bool {
+        isMultiAccountEnabled && userSessionCount < multiAccountUserSessionLimit
+    }
+    
+    /// Informs the user about the limit when only one more account can be added.
+    var addAccountRowSubtitle: String? {
+        if userSessionCount == multiAccountUserSessionLimit - 1 {
+            L10n.screenSettingsAddAccountMaxCountDescription(multiAccountUserSessionLimit)
+        } else {
+            nil
+        }
+    }
+    
     var showSwitchAccountsSection: Bool {
         showAddAccountRow || !otherAccounts.isEmpty
+    }
+    
+    private var userSessionCount: Int {
+        otherAccounts.count + 1
     }
 }
 

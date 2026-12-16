@@ -3632,6 +3632,10 @@ internal nonisolated enum L10n {
   internal static var screenSessionVerificationWaitingToAcceptTitle: String { return L10n.tr("Localizable", "screen_session_verification_waiting_to_accept_title") }
   /// Add account
   internal static var screenSettingsAddAccount: String { return L10n.tr("Localizable", "screen_settings_add_account") }
+  /// Plural format key: "%#@COUNT@"
+  internal static func screenSettingsAddAccountMaxCountDescription(_ p1: Int) -> String {
+    return L10n.tr("Localizable", "screen_settings_add_account_max_count_description", p1)
+  }
   /// Adjust size
   internal static var screenSettingsMessageTextSizeAdjustSize: String { return L10n.tr("Localizable", "screen_settings_message_text_size_adjust_size") }
   /// Default text size is %1$d.

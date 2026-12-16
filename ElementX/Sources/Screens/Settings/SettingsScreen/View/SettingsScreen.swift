@@ -88,6 +88,7 @@ struct SettingsScreen: View {
     
     private var addAccountRow: some View {
         ListRow(label: .default(title: L10n.commonAddAnotherAccount,
+                                description: context.viewState.addAccountRowSubtitle,
                                 icon: \.plus),
                 kind: .navigationLink {
                     context.send(viewAction: .addAccount)
@@ -298,13 +299,14 @@ struct SettingsScreen_Previews: PreviewProvider, TestablePreview {
     static let twoAccountsViewModel = makeViewModel(otherAccounts: [bob(unreadCount: 3)])
     static let twoAccountsCollapsedViewModel = makeViewModel(otherAccounts: [bob(unreadCount: 3)],
                                                              hasExpandedAccountPicker: false)
-    static let threeAccountsViewModel = makeViewModel(otherAccounts: [bob(unreadCount: 5, status: .mockHoliday),
-                                                                      account(userID: "@charlie:element.io")])
-    static let fiveAccountsCollapsedViewModel = makeViewModel(otherAccounts: [bob(unreadCount: 5, status: .mockHoliday),
-                                                                              account(userID: "@charlie:element.io"),
-                                                                              account(userID: "@dan:matrix.org", displayName: "Dan"),
-                                                                              account(userID: "@eve:example.com", displayName: "Eve")],
+    static let fourAccountsViewModel = makeViewModel(otherAccounts: Array(fiveAccountsOtherAccounts.prefix(3)))
+    static let fiveAccountsViewModel = makeViewModel(otherAccounts: fiveAccountsOtherAccounts)
+    static let fiveAccountsCollapsedViewModel = makeViewModel(otherAccounts: fiveAccountsOtherAccounts,
                                                               hasExpandedAccountPicker: false)
+    static let fiveAccountsOtherAccounts = [bob(unreadCount: 5, status: .mockHoliday),
+                                            account(userID: "@charlie:element.io"),
+                                            account(userID: "@dan:matrix.org", displayName: "Dan"),
+                                            account(userID: "@erin:matrix.org", displayName: "Erin")]
     
     static var previews: some View {
         ElementNavigationStack {
@@ -340,12 +342,20 @@ struct SettingsScreen_Previews: PreviewProvider, TestablePreview {
         .previewDisplayName("Two accounts collapsed")
         
         ElementNavigationStack {
-            SettingsScreen(context: threeAccountsViewModel.context)
+            SettingsScreen(context: fourAccountsViewModel.context)
         }
-        .snapshotPreferences(expect: threeAccountsViewModel.context.observe(\.viewState.accountProfileURL).map { $0 != nil })
-        .frame(height: 1450)
+        .snapshotPreferences(expect: fourAccountsViewModel.context.observe(\.viewState.accountProfileURL).map { $0 != nil })
+        .frame(height: 1550)
         .previewLayout(.sizeThatFits)
-        .previewDisplayName("Three accounts")
+        .previewDisplayName("Four accounts")
+        
+        ElementNavigationStack {
+            SettingsScreen(context: fiveAccountsViewModel.context)
+        }
+        .snapshotPreferences(expect: fiveAccountsViewModel.context.observe(\.viewState.accountProfileURL).map { $0 != nil })
+        .frame(height: 1550)
+        .previewLayout(.sizeThatFits)
+        .previewDisplayName("Five accounts")
         
         ElementNavigationStack {
             SettingsScreen(context: fiveAccountsCollapsedViewModel.context)

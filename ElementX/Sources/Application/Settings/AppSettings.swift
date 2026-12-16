@@ -233,6 +233,9 @@ final nonisolated class AppSettings: @unchecked Sendable {
     /// **Note:** Setting this to false doesn't prevent someone from creating an account when the selected homeserver's MAS allows registration.
     let showCreateAccountButton = true
     
+    /// The maximum number of simultaneous user sessions that the app allows.
+    let multiAccountUserSessionLimit = 5
+    
     // MARK: - Notifications
     
     var pusherAppID: String {
