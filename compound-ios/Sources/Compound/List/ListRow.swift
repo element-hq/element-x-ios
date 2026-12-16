@@ -125,7 +125,6 @@ public struct ListRow<Icon: View, DetailsIcon: View, CustomContent: View, Select
             Button(action: action) {
                 RowContent(details: details, accessory: .selection(isSelected)) { label }
             }
-            .accessibilityAddTraits(.isToggle)
         case .multiSelection(let isSelected, let action):
             Button(action: action) {
                 RowContent(details: details, accessory: .multiSelection(isSelected)) { label }
