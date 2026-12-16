@@ -13,6 +13,7 @@ configured, and why.
 | [002](specs/002.sending_a_message.md) | Siri sending a reply |
 | [003](specs/003.registration_and_launch.md) | Appearing in CarPlay and launching from it |
 | [004](specs/004.chats_tab.md) | The room list Siri works from |
+| [005](specs/005.room_avatars.md) | Room avatars in every list |
 
 ## Architecture
 
@@ -58,6 +59,15 @@ The root template is the Chats `CPListTemplate`. It follows the first session of
 Chats rows are `CPMessageListItem`s with the room ID as their conversation identifier. They have no
 handler: picking one hands over to Siri, who reads the room when its `unread` flag is set and starts
 a reply otherwise.
+
+### Avatars
+
+Avatars are rendered from the app's own `RoomAvatarImage` with `ImageRenderer`, at CarPlay's maximum
+image size and the car screen's scale, so they can't drift from the room list. Apps may only read the
+display scale from the car's trait collection, so both appearances are rendered and combined in a
+`UIImageAsset`, and CarPlay picks the car's. The view picks up
+images already in the media provider's cache when rendered, so missing images are loaded first and
+the avatar is rendered again. Fully loaded renders are cached, as the lists rebuild every second.
 
 ## Configuration
 

@@ -8,6 +8,7 @@
 import CarPlay
 import Combine
 import Intents
+import SwiftUI
 
 /// Shows the active account's rooms on CarPlay. Selecting one hands the conversation over to Siri.
 final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
@@ -18,11 +19,16 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     
     private let chatsTemplate = CPListTemplate(title: L10n.commonChats, sections: [])
     private var roomListCancellable: AnyCancellable?
+    /// Fully loaded avatars, as the room list updates every second.
+    private var renderedAvatars: [RoomAvatar: UIImage] = [:]
+    /// The car screen's scale, which can differ from the phone's.
+    private var carDisplayScale: CGFloat = 1
     
     func templateApplicationScene(_ templateApplicationScene: CPTemplateApplicationScene, didConnect interfaceController: CPInterfaceController) {
         MXLog.info("CarPlay connected")
         // Launched by CarPlay alone, the main window's task never starts the app (and restores the sessions).
         Self.appCoordinator?.start()
+        carDisplayScale = interfaceController.carTraitCollection.displayScale
         interfaceController.setRootTemplate(chatsTemplate, animated: false, completion: nil)
         // Siri needs permission to send the replies dictated after picking a room.
         INPreferences.requestSiriAuthorization { status in MXLog.info("Siri authorization status: \(status.rawValue)") }
@@ -47,18 +53,84 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     // MARK: - Private
     
     private func updateRooms(_ rooms: [RoomSummary]) {
-        let items = rooms
+        let rooms = rooms
             .filter { $0.isJoined && !$0.isSpace }
             .prefix(CPListTemplate.maximumItemCount)
-            .map { room in
-                CPMessageListItem(conversationIdentifier: room.id,
-                                  text: room.name,
-                                  leadingConfiguration: .init(leadingItem: .none, leadingImage: nil, unread: room.hasUnreadMessages),
-                                  trailingConfiguration: nil,
-                                  detailText: nil,
-                                  trailingText: nil)
-            }
         
-        chatsTemplate.updateSections([CPListSection(items: Array(items))])
+        let items = rooms.map { room in
+            let chatItem = CPMessageListItem(conversationIdentifier: room.id,
+                                             text: room.name,
+                                             leadingConfiguration: .init(leadingItem: .none, leadingImage: nil, unread: room.hasUnreadMessages),
+                                             trailingConfiguration: nil,
+                                             detailText: nil,
+                                             trailingText: nil)
+            
+            loadAvatar(for: room) { image in
+                chatItem.leadingConfiguration = .init(leadingItem: .none, leadingImage: image, unread: room.hasUnreadMessages)
+            }
+            
+            return chatItem
+        }
+        
+        chatsTemplate.updateSections([CPListSection(items: items)])
+    }
+    
+    /// Hands over the room's avatar as the app draws it, straight away and again once its images have loaded.
+    private func loadAvatar(for room: RoomSummary, completion: @escaping (UIImage) -> Void) {
+        if let image = renderedAvatars[room.avatar] {
+            completion(image)
+            return
+        }
+        
+        let mediaProvider = Self.userSessionManager?.activeSession?.mediaProvider
+        let avatarSize = Avatars.Size.custom(CPMaximumMessageItemImageSize.width)
+        let size = avatarSize.scaledSize
+        
+        let urls: [URL?] = switch room.avatar {
+        case .room(_, _, let avatarURL), .space(_, _, let avatarURL):
+            [avatarURL]
+        case .heroes(let heroes):
+            heroes.prefix(2).map(\.avatarURL)
+        case .tombstoned:
+            []
+        }
+        
+        let sources = urls.compactMap { url in url.flatMap { try? MediaSourceProxy(url: $0, mimeType: nil) } }
+        let uncachedSources = sources.filter { mediaProvider?.imageFromSource($0, size: size) == nil }
+        
+        // The avatar view picks up images already in the media provider's cache when rendered. Both
+        // appearances go in one asset, as CarPlay picks the car's own, which apps mustn't read.
+        let render = { [carDisplayScale] () -> UIImage? in
+            let asset = UIImageAsset()
+            for style in [UIUserInterfaceStyle.light, .dark] {
+                let renderer = ImageRenderer(content: RoomAvatarImage(avatar: room.avatar, avatarSize: avatarSize, mediaProvider: mediaProvider)
+                    .environment(\.colorScheme, style == .dark ? .dark : .light))
+                renderer.scale = carDisplayScale
+                
+                guard let image = renderer.uiImage else {
+                    return nil
+                }
+                
+                asset.register(image, with: UITraitCollection(userInterfaceStyle: style))
+            }
+            
+            return asset.image(with: UITraitCollection(userInterfaceStyle: .light))
+        }
+        
+        guard let mediaProvider, !uncachedSources.isEmpty else {
+            renderedAvatars[room.avatar] = render()
+            renderedAvatars[room.avatar].map(completion)
+            return
+        }
+        
+        render().map(completion)
+        
+        Task {
+            for source in uncachedSources {
+                _ = try? await mediaProvider.loadImageRetryingOnReconnection(source, size: size).value
+            }
+            
+            render().map(completion)
+        }
     }
 }
