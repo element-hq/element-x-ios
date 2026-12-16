@@ -158,6 +158,7 @@ struct CreateRoomScreen: View {
                     kind: .textField(text: $context.roomTopic, axis: .vertical))
                 .lineLimit(3, reservesSpace: false)
                 .focused($focus, equals: .topic)
+                .accessibilityLabel(L10n.screenCreateRoomTopicLabel)
                 .accessibilityIdentifier(A11yIdentifiers.createRoomScreen.roomTopic)
         } header: {
             Text(L10n.screenCreateRoomTopicLabel)
