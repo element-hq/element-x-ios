@@ -183,6 +183,16 @@ struct TimelineItemBubbledStylerView<Content: View>: View {
                         context.send(viewAction: .displayTimelineItemMenu(itemID: timelineItem.id))
                     }
                 }
+                // Attached to the message as putting it on the reply stops the content's traits from being merged.
+                .accessibilityActions {
+                    if let replyDetails = timelineItem.properties.replyDetails,
+                       context.viewState.timelineKind != .pinned,
+                       !isMessageSelectionActive {
+                        Button(L10n.a11yGoToRepliedMessage) {
+                            context.send(viewAction: .focusOnEventID(replyDetails.eventID))
+                        }
+                    }
+                }
             
             // Do not display reactions in the pinned events timeline
             if context.viewState.timelineKind != .pinned,
