@@ -61,9 +61,15 @@ nonisolated extension AttributedString {
             if let font = run.uiKit.font {
                 let traits = font.fontDescriptor.symbolicTraits
                 var intent = InlinePresentationIntent()
-                if traits.contains(.traitBold) { intent.insert(.stronglyEmphasized) }
-                if traits.contains(.traitItalic) { intent.insert(.emphasized) }
-                if traits.contains(.traitMonoSpace) { intent.insert(.code) }
+                if traits.contains(.traitBold) {
+                    intent.insert(.stronglyEmphasized)
+                }
+                if traits.contains(.traitItalic) {
+                    intent.insert(.emphasized)
+                }
+                if traits.contains(.traitMonoSpace) {
+                    intent.insert(.code)
+                }
                 text[run.range].inlinePresentationIntent = intent.isEmpty ? nil : intent
                 text[run.range].uiKit.font = nil
                 // Superscript and subscript need their smaller font.

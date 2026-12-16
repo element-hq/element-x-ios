@@ -258,11 +258,11 @@ struct FormattedBodyText: View {
             // Matches Compound's bodyMD.
             let baseFont = UIFont.preferredFont(forTextStyle: .subheadline, compatibleWith: traitCollection)
             
-            let string = NSMutableAttributedString()
-            for run in text.runs {
-                string.append(NSAttributedString(string: String(text[run.range].characters),
-                                                 attributes: [.font: font(baseFont, for: run.inlinePresentationIntent)]))
+            var text = text
+            for (intent, range) in text.runs[\.inlinePresentationIntent] {
+                text[range].uiKit.font = baseFont.withInlinePresentationIntent(intent)
             }
+            let string = NSAttributedString(text)
             
             let tokenizer = CFStringTokenizerCreate(nil, string.string as CFString, CFRange(location: 0, length: string.length), kCFStringTokenizerUnitLineBreak, nil)
             var width: CGFloat = 0
@@ -276,22 +276,6 @@ struct FormattedBodyText: View {
             
             // Rounded up with a point to spare as measuring with UIKit may not exactly match `Text`.
             return width.rounded(.up) + 1
-        }
-        
-        private func font(_ baseFont: UIFont, for intent: InlinePresentationIntent?) -> UIFont {
-            guard let intent else { return baseFont }
-            
-            var descriptor = baseFont.fontDescriptor
-            if intent.contains(.code) {
-                descriptor = descriptor.withDesign(.monospaced) ?? descriptor
-            }
-            
-            var traits = descriptor.symbolicTraits
-            if intent.contains(.stronglyEmphasized) { traits.insert(.traitBold) }
-            if intent.contains(.emphasized) { traits.insert(.traitItalic) }
-            descriptor = descriptor.withSymbolicTraits(traits) ?? descriptor
-            
-            return UIFont(descriptor: descriptor, size: 0)
         }
     }
     
@@ -333,6 +317,29 @@ struct FormattedBodyText: View {
                 .background(isStriped ? Color.compound.bgSubtleSecondary : .compound.bgCanvasDefault)
                 .tableCellMinimumWidth(minimumWidth + 2 * horizontalPadding)
         }
+    }
+}
+
+private extension UIFont {
+    /// This font with the bold, italic and code styles of the given intent applied.
+    func withInlinePresentationIntent(_ intent: InlinePresentationIntent?) -> UIFont {
+        guard let intent else { return self }
+        
+        var descriptor = fontDescriptor
+        if intent.contains(.code) {
+            descriptor = descriptor.withDesign(.monospaced) ?? descriptor
+        }
+        
+        var traits = descriptor.symbolicTraits
+        if intent.contains(.stronglyEmphasized) {
+            traits.insert(.traitBold)
+        }
+        if intent.contains(.emphasized) {
+            traits.insert(.traitItalic)
+        }
+        descriptor = descriptor.withSymbolicTraits(traits) ?? descriptor
+        
+        return UIFont(descriptor: descriptor, size: 0)
     }
 }
 
