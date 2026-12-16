@@ -10,16 +10,10 @@ import Compound
 import SwiftUI
 
 struct CollapsibleRoomTimelineView: View {
-    enum AccessibilityFocus {
-        case disclosure
-        case events
-    }
-    
     private let timelineItem: CollapsibleTimelineItem
     private let groupedViewStates: [RoomTimelineItemViewState]
     
     @State private var isExpanded = false
-    @AccessibilityFocusState private var accessibilityFocusState: AccessibilityFocus?
     
     init(timelineItem: CollapsibleTimelineItem) {
         self.timelineItem = timelineItem
@@ -41,7 +35,7 @@ struct CollapsibleRoomTimelineView: View {
                     Text(L10n.screenRoomTimelineStateChanges(timelineItem.items.count))
                         .font(.compound.bodySM)
                     CompoundIcon(\.chevronRight, size: .small, relativeTo: .compound.bodySM)
-                        .accessibilityLabel(isExpanded ? L10n.screenRoomGroupedStateEventsReduce : L10n.screenRoomGroupedStateEventsExpand)
+                        .accessibilityHidden(true)
                         .rotationEffect(.degrees(isExpanded ? 90 : 0))
                         .animation(.elementDefault, value: isExpanded)
                 }
@@ -53,7 +47,7 @@ struct CollapsibleRoomTimelineView: View {
             .buttonStyle(.plain)
             .frame(maxWidth: .infinity)
             .padding(.top, 8.0)
-            .accessibilityFocused($accessibilityFocusState, equals: .disclosure)
+            .accessibilityValue(isExpanded ? L10n.a11yStateExpanded : L10n.a11yStateCollapsed)
             
             if isExpanded {
                 VStack(spacing: 0.0) {
@@ -62,11 +56,7 @@ struct CollapsibleRoomTimelineView: View {
                     }
                 }
                 .accessibilityElement(children: .contain)
-                .accessibilityFocused($accessibilityFocusState, equals: .events)
             }
-        }
-        .onChange(of: isExpanded) { _, newValue in
-            accessibilityFocusState = newValue ? .events : .disclosure
         }
     }
 }
