@@ -66,6 +66,7 @@ struct MediaFileRoomTimelineContent: View {
                 if let onMediaTap {
                     filePreview(isScanning: false)
                         .onTapGesture(perform: onMediaTap)
+                        .accessibilityAddTraits(.isButton)
                 } else {
                     filePreview(isScanning: false)
                 }
