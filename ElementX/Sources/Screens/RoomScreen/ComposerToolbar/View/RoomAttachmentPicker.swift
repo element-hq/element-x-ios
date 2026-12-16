@@ -25,6 +25,7 @@ struct RoomAttachmentPicker: View {
         }
         .buttonStyle(ComposerToolbarButtonStyle())
         .accessibilityLabel(L10n.actionAddToTimeline)
+        .accessibilityRemoveTraits(.isButton)
         .accessibilityIdentifier(A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions)
     }
     

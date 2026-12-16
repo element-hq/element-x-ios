@@ -71,7 +71,7 @@ class UserSessionScreenTests: XCTestCase {
         let latestEditedMessage = app.textViews.matching(NSPredicate(format: "value CONTAINS 'sugar honey ice & tea'")).firstMatch
         XCTAssert(latestEditedMessage.waitForExistence(timeout: 5.0))
         
-        app.buttons[A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions].tap(.center)
+        app.popUpButtons[A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions].tap(.center)
     }
     
     func testUserSessionReply() async throws {
@@ -136,7 +136,7 @@ class UserSessionScreenTests: XCTestCase {
         app.buttons[A11yIdentifiers.homeScreen.roomName(firstRoomName)].tap()
         XCTAssert(app.buttons[firstRoomName].waitForExistence(timeout: 5.0))
         
-        app.buttons[A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions].tap()
+        app.popUpButtons[A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions].tap()
         app.buttons[A11yIdentifiers.roomScreen.attachmentPickerPhotoLibrary].tap()
         
         // Tap on the second image. First one is always broken on simulators.
@@ -151,7 +151,7 @@ class UserSessionScreenTests: XCTestCase {
         app.buttons[A11yIdentifiers.homeScreen.roomName(firstRoomName)].tap()
         XCTAssert(app.buttons[firstRoomName].waitForExistence(timeout: 5.0))
         
-        app.buttons[A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions].tap()
+        app.popUpButtons[A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions].tap()
         app.buttons[A11yIdentifiers.roomScreen.attachmentPickerDocuments].tap()
     }
     
@@ -161,7 +161,7 @@ class UserSessionScreenTests: XCTestCase {
         app.buttons[A11yIdentifiers.homeScreen.roomName(firstRoomName)].tap()
         XCTAssert(app.buttons[firstRoomName].waitForExistence(timeout: 5.0))
         
-        app.buttons[A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions].tap()
+        app.popUpButtons[A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions].tap()
         app.buttons[A11yIdentifiers.roomScreen.attachmentPickerLocation].tap()
         
         allowLocationPermissionOnce()

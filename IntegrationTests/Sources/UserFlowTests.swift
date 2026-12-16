@@ -67,7 +67,9 @@ class UserFlowTests: XCTestCase {
         sendButton.tap(.center)
         
         // Switch to the rich text editor
-        tapOnButton(A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions)
+        let composeOptionsButton = app.popUpButtons[A11yIdentifiers.roomScreen.composerToolbar.openComposeOptions]
+        XCTAssertTrue(composeOptionsButton.waitForExistence(timeout: 10.0))
+        composeOptionsButton.tap(.center)
         tapOnButton(A11yIdentifiers.roomScreen.attachmentPickerTextFormatting)
         
         composerTextField = app.textViews[A11yIdentifiers.roomScreen.messageComposer].firstMatch
