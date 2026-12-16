@@ -12,13 +12,18 @@ struct LocationRoomTimelineView: View {
     @Environment(\.timelineContext) private var context: TimelineViewModel.Context!
     let timelineItem: LocationRoomTimelineItem
     
+    private var canOpenMap: Bool {
+        context.viewState.mapTilerConfiguration.isEnabled && timelineItem.content.geoURI != nil
+    }
+    
     var body: some View {
         TimelineStyler(timelineItem: timelineItem) {
             mainContent
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(L10n.commonSharedLocation)
+                .accessibilityAddTraits(canOpenMap ? .isButton : [])
                 .onTapGesture {
-                    guard context.viewState.mapTilerConfiguration.isEnabled else { return }
+                    guard canOpenMap else { return }
                     context.send(viewAction: .mediaTapped(itemID: timelineItem.id))
                 }
         }
