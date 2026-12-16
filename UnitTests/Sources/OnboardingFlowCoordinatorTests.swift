@@ -14,10 +14,14 @@ import Testing
 struct OnboardingFlowCoordinatorTests {
     private let sessionSecurityStateSubject = CurrentValueSubject<SessionSecurityState, Never>(.init(verificationState: .unknown, recoveryState: .unknown))
     private let navigationStackCoordinator = NavigationStackCoordinator()
-    private let onboardingFlowCoordinator: OnboardingFlowCoordinator
+    private var onboardingFlowCoordinator: OnboardingFlowCoordinator!
     
     init() {
-        let userSession = UserSessionMock(.init())
+        setup(recoveryState: .enabled)
+    }
+    
+    private mutating func setup(recoveryState: SecureBackupRecoveryState) {
+        let userSession = UserSessionMock(.init(clientProxy: ClientProxyMock(.init(recoveryState: recoveryState))))
         userSession.sessionSecurityStatePublisher = sessionSecurityStateSubject.asCurrentValuePublisher()
         
         let flowParameters = CommonFlowParameters(userSession: userSession,
@@ -47,5 +51,19 @@ struct OnboardingFlowCoordinatorTests {
         try await deferred.fulfill()
         
         #expect(navigationStackCoordinator.stackCoordinators.last is NotificationPermissionsScreenCoordinator)
+    }
+    
+    @Test
+    mutating func missingRecoveryHasToBeSetUp() async throws {
+        setup(recoveryState: .disabled)
+        onboardingFlowCoordinator.start()
+        #expect(navigationStackCoordinator.rootCoordinator is IdentityConfirmationScreenCoordinator)
+        
+        sessionSecurityStateSubject.send(.init(verificationState: .verified, recoveryState: .disabled))
+        // The root coordinator is not Sendable, so it cannot be observed: wait for the main queue's hop instead.
+        for _ in 0..<50 where !(navigationStackCoordinator.rootCoordinator is SecureBackupRecoveryKeyScreenCoordinator) {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(navigationStackCoordinator.rootCoordinator is SecureBackupRecoveryKeyScreenCoordinator)
     }
 }

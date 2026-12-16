@@ -290,6 +290,13 @@ class UserSessionFlowCoordinator: FlowCoordinatorProtocol {
             }
             .store(in: &cancellables)
         
+        // Element Tachyon: recovery is mandatory, so onboarding comes back whenever it is found missing.
+        userSession.clientProxy.secureBackupController.recoveryState
+            .filter { $0 == .disabled }
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.attemptStartingOnboarding() }
+            .store(in: &cancellables)
+        
         let reachabilityNotificationID = "io.element.elementx.reachability.notification"
         userSession.clientProxy.homeserverReachabilityPublisher.removeDuplicates()
             .combineLatest(flowParameters.appMediator.networkMonitor.reachabilityPublisher.removeDuplicates())
@@ -325,6 +332,8 @@ class UserSessionFlowCoordinator: FlowCoordinatorProtocol {
                     navigationTabCoordinator.setFullScreenCoverCoordinator(onboardingStackCoordinator, animated: animated)
                 case .dismiss:
                     navigationTabCoordinator.setFullScreenCoverCoordinator(nil)
+                    // Element Tachyon: recovery may have been found missing while onboarding was already under way.
+                    Task { self.attemptStartingOnboarding() }
                 case .logoutWithoutConfirmation:
                     actionsSubject.send(.logout)
                 }

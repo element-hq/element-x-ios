@@ -32,6 +32,7 @@ class OnboardingFlowCoordinator: FlowCoordinatorProtocol {
         case initial
         case identityConfirmation
         case identityConfirmed
+        case recoverySetup
         case appLockSetup
         case analyticsPrompt
         case notificationPermissions
@@ -100,7 +101,7 @@ class OnboardingFlowCoordinator: FlowCoordinatorProtocol {
             return false
         }
         
-        return isNewLogin || requiresVerification || requiresAppLockSetup || requiresAnalyticsSetup || requiresNotificationsSetup
+        return isNewLogin || requiresVerification || requiresRecoverySetup || requiresAppLockSetup || requiresAnalyticsSetup || requiresNotificationsSetup
     }
     
     func start(animated: Bool) {
@@ -128,6 +129,11 @@ class OnboardingFlowCoordinator: FlowCoordinatorProtocol {
         !userSettings.account.hasRunIdentityConfirmationOnboarding || userSession.sessionSecurityStatePublisher.value.verificationState == .unverified
     }
     
+    /// Element Tachyon: an invisible chat needs recovery, so the app is not usable without it.
+    private var requiresRecoverySetup: Bool {
+        userSession.clientProxy.secureBackupController.recoveryState.value == .disabled
+    }
+    
     private var requiresAppLockSetup: Bool {
         userSettings.app.appLockIsMandatory && !appLockService.isEnabled
     }
@@ -145,6 +151,17 @@ class OnboardingFlowCoordinator: FlowCoordinatorProtocol {
         stateMachine.addRouteMapping { [weak self] event, fromState, _ in
             guard let self else {
                 return nil
+            }
+            
+            // Recovery comes straight after the identity steps, whichever way those end.
+            let isLeavingIdentitySteps = switch fromState {
+            case .initial: !requiresVerification
+            case .identityConfirmation: event == .nextSkippingIdentityConfirmed
+            case .identityConfirmed: true
+            default: false
+            }
+            if isLeavingIdentitySteps, requiresRecoverySetup {
+                return .recoverySetup
             }
             
             switch (fromState, requiresVerification, requiresAppLockSetup, requiresAnalyticsSetup, requiresNotificationsSetup) {
@@ -176,13 +193,13 @@ class OnboardingFlowCoordinator: FlowCoordinatorProtocol {
                 } else {
                     return .identityConfirmed
                 }
-            case (.identityConfirmed, _, true, _, _):
+            case (.identityConfirmed, _, true, _, _), (.recoverySetup, _, true, _, _):
                 return .appLockSetup
-            case (.identityConfirmed, _, false, true, _):
+            case (.identityConfirmed, _, false, true, _), (.recoverySetup, _, false, true, _):
                 return .analyticsPrompt
-            case (.identityConfirmed, _, false, false, true):
+            case (.identityConfirmed, _, false, false, true), (.recoverySetup, _, false, false, true):
                 return .notificationPermissions
-            case (.identityConfirmed, _, false, false, false):
+            case (.identityConfirmed, _, false, false, false), (.recoverySetup, _, false, false, false):
                 return .finished
                 
             case (.appLockSetup, _, _, true, _):
@@ -213,6 +230,8 @@ class OnboardingFlowCoordinator: FlowCoordinatorProtocol {
                 presentIdentityConfirmationScreen()
             case (_, _, .identityConfirmed):
                 presentIdentityConfirmedScreen()
+            case (_, _, .recoverySetup):
+                presentRecoverySetupScreen()
             case (_, _, .appLockSetup):
                 presentAppLockSetupFlow()
             case (_, _, .analyticsPrompt):
@@ -311,6 +330,26 @@ class OnboardingFlowCoordinator: FlowCoordinatorProtocol {
     }
     
     /// Treats a failure as the user having encrypted rooms, so the warning is never softer than it should be.
+    private func presentRecoverySetupScreen() {
+        let parameters = SecureBackupRecoveryKeyScreenCoordinatorParameters(secureBackupController: userSession.clientProxy.secureBackupController,
+                                                                            userIndicatorController: userIndicatorController,
+                                                                            isModallyPresented: false)
+        
+        let coordinator = userSession.userHooks.recoveryKeyScreenHook.makeCoordinator(parameters: parameters, isCheckingKey: false)
+        
+        coordinator.actions
+            .sink { [weak self] action in
+                switch action {
+                case .complete:
+                    self?.stateMachine.tryEvent(.next)
+                }
+            }
+            .store(in: &cancellables)
+        
+        // As the root, so there is no way back out of it.
+        navigationStackCoordinator.setRootCoordinator(coordinator)
+    }
+    
     private func hasEncryptedRooms() async -> Bool {
         let indicatorID = "\(Self.self)-EncryptedRooms"
         userIndicatorController.submitIndicator(.init(id: indicatorID, type: .modal, title: L10n.commonLoading, persistent: true), delay: .milliseconds(200))
