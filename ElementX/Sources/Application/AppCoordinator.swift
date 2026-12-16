@@ -152,6 +152,8 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
                                                         navigationCoordinator: appLockNavigationCoordinator,
                                                         appSettings: appSettings)
         
+        appDelegate.messagingIntentHandler = MessagingIntentHandler(userSessionManager: userSessionManager, appLockService: appLockService)
+        
         bugReportService = BugReportService(applicationID: appSettings.bugReportApplicationID,
                                             sdkGitSHA: sdkGitSha(),
                                             appHooks: appHooks)

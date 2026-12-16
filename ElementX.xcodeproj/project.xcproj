@@ -934,6 +934,12 @@
                   ],
                 }, {
                   "kind": "group",
+                  "path": "Siri",
+                  "children": [
+                    { "path": "MessagingIntentHandler.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                  ],
+                }, {
+                  "kind": "group",
                   "path": "Spaces",
                   "children": [
                     { "path": "LeaveSpaceHandleProxy.swift", "target-membership": [ "ElementX/compile-sources" ] },

@@ -120,4 +120,15 @@ nonisolated struct RoomEventStringBuilder {
                                                                 style: .plain),
                                shouldPrefixSenderName: false)
     }
+    
+    /// Builds plain text for Siri to read out, without the sender, which Siri announces itself.
+    static func siriEventStringBuilder(userID: String, permalinkBuilder: PermalinkBuilder) -> Self {
+        RoomEventStringBuilder(stateEventStringBuilder: .init(userID: userID),
+                               messageEventStringBuilder: .init(attributedStringBuilder: AttributedStringBuilder(cacheKey: "siri",
+                                                                                                                 mentionBuilder: PlainMentionBuilder(),
+                                                                                                                 permalinkBuilder: permalinkBuilder,
+                                                                                                                 rendersEmoticonsAsImages: false),
+                                                                style: .plain),
+                               shouldPrefixSenderName: false)
+    }
 }
