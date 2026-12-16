@@ -26,7 +26,8 @@ class AppMediator: AppMediatorProtocol {
     var appState: UIApplication.State {
         switch application.applicationState {
         case .active:
-            windowManager.mainWindow.traitCollection.activeAppearance == .active ? .active : .inactive
+            // The app can be active without a main window, e.g. when launched by CarPlay.
+            windowManager.mainWindow?.traitCollection.activeAppearance == .active ? .active : .inactive
         case .inactive:
             .inactive
         case .background:

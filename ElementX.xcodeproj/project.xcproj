@@ -937,6 +937,7 @@
                   "kind": "group",
                   "path": "Siri",
                   "children": [
+                    { "path": "CallIntentHandler.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "MessagingIntentHandler.swift", "target-membership": [ "ElementX/compile-sources" ] },
                   ],
                 }, {

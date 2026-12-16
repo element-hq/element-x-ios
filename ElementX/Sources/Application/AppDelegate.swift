@@ -20,6 +20,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     var orientationLock = UIInterfaceOrientationMask.all
     
     var messagingIntentHandler: MessagingIntentHandler?
+    var callIntentHandler: CallIntentHandler?
     
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         // CarPlay won't connect unless its scene is declared in the Info.plist.
@@ -37,6 +38,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         switch intent {
         case is INSendMessageIntent, is INSearchForMessagesIntent, is INSetMessageAttributeIntent:
             messagingIntentHandler
+        case is INStartCallIntent:
+            callIntentHandler
         default:
             nil
         }

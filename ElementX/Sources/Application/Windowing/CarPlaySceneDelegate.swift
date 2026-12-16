@@ -10,14 +10,17 @@ import Combine
 import Intents
 import SwiftUI
 
-/// Shows the active account's rooms on CarPlay. Selecting one hands the conversation over to Siri.
+/// Shows the active account's rooms on CarPlay. Selecting one in Chats hands the conversation over to Siri, in Calls starts a voice call.
 final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
     /// Set by the `AppCoordinator`, the same way the `SceneDelegate` is given its window manager.
     weak static var userSessionManager: UserSessionManagerProtocol?
+    /// Set by the `AppCoordinator`, as calls only work on CarPlay with native calling.
+    static var appSettings: AppSettings?
     /// Set by the `Application`, so CarPlay can start the app when the phone's window never appears.
     weak static var appCoordinator: AppCoordinatorProtocol?
     
     private let chatsTemplate = CPListTemplate(title: L10n.commonChats, sections: [])
+    private let callsTemplate = CPListTemplate(title: UntranslatedL10n.commonCalls, sections: [])
     private var roomListCancellable: AnyCancellable?
     /// Fully loaded avatars, as the room list updates every second.
     private var renderedAvatars: [RoomAvatar: UIImage] = [:]
@@ -29,7 +32,9 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         // Launched by CarPlay alone, the main window's task never starts the app (and restores the sessions).
         Self.appCoordinator?.start()
         carDisplayScale = interfaceController.carTraitCollection.displayScale
-        interfaceController.setRootTemplate(chatsTemplate, animated: false, completion: nil)
+        // Web view calls can't be tracked by CallKit, so they'd never show up on CarPlay.
+        let templates = Self.appSettings?.nativeCallEnabled == true ? [chatsTemplate, callsTemplate] : [chatsTemplate]
+        interfaceController.setRootTemplate(CPTabBarTemplate(templates: templates), animated: false, completion: nil)
         // Siri needs permission to send the replies dictated after picking a room.
         INPreferences.requestSiriAuthorization { status in MXLog.info("Siri authorization status: \(status.rawValue)") }
         
@@ -50,6 +55,11 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         roomListCancellable = nil
     }
     
+    /// Starts calls asked of Siri in the car, which may reach this scene rather than the phone's.
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        Self.appCoordinator?.handleUserActivity(userActivity)
+    }
+    
     // MARK: - Private
     
     private func updateRooms(_ rooms: [RoomSummary]) {
@@ -65,14 +75,23 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
                                              detailText: nil,
                                              trailingText: nil)
             
-            loadAvatar(for: room) { image in
-                chatItem.leadingConfiguration = .init(leadingItem: .none, leadingImage: image, unread: room.hasUnreadMessages)
+            let callItem = CPListItem(text: room.name, detailText: nil)
+            callItem.handler = { _, completion in
+                // Goes through CallKit, which puts the call on CarPlay's own call screen.
+                Self.appCoordinator?.handleAppRoute(.call(roomID: room.id, isVoiceCall: true, answeredFromCallKit: false), windowType: nil)
+                completion()
             }
             
-            return chatItem
+            loadAvatar(for: room) { image in
+                chatItem.leadingConfiguration = .init(leadingItem: .none, leadingImage: image, unread: room.hasUnreadMessages)
+                callItem.setImage(image)
+            }
+            
+            return (chatItem, callItem)
         }
         
-        chatsTemplate.updateSections([CPListSection(items: items)])
+        chatsTemplate.updateSections([CPListSection(items: items.map(\.0))])
+        callsTemplate.updateSections([CPListSection(items: items.map(\.1))])
     }
     
     /// Hands over the room's avatar as the app draws it, straight away and again once its images have loaded.

@@ -57,6 +57,7 @@
 		<string>INSendMessageIntent</string>
 		<string>INSearchForMessagesIntent</string>
 		<string>INSetMessageAttributeIntent</string>
+		<string>INStartCallIntent</string>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>

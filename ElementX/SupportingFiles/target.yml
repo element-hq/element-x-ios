@@ -95,7 +95,7 @@ targets:
           INSendMessageIntent,
           INStartCallIntent,
         ]
-        INIntentsSupported: [INSendMessageIntent, INSearchForMessagesIntent, INSetMessageAttributeIntent]
+        INIntentsSupported: [INSendMessageIntent, INSearchForMessagesIntent, INSetMessageAttributeIntent, INStartCallIntent]
         NSCameraUsageDescription: To take pictures or videos and send them as a message $(APP_DISPLAY_NAME) needs access to the camera.
         NSMicrophoneUsageDescription: To record and send messages with audio, $(APP_DISPLAY_NAME) needs to access the microphone.
         NSPhotoLibraryAddUsageDescription: This lets you save images and videos to your photo library.
