@@ -145,6 +145,7 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
                                                 sessionVerificationManager: sessionVerificationManager,
                                                 userSessionMigrator: UserSessionMigrator(newVersion: currentVersion, oldAppVersion: previousVersion, appSettings: appSettings, appMediator: appMediator),
                                                 signposter: analyticsService.signpost)
+        CarPlaySceneDelegate.userSessionManager = userSessionManager
         
         let appLockService = AppLockService(keychainController: keychainController, appSettings: appSettings)
         let appLockNavigationCoordinator = NavigationRootCoordinator()

@@ -432,6 +432,7 @@
                   "kind": "group",
                   "path": "Windowing",
                   "children": [
+                    { "path": "CarPlaySceneDelegate.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "OrientationManagerProtocol.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "SceneDelegate.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "WindowManager.swift", "target-membership": [ "ElementX/compile-sources" ] },

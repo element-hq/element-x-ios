@@ -64,7 +64,16 @@ targets:
           }
         ]
         UIApplicationSceneManifest: {
-          UIApplicationSupportsMultipleScenes: true
+          UIApplicationSupportsMultipleScenes: true,
+          UISceneConfigurations: {
+            CPTemplateApplicationSceneSessionRoleApplication: [
+              {
+                UISceneClassName: CPTemplateApplicationScene,
+                UISceneConfigurationName: CarPlay,
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).CarPlaySceneDelegate
+              }
+            ]
+          }
         }
         UISupportedInterfaceOrientations: [
           UIInterfaceOrientationPortrait,
@@ -132,6 +141,7 @@ targets:
         - applinks:matrix.to
         # - applinks:localhost?mode=developer # developer mode only works with https (but self-signed is fine).
         - webcredentials:*.element.io
+        com.apple.developer.carplay-communication: true
         com.apple.developer.siri: true
         com.apple.developer.usernotifications.communication: true
         com.apple.security.app-sandbox: true
