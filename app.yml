@@ -1,8 +1,8 @@
 settings:
   APP_DISPLAY_NAME: Element Tachyon
   PRODUCTION_APP_NAME: Element
-  APP_GROUP_IDENTIFIER: group.io.element.elementx.tachyon
-  BASE_BUNDLE_IDENTIFIER: io.element.elementx.tachyon
+  APP_GROUP_IDENTIFIER: group.io.element.tachyon
+  BASE_BUNDLE_IDENTIFIER: io.element.tachyon
   ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: "colors/accent-color"
-  DEVELOPMENT_TEAM: 95XR799679
+  DEVELOPMENT_TEAM: 7J4U792NQT
   IS_NIGHTLY_BUILD: false
