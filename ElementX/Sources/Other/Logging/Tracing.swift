@@ -48,7 +48,7 @@ nonisolated enum Tracing {
                      // ponytail: the direct (iroh) route at debug while it is being tried out. The SDK joins
                      // each entry as "<entry>=<level>", so the first entry smuggles two levels in and its last
                      // name is padding. Give the bindings a per-target level if this stays.
-                     extraTargets: [currentTarget, "matrix_sdk_portable_iroh=debug,matrix_sdk::photon::portable=debug,direct_route_pad"],
+                     extraTargets: [currentTarget, "matrix_sdk_portable_iroh=debug,matrix_sdk::photon::portable=debug,matrix_sdk::send_queue=trace,matrix_sdk::photon=debug,direct_route_pad"],
                      writeToStdoutOrSystem: true,
                      writeToFiles: .init(path: logsDirectory.path(percentEncoded: false),
                                          filePrefix: filePrefix,
