@@ -35,6 +35,7 @@ struct ImageRoomTimelineView: View {
                         .onTapGesture {
                             context?.send(viewAction: .mediaTapped(itemID: timelineItem.id))
                         }
+                        .accessibilityAddTraits(.isButton)
                 } scanningContent: {
                     placeholder
                         .overlay { ProgressView() }

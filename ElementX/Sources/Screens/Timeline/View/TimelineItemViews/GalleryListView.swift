@@ -69,6 +69,8 @@ private struct GalleryListRow: View {
             row(icon: icon)
                 .contentShape(Rectangle())
                 .onTapGesture { onTap() }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isButton)
         } scanningContent: {
             row(icon: scanningIcon)
         } unsafeContent: { failure in
