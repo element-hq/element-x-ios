@@ -19,6 +19,7 @@ struct LabsScreen: View {
             threadsSection
             gallerySection
             knockingSection
+            p2pDiscoverableSection
         }
         .compoundList()
         .navigationTitle(L10n.screenLabsTitle)
@@ -85,6 +86,15 @@ struct LabsScreen: View {
                                     description: L10n.screenLabsEnableKnockingDescription,
                                     icon: \.askToJoin),
                     kind: .toggle($context.knockingEnabled))
+        }
+    }
+    
+    private var p2pDiscoverableSection: some View {
+        Section {
+            ListRow(label: .default(title: "P2P discoverable",
+                                    description: "While on, this device announces your user ID on the local network, so people nearby can start an invisible chat with you with no server. Anyone on the network can see it.",
+                                    icon: \.share),
+                    kind: .toggle($context.p2pDiscoverable))
         }
     }
 }

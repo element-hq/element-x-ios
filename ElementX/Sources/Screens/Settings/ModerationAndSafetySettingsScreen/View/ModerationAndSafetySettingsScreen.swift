@@ -14,7 +14,6 @@ struct ModerationAndSafetySettingsScreen: View {
     var body: some View {
         Form {
             sharePresenceSection
-            p2pDiscoverableSection
             invitesSection
             timelineMediaSection
             blockedUsersSection
@@ -22,17 +21,6 @@ struct ModerationAndSafetySettingsScreen: View {
         .compoundList()
         .navigationTitle(L10n.commonModerationAndSafety)
         .navigationBarTitleDisplayMode(.inline)
-    }
-    
-    private var p2pDiscoverableSection: some View {
-        Section {
-            ListRow(label: .plain(title: "P2P discoverable",
-                                  description: "While on, this device announces your user ID on the local network, so people nearby can start an invisible chat with you with no server. Anyone on the network can see it."),
-                    kind: .toggle($context.p2pDiscoverable))
-        } header: {
-            Text("Nearby")
-                .compoundListSectionHeader()
-        }
     }
     
     private var sharePresenceSection: some View {

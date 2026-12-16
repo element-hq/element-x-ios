@@ -23,9 +23,17 @@ struct LabsScreenViewState: BindableState {
 @dynamicMemberLookup
 struct LabsScreenViewStateBindings {
     private let labsOptions: LabsOptionsProtocol
+    /// Kept per account, unlike the other labs options.
+    private let accountSettings: AccountSettings?
     
-    init(labsOptions: LabsOptionsProtocol) {
+    init(labsOptions: LabsOptionsProtocol, accountSettings: AccountSettings? = nil) {
         self.labsOptions = labsOptions
+        self.accountSettings = accountSettings
+    }
+    
+    var p2pDiscoverable: Bool {
+        get { accountSettings?.p2pDiscoverable ?? false }
+        set { accountSettings?.p2pDiscoverable = newValue }
     }
     
     subscript<Setting>(dynamicMember keyPath: ReferenceWritableKeyPath<LabsOptionsProtocol, Setting>) -> Setting {

@@ -16,8 +16,8 @@ class LabsScreenViewModel: LabsScreenViewModelType, LabsScreenViewModelProtocol 
         actionsSubject.eraseToAnyPublisher()
     }
     
-    init(labsOptions: LabsOptionsProtocol) {
-        let bindings = LabsScreenViewStateBindings(labsOptions: labsOptions)
+    init(labsOptions: LabsOptionsProtocol, accountSettings: AccountSettings? = nil) {
+        let bindings = LabsScreenViewStateBindings(labsOptions: labsOptions, accountSettings: accountSettings)
         let state = LabsScreenViewState(bindings: bindings)
         
         super.init(initialViewState: state)
