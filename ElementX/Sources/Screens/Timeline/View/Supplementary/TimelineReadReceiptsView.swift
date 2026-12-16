@@ -39,6 +39,7 @@ struct TimelineReadReceiptsView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityLabel)
+        .accessibilityAddTraits(.isButton)
         .accessibilityHint(L10n.a11yReadReceiptsTapToShowAllIos)
     }
     
