@@ -130,8 +130,11 @@ class OnboardingFlowCoordinator: FlowCoordinatorProtocol {
     }
     
     /// Element Tachyon: an invisible chat needs recovery, so the app is not usable without it.
+    /// Only a verified session may set it up: an unverified one on an account that already has
+    /// an identity has to verify instead, and must never replace that account's recovery.
     private var requiresRecoverySetup: Bool {
-        userSession.clientProxy.secureBackupController.recoveryState.value == .disabled
+        userSession.sessionSecurityStatePublisher.value.verificationState == .verified &&
+            userSession.clientProxy.secureBackupController.recoveryState.value == .disabled
     }
     
     private var requiresAppLockSetup: Bool {
