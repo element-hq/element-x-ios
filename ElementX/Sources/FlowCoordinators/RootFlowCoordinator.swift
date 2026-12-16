@@ -59,7 +59,7 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
         case shareSheetFlow(previousState: PresentedState?)
         /// The session verification sheet is verifying the given account, which may not be the shown one.
         case sessionVerification(userID: String, previousState: PresentedState?)
-        /// The permalink sheet is shown. Not built yet.
+        /// The permalink sheet is picking which account to open an unknown permalink with.
         case permalink(previousState: PresentedState?)
         /// The full screen cover is telling the user that the server logged out one or more accounts.
         case remoteLogoutFlow(previousState: PresentedState?)
@@ -425,7 +425,10 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 break
                 
             case (_, .presentPermalink, _):
-                break // Not built yet.
+                guard let userInfo = context.userInfo as? EventUserInfo, let appRoute = userInfo.permalinkAppRoute else {
+                    fatalError("The permalink route is missing.")
+                }
+                presentPermalinkAccountSelectionScreen(for: appRoute, animated: userInfo.animated)
             case (_, .dismissedPermalink, _):
                 break
                 
@@ -973,6 +976,35 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     /// Finishes a share once its room is known, handing it to the account's screens.
     private func completeShare(_ payload: ShareExtensionPayload, roomID: String, userID: String, animated: Bool) {
         handleUserSessionRoute(.share(payload.withRoomID(roomID)), userID: userID, awaitsRoom: false, animated: animated)
+    }
+    
+    // MARK: - Permalinks
+    
+    /// Shows a sheet asking which account to open an unknown permalink with.
+    private func presentPermalinkAccountSelectionScreen(for appRoute: AppRoute, animated: Bool) {
+        userSessionFlowCoordinator?.clearRoute(animated: animated)
+        
+        let stackCoordinator = NavigationStackCoordinator()
+        let parameters = PermalinkAccountSelectionScreenCoordinatorParameters(appRoute: appRoute,
+                                                                              availableSessionsPublisher: userSessionManager.sessionsPublisher.map { $0.map(UserSessionDetails.init) })
+        let coordinator = PermalinkAccountSelectionScreenCoordinator(parameters: parameters)
+        coordinator.actionsPublisher
+            .sink { [weak self] action in
+                guard let self else { return }
+                
+                switch action {
+                case .confirm(let userID):
+                    handleUserSessionRoute(appRoute, userID: userID, awaitsRoom: false, animated: animated)
+                case .cancel:
+                    navigationRootCoordinator.setSheetCoordinator(nil)
+                }
+            }
+            .store(in: &cancellables)
+        
+        stackCoordinator.setRootCoordinator(coordinator)
+        navigationRootCoordinator.setSheetCoordinator(stackCoordinator, animated: animated) { [weak self] in
+            self?.stateMachine.tryEvent(.dismissedPermalink)
+        }
     }
     
     // MARK: - Calls

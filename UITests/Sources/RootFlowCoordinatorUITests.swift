@@ -57,7 +57,7 @@ class RootFlowCoordinatorUITests: XCTestCase {
         XCTAssertTrue(addAccountButton.waitForExistence(timeout: 2.0))
         addAccountButton.tap()
         
-        let cancelButton = app.buttons["Cancel"]
+        let cancelButton = app.buttons[A11yIdentifiers.authenticationStartScreen.cancel]
         XCTAssertTrue(cancelButton.waitForExistence(timeout: 2.0))
         cancelButton.tap()
         
@@ -108,7 +108,7 @@ class RootFlowCoordinatorUITests: XCTestCase {
         
         let roomName = "Foundation 🔭🪐🌌"
         app.buttons[A11yIdentifiers.homeScreen.roomName(roomName)].tap()
-        XCTAssert(app.buttons[roomName].waitForExistence(timeout: 5.0))
+        XCTAssert(app.buttons[A11yIdentifiers.roomScreen.name].waitForExistence(timeout: 5.0))
         
         app.buttons[A11yIdentifiers.roomScreen.joinCall].tap()
         
@@ -126,9 +126,9 @@ class RootFlowCoordinatorUITests: XCTestCase {
         let room = app.descendants(matching: .any).matching(identifier: A11yIdentifiers.roomSelectionScreen.roomName(roomName)).firstMatch
         XCTAssertTrue(room.waitForExistence(timeout: 5.0), "Sharing without a room should show the share sheet.")
         room.tap()
-        app.buttons["Share"].tap()
+        app.buttons[A11yIdentifiers.roomSelectionScreen.share].tap()
         
-        XCTAssertTrue(app.buttons[roomName].waitForExistence(timeout: 5.0), "Picking a room should open it.")
+        XCTAssertTrue(app.buttons[A11yIdentifiers.roomScreen.name].waitForExistence(timeout: 5.0), "Picking a room should open it.")
         let composer = app.textViews.matching(NSPredicate(format: "value CONTAINS 'Shared from another app'")).firstMatch
         XCTAssertTrue(composer.waitForExistence(timeout: 5.0), "The shared text should be in the room's composer.")
     }
@@ -142,12 +142,10 @@ class RootFlowCoordinatorUITests: XCTestCase {
             XCTAssertTrue(room.waitForExistence(timeout: 5.0), "Sharing without a room should show the share sheet.")
             room.tap()
         }
-        app.buttons["Share"].tap()
+        app.buttons[A11yIdentifiers.roomSelectionScreen.share].tap()
         
         XCTAssertTrue(rooms[0].waitForNonExistence(timeout: 5.0), "Sending to several rooms should close the share sheet.")
-        for roomName in roomNames {
-            XCTAssertFalse(app.buttons[roomName].exists, "Sending to several rooms shouldn't open any of them.")
-        }
+        XCTAssertFalse(app.buttons[A11yIdentifiers.roomScreen.name].exists, "Sending to several rooms shouldn't open any of them.")
     }
     
     func testShareMediaToSeveralRooms() {
@@ -158,14 +156,44 @@ class RootFlowCoordinatorUITests: XCTestCase {
             XCTAssertTrue(room.waitForExistence(timeout: 5.0), "Sharing without a room should show the share sheet.")
             room.tap()
         }
-        app.buttons["Share"].tap()
+        app.buttons[A11yIdentifiers.roomSelectionScreen.share].tap()
         
-        let sendButton = app.buttons["Send"]
+        let sendButton = app.buttons[A11yIdentifiers.mediaUploadPreviewScreen.send]
         XCTAssertTrue(sendButton.waitForExistence(timeout: 5.0), "Sharing media should preview it before sending.")
         
-        app.buttons["Cancel"].firstMatch.tap()
+        app.buttons[A11yIdentifiers.mediaUploadPreviewScreen.cancel].tap()
         XCTAssertTrue(sendButton.waitForNonExistence(timeout: 5.0), "Cancelling the preview should go back to the share sheet.")
         XCTAssertTrue(rooms[0].exists, "Cancelling the preview shouldn't close the share sheet.")
+    }
+    
+    func testPermalinkWithAnotherAccount() {
+        let app = Application.launch(.rootFlowPermalink)
+        
+        let continueButton = app.buttons[A11yIdentifiers.permalinkAccountSelectionScreen.continue]
+        XCTAssertTrue(continueButton.waitForExistence(timeout: 5.0), "A permalink no account has joined should ask which account to open it with.")
+        app.buttons[A11yIdentifiers.accountPicker.otherAccount("@bob:client.com")].tap()
+        continueButton.tap()
+        
+        XCTAssertTrue(app.buttons[A11yIdentifiers.roomScreen.name].waitForExistence(timeout: 5.0), "Continuing should open the permalink's room.")
+        XCTAssertFalse(continueButton.exists, "Opening the permalink should close the account selection.")
+        
+        app.navigationBars.buttons["Chats"].firstMatch.tap(.center)
+        let userAvatar = app.buttons[A11yIdentifiers.homeScreen.userAvatar]
+        XCTAssertTrue(userAvatar.waitForExistence(timeout: 5.0))
+        userAvatar.tap(.center)
+        XCTAssertTrue(app.staticTexts["@bob:client.com"].waitForExistence(timeout: 2.0), "The permalink should open with the chosen account.")
+    }
+    
+    func testPermalinkCancelled() {
+        let app = Application.launch(.rootFlowPermalink)
+        
+        let continueButton = app.buttons[A11yIdentifiers.permalinkAccountSelectionScreen.continue]
+        XCTAssertTrue(continueButton.waitForExistence(timeout: 5.0), "A permalink no account has joined should ask which account to open it with.")
+        app.buttons[A11yIdentifiers.permalinkAccountSelectionScreen.close].tap()
+        
+        XCTAssertTrue(continueButton.waitForNonExistence(timeout: 5.0), "Closing should dismiss the account selection.")
+        XCTAssertTrue(app.buttons[A11yIdentifiers.homeScreen.userAvatar].exists, "Closing should return to the shown account's screens.")
+        XCTAssertFalse(app.buttons[A11yIdentifiers.roomScreen.name].exists, "Closing shouldn't open the permalink's room.")
     }
     
     func testSessionVerificationRequestFromAnotherAccount() async throws {

@@ -22,6 +22,7 @@ struct PermalinkAccountSelectionScreen: View {
                 context.send(viewAction: .confirm)
             }
             .buttonStyle(.compound(.primary))
+            .accessibilityIdentifier(A11yIdentifiers.permalinkAccountSelectionScreen.continue)
         }
         .background()
         .backgroundStyle(.compound.bgSubtleSecondaryLevel0)
@@ -71,6 +72,7 @@ struct PermalinkAccountSelectionScreen: View {
             ToolbarButton(role: .close) {
                 context.send(viewAction: .cancel)
             }
+            .accessibilityIdentifier(A11yIdentifiers.permalinkAccountSelectionScreen.close)
         }
     }
 }

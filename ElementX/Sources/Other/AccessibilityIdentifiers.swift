@@ -9,6 +9,7 @@
 import Foundation
 
 enum A11yIdentifiers {
+    static let accountPicker = AccountPicker()
     static let alertInfo = AlertInfo()
     static let analyticsPromptScreen = AnalyticsPromptScreen()
     static let appLockScreen = AppLockScreen()
@@ -22,6 +23,7 @@ enum A11yIdentifiers {
     static let homeScreen = HomeScreen()
     static let homeTabs = HomeTabs()
     static let loginScreen = LoginScreen()
+    static let mediaUploadPreviewScreen = MediaUploadPreviewScreen()
     static let authenticationStartScreen = AuthenticationStartScreen()
     static let reportContent = ReportContent()
     static let joinRoomScreen = JoinRoomScreen()
@@ -44,6 +46,7 @@ enum A11yIdentifiers {
     static let inviteUsersScreen = InviteUsersScreen()
     static let notificationSettingsScreen = NotificationSettingsScreen()
     static let notificationSettingsEditScreen = NotificationSettingsEditScreen()
+    static let permalinkAccountSelectionScreen = PermalinkAccountSelectionScreen()
     static let pollFormScreen = PollFormScreen()
     static let roomPollsHistoryScreen = RoomPollsHistoryScreen()
     static let roomMembersListScreen = RoomMembersListScreen()
@@ -54,6 +57,13 @@ enum A11yIdentifiers {
     static let searchScreen = SearchScreen()
     static let spaceSettingsScreen = SpaceSettingsScreen()
     static let linkNewDeviceScreen = LinkNewDeviceScreen()
+    
+    struct AccountPicker {
+        let otherAccountPrefix = "account_picker-other_account"
+        func otherAccount(_ userID: String) -> String {
+            "\(otherAccountPrefix):\(userID)"
+        }
+    }
     
     struct AlertInfo {
         let primaryButton = "alert_info-primary_button"
@@ -143,11 +153,17 @@ enum A11yIdentifiers {
         let unsupportedServer = "login-unsupported_server"
     }
     
+    struct MediaUploadPreviewScreen {
+        let send = "media_upload_preview-send"
+        let cancel = "media_upload_preview-cancel"
+    }
+    
     struct AuthenticationStartScreen {
         let signIn = "authentication_start-sign_in"
         let signInWithQr = "authentication_start-sign_in_with_qr"
         let appVersion = "authentication_start-app_version"
         let hidden = "authentication_start-hidden"
+        let cancel = "authentication_start-cancel"
     }
     
     struct ReportContent {
@@ -240,6 +256,8 @@ enum A11yIdentifiers {
     }
     
     struct RoomSelectionScreen {
+        let share = "room_selection_screen-share"
+        
         let roomNamePrefix = "room_selection_screen-room_name"
         func roomName(_ name: String) -> String {
             "\(roomNamePrefix):\(name)"
@@ -316,6 +334,11 @@ enum A11yIdentifiers {
         let roomTopic = "create_room-room_topic"
         let mediaPicker = "create_room-media_picker"
         let filePicker = "create_room-file_picker"
+    }
+    
+    struct PermalinkAccountSelectionScreen {
+        let `continue` = "permalink_account_selection-continue"
+        let close = "permalink_account_selection-close"
     }
     
     struct PollFormScreen {
