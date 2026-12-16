@@ -27,7 +27,7 @@ struct VoiceMessageRoomPlaybackView: View {
     
     var body: some View {
         HStack(spacing: 8) {
-            VoiceMessageButton(state: isScanning ? .loading : .init(playerState.playerButtonPlaybackState),
+            VoiceMessageButton(state: buttonState,
                                size: .medium,
                                action: onPlayPause)
             VStack(spacing: 2) {
@@ -53,18 +53,16 @@ struct VoiceMessageRoomPlaybackView: View {
             onScrubbing(newValue)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(accessibilityLabel)
+        .accessibilityLabel(L10n.commonVoiceMessage)
+        .accessibilityValue(accessibilityValue)
+        .accessibilityHint(buttonState == .playing ? L10n.a11yPause : L10n.a11yPlay, isEnabled: buttonState != .loading)
+        .accessibilityAddTraits(buttonState == .paused ? .startsMediaSession : [])
     }
     
     // MARK: - Private
     
-    private var durationString: String {
-        let duration = Date(timeIntervalSinceReferenceDate: playerState.duration)
-        return if playerState.duration >= 600 {
-            DateFormatter.longElapsedTimeFormatter.string(from: duration)
-        } else {
-            DateFormatter.elapsedTimeFormatter.string(from: duration)
-        }
+    private var buttonState: VoiceMessageButton.State {
+        isScanning ? .loading : .init(playerState.playerButtonPlaybackState)
     }
     
     private var timeLabelContent: String {
@@ -79,12 +77,30 @@ struct VoiceMessageRoomPlaybackView: View {
         }
     }
     
-    private var accessibilityLabel: String {
-        if playerState.progress > 0.0 {
-            L10n.a11yPausedVoiceMessage(durationString, timeLabelContent)
-        } else {
-            L10n.a11yVoiceMessage(durationString)
+    private var accessibilityValue: String {
+        var components = [String]()
+        
+        switch buttonState {
+        case .loading:
+            components.append(L10n.commonLoading)
+        case .playing:
+            components.append(L10n.a11yPlaying)
+        case .paused:
+            if playerState.progress > 0 {
+                components.append(L10n.a11yPaused)
+            }
         }
+        
+        if playerState.progress > 0 {
+            components.append(L10n.a11yPosition(spokenTime(playerState.duration * playerState.progress)))
+        }
+        components.append(L10n.a11yDuration(spokenTime(playerState.duration)))
+        
+        if playerState.playbackSpeed != .default {
+            components.append(playerState.playbackSpeed.label)
+        }
+        
+        return components.formatted(.list(type: .and, width: .narrow))
     }
     
     @ViewBuilder
@@ -106,6 +122,11 @@ struct VoiceMessageRoomPlaybackView: View {
                               linePadding: waveformLinePadding,
                               waveform: playerState.waveform,
                               progress: playerState.progress)
+    }
+    
+    /// Formats a time interval as spoken words, e.g. "1 minute, 5 seconds", truncated to match the visible time label.
+    private func spokenTime(_ seconds: Double) -> String {
+        Duration.seconds(Int(seconds.isFinite ? seconds : 0)).formatted(.units(allowed: [.minutes, .seconds], width: .wide))
     }
 }
 
