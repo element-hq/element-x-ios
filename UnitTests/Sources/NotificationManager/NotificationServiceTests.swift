@@ -24,7 +24,7 @@ final class NotificationServiceTests {
     init() {
         userSettings = appSettings.userSettings(for: "@alice:example.com")
         
-        let roomSummaryProvider = RoomSummaryProviderMock(.init())
+        let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded([])))
         roomSummaryProvider.roomListPublisher = roomListSubject.asCurrentValuePublisher()
         clientProxy.staticRoomSummaryProvider = roomSummaryProvider
     }
@@ -177,9 +177,9 @@ final class NotificationServiceTests {
     @Test("Room list changes save the rooms the account has joined")
     func joinedRoomsUpdates() async throws {
         let service = makeService()
-        #expect(userSettings.account.joinedRoomIDs.isEmpty)
+        #expect(userSettings.account.nseJoinedRoomIDsSnapshot.isEmpty)
         
-        let deferred = deferFulfillment(userSettings.account.joinedRoomIDsPublisher) { $0 == ["!joined:example.com"] }
+        let deferred = deferFulfillment(userSettings.account.nseJoinedRoomIDsSnapshotPublisher) { $0 == ["!joined:example.com"] }
         roomListSubject.send([.mock(id: "!joined:example.com", name: "Joined"),
                               .mock(id: "!invited:example.com", name: "Invited", isJoined: false)])
         try await deferred.fulfill()
@@ -187,13 +187,12 @@ final class NotificationServiceTests {
         withExtendedLifetime(service) { }
     }
     
-    @Test("A saved room missing from the room list is kept until the account has left it")
-    func joinedRoomsMissingFromRoomList() async throws {
-        userSettings.account.joinedRoomIDs = ["!joined:example.com", "!left:example.com"]
-        clientProxy.hasJoinedRoomClosure = { $0 == "!joined:example.com" }
+    @Test("An empty room list doesn't clear the saved rooms until the list has loaded")
+    func emptyRoomListWhileLoading() async throws {
+        userSettings.account.nseJoinedRoomIDsSnapshot = ["!joined:example.com"]
+        clientProxy.staticRoomSummaryProvider = RoomSummaryProviderMock(.init(state: .loading))
         
-        // The room list is empty until it has loaded.
-        let deferred = deferFulfillment(userSettings.account.joinedRoomIDsPublisher) { $0 == ["!joined:example.com"] }
+        let deferred = deferFailure(userSettings.account.nseJoinedRoomIDsSnapshotPublisher, timeout: .milliseconds(300)) { $0.isEmpty }
         let service = makeService()
         try await deferred.fulfill()
         

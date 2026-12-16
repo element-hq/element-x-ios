@@ -146,8 +146,8 @@ actor NotificationServiceExtensionActor {
             return contentHandler(request.content)
         }
         
-        let signedInCredentials = keychainController.restorationTokens()
-        guard let credentials = signedInCredentials.first(where: { $0.restorationToken.pusherNotificationClientIdentifier == clientID }) else {
+        let allCredentials = keychainController.restorationTokens()
+        guard let credentials = allCredentials.first(where: { $0.restorationToken.pusherNotificationClientIdentifier == clientID }) else {
             MXLog.error("Credentials not found, bailing out.")
             return contentHandler(request.content)
         }
@@ -162,9 +162,10 @@ actor NotificationServiceExtensionActor {
         
         MXLog.info("\(tag) Received payload: \(request.content.userInfo)")
         
+        #warning("We shouldn't call appSettings.userSettings(for:), they must only come from a user session.")
         // Only the receiver's session is restored, so the other accounts' rooms come from what the app saved for them.
-        let isRoomJoinedByOtherAccounts = signedInCredentials.contains { otherCredentials in
-            otherCredentials.userID != credentials.userID && appSettings.userSettings(for: otherCredentials.userID).account.joinedRoomIDs.contains(roomID)
+        let isRoomJoinedByOtherAccounts = allCredentials.contains { otherCredentials in
+            otherCredentials.userID != credentials.userID && appSettings.userSettings(for: otherCredentials.userID).account.nseJoinedRoomIDsSnapshot.contains(roomID)
         }
         MXLog.info("\(tag) Room joined by other accounts: \(isRoomJoinedByOtherAccounts)")
         

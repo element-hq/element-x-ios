@@ -103,7 +103,7 @@ nonisolated struct NotificationContentBuilder {
         case .timeline, .none:
             if isRoomJoinedByOtherAccounts {
                 // The room alone doesn't tell which of the accounts in it received the notification.
-                notificationContent.body = "\(notificationItem.receiverID)\n\(notificationContent.body)"
+                notificationContent.body = "(\(notificationItem.receiverID))\n\(notificationContent.body)"
             }
         }
     }

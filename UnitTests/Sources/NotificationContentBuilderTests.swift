@@ -313,7 +313,7 @@ nonisolated struct NotificationContentBuilderTests {
                                                  notificationItem: notificationItem,
                                                  mediaProvider: mediaProvider)
         
-        #expect(notificationContent.body == "@bob:matrix.org\nHello world!")
+        #expect(notificationContent.body == "(@bob:matrix.org)\nHello world!")
     }
     
     @Test("An invite to a room that other accounts have joined doesn't show the receiver's ID")
