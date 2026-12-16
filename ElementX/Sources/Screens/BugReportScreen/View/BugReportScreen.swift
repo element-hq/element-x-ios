@@ -126,7 +126,7 @@ struct BugReportScreen: View {
                                 }
                         }
                         .offset(x: 10, y: -10)
-                        .accessibilityLabel(UntranslatedL10n.screenBugReportA11yRemoveScreenshot)
+                        .accessibilityLabel(L10n.screenBugReportA11yRemoveScreenshot)
                         .accessibilityIdentifier(A11yIdentifiers.bugReportScreen.removeScreenshot)
                     }
                     .padding(.vertical, 16)
