@@ -27,7 +27,6 @@ struct AudioMediaEventsTimelineView: View {
                                      isAudioFile: true,
                                      contentScannerService: context?.contentScannerService,
                                      mediaSource: timelineItem.content.source)
-            .accessibilityLabel(L10n.commonAudio)
             .frame(maxWidth: .infinity, alignment: .leading)
             .bubbleBackground(isOutgoing: timelineItem.isOutgoing,
                               color: contentScanningFailure == nil ? .compound.bgSubtleSecondary : .compound.bgCriticalSubtle,

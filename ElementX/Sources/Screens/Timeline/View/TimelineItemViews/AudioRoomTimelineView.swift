@@ -26,7 +26,6 @@ struct AudioRoomTimelineView: View {
                                          mediaSource: timelineItem.content.source) {
                 context?.send(viewAction: .mediaTapped(itemID: timelineItem.id))
             }
-            .accessibilityLabel(L10n.commonAudio)
         }
     }
 }

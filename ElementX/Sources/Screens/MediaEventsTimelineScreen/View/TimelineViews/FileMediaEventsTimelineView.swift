@@ -27,7 +27,6 @@ struct FileMediaEventsTimelineView: View {
                                      contentScannerService: context?.contentScannerService,
                                      mediaSource: timelineItem.content.source,
                                      thumbnailSource: timelineItem.content.thumbnailSource)
-            .accessibilityLabel(L10n.commonFile)
             .frame(maxWidth: .infinity, alignment: .leading)
             .bubbleBackground(isOutgoing: timelineItem.isOutgoing,
                               color: contentScanningFailure == nil ? .compound.bgSubtleSecondary : .compound.bgCriticalSubtle,

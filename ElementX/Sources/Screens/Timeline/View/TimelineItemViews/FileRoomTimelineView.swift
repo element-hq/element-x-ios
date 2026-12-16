@@ -26,7 +26,6 @@ struct FileRoomTimelineView: View {
                                          thumbnailSource: timelineItem.content.thumbnailSource) {
                 context?.send(viewAction: .mediaTapped(itemID: timelineItem.id))
             }
-            .accessibilityLabel(L10n.commonFile)
         }
     }
 }
@@ -106,6 +105,12 @@ struct MediaFileRoomTimelineContent: View {
         }
         .labelStyle(.custom(spacing: 8, alignment: .center))
         .padding(.horizontal, 4) // Add to the styler's padding of 8, as we use the default insets for the caption.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel { _ in
+            Text(isAudioFile ? L10n.commonAudio : L10n.commonFile)
+            Text(filename)
+            Text(fileDescription)
+        }
     }
 }
 
