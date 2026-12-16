@@ -459,7 +459,7 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
         attributedString.enumerateAttribute(.link, in: .init(location: 0, length: attributedString.length), options: []) { value, range, _ in
             // Table cells are rendered with `Text` which doesn't support pill attachments, keep the plain links.
             if value != nil,
-               !isInTable(range, of: attributedString),
+               !attributedString.containsTable(at: range),
                let url = value as? URL,
                let matrixEntity = parseMatrixEntityFrom(uri: url.absoluteString) {
                 switch matrixEntity.id {
@@ -480,14 +480,10 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
         attributedString.enumerateAttribute(.MatrixAllUsersMention, in: .init(location: 0, length: attributedString.length), options: []) { value, range, _ in
             if let value = value as? Bool,
                value,
-               !isInTable(range, of: attributedString) {
+               !attributedString.containsTable(at: range) {
                 mentionBuilder.handleAllUsersMention(for: attributedString, in: range)
             }
         }
-    }
-    
-    private func isInTable(_ range: NSRange, of attributedString: NSAttributedString) -> Bool {
-        attributedString.attribute(.MatrixTable, at: range.location, effectiveRange: nil) != nil
     }
     
     private func detectPhishingAttempts(_ attributedString: NSMutableAttributedString) {
@@ -534,8 +530,11 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
             guard let emoticon = value as? EmoticonAttribute.Value else { return }
             attributedString.removeAttribute(.MatrixEmoticon, range: range)
             
-            // Table cells are rendered with `Text` which doesn't support image attachments.
-            guard rendersEmoticonsAsImages, !isInTable(range, of: attributedString) else { return }
+            guard rendersEmoticonsAsImages,
+                  // Table cells are rendered with `Text` which doesn't support image attachments.
+                  !attributedString.containsTable(at: range) else {
+                return
+            }
             
             let attributes = attributedString.attributes(at: range.location, effectiveRange: nil)
             let font = attributes[.font] as? UIFont ?? .preferredFont(forTextStyle: .body)
@@ -592,6 +591,12 @@ private nonisolated extension NSMutableAttributedString {
     }
 }
 
+private nonisolated extension NSAttributedString {
+    func containsTable(at range: NSRange) -> Bool {
+        attribute(.MatrixTable, at: range.location, effectiveRange: nil) != nil
+    }
+}
+
 private nonisolated extension NSString {
     func hasSuffixCharacter(from characterSet: CharacterSet) -> Bool {
         if length == 0 {
@@ -624,12 +629,12 @@ private nonisolated extension NSMutableAttributedString {
         let tableStart = length
         
         let sectionTags: Set = ["thead", "tbody", "tfoot"]
-        let rows = children
+        let rows = Array(children.lazy
             .flatMap { sectionTags.contains($0.tagName().lowercased()) ? $0.children().array() : [$0] }
             .filter { $0.tagName().lowercased() == "tr" }
             .map { $0.children().array().filter { ["td", "th"].contains($0.tagName().lowercased()) } }
             // Like browsers, rows without any cells take up no space.
-            .filter { !$0.isEmpty }
+            .filter { !$0.isEmpty })
         
         let grid = Self.makeTableGrid(rows: rows)
         var emptyCells = [TableCellAttribute.Value]()
@@ -709,7 +714,7 @@ private nonisolated extension NSMutableAttributedString {
         }
         
         let gaps = rows.indices.flatMap { row in
-            (0..<columnCount).filter { !occupiedSlots.contains([row, $0]) }.map { TableCellAttribute.Value(row: row, column: $0) }
+            (0..<columnCount).compactMap { occupiedSlots.contains([row, $0]) ? nil : TableCellAttribute.Value(row: row, column: $0) }
         }
         return (positions, gaps)
     }
