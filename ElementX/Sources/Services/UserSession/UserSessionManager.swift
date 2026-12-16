@@ -267,7 +267,7 @@ final class UserSessionManager: UserSessionManagerProtocol {
     }
     
     /// Deletes an account's credentials and data, and forgets its session.
-    func remove(userID: String) {
+    private func remove(userID: String) {
         guard accounts.keys.contains(userID) else {
             MXLog.error("Tried to remove \(userID), which isn't signed in.")
             return

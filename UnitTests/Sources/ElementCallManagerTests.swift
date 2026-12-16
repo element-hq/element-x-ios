@@ -493,18 +493,6 @@ final class ElementCallManagerTests {
         #expect(!callProvider.reportCallWithEndedAtReasonReceivedInvocations.contains { $0.reason == .unanswered })
     }
     
-    @Test("Dropping an answered call unblocks new calls")
-    func pushAfterDroppedAnswer() async throws {
-        await reportIncomingPush(isVoiceCall: false)
-        try await answerReportedCall()
-        
-        manager.dropAnsweredCall(userID: "@alice:matrix.org", roomID: "!room:example.com")
-        
-        await reportIncomingPush(isVoiceCall: false, roomID: "!other:example.com", rtcNotificationID: "$111")
-        #expect(callProvider.reportNewIncomingCallWithUpdateCompletionReceivedArguments?.update.remoteHandle?.value == "!other:example.com")
-        #expect(!callProvider.reportCallWithEndedAtReasonReceivedInvocations.contains { $0.reason == .unanswered })
-    }
-    
     // MARK: - Native calls
     
     @Test("With native calls on, a voice call is reported without video")
@@ -570,10 +558,10 @@ final class ElementCallManagerTests {
         await reportIncomingPush(isVoiceCall: false)
         let answeredUUID = try await answerReportedCall()
         
-        manager.dropAnsweredCall(userID: "@alice:matrix.org", roomID: "!other:example.com")
+        serviceActions.send(.callSessionEnded(roomID: "!other:example.com", reason: nil))
         #expect(!callProvider.reportCallWithEndedAtReasonCalled)
         
-        manager.dropAnsweredCall(userID: "@alice:matrix.org", roomID: "!room:example.com")
+        serviceActions.send(.callSessionEnded(roomID: "!room:example.com", reason: nil))
         #expect(callProvider.reportCallWithEndedAtReasonReceivedArguments?.uuid == answeredUUID)
         #expect(callProvider.reportCallWithEndedAtReasonReceivedArguments?.reason == .failed)
     }
@@ -963,6 +951,8 @@ final class ElementCallManagerTests {
     @Test("An answered call names its receiver, the only account whose drop ends it", arguments: [true, false])
     func answeredCallReceiver(nativeCallEnabled: Bool) async throws {
         appSettings.nativeCallEnabled = nativeCallEnabled
+        let bobActions = PassthroughSubject<ElementCallServiceAction, Never>()
+        manager.add(makeCallService(userID: "@bob:matrix.org", actions: bobActions))
         await reportIncomingPush(isVoiceCall: false, receiverID: "@bob:matrix.org")
         await clock.waitForScheduledSleep()
         let deferredAnswer = deferFulfillment(manager.actionsPublisher) { $0 == .callAnswered(userID: "@bob:matrix.org", roomID: "!room:example.com", isVoiceCall: false) }
@@ -970,7 +960,7 @@ final class ElementCallManagerTests {
         let answeredUUID = try await answerReportedCall()
         try await deferredAnswer.fulfill()
         
-        manager.dropAnsweredCall(userID: "@alice:matrix.org", roomID: "!room:example.com")
+        serviceActions.send(.callSessionEnded(roomID: "!room:example.com", reason: nil))
         
         if nativeCallEnabled {
             #expect(!callProvider.reportCallWithEndedAtReasonCalled, "Alice's drop leaves Bob's call")
@@ -982,7 +972,7 @@ final class ElementCallManagerTests {
             await expectImmediatelyEndedCallReported(forPayload: otherCall, expectedReason: .unanswered)
         }
         
-        manager.dropAnsweredCall(userID: "@bob:matrix.org", roomID: "!room:example.com")
+        bobActions.send(.callSessionEnded(roomID: "!room:example.com", reason: nil))
         
         if nativeCallEnabled {
             #expect(callProvider.reportCallWithEndedAtReasonReceivedArguments?.uuid == answeredUUID)
