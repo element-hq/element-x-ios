@@ -290,7 +290,7 @@ struct FormattedBodyText: View {
                 ForEach(cells.indices, id: \.self) { index in
                     let position = cells[index].position
                     TableCellView(text: cells[index].text, isStriped: !position.row.isMultiple(of: 2), minimumWidth: minimumWidths[index])
-                        .tableCell(row: position.row, column: position.column, rowSpan: position.rowSpan, columnSpan: position.columnSpan)
+                        .tableLayoutCellPosition(row: position.row, column: position.column, rowSpan: position.rowSpan, columnSpan: position.columnSpan)
                 }
             }
             .padding(1)
@@ -315,7 +315,7 @@ struct FormattedBodyText: View {
                 .padding(.vertical, 6)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 .background(isStriped ? Color.compound.bgSubtleSecondary : .compound.bgCanvasDefault)
-                .tableCellMinimumWidth(minimumWidth + 2 * horizontalPadding)
+                .tableLayoutMinimumCellWidth(minimumWidth + 2 * horizontalPadding)
         }
     }
 }

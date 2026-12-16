@@ -9,14 +9,14 @@ import SwiftUI
 
 /// A layout that arranges its subviews into a table, sizing the columns using the same approach as a browser's
 /// automatic table layout. Each column has a minimum width (its widest unbreakable content, see
-/// ``SwiftUI/View/tableCellMinimumWidth(_:)``) and a maximum width (its widest content without any wrapping):
+/// ``SwiftUI/View/tableLayoutMinimumCellWidth(_:)``) and a maximum width (its widest content without any wrapping):
 /// - When the maximum widths fit, the columns use them.
 /// - When the minimum widths don't fit, the columns use them and overflow.
 /// - Otherwise each column gets its minimum width plus a share of the remaining space,
 /// in proportion to how much wider its maximum width is than its minimum.
 ///
 /// With no width proposed the columns use their minimum widths, making that the table's ideal width.
-/// Every subview is placed at its position in the grid (see ``SwiftUI/View/tableCell(row:column:rowSpan:columnSpan:)``),
+/// Every subview is placed at its position in the grid (see ``SwiftUI/View/tableLayoutCellPosition(row:column:rowSpan:columnSpan:)``),
 /// and cells spanning several columns or rows widen them as needed to fit, sharing the extra space equally.
 nonisolated struct TableLayout: Layout {
     struct Cache {
@@ -155,12 +155,12 @@ nonisolated extension TableLayout {
 
 extension View {
     /// The position of this cell within a ``TableLayout``.
-    func tableCell(row: Int, column: Int, rowSpan: Int = 1, columnSpan: Int = 1) -> some View {
+    func tableLayoutCellPosition(row: Int, column: Int, rowSpan: Int = 1, columnSpan: Int = 1) -> some View {
         layoutValue(key: TableLayout.Position.self, value: TableLayout.Position(row: row, column: column, rowSpan: rowSpan, columnSpan: columnSpan))
     }
     
     /// The narrowest this cell can be laid out within a ``TableLayout``, e.g. the width of its longest word.
-    func tableCellMinimumWidth(_ width: CGFloat) -> some View {
+    func tableLayoutMinimumCellWidth(_ width: CGFloat) -> some View {
         layoutValue(key: TableLayout.MinimumWidth.self, value: width)
     }
 }
@@ -184,19 +184,19 @@ struct TableLayout_Previews: PreviewProvider, TestablePreview {
     static var table: some View {
         TableLayout(spacing: 1) {
             cell("Short", minimumWidth: 50)
-                .tableCell(row: 0, column: 0)
+                .tableLayoutCellPosition(row: 0, column: 0)
             cell("A much longer cell that wraps", minimumWidth: 70)
-                .tableCell(row: 0, column: 1)
+                .tableLayoutCellPosition(row: 0, column: 1)
             cell("Tall", minimumWidth: 40)
-                .tableCell(row: 0, column: 2, rowSpan: 2)
+                .tableLayoutCellPosition(row: 0, column: 2, rowSpan: 2)
             cell("Fixed")
-                .tableCell(row: 1, column: 0)
+                .tableLayoutCellPosition(row: 1, column: 0)
             cell("Wraps", minimumWidth: 50)
-                .tableCell(row: 1, column: 1)
+                .tableLayoutCellPosition(row: 1, column: 1)
             cell("Spanning both columns", minimumWidth: 70)
-                .tableCell(row: 2, column: 0, columnSpan: 2)
+                .tableLayoutCellPosition(row: 2, column: 0, columnSpan: 2)
             cell("End")
-                .tableCell(row: 2, column: 2)
+                .tableLayoutCellPosition(row: 2, column: 2)
         }
         .padding(1)
         .background(.compound.borderInteractiveSecondary)
