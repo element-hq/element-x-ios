@@ -21,7 +21,13 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     
     private let chatsTemplate = CPListTemplate(title: L10n.commonChats, sections: [])
     private let callsTemplate = CPListTemplate(title: UntranslatedL10n.commonCalls, sections: [])
+    private let accountsTemplate = CPListTemplate(title: L10n.commonSwitchAccounts, sections: [])
+    
+    private lazy var tabBarTemplate = CPTabBarTemplate(templates: [chatsTemplate])
+    
     private var roomListCancellable: AnyCancellable?
+    private var sessionsCancellable: AnyCancellable?
+    
     /// Fully loaded avatars, as the room list updates every second.
     private var renderedAvatars: [RoomAvatar: UIImage] = [:]
     /// The car screen's scale, which can differ from the phone's.
@@ -31,10 +37,13 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         MXLog.info("CarPlay connected")
         // Launched by CarPlay alone, the main window's task never starts the app (and restores the sessions).
         Self.appCoordinator?.start()
+        
         carDisplayScale = interfaceController.carTraitCollection.displayScale
-        // Web view calls can't be tracked by CallKit, so they'd never show up on CarPlay.
-        let templates = Self.appSettings?.nativeCallEnabled == true ? [chatsTemplate, callsTemplate] : [chatsTemplate]
-        interfaceController.setRootTemplate(CPTabBarTemplate(templates: templates), animated: false, completion: nil)
+        
+        updateTabs(sessions: [])
+        
+        interfaceController.setRootTemplate(tabBarTemplate, animated: false, completion: nil)
+        
         // Siri needs permission to send the replies dictated after picking a room.
         INPreferences.requestSiriAuthorization { status in MXLog.info("Siri authorization status: \(status.rawValue)") }
         
@@ -48,11 +57,17 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             .sink { [weak self] rooms in
                 self?.updateRooms(rooms)
             }
+        
+        sessionsCancellable = Self.userSessionManager?.sessionsPublisher
+            .sink { [weak self] sessions in
+                self?.updateTabs(sessions: sessions)
+            }
     }
     
     func templateApplicationScene(_ templateApplicationScene: CPTemplateApplicationScene, didDisconnectInterfaceController interfaceController: CPInterfaceController) {
         MXLog.info("CarPlay disconnected")
         roomListCancellable = nil
+        sessionsCancellable = nil
     }
     
     /// Starts calls asked of Siri in the car, which may reach this scene rather than the phone's.
@@ -61,6 +76,51 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     }
     
     // MARK: - Private
+    
+    /// Shows Calls only with native calling, and Accounts only with more than one account.
+    private func updateTabs(sessions: [UserSessionProtocol]) {
+        // Web view calls can't be tracked by CallKit, so they'd never show up on CarPlay.
+        var templates = Self.appSettings?.nativeCallEnabled == true ? [chatsTemplate, callsTemplate] : [chatsTemplate]
+        
+        if sessions.count > 1 {
+            templates.append(accountsTemplate)
+            updateAccounts(sessions)
+        }
+        
+        tabBarTemplate.updateTemplates(templates)
+    }
+    
+    /// Lists the accounts, the active one first. Picking one selects it in the whole app, which Siri follows too.
+    private func updateAccounts(_ sessions: [UserSessionProtocol]) {
+        let items = sessions.map { session in
+            let userID = session.clientProxy.userID
+            
+            let item = CPListItem(text: session.clientProxy.userProfilePublisher.value.displayName ?? userID, detailText: userID)
+            
+            item.handler = { [weak self] _, completion in
+                guard let self else {
+                    completion()
+                    return
+                }
+                
+                // The row may outlive its account until the list refreshes.
+                guard let userSessionManager = Self.userSessionManager, userSessionManager.session(for: userID) != nil else {
+                    completion()
+                    return
+                }
+                
+                userSessionManager.selectAccount(userID: userID, animated: false)
+                
+                tabBarTemplate.select(chatsTemplate)
+                
+                completion()
+            }
+            
+            return item
+        }
+        
+        accountsTemplate.updateSections([CPListSection(items: items)])
+    }
     
     private func updateRooms(_ rooms: [RoomSummary]) {
         let rooms = rooms

@@ -17,6 +17,7 @@ configured, and why.
 | [006](specs/006.tab_bar.md) | Which tabs exist, and when |
 | [007](specs/007.calls_tab.md) | Starting calls from the car |
 | [008](specs/008.incoming_calls.md) | Calls ringing and being answered in the car |
+| [009](specs/009.accounts_tab.md) | Switching accounts |
 
 ## Architecture
 
@@ -66,6 +67,9 @@ Chats rows are `CPMessageListItem`s with the room ID as their conversation ident
 handler: picking one hands over to Siri, who reads the room when its `unread` flag is set and starts
 a reply otherwise. Calls rows are plain `CPListItem`s whose handler routes to `AppRoute.call`.
 
+Root templates of a tab bar never show navigation bar buttons, which is why switching accounts is a
+tab rather than a button.
+
 ### Avatars
 
 Avatars are rendered from the app's own `RoomAvatarImage` with `ImageRenderer`, at CarPlay's maximum
@@ -85,6 +89,12 @@ connected.
 Calls through the web view are deliberately never reported to CallKit, as CallKit gives media access
 to the app's process while the web view runs in another. That's why the Calls tab needs native
 calling.
+
+### Accounts
+
+Picking an account calls `UserSessionManager.selectAccount`, which moves it to the front of
+`sessionsPublisher`. CarPlay's lists, Siri's `activeSession` and the phone all follow from that one
+change.
 
 ## Configuration
 
