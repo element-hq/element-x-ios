@@ -284,7 +284,7 @@ struct AttributedStringBuilderTests {
         #expect(attributedString.formattedComponents.map(\.type) == [.details(summary: L10n.a11yViewDetails)])
     }
     
-    @Test("A table is split into its own component with a cell per position in the grid, readable as plain text")
+    @Test("A table is split into its own component")
     func table() throws {
         let attributedString = try #require(attributedStringBuilder.fromHTML(HTMLFixtures.table.rawValue), "Could not build the attributed string")
         
@@ -327,7 +327,7 @@ struct AttributedStringBuilderTests {
         #expect(rebuiltString.formattedComponents == components)
     }
     
-    @Test("Superscript, subscript and underlined table cells keep their formatting for `Text`")
+    @Test("Table cells keep their formatting")
     func tableCellFormatting() throws {
         let htmlString = "<table><tr><td>x<sup>2</sup></td><td>x<sub>i</sub></td><td><u>Underlined</u></td></tr></table>"
         
@@ -344,7 +344,7 @@ struct AttributedStringBuilderTests {
         #expect(cells[2].text.runs.first?.swiftUI.underlineStyle != nil)
     }
     
-    @Test("A table inside a blockquote is flattened into the blockquote")
+    @Test("A table inside a blockquote is flattened")
     func tableInBlockquote() throws {
         let htmlString = "<blockquote><table><tr><td>A</td><td>B</td></tr></table></blockquote>"
         
@@ -354,7 +354,7 @@ struct AttributedStringBuilderTests {
         #expect(attributedString.formattedComponents.map(\.type) == [.blockquote])
     }
     
-    @Test("Table cells ignore the whitespace around their content and show the summary of any details")
+    @Test("Table cell content is cleaned up")
     func tableCellContent() throws {
         let htmlString = "<table><tr><td>\n  Alice\n</td><td><details><summary>Logs</summary>Trace</details></td></tr></table>"
         
@@ -364,7 +364,7 @@ struct AttributedStringBuilderTests {
         #expect(attributedString.runs[\.details].allSatisfy { $0.0 == nil })
     }
     
-    @Test("Empty table cells and the gaps in short rows are kept as empty cells, while rows without any cells are dropped")
+    @Test("Empty table cells are kept")
     func tableEmptyCells() throws {
         let htmlString = "<table><tr><td>A</td><td>B</td></tr><tr></tr><tr><td></td></tr><tr><td>C</td></tr></table>"
         
@@ -376,7 +376,7 @@ struct AttributedStringBuilderTests {
                                      TableCellPosition(row: 2, column: 1)])
     }
     
-    @Test("A table with more than 32 rows or columns is left as plain text",
+    @Test("Tables are only rendered up to a size limit",
           arguments: [(rowCount: 32, columnCount: 32, isTable: true),
                       (rowCount: 33, columnCount: 1, isTable: false),
                       (rowCount: 1, columnCount: 33, isTable: false)])
@@ -390,7 +390,7 @@ struct AttributedStringBuilderTests {
         #expect(attributedString.runs[\.tableCell].contains { $0.0 != nil } == isTable)
     }
     
-    @Test("A cell spanning past the column limit leaves the table as plain text")
+    @Test("A huge span leaves a table as plain text")
     func tableSpanTooLarge() throws {
         let htmlString = "<table><tr><td colspan=\"1000\">A</td></tr><tr><td>B</td></tr><tr><td>C</td></tr></table>"
         
