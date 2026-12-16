@@ -371,9 +371,9 @@ struct AttributedStringBuilderTests {
         let attributedString = try #require(attributedStringBuilder.fromHTML(htmlString), "Could not build the attributed string")
         
         let table = try #require(attributedString.runs[\.table].compactMap(\.0).first, "Expected a table")
-        #expect(table.emptyCells == [TableCellAttribute.Value(row: 1, column: 0),
-                                     TableCellAttribute.Value(row: 1, column: 1),
-                                     TableCellAttribute.Value(row: 2, column: 1)])
+        #expect(table.emptyCells == [TableCellPosition(row: 1, column: 0),
+                                     TableCellPosition(row: 1, column: 1),
+                                     TableCellPosition(row: 2, column: 1)])
     }
     
     @Test("A table with more than 32 rows or columns is left as plain text",

@@ -18,7 +18,7 @@ nonisolated struct AttributedStringBuilderComponent: Hashable, Identifiable {
     }
     
     struct TableCell: Hashable {
-        let position: TableCellAttribute.Value
+        let position: TableCellPosition
         let text: AttributedString
     }
     
@@ -26,6 +26,14 @@ nonisolated struct AttributedStringBuilderComponent: Hashable, Identifiable {
     let id: String
     let attributedString: AttributedString
     let type: ComponentType
+}
+
+/// The position of a cell in a table's grid, along with the number of rows and columns it spans.
+nonisolated struct TableCellPosition: Hashable {
+    let row: Int
+    let column: Int
+    var rowSpan = 1
+    var columnSpan = 1
 }
 
 nonisolated protocol AttributedStringBuilderProtocol: Sendable {

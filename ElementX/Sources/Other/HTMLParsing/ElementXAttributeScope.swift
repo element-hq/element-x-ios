@@ -92,7 +92,7 @@ enum TableAttribute: AttributedStringKey {
         /// The table's index within the message, so adjacent tables don't get merged into a single run.
         let index: Int
         /// Cells without any content to hold a ``TableCellAttribute``, including the gaps left by short rows.
-        let emptyCells: [TableCellAttribute.Value]
+        let emptyCells: [TableCellPosition]
     }
     
     static let name = "MXTableAttribute"
@@ -100,13 +100,7 @@ enum TableAttribute: AttributedStringKey {
 
 /// Marks the content of a single table cell with its position in the table.
 enum TableCellAttribute: AttributedStringKey {
-    struct Value: Hashable {
-        let row: Int
-        let column: Int
-        var rowSpan = 1
-        var columnSpan = 1
-    }
-    
+    typealias Value = TableCellPosition
     static let name = "MXTableCellAttribute"
 }
 

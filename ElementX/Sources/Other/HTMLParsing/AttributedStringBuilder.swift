@@ -637,7 +637,7 @@ private nonisolated extension NSMutableAttributedString {
             .filter { !$0.isEmpty })
         
         let grid = Self.makeTableGrid(rows: rows)
-        var emptyCells = [TableCellAttribute.Value]()
+        var emptyCells = [TableCellPosition]()
         
         for (rowIndex, cells) in rows.enumerated() {
             for (cellIndex, cell) in cells.enumerated() {
@@ -671,15 +671,15 @@ private nonisolated extension NSMutableAttributedString {
     
     /// The position of every cell in the grid, taking spans into account like a browser does, along with the gaps
     /// left by rows that are shorter than the table. `nil` when the grid is bigger than ``maximumTableRows`` by ``maximumTableColumns``.
-    private static func makeTableGrid(rows: [[Element]]) -> (positions: [[TableCellAttribute.Value]], gaps: [TableCellAttribute.Value])? {
+    private static func makeTableGrid(rows: [[Element]]) -> (positions: [[TableCellPosition]], gaps: [TableCellPosition])? {
         guard rows.count <= maximumTableRows else { return nil }
         
-        var positions = [[TableCellAttribute.Value]]()
+        var positions = [[TableCellPosition]]()
         var occupiedSlots = Set<[Int]>()
         var columnCount = 0
         
         for (rowIndex, cells) in rows.enumerated() {
-            var rowPositions = [TableCellAttribute.Value]()
+            var rowPositions = [TableCellPosition]()
             var columnIndex = 0
             
             for cell in cells {
@@ -691,10 +691,10 @@ private nonisolated extension NSMutableAttributedString {
                 // Clamped like browsers, where a row span of 0 reaches the last row.
                 let columnSpan = min(max(Int((try? cell.attr("colspan")) ?? "") ?? 1, 1), 1000)
                 let rowSpan = Int((try? cell.attr("rowspan")) ?? "") ?? 1
-                let position = TableCellAttribute.Value(row: rowIndex,
-                                                        column: columnIndex,
-                                                        rowSpan: min(rowSpan == 0 ? .max : max(rowSpan, 1), rows.count - rowIndex),
-                                                        columnSpan: columnSpan)
+                let position = TableCellPosition(row: rowIndex,
+                                                 column: columnIndex,
+                                                 rowSpan: min(rowSpan == 0 ? .max : max(rowSpan, 1), rows.count - rowIndex),
+                                                 columnSpan: columnSpan)
                 
                 // Checked before filling the slots so a huge span can't do much work either.
                 columnCount = max(columnCount, columnIndex + columnSpan)
@@ -714,7 +714,7 @@ private nonisolated extension NSMutableAttributedString {
         }
         
         let gaps = rows.indices.flatMap { row in
-            (0..<columnCount).compactMap { occupiedSlots.contains([row, $0]) ? nil : TableCellAttribute.Value(row: row, column: $0) }
+            (0..<columnCount).compactMap { occupiedSlots.contains([row, $0]) ? nil : TableCellPosition(row: row, column: $0) }
         }
         return (positions, gaps)
     }
