@@ -52,9 +52,23 @@ nonisolated extension AttributedString {
         return components
     }
     
-    /// `Text` ignores UIKit attributes, so this converts the ones that the builder sets. Fonts become
-    /// presentation intents so the view's Compound font and Dynamic Type still apply.
-    fileprivate var convertedForText: AttributedString {
+    /// Replaces the specified placeholder with the supplied attributed string.
+    /// - Parameters:
+    ///   - placeholder: The text in the string that will be replaced. Make sure this is unique within the string.
+    ///   - attributedString: The text for the link that will be substituted into the placeholder.
+    mutating func replace(_ placeholder: String, with replacement: AttributedString) {
+        guard let range = range(of: placeholder) else {
+            MXLog.failure("Failed to find the placeholder to be replaced.")
+            return
+        }
+        
+        // Replace the placeholder.
+        replaceSubrange(range, with: replacement)
+    }
+    
+    /// Returns a new attributed string with the UIKit attributes set by the ``AttributedStringBuilder`` converted for `Text`,
+    /// which ignores them. Hard coded fonts become presentation intents so that the formatting responds to Dynamic Type.
+    func replacingFontWithPresentationIntent() -> AttributedString {
         var text = self
         
         for run in runs {
@@ -92,34 +106,6 @@ nonisolated extension AttributedString {
         return text
     }
     
-    /// Replaces the specified placeholder with the supplied attributed string.
-    /// - Parameters:
-    ///   - placeholder: The text in the string that will be replaced. Make sure this is unique within the string.
-    ///   - attributedString: The text for the link that will be substituted into the placeholder.
-    mutating func replace(_ placeholder: String, with replacement: AttributedString) {
-        guard let range = range(of: placeholder) else {
-            MXLog.failure("Failed to find the placeholder to be replaced.")
-            return
-        }
-        
-        // Replace the placeholder.
-        replaceSubrange(range, with: replacement)
-    }
-    
-    /// Returns a new attributed string, created by replacing any hard coded `UIFont` with
-    /// a simple presentation intent. This allows simple formatting to respond to Dynamic Type.
-    ///
-    /// Currently only supports regular and bold weights.
-    func replacingFontWithPresentationIntent() -> AttributedString {
-        var newValue = self
-        for run in newValue.runs {
-            guard let font = run.uiKit.font else { continue }
-            newValue[run.range].inlinePresentationIntent = font.fontDescriptor.symbolicTraits.contains(.traitBold) ? .stronglyEmphasized : nil
-            newValue[run.range].uiKit.font = nil
-        }
-        return newValue
-    }
-    
     /// Makes the entire string bold by setting the presentation intent to strongly emphasized.
     ///
     /// In practice, this is rendered as semibold for smaller font sizes and just so happens to nicely
@@ -136,7 +122,7 @@ nonisolated extension AttributedStringBuilderComponent.TableCell {
         
         for run in attributedString.runs[\.tableCell] {
             guard let position = run.0 else { continue }
-            cells.append(Self(position: position, text: AttributedString(attributedString[run.1]).convertedForText))
+            cells.append(Self(position: position, text: AttributedString(attributedString[run.1]).replacingFontWithPresentationIntent()))
         }
         
         return cells.sorted { ($0.position.row, $0.position.column) < ($1.position.row, $1.position.column) }
