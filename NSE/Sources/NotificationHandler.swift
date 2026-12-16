@@ -29,6 +29,7 @@ nonisolated class NotificationHandler {
     init(userSession: NSEUserSession,
          contentHandler: @escaping (UNNotificationContent) -> Void,
          notificationContent: UNMutableNotificationContent,
+         isRoomJoinedByOtherAccounts: Bool,
          tag: String) {
         self.userSession = userSession
         self.contentHandler = contentHandler
@@ -41,7 +42,8 @@ nonisolated class NotificationHandler {
                                                                style: .plain)
         
         notificationContentBuilder = NotificationContentBuilder(messageEventStringBuilder: eventStringBuilder,
-                                                                userSession: userSession)
+                                                                userSession: userSession,
+                                                                isRoomJoinedByOtherAccounts: isRoomJoinedByOtherAccounts)
     }
     
     func processEvent(_ eventID: String, roomID: String) async {
