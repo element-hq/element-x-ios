@@ -1,3 +1,29 @@
+## Changes in 26.12.2 (2026-12-17)
+
+### What's Changed
+
+🐛 Bugfixes
+* Re-snap to the real top after a system scroll-to-top by @stefanceriu in https://github.com/element-hq/element-x-ios/pull/6677
+* Never show the join screen for a room the user is already in by @stefanceriu in https://github.com/element-hq/element-x-ios/pull/6676
+* Fix notifications being delayed when the NSE fails to create a user session. by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6679
+
+🧱 Build
+* Update Yams dependency. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6687
+* Update the SDK to 26.12.17 by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6690
+
+🚧 In development 🚧
+* Add a limit to the number of sessions supported by the multi-account feature. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6678
+* Present the PermalinkAccountSelectionScreen in the Root flow. by @pixlwave in https://github.com/element-hq/element-x-ios/pull/6671
+* Show the receiving account on notifications from rooms joined by several accounts by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6681
+
+Others
+* Remove dead code found by Periphery by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6680
+* Update Project Dependencies by @renovate[bot] in https://github.com/element-hq/element-x-ios/pull/6682
+* Fix testPermalinkWithAnotherAccount on iPad by @stefanceriu in https://github.com/element-hq/element-x-ios/pull/6689
+
+
+**Full Changelog**: https://github.com/element-hq/element-x-ios/compare/release/26.12.1...release/26.12.2
+
 ## Changes in 26.12.1 (2026-12-15)
 
 ### What's Changed
