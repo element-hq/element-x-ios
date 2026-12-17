@@ -803,6 +803,9 @@ class ClientProxy: ClientProxyProtocol {
     }
     
     func logout() async {
+        // The proxy can outlive the session: without this the signed-out client goes on resyncing.
+        photonResyncTask = nil
+        directRouteTask = nil
         do {
             try await client.logout()
         } catch {
