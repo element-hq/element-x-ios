@@ -1,3 +1,13 @@
+## Changes in 26.12.3 (2026-12-17)
+
+### What's Changed
+
+🧱 Build
+* Update Element Call to 0.30.2 by @Velin92 in https://github.com/element-hq/element-x-ios/pull/6692
+
+
+**Full Changelog**: https://github.com/element-hq/element-x-ios/compare/release/26.12.2...release/26.12.3
+
 ## Changes in 26.12.2 (2026-12-17)
 
 ### What's Changed
