@@ -1,5 +1,5 @@
 {
-  "originHash" : "99a18cec86c20e3473b7bd2cc3e98e84f5920237eed34a8d565bc8da83245818",
+  "originHash" : "6751635fce4d7a668c380318eaf350d7a8c030cdc70d13ae29300f34bfff2ef3",
   "pins" : [
     {
       "identity" : "compound-design-tokens",
@@ -176,8 +176,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/element-hq/matrix-rust-components-swift",
       "state" : {
-        "revision" : "e54a60963c09211460810d3e69f684ed376f98bb",
-        "version" : "26.12.15"
+        "revision" : "178508a6f05dba697b008500b82788c464104955",
+        "version" : "26.12.17"
       }
     },
     {
