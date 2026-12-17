@@ -11,6 +11,14 @@ extension AuthenticationServiceFactoryMock {
     convenience init(_ configuration: Configuration) {
         self.init()
         
-        makeAuthenticationServiceUserSessionManagerEncryptionKeyProviderClassicAppManagerAppSettingsAppHooksTargetContextReturnValue = AuthenticationService.mock
+        makeAuthenticationServiceUserSessionManagerEncryptionKeyProviderClassicAppManagerAppSettingsAppHooksTargetContextClosure = { userSessionManager, encryptionKeyProvider, classicAppManager, appSettings, appHooks, targetContext in
+            AuthenticationService(userSessionManager: userSessionManager,
+                                  encryptionKeyProvider: encryptionKeyProvider,
+                                  classicAppManager: classicAppManager,
+                                  clientFactory: ClientFactoryMock(.init()),
+                                  appSettings: appSettings,
+                                  appHooks: appHooks,
+                                  targetContext: targetContext)
+        }
     }
 }

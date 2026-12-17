@@ -59,6 +59,11 @@ protocol AuthenticationServiceProtocol: QRCodeLoginServiceProtocol {
     /// Resets the current configuration requiring `configure(for:flow:)` to be called again.
     func reset()
     
+    // MARK: - Multi-account
+    
+    /// Whether another account can be added without exceeding the multi-account user session limit.
+    var canAddAccount: Bool { get }
+    
     // MARK: - Classic App
     
     /// Account details discovered from the Classic app that is used for automatic verification when the same account is authenticated.

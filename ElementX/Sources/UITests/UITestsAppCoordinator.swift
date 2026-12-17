@@ -632,7 +632,7 @@ class MockScreen: Identifiable {
             retainedState.append(flowCoordinator)
             
             return nil
-        case .rootFlow, .rootFlowSignedIn, .rootFlowShare, .rootFlowShareMedia, .rootFlowPermalink, .rootFlowRemoteLogout, .rootFlowSessionVerification:
+        case .rootFlow, .rootFlowSignedIn, .rootFlowShare, .rootFlowShareMedia, .rootFlowPermalink, .rootFlowRemoteLogout, .rootFlowSessionVerification, .rootFlowMultiAccountLimit:
             let userID = "@mock:client.com"
             let userSettings = appSettings.userSettings(for: userID)
             userSettings.account.hasRunIdentityConfirmationOnboarding = true
@@ -679,6 +679,10 @@ class MockScreen: Identifiable {
             }
             
             setSessions(id == .rootFlow ? [] : [userSession, bobUserSession])
+            if id == .rootFlowMultiAccountLimit {
+                let extraUserIDs = (userSessionManager.userIDs.count..<appSettings.multiAccountUserSessionLimit).map { "@user\($0):client.com" }
+                userSessionManager.userIDs += extraUserIDs
+            }
             userSessionManager.sessionForClosure = { userID in
                 userSessionManager.sessionsPublisher.value.first { $0.clientProxy.userID == userID }
             }
@@ -731,6 +735,9 @@ class MockScreen: Identifiable {
             } else if id == .rootFlowPermalink {
                 // Open a route for a room that neither account has joined, to trigger the permalink screen.
                 flowCoordinator.handleAppRoute(.room(roomID: "1", via: []), animated: false)
+            } else if id == .rootFlowMultiAccountLimit {
+                // Open a provisioning link for a new account, to trigger the multi-account limit screen.
+                flowCoordinator.handleAppRoute(.accountProvisioningLink(.init(accountProvider: "example.com", loginHint: nil)), animated: false)
             } else if id == .rootFlowSessionVerification {
                 // The test signals to show the verification on top of the settings screen.
                 flowCoordinator.handleAppRoute(.settings, animated: false)
