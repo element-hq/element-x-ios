@@ -23,6 +23,7 @@ struct MultiAccountLimitScreen: View {
                 context.send(viewAction: .done)
             }
             .buttonStyle(.compound(.primary))
+            .accessibilityIdentifier(A11yIdentifiers.multiAccountLimitScreen.done)
         }
         .background()
         .backgroundStyle(.compound.bgCanvasDefault)

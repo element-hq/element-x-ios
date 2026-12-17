@@ -24,6 +24,7 @@ enum A11yIdentifiers {
     static let homeTabs = HomeTabs()
     static let loginScreen = LoginScreen()
     static let mediaUploadPreviewScreen = MediaUploadPreviewScreen()
+    static let multiAccountLimitScreen = MultiAccountLimitScreen()
     static let authenticationStartScreen = AuthenticationStartScreen()
     static let reportContent = ReportContent()
     static let joinRoomScreen = JoinRoomScreen()
@@ -156,6 +157,10 @@ enum A11yIdentifiers {
     struct MediaUploadPreviewScreen {
         let send = "media_upload_preview-send"
         let cancel = "media_upload_preview-cancel"
+    }
+    
+    struct MultiAccountLimitScreen {
+        let done = "multi_account_limit-done"
     }
     
     struct AuthenticationStartScreen {
