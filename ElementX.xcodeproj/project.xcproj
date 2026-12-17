@@ -1778,6 +1778,22 @@
                   ],
                 }, {
                   "kind": "group",
+                  "path": "MultiAccountLimitScreen",
+                  "children": [
+                    { "path": "MultiAccountLimitScreenCoordinator.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                    { "path": "MultiAccountLimitScreenModels.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                    { "path": "MultiAccountLimitScreenViewModel.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                    { "path": "MultiAccountLimitScreenViewModelProtocol.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                    {
+                      "kind": "group",
+                      "path": "View",
+                      "children": [
+                        { "path": "MultiAccountLimitScreen.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
                   "path": "NativeCallScreen",
                   "children": [
                     { "path": "NativeCallScreenCoordinator.swift", "target-membership": [ "ElementX/compile-sources" ] },

@@ -2504,6 +2504,14 @@ internal nonisolated enum L10n {
   }
   /// You can now add multiple accounts
   internal static var screenMultiAccountAnnouncementTitle: String { return L10n.tr("Localizable", "screen_multi_account_announcement_title") }
+  /// To add another account, you first need to remove at least one existing account.
+  internal static var screenMultiAccountLimitSubtitle: String { return L10n.tr("Localizable", "screen_multi_account_limit_subtitle") }
+  /// To add another account, you first need to remove your current account.
+  internal static var screenMultiAccountLimitSubtitleDisabled: String { return L10n.tr("Localizable", "screen_multi_account_limit_subtitle_disabled") }
+  /// Plural format key: "%#@COUNT@"
+  internal static func screenMultiAccountLimitTitle(_ p1: Int) -> String {
+    return L10n.tr("Localizable", "screen_multi_account_limit_title", p1)
+  }
   /// You can change your settings later.
   internal static var screenNotificationOptinSubtitle: String { return L10n.tr("Localizable", "screen_notification_optin_subtitle") }
   /// Allow notifications and never miss a message

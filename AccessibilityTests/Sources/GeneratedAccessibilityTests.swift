@@ -423,6 +423,10 @@ extension AccessibilityTests {
         try await performAccessibilityAudit(named: "MultiAccountAnnouncementView_Previews")
     }
 
+    func testMultiAccountLimitScreen() async throws {
+        try await performAccessibilityAudit(named: "MultiAccountLimitScreen_Previews")
+    }
+
     func testNoticeRoomTimelineView() async throws {
         try await performAccessibilityAudit(named: "NoticeRoomTimelineView_Previews")
     }
