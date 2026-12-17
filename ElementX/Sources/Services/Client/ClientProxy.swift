@@ -892,6 +892,9 @@ class ClientProxy: ClientProxyProtocol {
     }
     
     func clearCaches() async -> Result<Void, ClientProxyError> {
+        // A new proxy takes over after this: stop this one's loops, whose stores are closed.
+        photonResyncTask = nil
+        directRouteTask = nil
         do {
             return try await .success(client.clearCaches(syncService: syncService))
         } catch {
