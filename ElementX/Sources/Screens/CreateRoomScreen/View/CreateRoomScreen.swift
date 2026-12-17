@@ -170,6 +170,12 @@ struct CreateRoomScreen: View {
         } header: {
             Text("Room type")
                 .compoundListSectionHeader()
+        } footer: {
+            if context.isInvisible {
+                Label(invisibleChatWarning, icon: \.warning, iconSize: .small, relativeTo: .compound.bodySM)
+                    .foregroundStyle(.compound.textCriticalPrimary)
+                    .compoundListSectionFooter()
+            }
         }
     }
     

@@ -557,6 +557,8 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
             switch error {
             case .invalidInvite:
                 displayError(title: L10n.dialogTitleError, message: L10n.errorInvalidInvite)
+            case _ where state.rooms.first(where: { $0.id == roomID })?.isInvisible == true:
+                displayError(message: invisibleChatFailure(error))
             default:
                 displayError()
             }

@@ -165,7 +165,7 @@ class InviteUsersScreenViewModel: InviteUsersScreenViewModelType, InviteUsersScr
             
             hideLoadingIndicator()
             
-            guard case .failure = result else {
+            guard case .failure(let error) = result else {
                 actionsSubject.send(.dismiss)
                 return
             }
@@ -173,9 +173,7 @@ class InviteUsersScreenViewModel: InviteUsersScreenViewModelType, InviteUsersScr
             // Stay on the screen: an alert shown from a screen that is being dismissed crashes UIKit.
             state.bindings.alertInfo = .init(id: .unknown,
                                              title: L10n.commonUnableToInviteTitle,
-                                             message: roomProxy.isInvisible
-                                                 ? "An invisible chat can only be joined from an app that supports them with the same encryption, such as Element Tachyon."
-                                                 : L10n.commonUnableToInviteMessage)
+                                             message: roomProxy.isInvisible ? invisibleChatFailure(error) : L10n.commonUnableToInviteMessage)
         }
     }
     

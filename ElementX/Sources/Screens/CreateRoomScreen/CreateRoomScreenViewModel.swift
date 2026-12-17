@@ -328,10 +328,10 @@ class CreateRoomScreenViewModel: CreateRoomScreenViewModelType, CreateRoomScreen
             }
             
             actionsSubject.send(.createdRoom(roomProxy, spaceRoomListProxy))
-        case .failure:
+        case .failure(let error):
             state.bindings.alertInfo = AlertInfo(id: .failedCreatingRoom,
                                                  title: L10n.commonError,
-                                                 message: L10n.screenStartChatErrorStartingChat)
+                                                 message: parameters.isInvisible ? invisibleChatFailure(error) : L10n.screenStartChatErrorStartingChat)
         }
     }
     
