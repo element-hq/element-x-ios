@@ -5456,6 +5456,49 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
         }
     }
 
+    //MARK: - photonArrivedDirect
+
+    private let photonArrivedDirectEventIdCallsCountLock = NSLock()
+    private var photonArrivedDirectEventIdUnderlyingCallsCount = 0
+    open var photonArrivedDirectEventIdCallsCount: Int {
+        get { photonArrivedDirectEventIdCallsCountLock.withLock { photonArrivedDirectEventIdUnderlyingCallsCount } }
+        set { photonArrivedDirectEventIdCallsCountLock.withLock { photonArrivedDirectEventIdUnderlyingCallsCount = newValue } }
+    }
+    open var photonArrivedDirectEventIdCalled: Bool {
+        return photonArrivedDirectEventIdCallsCount > 0
+    }
+    private let photonArrivedDirectEventIdReceivedEventIdLock = NSLock()
+    private var photonArrivedDirectEventIdUnderlyingReceivedEventId: String?
+    open var photonArrivedDirectEventIdReceivedEventId: String? {
+        get { photonArrivedDirectEventIdReceivedEventIdLock.withLock { photonArrivedDirectEventIdUnderlyingReceivedEventId } }
+        set { photonArrivedDirectEventIdReceivedEventIdLock.withLock { photonArrivedDirectEventIdUnderlyingReceivedEventId = newValue } }
+    }
+    private let photonArrivedDirectEventIdReceivedInvocationsLock = NSLock()
+    private var photonArrivedDirectEventIdUnderlyingReceivedInvocations: [String] = []
+    open var photonArrivedDirectEventIdReceivedInvocations: [String] {
+        get { photonArrivedDirectEventIdReceivedInvocationsLock.withLock { photonArrivedDirectEventIdUnderlyingReceivedInvocations } }
+        set { photonArrivedDirectEventIdReceivedInvocationsLock.withLock { photonArrivedDirectEventIdUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let photonArrivedDirectEventIdReturnValueLock = NSLock()
+    open var photonArrivedDirectEventIdUnderlyingReturnValue: Bool!
+    open var photonArrivedDirectEventIdReturnValue: Bool! {
+        get { photonArrivedDirectEventIdReturnValueLock.withLock { photonArrivedDirectEventIdUnderlyingReturnValue } }
+        set { photonArrivedDirectEventIdReturnValueLock.withLock { photonArrivedDirectEventIdUnderlyingReturnValue = newValue } }
+    }
+    open var photonArrivedDirectEventIdClosure: ((String) -> Bool)?
+
+    open override func photonArrivedDirect(eventId: String) -> Bool {
+        photonArrivedDirectEventIdCallsCountLock.withLock { photonArrivedDirectEventIdUnderlyingCallsCount += 1 }
+        photonArrivedDirectEventIdReceivedEventId = eventId
+        photonArrivedDirectEventIdReceivedInvocationsLock.withLock { photonArrivedDirectEventIdUnderlyingReceivedInvocations.append(eventId) }
+        if let photonArrivedDirectEventIdClosure = photonArrivedDirectEventIdClosure {
+            return photonArrivedDirectEventIdClosure(eventId)
+        } else {
+            return photonArrivedDirectEventIdReturnValue
+        }
+    }
+
     //MARK: - photonAtprotoPublishIdentity
 
     open var photonAtprotoPublishIdentityThrowableError: Error?
@@ -5829,6 +5872,35 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
             return photonDirectNearbyClosure()
         } else {
             return photonDirectNearbyReturnValue
+        }
+    }
+
+    //MARK: - photonDirectReachable
+
+    private let photonDirectReachableCallsCountLock = NSLock()
+    private var photonDirectReachableUnderlyingCallsCount = 0
+    open var photonDirectReachableCallsCount: Int {
+        get { photonDirectReachableCallsCountLock.withLock { photonDirectReachableUnderlyingCallsCount } }
+        set { photonDirectReachableCallsCountLock.withLock { photonDirectReachableUnderlyingCallsCount = newValue } }
+    }
+    open var photonDirectReachableCalled: Bool {
+        return photonDirectReachableCallsCount > 0
+    }
+
+    private let photonDirectReachableReturnValueLock = NSLock()
+    open var photonDirectReachableUnderlyingReturnValue: [String]!
+    open var photonDirectReachableReturnValue: [String]! {
+        get { photonDirectReachableReturnValueLock.withLock { photonDirectReachableUnderlyingReturnValue } }
+        set { photonDirectReachableReturnValueLock.withLock { photonDirectReachableUnderlyingReturnValue = newValue } }
+    }
+    open var photonDirectReachableClosure: (() -> [String])?
+
+    open override func photonDirectReachable() -> [String] {
+        photonDirectReachableCallsCountLock.withLock { photonDirectReachableUnderlyingCallsCount += 1 }
+        if let photonDirectReachableClosure = photonDirectReachableClosure {
+            return photonDirectReachableClosure()
+        } else {
+            return photonDirectReachableReturnValue
         }
     }
 

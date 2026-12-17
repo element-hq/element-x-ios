@@ -70,7 +70,8 @@ struct LoadableAvatarImage: View {
                         .font(.system(size: max(9, frameSize * 0.3), weight: .bold))
                         .foregroundStyle(.compound.iconAccentPrimary)
                         .padding(.horizontal, 2)
-                        .background(.compound.bgCanvasDefault, in: Capsule())
+                        // No backing on the tiny avatars (read receipts): it would hide the avatar itself.
+                        .background(frameSize >= 24 ? Color.compound.bgCanvasDefault : .clear, in: Capsule())
                         .offset(x: frameSize * 0.15, y: -frameSize * 0.1)
                         .accessibilityLabel("Reachable directly")
                 }
