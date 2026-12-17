@@ -12,6 +12,7 @@ import ElementCall
 import Foundation
 import MatrixRustSDK
 import OrderedCollections
+import os
 
 // swiftlint:disable:next type_body_length
 class ClientProxy: ClientProxyProtocol {
@@ -84,6 +85,7 @@ class ClientProxy: ClientProxyProtocol {
     
     private var loadCachedAvatarURLTask: Task<Void, Never>?
     @CancellableTask private var photonResyncTask: Task<Void, Never>?
+    @CancellableTask private var directRouteTask: Task<Void, Never>?
     private let userProfileSubject: CurrentValueSubject<UserProfile, Never>
     var userProfilePublisher: CurrentValuePublisher<UserProfile, Never> {
         userProfileSubject.asCurrentValuePublisher()
@@ -293,6 +295,20 @@ class ClientProxy: ClientProxyProtocol {
                     MXLog.warning("Invisible chats resync failed: \(error)")
                 }
                 try? await Task.sleep(for: .seconds(60))
+            }
+        }
+        
+        // Who answers directly (iroh) right now, and which events came that way, for the UI to mark.
+        DirectRoute.arrived.withLock { $0 = { [client] in client.photonArrivedDirect(eventId: $0) } }
+        directRouteTask = Task { [client] in
+            while !Task.isCancelled {
+                let reachable = Set(client.photonDirectReachable())
+                await MainActor.run {
+                    if DirectRoute.shared.reachable != reachable {
+                        DirectRoute.shared.reachable = reachable
+                    }
+                }
+                try? await Task.sleep(for: .seconds(5))
             }
         }
         
@@ -1658,5 +1674,22 @@ private extension ClientProxyPresence {
         case .offline:
             .offline
         }
+    }
+}
+
+/// What the direct (iroh) route knows, for the timeline and avatars to show.
+// ponytail: globals fed by the one live ClientProxy; thread them through the view models if two accounts are ever live at once.
+@MainActor @Observable final class DirectRoute {
+    static let shared = DirectRoute()
+    
+    /// The users a device of whom answered or sent directly in the last few minutes.
+    var reachable: Set<String> = []
+    
+    nonisolated static let arrived = OSAllocatedUnfairLock<(@Sendable (String) -> Bool)?>(initialState: nil)
+    
+    /// Whether the event first reached this device directly, not by the server (forgotten at a restart).
+    nonisolated static func arrivedDirect(_ eventID: String?) -> Bool {
+        guard let eventID, let arrived = arrived.withLock({ $0 }) else { return false }
+        return arrived(eventID)
     }
 }

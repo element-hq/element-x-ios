@@ -64,6 +64,17 @@ struct LoadableAvatarImage: View {
             }
             .avatarShape(shape, scaledSize: _frameSize)
             .allowedDynamicRange(.standard) // Prevent loaded avatars from triggering HDR display.
+            .overlay(alignment: .topTrailing) {
+                if DirectRoute.shared.reachable.contains(contentID) {
+                    Text(verbatim: "→")
+                        .font(.system(size: max(9, frameSize * 0.3), weight: .bold))
+                        .foregroundStyle(.compound.iconAccentPrimary)
+                        .padding(.horizontal, 2)
+                        .background(.compound.bgCanvasDefault, in: Capsule())
+                        .offset(x: frameSize * 0.15, y: -frameSize * 0.1)
+                        .accessibilityLabel("Reachable directly")
+                }
+            }
             .environment(\.shouldAutomaticallyLoadImages, true) // We always load avatars.
     }
     

@@ -101,6 +101,9 @@ nonisolated extension EventBasedTimelineItemProtocol {
         if properties.isEdited {
             start = "\(L10n.commonEditedSuffix) "
         }
+        if DirectRoute.arrivedDirect(id.eventID) {
+            start = "→" + start
+        }
         return start + timestamp.formattedTime()
     }
     
