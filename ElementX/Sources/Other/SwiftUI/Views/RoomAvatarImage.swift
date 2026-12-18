@@ -9,7 +9,7 @@
 import SwiftUI
 
 /// Information about a room avatar such as it's URL or the heroes to use as a fallback.
-enum RoomAvatar: Equatable {
+enum RoomAvatar: Hashable {
     /// An avatar generated from a Room's details.
     case room(id: String, name: String?, avatarURL: URL?)
     /// An avatar generated from a collection of room heroes.

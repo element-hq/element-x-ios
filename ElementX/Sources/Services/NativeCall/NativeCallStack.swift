@@ -7,7 +7,7 @@
 
 import Combine
 import ElementCall
-import Foundation
+import SwiftUI
 
 /// The call package's stack for one logged-in session, turning what the call does into the
 /// navigation the host owes it.
@@ -97,10 +97,12 @@ final class NativeCallStack {
         // Starting rings the room; joining one already running happens quietly.
         // Always an intent, never nil: the Join buttons already pass the running call's own
         // intent, which is what the package would fall back to. CallKit's answer screen is our
-        // pre-call screen, so a call answered there joins without the lobby.
+        // pre-call screen, so a call answered there joins without the lobby. Neither is there one
+        // in the car, where nobody can tap the phone to join.
+        let isCarPlayConnected = UIApplication.shared.connectedScenes.contains { $0.session.role == .carTemplateApplication }
         let callData = ElementCallData(intent: isVoiceCall ? .audio : .video,
                                        isStartingCall: !roomProxy.infoPublisher.value.hasRoomCall,
-                                       skipsLobby: answeredFromCallKit)
+                                       skipsLobby: answeredFromCallKit || isCarPlayConnected)
         system.answeredFromCallKit = answeredFromCallKit
         controller.startCall(callData, room: NativeCallRoomContext(roomProxy: roomProxy))
         actionsSubject.send(.present)

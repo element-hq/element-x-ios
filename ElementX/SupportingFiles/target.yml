@@ -64,7 +64,16 @@ targets:
           }
         ]
         UIApplicationSceneManifest: {
-          UIApplicationSupportsMultipleScenes: true
+          UIApplicationSupportsMultipleScenes: true,
+          UISceneConfigurations: {
+            CPTemplateApplicationSceneSessionRoleApplication: [
+              {
+                UISceneClassName: CPTemplateApplicationScene,
+                UISceneConfigurationName: CarPlay,
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).CarPlaySceneDelegate
+              }
+            ]
+          }
         }
         UISupportedInterfaceOrientations: [
           UIInterfaceOrientationPortrait,
@@ -86,12 +95,14 @@ targets:
           INSendMessageIntent,
           INStartCallIntent,
         ]
+        INIntentsSupported: [INSendMessageIntent, INSearchForMessagesIntent, INSetMessageAttributeIntent, INStartCallIntent]
         NSCameraUsageDescription: To take pictures or videos and send them as a message $(APP_DISPLAY_NAME) needs access to the camera.
         NSMicrophoneUsageDescription: To record and send messages with audio, $(APP_DISPLAY_NAME) needs to access the microphone.
         NSPhotoLibraryAddUsageDescription: This lets you save images and videos to your photo library.
         NSLocationWhenInUseUsageDescription: Grant location access so that $(APP_DISPLAY_NAME) can share your location.
         NSLocationAlwaysAndWhenInUseUsageDescription: To share your live location, $(APP_DISPLAY_NAME) needs location access when the app is in the background.
         NSFaceIDUsageDescription: Face ID is used to access your app.
+        NSSiriUsageDescription: Siri can send messages to your rooms with $(APP_DISPLAY_NAME).
         UIBackgroundModes: [
           audio,
           fetch,
@@ -130,6 +141,8 @@ targets:
         - applinks:matrix.to
         # - applinks:localhost?mode=developer # developer mode only works with https (but self-signed is fine).
         - webcredentials:*.element.io
+        com.apple.developer.carplay-communication: true
+        com.apple.developer.siri: true
         com.apple.developer.usernotifications.communication: true
         com.apple.security.app-sandbox: true
         com.apple.security.application-groups:

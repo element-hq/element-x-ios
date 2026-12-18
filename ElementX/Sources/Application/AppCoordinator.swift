@@ -141,11 +141,17 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
                                                 userSessionMigrator: UserSessionMigrator(newVersion: currentVersion, oldAppVersion: previousVersion, appSettings: appSettings),
                                                 signposter: analyticsService.signpost)
         
+        CarPlaySceneDelegate.userSessionManager = userSessionManager
+        CarPlaySceneDelegate.appSettings = appSettings
+        
         let appLockService = AppLockService(keychainController: keychainController, appSettings: appSettings)
         let appLockNavigationCoordinator = NavigationRootCoordinator()
         appLockFlowCoordinator = AppLockFlowCoordinator(appLockService: appLockService,
                                                         navigationCoordinator: appLockNavigationCoordinator,
                                                         appSettings: appSettings)
+        
+        appDelegate.messagingIntentHandler = MessagingIntentHandler(userSessionManager: userSessionManager, appLockService: appLockService)
+        appDelegate.callIntentHandler = CallIntentHandler(userSessionManager: userSessionManager, appSettings: appSettings)
         
         bugReportService = BugReportService(applicationID: appSettings.bugReportApplicationID,
                                             sdkGitSHA: sdkGitSha(),
