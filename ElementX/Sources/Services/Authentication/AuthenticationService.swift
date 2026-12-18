@@ -32,6 +32,10 @@ class AuthenticationService: AuthenticationServiceProtocol {
     
     private(set) var flow: AuthenticationFlow
     
+    var canAddAccount: Bool {
+        userSessionManager.userIDs.count < appSettings.multiAccountEffectiveUserSessionLimit
+    }
+    
     let classicAppAccount: ClassicAppAccount?
     
     init(userSessionManager: UserSessionManagerProtocol,

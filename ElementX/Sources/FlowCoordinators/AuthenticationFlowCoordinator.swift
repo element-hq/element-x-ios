@@ -30,8 +30,10 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
         /// The state machine hasn't started.
         case initial
         
-        /// The initial screen shown when you first launch the app.
+        /// The initial screen shown when you first launch the app or add another account.
         case startScreen
+        /// The screen shown when adding an account would exceed the multi-account limit.
+        case multiAccountLimitScreen
         
         /// The screen used for the whole QR Code flow.
         case qrCodeLoginScreen
@@ -53,7 +55,7 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
     
     enum Event: EventType {
         /// The flow is being started.
-        case start
+        case start(canAddAccount: Bool)
         
         /// Modify the flow using the provisioning parameters in the `userInfo`.
         case applyProvisioningParameters
@@ -125,7 +127,11 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
     }
     
     func start(animated: Bool) {
-        stateMachine.tryEvent(.start)
+        if isAddingAccount, !authenticationService.canAddAccount {
+            stateMachine.tryEvent(.start(canAddAccount: false))
+        } else {
+            stateMachine.tryEvent(.start(canAddAccount: true))
+        }
     }
     
     func handleAppRoute(_ appRoute: AppRoute, animated: Bool) {
@@ -133,6 +139,10 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
         
         switch appRoute {
         case .accountProvisioningLink(let provisioningParameters):
+            guard stateMachine.state != .multiAccountLimitScreen else {
+                MXLog.info("Ignoring provisioning link, the multi-account limit has been reached.")
+                return
+            }
             guard appSettings.allowOtherAccountProviders else {
                 MXLog.error("Provisioning links not allowed, ignoring.")
                 return
@@ -152,7 +162,7 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
         oAuthPresenter?.cancel() // Handle ongoing OAuth authentication first.
         
         switch stateMachine.state {
-        case .initial, .startScreen:
+        case .initial, .startScreen, .multiAccountLimitScreen:
             break
         case .qrCodeLoginScreen:
             navigationStackCoordinator.setSheetCoordinator(nil)
@@ -182,8 +192,12 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
     // MARK: - Setup
     
     private func configureStateMachine() {
-        stateMachine.addRoutes(event: .start, transitions: [.initial => .startScreen]) { [weak self] _ in
+        stateMachine.addRoutes(event: .start(canAddAccount: true), transitions: [.initial => .startScreen]) { [weak self] _ in
             self?.showStartScreen()
+        }
+        
+        stateMachine.addRoutes(event: .start(canAddAccount: false), transitions: [.initial => .multiAccountLimitScreen]) { [weak self] _ in
+            self?.showMultiAccountLimitScreen()
         }
         
         stateMachine.addRoutes(event: .applyProvisioningParameters, transitions: [.initial => .startScreen,
@@ -241,7 +255,8 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
             self?.userHasSignedIn(userSession: userSession)
         }
         
-        stateMachine.addRoutes(event: .cancelledAddingAccount, transitions: [.startScreen => .complete]) { [weak self] _ in
+        stateMachine.addRoutes(event: .cancelledAddingAccount, transitions: [.startScreen => .complete,
+                                                                             .multiAccountLimitScreen => .complete]) { [weak self] _ in
             self?.actionsSubject.send(.cancelAddingAccount)
         }
         
@@ -303,6 +318,22 @@ class AuthenticationFlowCoordinator: FlowCoordinatorProtocol {
                     stateMachine.tryEvent(.reportProblem)
                 case .developerOptions:
                     stateMachine.tryEvent(.developerOptions)
+                }
+            }
+            .store(in: &cancellables)
+        
+        navigationStackCoordinator.setRootCoordinator(coordinator)
+    }
+    
+    private func showMultiAccountLimitScreen() {
+        let parameters = MultiAccountLimitScreenCoordinatorParameters(userSessionLimit: appSettings.multiAccountEffectiveUserSessionLimit)
+        let coordinator = MultiAccountLimitScreenCoordinator(parameters: parameters)
+        
+        coordinator.actionsPublisher
+            .sink { [weak self] action in
+                switch action {
+                case .done:
+                    self?.stateMachine.tryEvent(.cancelledAddingAccount)
                 }
             }
             .store(in: &cancellables)

@@ -48,7 +48,7 @@ settings:
   ENABLE_BITCODE: false
   APP_NAME: ElementX
   KEYCHAIN_ACCESS_GROUP_IDENTIFIER: "$(DEVELOPMENT_TEAM).$(BASE_BUNDLE_IDENTIFIER)"
-  MARKETING_VERSION: 26.12.2
+  MARKETING_VERSION: 26.12.4
   CURRENT_PROJECT_VERSION: 1
   SUPPORTS_MACCATALYST: false
   ARCHS: arm64
@@ -77,7 +77,7 @@ packages:
     exactVersion: 0.39.0
   EmbeddedElementCall:
     url: https://github.com/element-hq/element-call-swift
-    exactVersion: 0.30.1
+    exactVersion: 0.30.2
   ElementCall:
     url: https://github.com/element-hq/element-call-ios
     exactVersion: 0.3.1

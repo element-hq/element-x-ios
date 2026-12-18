@@ -65,6 +65,20 @@ class RootFlowCoordinatorUITests: XCTestCase {
                       "Cancelling adding an account should return to the settings screen.")
     }
     
+    func testMultiAccountLimit() {
+        let app = Application.launch(.rootFlowMultiAccountLimit)
+        
+        let doneButton = app.buttons[A11yIdentifiers.multiAccountLimitScreen.done]
+        XCTAssertTrue(doneButton.waitForExistence(timeout: 5.0),
+                      "Adding an account over the limit should show the multi-account limit screen.")
+        XCTAssertFalse(app.buttons[A11yIdentifiers.authenticationStartScreen.signIn].exists)
+        doneButton.tap()
+        
+        XCTAssertTrue(app.staticTexts["@mock:client.com"].waitForExistence(timeout: 5.0),
+                      "Dismissing the multi-account limit screen should return to the settings screen.")
+        XCTAssertFalse(doneButton.exists)
+    }
+    
     func testSwitchAccount() {
         let app = Application.launch(.rootFlowSignedIn)
         
@@ -177,7 +191,9 @@ class RootFlowCoordinatorUITests: XCTestCase {
         XCTAssertTrue(app.buttons[A11yIdentifiers.roomScreen.name].waitForExistence(timeout: 5.0), "Continuing should open the permalink's room.")
         XCTAssertFalse(continueButton.exists, "Opening the permalink should close the account selection.")
         
-        app.navigationBars.buttons["Chats"].firstMatch.tap(.center)
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            app.navigationBars.buttons["Chats"].firstMatch.tap(.center)
+        }
         let userAvatar = app.buttons[A11yIdentifiers.homeScreen.userAvatar]
         XCTAssertTrue(userAvatar.waitForExistence(timeout: 5.0))
         userAvatar.tap(.center)

@@ -18,6 +18,8 @@ final class NotificationService: NotificationServiceProtocol {
     
     /// Unknown until the app registers with APNs for remote notifications.
     private var registrationParameters: RegistrationParameters?
+    /// The account's joined rooms as last saved to its settings, so they're only read back once.
+    private var joinedRoomIDs: Set<String>
     private var cancellables = Set<AnyCancellable>()
     
     private let actionsSubject = PassthroughSubject<NotificationServiceAction, Never>()
@@ -42,6 +44,7 @@ final class NotificationService: NotificationServiceProtocol {
         self.clientProxy = clientProxy
         self.userSettings = userSettings
         badgeCountSubject = .init(Int(clientProxy.totalUnreadNotifications))
+        joinedRoomIDs = userSettings.account.nseJoinedRoomIDsSnapshot
         
         setupSubscriptions()
     }
@@ -99,9 +102,15 @@ final class NotificationService: NotificationServiceProtocol {
             for await roomSummaries in roomListPublisher.values {
                 guard let self else { return }
                 
+                // The summaries are published after the list reports that it has loaded, so an empty list is only real for an account without rooms.
+                if roomSummaries.isEmpty, clientProxy.staticRoomSummaryProvider.statePublisher.value.totalNumberOfRooms != 0 {
+                    continue
+                }
+                
                 // Sent even when unchanged as the extension may have moved the app badge since.
                 badgeCountSubject.send(Int(clientProxy.totalUnreadNotifications))
                 removeDeliveredNotificationsForFullyReadRooms(roomSummaries)
+                updateJoinedRoomIDs(with: roomSummaries)
             }
         }
         .store(in: &cancellables)
@@ -113,6 +122,15 @@ final class NotificationService: NotificationServiceProtocol {
                 self?.enableNotificationsChanged(to: isEnabled)
             }
             .store(in: &cancellables)
+    }
+    
+    /// Saves the rooms the account has joined for the notification extension, which only loads the room a notification is for.
+    private func updateJoinedRoomIDs(with roomSummaries: [RoomSummary]) {
+        let updatedRoomIDs = Set(roomSummaries.filter(\.isJoined).map(\.id))
+        guard updatedRoomIDs != joinedRoomIDs else { return }
+        
+        joinedRoomIDs = updatedRoomIDs
+        userSettings.account.nseJoinedRoomIDsSnapshot = updatedRoomIDs
     }
     
     private func enableNotificationsChanged(to isEnabled: Bool) {

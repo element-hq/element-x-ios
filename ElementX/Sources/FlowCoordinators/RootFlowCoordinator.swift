@@ -132,10 +132,6 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
     
     private var cancellables = Set<AnyCancellable>()
     
-    private var canAddAccount: Bool {
-        appSettings.multiAccountEnabled && userSessionManager.userIDs.count < appSettings.multiAccountUserSessionLimit
-    }
-    
     private let actionsSubject: PassthroughSubject<RootFlowCoordinatorAction, Never> = .init()
     var actionsPublisher: AnyPublisher<RootFlowCoordinatorAction, Never> {
         actionsSubject.eraseToAnyPublisher()
@@ -204,10 +200,6 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 guard let userIDToShow, userIDToShow != activeUserID else { return } // The account is already shown.
                 handleInactiveUserSessionRoute(.roomList, userID: userIDToShow, awaitsRoom: false, animated: animated)
             case .userSessionFlow:
-                guard canAddAccount else {
-                    MXLog.info("Ignoring account provisioning link, adding another account isn't allowed.")
-                    return
-                }
                 pendingAppRouteService.store(appRoute, userID: nil, awaitsRoom: false) // Replayed by the add account flow.
                 stateMachine.tryEvent(.startAuthentication(isAddingAccount: true))
             case .clearingCache, .loggingOut:
@@ -688,10 +680,6 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
                 
                 switch action {
                 case .addAccount:
-                    guard canAddAccount else {
-                        MXLog.error("Adding another account isn't allowed.")
-                        return
-                    }
                     stateMachine.tryEvent(.startAuthentication(isAddingAccount: true))
                 case .switchAccount(let userID, let animated):
                     userSessionManager.selectAccount(userID: userID, animated: animated)
@@ -720,13 +708,9 @@ class RootFlowCoordinator: FlowCoordinatorProtocol {
             handleUserSessionRoute(appRoute, userID: nil, awaitsRoom: false, animated: false)
         } else if let pending = pendingAppRouteService.takeRoute() {
             if pending.appRoute.isAuthenticationRoute {
-                if canAddAccount {
-                    // Replayed by the add account flow.
-                    pendingAppRouteService.store(pending.appRoute, userID: pending.userID, awaitsRoom: pending.awaitsRoom)
-                    stateMachine.tryEvent(.startAuthentication(isAddingAccount: true))
-                } else {
-                    MXLog.info("Ignoring account provisioning link, adding another account isn't allowed.")
-                }
+                // Replayed by the add account flow.
+                pendingAppRouteService.store(pending.appRoute, userID: pending.userID, awaitsRoom: pending.awaitsRoom)
+                stateMachine.tryEvent(.startAuthentication(isAddingAccount: true))
             } else {
                 handleUserSessionRoute(pending.appRoute, userID: pending.userID, awaitsRoom: pending.awaitsRoom, animated: false)
             }

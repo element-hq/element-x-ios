@@ -235,6 +235,10 @@ final nonisolated class AppSettings: @unchecked Sendable {
     
     /// The maximum number of simultaneous user sessions that the app allows.
     let multiAccountUserSessionLimit = 5
+    /// The ``multiAccountUserSessionLimit``, or 1 when the ``multiAccountEnabled`` feature flag is off.
+    var multiAccountEffectiveUserSessionLimit: Int {
+        multiAccountEnabled ? multiAccountUserSessionLimit : 1
+    }
     
     // MARK: - Notifications
     

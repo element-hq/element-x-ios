@@ -13,23 +13,13 @@ import Testing
 import UserNotifications
 
 nonisolated struct NotificationContentBuilderTests {
-    var notificationContentBuilder: NotificationContentBuilder
-    var mediaProvider: MediaProviderMock
-    var notificationContent: UNMutableNotificationContent
+    var notificationContentBuilder: NotificationContentBuilder!
+    let mediaProvider = MediaProviderMock(.init())
+    var notificationContent = UNMutableNotificationContent()
     
-    init() async {
-        notificationContent = .init()
-        let stringBuilder = RoomMessageEventStringBuilder(attributedStringBuilder: AttributedStringBuilder(mentionBuilder: PlainMentionBuilder(),
-                                                                                                           permalinkBuilder: .mock,
-                                                                                                           rendersEmoticonsAsImages: false),
-                                                          style: .plain)
-        mediaProvider = MediaProviderMock(.init())
-        notificationContentBuilder = await NotificationContentBuilder(messageEventStringBuilder: stringBuilder,
-                                                                      userSession: NSEUserSessionMock(.init()))
-    }
-    
-    @Test
+    @Test("A message in a DM shows its sender and body, and plays a sound when noisy")
     mutating func dmMessageNotification() async {
+        await setupBuilder()
         let notificationItem = NotificationItemProxyMock(.init(roomID: "!test:matrix.org",
                                                                receiverID: "@bob:matrix.org",
                                                                senderDisplayName: "Alice",
@@ -55,8 +45,9 @@ nonisolated struct NotificationContentBuilderTests {
         #expect(notificationContent.attachments == [])
     }
     
-    @Test
+    @Test("A mention in a DM is called out with the sender's name")
     mutating func dmMessageNotificationWithMention() async {
+        await setupBuilder()
         let notificationItem = NotificationItemProxyMock(.init(roomID: "!test:matrix.org",
                                                                receiverID: "@bob:matrix.org",
                                                                senderDisplayName: "Alice",
@@ -84,8 +75,9 @@ nonisolated struct NotificationContentBuilderTests {
         #expect(notificationContent.attachments == [])
     }
     
-    @Test
+    @Test("A threaded message in a DM is grouped by its thread")
     mutating func dmMessageNotificationWithThread() async {
+        await setupBuilder()
         let notificationItem = NotificationItemProxyMock(.init(roomID: "!test:matrix.org",
                                                                receiverID: "@bob:matrix.org",
                                                                senderDisplayName: "Alice",
@@ -113,8 +105,9 @@ nonisolated struct NotificationContentBuilderTests {
         #expect(notificationContent.attachments == [])
     }
     
-    @Test
+    @Test("A threaded mention in a DM is grouped by its thread and called out with the sender's name")
     mutating func dmMessageNotificationWithThreadAndMention() async {
+        await setupBuilder()
         let notificationItem = NotificationItemProxyMock(.init(roomID: "!test:matrix.org",
                                                                receiverID: "@bob:matrix.org",
                                                                senderDisplayName: "Alice",
@@ -142,8 +135,9 @@ nonisolated struct NotificationContentBuilderTests {
         #expect(notificationContent.attachments == [])
     }
     
-    @Test
+    @Test("A message in a room shows the room's name and is silent when not noisy")
     mutating func roomMessageNotification() async {
+        await setupBuilder()
         let notificationItem = NotificationItemProxyMock(.init(roomID: "!testroom:matrix.org",
                                                                receiverID: "@bob:matrix.org",
                                                                senderDisplayName: "Alice",
@@ -169,8 +163,9 @@ nonisolated struct NotificationContentBuilderTests {
         #expect(notificationContent.attachments == [])
     }
     
-    @Test
+    @Test("A mention in a room is called out with the sender's name")
     mutating func roomMessageNotificationWithMention() async {
+        await setupBuilder()
         let notificationItem = NotificationItemProxyMock(.init(roomID: "!testroom:matrix.org",
                                                                receiverID: "@bob:matrix.org",
                                                                senderDisplayName: "Alice",
@@ -196,8 +191,9 @@ nonisolated struct NotificationContentBuilderTests {
         #expect(notificationContent.attachments == [])
     }
     
-    @Test
+    @Test("A threaded message in a room is grouped by its thread and names the room")
     mutating func roomMessageNotificationWithThread() async {
+        await setupBuilder()
         let notificationItem = NotificationItemProxyMock(.init(roomID: "!testroom:matrix.org",
                                                                receiverID: "@bob:matrix.org",
                                                                senderDisplayName: "Alice",
@@ -223,8 +219,9 @@ nonisolated struct NotificationContentBuilderTests {
         #expect(notificationContent.attachments == [])
     }
     
-    @Test
+    @Test("Starting a live location share is shown as a message from its sender")
     mutating func liveLocationStartNotification() async {
+        await setupBuilder()
         let event = TimelineEventSDKMock()
         event.eventIdReturnValue = UUID().uuidString
         event.timestampReturnValue = 0
@@ -251,8 +248,9 @@ nonisolated struct NotificationContentBuilderTests {
         #expect(notificationContent.sound != nil)
     }
     
-    @Test
+    @Test("Other state events fall back to the generic notification body")
     mutating func otherStateEventNotification() async {
+        await setupBuilder()
         let event = TimelineEventSDKMock()
         event.eventIdReturnValue = UUID().uuidString
         event.timestampReturnValue = 0
@@ -275,8 +273,9 @@ nonisolated struct NotificationContentBuilderTests {
         #expect(notificationContent.body == L10n.notification)
     }
     
-    @Test
+    @Test("A threaded mention in a room is grouped by its thread and called out with the sender's name")
     mutating func roomMessageNotificationWithThreadAndMention() async {
+        await setupBuilder()
         let notificationItem = NotificationItemProxyMock(.init(roomID: "!testroom:matrix.org",
                                                                receiverID: "@bob:matrix.org",
                                                                senderDisplayName: "Alice",
@@ -299,5 +298,51 @@ nonisolated struct NotificationContentBuilderTests {
         #expect(notificationContent.sound != nil)
         #expect(notificationContent.threadIdentifier == "bob:matrix.org!testroom:matrix.orgthread123")
         #expect(notificationContent.attachments == [])
+    }
+    
+    @Test("A message in a room that other accounts have joined starts with the receiver's ID")
+    mutating func messageInRoomJoinedByOtherAccounts() async {
+        await setupBuilder(isRoomJoinedByOtherAccounts: true)
+        let notificationItem = NotificationItemProxyMock(.init(roomID: "!testroom:matrix.org",
+                                                               receiverID: "@bob:matrix.org",
+                                                               senderDisplayName: "Alice",
+                                                               roomDisplayName: "General",
+                                                               roomJoinedMembers: 5))
+        
+        await notificationContentBuilder.process(notificationContent: &notificationContent,
+                                                 notificationItem: notificationItem,
+                                                 mediaProvider: mediaProvider)
+        
+        #expect(notificationContent.body == "(@bob:matrix.org)\nHello world!")
+    }
+    
+    @Test("An invite to a room that other accounts have joined doesn't show the receiver's ID")
+    mutating func inviteToRoomJoinedByOtherAccounts() async {
+        await setupBuilder(isRoomJoinedByOtherAccounts: true)
+        let notificationItem = NotificationItemProxyMock(.init(event: .invite(sender: "@alice:matrix.org"),
+                                                               roomID: "!test:matrix.org",
+                                                               receiverID: "@bob:matrix.org",
+                                                               senderDisplayName: "Alice",
+                                                               roomDisplayName: "Alice",
+                                                               roomJoinedMembers: 2,
+                                                               isRoomDirect: true))
+        
+        await notificationContentBuilder.process(notificationContent: &notificationContent,
+                                                 notificationItem: notificationItem,
+                                                 mediaProvider: mediaProvider)
+        
+        #expect(notificationContent.body == L10n.notificationInviteBody)
+    }
+    
+    // MARK: - Helpers
+    
+    private mutating func setupBuilder(isRoomJoinedByOtherAccounts: Bool = false) async {
+        let stringBuilder = RoomMessageEventStringBuilder(attributedStringBuilder: AttributedStringBuilder(mentionBuilder: PlainMentionBuilder(),
+                                                                                                           permalinkBuilder: .mock,
+                                                                                                           rendersEmoticonsAsImages: false),
+                                                          style: .plain)
+        notificationContentBuilder = await NotificationContentBuilder(messageEventStringBuilder: stringBuilder,
+                                                                      userSession: NSEUserSessionMock(.init()),
+                                                                      isRoomJoinedByOtherAccounts: isRoomJoinedByOtherAccounts)
     }
 }
