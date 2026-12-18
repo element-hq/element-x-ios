@@ -188,7 +188,7 @@ struct TimelineItemBubbledStylerView<Content: View>: View {
                     if let replyDetails = timelineItem.properties.replyDetails,
                        context.viewState.timelineKind != .pinned,
                        !isMessageSelectionActive {
-                        Button(L10n.a11yGoToRepliedMessage) {
+                        Button(L10n.a11yGoToOriginalMessage) {
                             context.send(viewAction: .focusOnEventID(replyDetails.eventID))
                         }
                     }
