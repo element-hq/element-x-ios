@@ -12,6 +12,7 @@ struct CompletionSuggestionView: View {
     let mediaProvider: MediaProviderProtocol?
     let items: [SuggestionItem]
     var showBackgroundShadow = true
+    var highlightedItemID: String?
     let onTap: (SuggestionItem) -> Void
     
     private enum Constants {
@@ -49,14 +50,21 @@ struct CompletionSuggestionView: View {
     }
     
     private func list() -> some View {
-        List(items) { item in
-            Button {
-                onTap(item)
-            } label: {
-                MentionSuggestionItemView(mediaProvider: mediaProvider, item: item)
+        ScrollViewReader { proxy in
+            List(items) { item in
+                Button {
+                    onTap(item)
+                } label: {
+                    MentionSuggestionItemView(mediaProvider: mediaProvider, item: item)
+                }
+                .modifier(ListItemPaddingModifier(isFirst: items.first?.id == item.id))
+                .listRowInsets(.init(top: 0, leading: Constants.leadingPadding, bottom: 0, trailing: 0))
+                .listRowBackground(item.id == highlightedItemID ? Color.compound.bgSubtleSecondary : nil)
             }
-            .modifier(ListItemPaddingModifier(isFirst: items.first?.id == item.id))
-            .listRowInsets(.init(top: 0, leading: Constants.leadingPadding, bottom: 0, trailing: 0))
+            .onChange(of: highlightedItemID) { _, id in
+                guard let id else { return }
+                proxy.scrollTo(id)
+            }
         }
         .listStyle(PlainListStyle())
         .frame(height: contentHeightForRowCount(min(CGFloat(items.count), Constants.maxVisibleRows)))

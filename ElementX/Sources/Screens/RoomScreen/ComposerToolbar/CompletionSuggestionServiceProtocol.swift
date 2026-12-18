@@ -14,6 +14,7 @@ struct SuggestionTrigger: Equatable {
     enum SuggestionType: Equatable {
         case user
         case room
+        case emoji
     }
     
     let type: SuggestionType
@@ -26,6 +27,8 @@ struct SuggestionItem: Identifiable, Equatable {
         case user(User)
         case allUsers(RoomAvatar)
         case room(Room)
+        case emoji(Emoji)
+        case emoticon(ImagePack.Image)
     }
     
     struct User: Equatable {
@@ -42,6 +45,11 @@ struct SuggestionItem: Identifiable, Equatable {
         let avatar: RoomAvatar
     }
     
+    struct Emoji: Equatable {
+        let unicode: String
+        let shortcode: String
+    }
+    
     let suggestionType: SuggestionType
     let range: NSRange
     let rawSuggestionText: String
@@ -54,6 +62,10 @@ struct SuggestionItem: Identifiable, Equatable {
             PillUtilities.atRoom
         case .room(let room):
             room.id
+        case .emoji(let emoji):
+            emoji.unicode
+        case .emoticon(let emoticon):
+            "\(emoticon.shortcode)-\(String(describing: emoticon.mediaSource.url))"
         }
     }
     
@@ -65,6 +77,10 @@ struct SuggestionItem: Identifiable, Equatable {
             user.displayName ?? user.id
         case .room(let room):
             room.name
+        case .emoji(let emoji):
+            ":\(emoji.shortcode):"
+        case .emoticon(let emoticon):
+            ":\(emoticon.shortcode):"
         }
     }
     
@@ -72,7 +88,7 @@ struct SuggestionItem: Identifiable, Equatable {
         switch suggestionType {
         case .user(let user):
             user.status.displayed?.emoji
-        case .allUsers, .room:
+        case .allUsers, .room, .emoji, .emoticon:
             nil
         }
     }
@@ -85,6 +101,8 @@ struct SuggestionItem: Identifiable, Equatable {
             user.displayName == nil ? nil : user.id
         case .room(let room):
             room.canonicalAlias
+        case .emoji, .emoticon:
+            nil
         }
     }
 }

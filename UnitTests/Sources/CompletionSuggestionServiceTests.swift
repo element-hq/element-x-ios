@@ -7,6 +7,8 @@
 //
 
 @testable import ElementX
+import Foundation
+import MatrixRustSDK
 import Testing
 
 @MainActor
@@ -20,7 +22,9 @@ struct CompletionSuggestionServiceTests {
         let roomProxyMock = JoinedRoomProxyMock(.init(id: "roomID", name: "test", members: members))
         let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
         let service = CompletionSuggestionService(roomProxy: roomProxyMock,
-                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: nil)
         
         var deferred = deferFulfillment(service.suggestionsPublisher) { suggestions in
             suggestions == []
@@ -64,7 +68,9 @@ struct CompletionSuggestionServiceTests {
         
         let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
         let service = CompletionSuggestionService(roomProxy: roomProxyMock,
-                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: nil)
         
         var deferred = deferFulfillment(service.suggestionsPublisher) { suggestions in
             suggestions == []
@@ -96,7 +102,9 @@ struct CompletionSuggestionServiceTests {
                                                       powerLevelsConfiguration: .init(canUserTriggerRoomNotification: true)))
         let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
         let service = CompletionSuggestionService(roomProxy: roomProxyMock,
-                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: nil)
         
         var deferred = deferFulfillment(service.suggestionsPublisher) { suggestions in
             suggestions == []
@@ -129,7 +137,9 @@ struct CompletionSuggestionServiceTests {
         let roomProxyMock = JoinedRoomProxyMock(.init(name: "test", members: members))
         let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
         let service = CompletionSuggestionService(roomProxy: roomProxyMock,
-                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: nil)
         
         var deferred = deferFulfillment(service.suggestionsPublisher) { suggestions in
             suggestions == [.init(suggestionType: .user(.init(id: alice.userID, displayName: alice.displayName, avatarURL: alice.avatarURL)), range: .init(location: 0, length: 3), rawSuggestionText: "al")]
@@ -158,7 +168,9 @@ struct CompletionSuggestionServiceTests {
         let roomProxyMock = JoinedRoomProxyMock(.init(name: "test", members: members))
         let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
         let service = CompletionSuggestionService(roomProxy: roomProxyMock,
-                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: nil)
         
         var deffered = deferFulfillment(service.suggestionsPublisher) { suggestions in
             suggestions == [.init(suggestionType: .user(.init(id: alice.userID, displayName: alice.displayName, avatarURL: alice.avatarURL)), range: .init(location: 0, length: 3), rawSuggestionText: "al")]
@@ -189,7 +201,9 @@ struct CompletionSuggestionServiceTests {
         let roomProxyMock = JoinedRoomProxyMock(.init(id: "roomID", name: "test", members: members))
         let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
         let service = CompletionSuggestionService(roomProxy: roomProxyMock,
-                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: nil)
         
         var deferred = deferFulfillment(service.suggestionsPublisher) { suggestions in
             suggestions == []
@@ -263,7 +277,9 @@ struct CompletionSuggestionServiceTests {
         let roomProxyMock = JoinedRoomProxyMock(.init(id: "roomID", name: "test", members: members))
         let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
         let service = CompletionSuggestionService(roomProxy: roomProxyMock,
-                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: nil)
         
         var deferred = deferFulfillment(service.suggestionsPublisher) { suggestions in
             suggestions == [.init(suggestionType: .room(.init(id: "6",
@@ -313,7 +329,9 @@ struct CompletionSuggestionServiceTests {
         let roomProxyMock = JoinedRoomProxyMock(.init(id: "roomID", name: "test", members: members))
         let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
         let service = CompletionSuggestionService(roomProxy: roomProxyMock,
-                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: nil)
         
         var deffered = deferFulfillment(service.suggestionsPublisher) { suggestions in
             suggestions == [.init(suggestionType: .room(.init(id: "6",
@@ -366,7 +384,9 @@ struct CompletionSuggestionServiceTests {
         let roomProxyMock = JoinedRoomProxyMock(.init(id: "roomID", name: "test", members: members))
         let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
         let service = CompletionSuggestionService(roomProxy: roomProxyMock,
-                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: nil)
         
         var deffered = deferFulfillment(service.suggestionsPublisher) { suggestions in
             suggestions == [.init(suggestionType: .room(.init(id: "6",
@@ -396,7 +416,9 @@ struct CompletionSuggestionServiceTests {
         let roomProxyMock = JoinedRoomProxyMock(.init(id: "roomID", name: "test", members: members))
         let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
         let service = CompletionSuggestionService(roomProxy: roomProxyMock,
-                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher())
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: nil)
         
         var deferred = deferFulfillment(service.suggestionsPublisher) { suggestions in
             suggestions == []
@@ -415,6 +437,38 @@ struct CompletionSuggestionServiceTests {
                                   rawSuggestionText: "#prelude-")]
         }
         service.setSuggestionTrigger(.init(type: .room, text: "#prelude-", range: .init()))
+        try await deferred.fulfill()
+    }
+    
+    // MARK: Emoji Suggestions
+    
+    @Test("A shortcode suggests the room's emoticons first, then the matching emojis")
+    func emojiSuggestions() async throws {
+        let wavey = try ImagePack.Image(shortcode: "wavey", body: "wavey", mediaSource: MediaSourceProxy(url: #require(URL(string: "mxc://example.org/wavey")), mimeType: nil))
+        let sticker = try ImagePack.Image(shortcode: "wave_sticker", body: "wave_sticker", mediaSource: MediaSourceProxy(url: #require(URL(string: "mxc://example.org/sticker")), mimeType: nil))
+        let imagePackProvider = ImagePackProviderMock()
+        imagePackProvider.imagePacksReturnValue = .success([
+            ImagePack(id: "emoticons", displayName: nil, isEmoticonPack: true, isStickerPack: false, images: [wavey]),
+            ImagePack(id: "stickers", displayName: nil, isEmoticonPack: false, isStickerPack: true, images: [sticker])
+        ])
+        let roomProxyMock = JoinedRoomProxyMock(.init(id: "roomID", name: "test"))
+        let roomSummaryProvider = RoomSummaryProviderMock(.init(state: .loaded(.mockRooms)))
+        let service = CompletionSuggestionService(roomProxy: roomProxyMock,
+                                                  roomListPublisher: roomSummaryProvider.roomListPublisher.eraseToAnyPublisher(),
+                                                  emojiProvider: EmojiProvider(userSettings: .mock()),
+                                                  imagePackProvider: imagePackProvider)
+        
+        let range = NSRange(location: 3, length: 4)
+        var deferred = deferFulfillment(service.suggestionsPublisher) { suggestions in
+            suggestions.first == .init(suggestionType: .emoticon(wavey), range: range, rawSuggestionText: "wav") &&
+                suggestions.contains { $0.suggestionType == .emoji(.init(unicode: "👋", shortcode: "wave")) } &&
+                !suggestions.contains { $0.displayName == ":wave_sticker:" }
+        }
+        service.processTextMessage("Hi :wav", selectedRange: .init(location: 7, length: 0))
+        try await deferred.fulfill()
+        
+        deferred = deferFulfillment(service.suggestionsPublisher) { $0 == [] }
+        service.processTextMessage("At 10:30", selectedRange: .init(location: 8, length: 0))
         try await deferred.fulfill()
     }
 }
