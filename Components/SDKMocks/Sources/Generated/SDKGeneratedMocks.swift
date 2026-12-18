@@ -5817,6 +5817,78 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
         }
     }
 
+    //MARK: - photonDelivery
+
+    private let photonDeliveryEventIdCallsCountLock = NSLock()
+    private var photonDeliveryEventIdUnderlyingCallsCount = 0
+    open var photonDeliveryEventIdCallsCount: Int {
+        get { photonDeliveryEventIdCallsCountLock.withLock { photonDeliveryEventIdUnderlyingCallsCount } }
+        set { photonDeliveryEventIdCallsCountLock.withLock { photonDeliveryEventIdUnderlyingCallsCount = newValue } }
+    }
+    open var photonDeliveryEventIdCalled: Bool {
+        return photonDeliveryEventIdCallsCount > 0
+    }
+    private let photonDeliveryEventIdReceivedEventIdLock = NSLock()
+    private var photonDeliveryEventIdUnderlyingReceivedEventId: String?
+    open var photonDeliveryEventIdReceivedEventId: String? {
+        get { photonDeliveryEventIdReceivedEventIdLock.withLock { photonDeliveryEventIdUnderlyingReceivedEventId } }
+        set { photonDeliveryEventIdReceivedEventIdLock.withLock { photonDeliveryEventIdUnderlyingReceivedEventId = newValue } }
+    }
+    private let photonDeliveryEventIdReceivedInvocationsLock = NSLock()
+    private var photonDeliveryEventIdUnderlyingReceivedInvocations: [String] = []
+    open var photonDeliveryEventIdReceivedInvocations: [String] {
+        get { photonDeliveryEventIdReceivedInvocationsLock.withLock { photonDeliveryEventIdUnderlyingReceivedInvocations } }
+        set { photonDeliveryEventIdReceivedInvocationsLock.withLock { photonDeliveryEventIdUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let photonDeliveryEventIdReturnValueLock = NSLock()
+    open var photonDeliveryEventIdUnderlyingReturnValue: PhotonDelivery?
+    open var photonDeliveryEventIdReturnValue: PhotonDelivery? {
+        get { photonDeliveryEventIdReturnValueLock.withLock { photonDeliveryEventIdUnderlyingReturnValue } }
+        set { photonDeliveryEventIdReturnValueLock.withLock { photonDeliveryEventIdUnderlyingReturnValue = newValue } }
+    }
+    open var photonDeliveryEventIdClosure: ((String) -> PhotonDelivery?)?
+
+    open override func photonDelivery(eventId: String) -> PhotonDelivery? {
+        photonDeliveryEventIdCallsCountLock.withLock { photonDeliveryEventIdUnderlyingCallsCount += 1 }
+        photonDeliveryEventIdReceivedEventId = eventId
+        photonDeliveryEventIdReceivedInvocationsLock.withLock { photonDeliveryEventIdUnderlyingReceivedInvocations.append(eventId) }
+        if let photonDeliveryEventIdClosure = photonDeliveryEventIdClosure {
+            return photonDeliveryEventIdClosure(eventId)
+        } else {
+            return photonDeliveryEventIdReturnValue
+        }
+    }
+
+    //MARK: - photonDeliveryVersion
+
+    private let photonDeliveryVersionCallsCountLock = NSLock()
+    private var photonDeliveryVersionUnderlyingCallsCount = 0
+    open var photonDeliveryVersionCallsCount: Int {
+        get { photonDeliveryVersionCallsCountLock.withLock { photonDeliveryVersionUnderlyingCallsCount } }
+        set { photonDeliveryVersionCallsCountLock.withLock { photonDeliveryVersionUnderlyingCallsCount = newValue } }
+    }
+    open var photonDeliveryVersionCalled: Bool {
+        return photonDeliveryVersionCallsCount > 0
+    }
+
+    private let photonDeliveryVersionReturnValueLock = NSLock()
+    open var photonDeliveryVersionUnderlyingReturnValue: UInt64!
+    open var photonDeliveryVersionReturnValue: UInt64! {
+        get { photonDeliveryVersionReturnValueLock.withLock { photonDeliveryVersionUnderlyingReturnValue } }
+        set { photonDeliveryVersionReturnValueLock.withLock { photonDeliveryVersionUnderlyingReturnValue = newValue } }
+    }
+    open var photonDeliveryVersionClosure: (() -> UInt64)?
+
+    open override func photonDeliveryVersion() -> UInt64 {
+        photonDeliveryVersionCallsCountLock.withLock { photonDeliveryVersionUnderlyingCallsCount += 1 }
+        if let photonDeliveryVersionClosure = photonDeliveryVersionClosure {
+            return photonDeliveryVersionClosure()
+        } else {
+            return photonDeliveryVersionReturnValue
+        }
+    }
+
     //MARK: - photonDeviceGroup
 
     private let photonDeviceGroupCallsCountLock = NSLock()

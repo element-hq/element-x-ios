@@ -13,6 +13,8 @@ struct TimelineDeliveryStatusView: View {
     enum Status {
         case sending
         case sent
+        /// An invisible chat's message that has not reached everyone it is for.
+        case pending
     }
     
     let deliveryStatus: Status
@@ -23,6 +25,8 @@ struct TimelineDeliveryStatusView: View {
             return CompoundIcon(\.circle, size: .xSmall, relativeTo: .compound.bodyMD)
         case .sent:
             return CompoundIcon(\.checkCircle, size: .xSmall, relativeTo: .compound.bodyMD)
+        case .pending:
+            return CompoundIcon(\.overflowHorizontal, size: .xSmall, relativeTo: .compound.bodyMD)
         }
     }
     
@@ -38,6 +42,8 @@ struct TimelineDeliveryStatusView: View {
             return L10n.commonSending
         case .sent:
             return L10n.commonSent
+        case .pending:
+            return "Not delivered to everyone yet"
         }
     }
 }

@@ -300,15 +300,23 @@ class ClientProxy: ClientProxyProtocol {
         
         // Who answers directly (iroh) right now, and which events came that way, for the UI to mark.
         DirectRoute.arrived.withLock { $0 = { [client] in client.photonArrivedDirect(eventId: $0) } }
+        // And where the messages this device sent in invisible chats have got to.
+        DirectRoute.delivery.withLock { $0 = { [client] in client.photonDelivery(eventId: $0) } }
+        let serverName = (try? client.userId()).flatMap { $0.split(separator: ":", maxSplits: 1).last }.map(String.init) ?? ""
         directRouteTask = Task { [client] in
             while !Task.isCancelled {
                 let reachable = Set(client.photonDirectReachable())
+                let deliveryVersion = client.photonDeliveryVersion()
                 await MainActor.run {
                     if DirectRoute.shared.reachable != reachable {
                         DirectRoute.shared.reachable = reachable
                     }
+                    if DirectRoute.shared.deliveryVersion != deliveryVersion {
+                        DirectRoute.shared.deliveryVersion = deliveryVersion
+                    }
+                    DirectRoute.shared.serverName = serverName
                 }
-                try? await Task.sleep(for: .seconds(5))
+                try? await Task.sleep(for: .seconds(1))
             }
         }
         
@@ -1697,5 +1705,20 @@ private extension ClientProxyPresence {
     nonisolated static func arrivedDirect(_ eventID: String?) -> Bool {
         guard let eventID, let arrived = arrived.withLock({ $0 }) else { return false }
         return arrived(eventID)
+    }
+    
+    /// Changes whenever a `delivery(of:)` does.
+    var deliveryVersion: UInt64 = 0
+    /// The name of our homeserver, which `PhotonDelivery.server` is about.
+    var serverName = ""
+    
+    nonisolated static let delivery = OSAllocatedUnfairLock<(@Sendable (String) -> PhotonDelivery?)?>(initialState: nil)
+    
+    /// Where a message this device sent in an invisible chat has got to (each user it is for is in one of `direct`,
+    /// `server` and `pending`), nil for any other event. Reads `deliveryVersion`, so a view that asks is redrawn when it changes.
+    func delivery(of eventID: String?) -> PhotonDelivery? {
+        _ = deliveryVersion
+        guard let eventID, let delivery = Self.delivery.withLock({ $0 }) else { return nil }
+        return delivery(eventID)
     }
 }

@@ -7,6 +7,7 @@
 //
 
 import Compound
+import MatrixRustSDK
 import SwiftUI
 
 struct TimelineItemStatusView: View {
@@ -18,6 +19,14 @@ struct TimelineItemStatusView: View {
         timelineItem.isOutgoing && context.viewState.timelineState.uniqueIDs.last == timelineItem.id.uniqueID
     }
     
+    private var delivery: PhotonDelivery? {
+        DirectRoute.shared.delivery(of: timelineItem.id.eventID)
+    }
+    
+    private var hasReadReceipts: Bool {
+        context.viewState.showReadReceipts && !timelineItem.properties.orderedReadReceipts.isEmpty
+    }
+    
     var body: some View {
         mainContent
     }
@@ -27,7 +36,20 @@ struct TimelineItemStatusView: View {
         if context.viewState.timelineKind == .pinned {
             // Do not display any status when is a pinned events timeline
             EmptyView()
-        } else if context.viewState.showReadReceipts, !timelineItem.properties.orderedReadReceipts.isEmpty {
+        } else if let delivery, adjustedDeliveryStatus == nil || adjustedDeliveryStatus == .sent,
+                  !delivery.pending.isEmpty || (isLastOutgoingMessage && !hasReadReceipts) {
+            // An invisible chat's message that has not reached everyone says so, whichever message it is and
+            // whoever has read it, and says where it has got to when tapped.
+            HStack(spacing: 4) {
+                TimelineDeliveryStatusView(deliveryStatus: delivery.pending.isEmpty ? .sent : .pending)
+                    .contentShape(.rect)
+                    .onTapGesture { context.send(viewAction: .displayReadReceipts(itemID: timelineItem.id)) }
+                    .accessibilityAddTraits(.isButton)
+                if hasReadReceipts {
+                    readReceipts
+                }
+            }
+        } else if hasReadReceipts {
             readReceipts
         } else {
             deliveryStatusBadge

@@ -56,7 +56,8 @@ struct TimelineView: View {
                     .edgesIgnoringSafeArea([.bottom])
             }
             .sheet(item: $timelineContext.readReceiptsSummaryInfo) {
-                ReadReceiptsSummaryView(orderedReadReceipts: $0.orderedReceipts)
+                ReadReceiptsSummaryView(orderedReadReceipts: $0.orderedReceipts,
+                                        delivery: DirectRoute.shared.delivery(of: $0.id.eventID))
                     .environmentObject(timelineContext)
             }
             .translationPresentation(isPresented: $timelineContext.showTranslation, text: timelineContext.textToBeTranslated ?? "")

@@ -6,25 +6,44 @@
 // Please see LICENSE files in the repository root for full details.
 //
 
+import MatrixRustSDK
 import SwiftUI
 
 struct ReadReceiptsSummaryView: View {
     let orderedReadReceipts: [ReadReceipt]
+    /// Where a message of ours in an invisible chat has got to, if it is one.
+    var delivery: PhotonDelivery?
     @EnvironmentObject private var context: TimelineViewModel.Context
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text(L10n.commonSeenBy)
-                .font(.compound.bodyLGSemibold)
-                .foregroundColor(.compound.textPrimary)
-                .padding(.horizontal, 16)
-            ScrollView {
-                LazyVStack(spacing: 0) {
-                    ForEach(orderedReadReceipts) { receipt in
-                        ReadReceiptCell(readReceipt: receipt,
-                                        memberState: context.viewState.members[receipt.userID],
-                                        mediaProvider: context.mediaProvider)
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                if let delivery {
+                    let nobody = delivery.direct.isEmpty && delivery.server.isEmpty && delivery.relayed.isEmpty
+                    header(nobody ? "Not delivered to anyone yet" : "Delivered to")
+                    users(delivery.direct, how: "Directly")
+                    users(delivery.relayed, how: "Via another member")
+                    if !delivery.server.isEmpty {
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(DirectRoute.shared.serverName)
+                                .font(.compound.bodyMDSemibold)
+                                .foregroundColor(.compound.textPrimary)
+                            Text("Server, for " + delivery.server.formatted(.list(type: .and)))
+                                .font(.compound.bodySM)
+                                .foregroundColor(.compound.textSecondary)
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .accessibilityElement(children: .combine)
                     }
+                }
+                if delivery == nil || !orderedReadReceipts.isEmpty {
+                    header(L10n.commonSeenBy)
+                }
+                ForEach(orderedReadReceipts) { receipt in
+                    ReadReceiptCell(readReceipt: receipt,
+                                    memberState: context.viewState.members[receipt.userID],
+                                    mediaProvider: context.mediaProvider)
                 }
             }
         }
@@ -32,6 +51,23 @@ struct ReadReceiptsSummaryView: View {
         .presentationDetents([.medium, .large])
         .presentationBackground(Color.compound.bgCanvasDefault)
         .presentationDragIndicator(.visible)
+    }
+    
+    private func header(_ title: String) -> some View {
+        Text(title)
+            .font(.compound.bodyLGSemibold)
+            .foregroundColor(.compound.textPrimary)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .accessibilityAddTraits(.isHeader)
+    }
+    
+    private func users(_ userIDs: [String], how: String) -> some View {
+        ForEach(userIDs, id: \.self) { userID in
+            ReadReceiptCell(readReceipt: .init(userID: userID, formattedTimestamp: how),
+                            memberState: context.viewState.members[userID],
+                            mediaProvider: context.mediaProvider)
+        }
     }
 }
 
