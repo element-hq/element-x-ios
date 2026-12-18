@@ -74,8 +74,8 @@ internal nonisolated enum L10n {
   internal static func a11yGalleryVideo(_ p1: Int) -> String {
     return L10n.tr("Localizable", "a11y_gallery_video", p1)
   }
-  /// Go to the replied message
-  internal static var a11yGoToRepliedMessage: String { return L10n.tr("Localizable", "a11y_go_to_replied_message") }
+  /// Go to original message
+  internal static var a11yGoToOriginalMessage: String { return L10n.tr("Localizable", "a11y_go_to_original_message") }
   /// Hide password
   internal static var a11yHidePassword: String { return L10n.tr("Localizable", "a11y_hide_password") }
   /// Inactive
