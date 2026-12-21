@@ -153,7 +153,9 @@ struct CallView: UIViewRepresentable {
                                                                                                    contentViewController: pictureInPictureViewController))
                 pictureInPictureController.delegate = self
                 self.pictureInPictureController = pictureInPictureController
-                viewModelContext.send(viewAction: .pictureInPictureIsAvailable(pictureInPictureController))
+                
+                // Don't signal until the coordinators have subscribed to the view model's actions.
+                Task { viewModelContext.send(viewAction: .pictureInPictureIsAvailable(pictureInPictureController)) }
             }
         }
         
