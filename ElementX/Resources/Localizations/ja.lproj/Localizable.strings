@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "ギャラリー 画像 %1$d";
 "a11y_gallery_scanning" = "ギャラリー 読込中 %1$d";
 "a11y_gallery_video" = "ギャラリー 動画 %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "パスワードを非表示";
 "a11y_inactive" = "非アクティブ";
 "a11y_info" = "情報";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "通話中";
 "a11y_page_n" = "%1$d ページ";
 "a11y_pause" = "一時停止";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "音声メッセージ 長さ: %1$@ 再生位置: %2$@";
 "a11y_photo_preview" = "画像のプレビュー";
 "a11y_pin_field" = "PIN入力欄";
 "a11y_pinned_location" = "ピン留めした位置情報";
 "a11y_play" = "再生";
 "a11y_playback_speed" = "再生速度";
+"a11y_playing" = "Playing";
 "a11y_poll" = "投票";
 "a11y_poll_end" = "投票終了";
 "a11y_polls_will_remove_selection" = "前の項目を削除します";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "通話を拒否しました";
 "common_chat_backup" = "チャットをバックアップ";
 "common_chats" = "チャット";
+"common_choose_account" = "Choose account";
 "common_code_block" = "コードブロック";
 "common_copied_to_clipboard" = "クリップボードにコピーしました";
 "common_copyright" = "著作権";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "招待によって再度参加することができます。";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "このメンバーの追放を本当に解除しますか？";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "%1$@ の追放を解除中";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "スクリーンショット";
 "screen_bug_report_attach_screenshot" = "スクリーンショットを添付";
 "screen_bug_report_contact_me" = "追加の質問がある場合は、ご連絡ください。";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "アカウントを追加";
 "screen_multi_account_announcement_description" = "%1$@ に移動して別のアカウントにサインインしてください。アカウント間は簡単に切り替えることができます。";
 "screen_multi_account_announcement_title" = "複数のアカウントを追加できるようになりました";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "設定は後で変更することができます。";
 "screen_notification_optin_title" = "メッセージを見逃さないために通知を許可しましょう";
 "screen_notification_settings_activity_section_title" = "アクチビティ";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "低い優先度のチャットはまだありません";
 "screen_roomlist_filter_mention" = "メンション";
 "screen_roomlist_filter_mention_empty_state_title" = "未読のメンションはありません";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "フィルターを解除して他のチャットを表示できます";
 "screen_roomlist_filter_mixed_empty_state_title" = "この選択中にチャットがありません";
 "screen_roomlist_filter_people" = "ユーザー";

@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Галерея, изображение %1$d";
 "a11y_gallery_scanning" = "Галерея, сканирования %1$d";
 "a11y_gallery_video" = "Галерея, видео %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Скрыть пароль";
 "a11y_inactive" = "Неактивный";
 "a11y_info" = "Информация";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Текущий вызов";
 "a11y_page_n" = "Страница %1$d";
 "a11y_pause" = "Приостановить";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Голосовое сообщение, длительность: %1$@, текущая позиция: %2$@";
 "a11y_photo_preview" = "Пред. просмотр фото";
 "a11y_pin_field" = "Поле PIN-кода";
 "a11y_pinned_location" = "Закреплённое местоположение";
 "a11y_play" = "Воспроизвести";
 "a11y_playback_speed" = "Скорость воспроизведения";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Опрос";
 "a11y_poll_end" = "Завершённый опрос";
 "a11y_polls_will_remove_selection" = "Удалить предыдущий ответ";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Ты отклонил звонок";
 "common_chat_backup" = "Резервная копия чатов";
 "common_chats" = "Чаты";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Блок кода";
 "common_copied_to_clipboard" = "Скопировано в буфер обмена";
 "common_copyright" = "Авторское право";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Они смогут снова войти в комнату, если их пригласят.";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Вы действительно хотите разблокировать этого участника?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Разблокировка %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Скриншот";
 "screen_bug_report_attach_screenshot" = "Прикрепить скриншот";
 "screen_bug_report_contact_me" = "Вы можете связаться со мной, если у Вас возникнут какие-либо дополнительные вопросы.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Добавить аккаунт";
 "screen_multi_account_announcement_description" = "Перейдите по ссылке %1$@, чтобы войти в другую учетную запись. Затем вы сможете легко переключаться между ними.";
 "screen_multi_account_announcement_title" = "Теперь вы можете добавить несколько учетных записей";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Вы можете изменить настройки позже.";
 "screen_notification_optin_title" = "Разрешите отправку уведомлений";
 "screen_notification_settings_activity_section_title" = "Активность";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "У Вас пока нет чатов с низким приоритетом.";
 "screen_roomlist_filter_mention" = "Упоминания";
 "screen_roomlist_filter_mention_empty_state_title" = "У Вас нет непрочитанных упоминаний";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Вы можете убрать фильтры, чтобы увидеть другие ваши чаты.";
 "screen_roomlist_filter_mixed_empty_state_title" = "У Вас нет чатов, соответствующих фильтрам";
 "screen_roomlist_filter_people" = "Пользователи";

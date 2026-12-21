@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Galeri, gambar %1$d";
 "a11y_gallery_scanning" = "Galeri, memindai %1$d";
 "a11y_gallery_video" = "Galeri, video %1$d";
+"a11y_go_to_original_message" = "Buka pesan yang dibalas";
 "a11y_hide_password" = "Sembunyikan kata sandi";
 "a11y_inactive" = "Tidak aktif";
 "a11y_info" = "Informasi";
@@ -25,7 +26,7 @@
 "a11y_jump_to_bottom" = "Lompat ke bawah";
 "a11y_jump_to_unread" = "Lompat ke pesan yang belum dibaca";
 "a11y_jump_to_unread_messages" = "Pergi ke pesan pertama yang belum dibaca.";
-"a11y_link" = "Link";
+"a11y_link" = "Tautan";
 "a11y_notifications_mentions_only" = "Hanya sebutan";
 "a11y_notifications_muted" = "Dibisukan";
 "a11y_notifications_new_mentions" = "Sebutan baru";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Panggilan berlangsung";
 "a11y_page_n" = "Halaman %1$d";
 "a11y_pause" = "Jeda";
+"a11y_paused" = "Dijeda";
 "a11y_paused_voice_message" = "Pesan suara, durasi: %1$@, posisi saat ini: %2$@";
 "a11y_photo_preview" = "Preview Foto";
 "a11y_pin_field" = "Kolom PIN";
 "a11y_pinned_location" = "Lokasi yang ditandai";
 "a11y_play" = "Putar";
 "a11y_playback_speed" = "Kecepatan pemutaran";
+"a11y_playing" = "Sedang diputar";
 "a11y_poll" = "Pemungutan suara";
 "a11y_poll_end" = "Jajak pendapat berakhir";
 "a11y_polls_will_remove_selection" = "Akan menghapus pilihan";
@@ -53,7 +56,7 @@
 "a11y_remove_reaction" = "Hapus reaksi dengan %1$@";
 "a11y_remove_reaction_with" = "Hapus reaksi dengan %1$@";
 "a11y_send_files" = "Kirim berkas";
-"a11y_send_sticker" = "Send sticker: %1$@";
+"a11y_send_sticker" = "Kirim stiker: %1$@";
 "a11y_sender_location" = "Lokasi pengirim";
 "a11y_session_verification_time_limited_action_required" = "Tindakan terbatas waktu diperlukan, Anda memiliki satu menit untuk memverifikasi";
 "a11y_settings_with_required_action" = "Pengaturan, tindakan yang diperlukan";
@@ -64,7 +67,7 @@
 "a11y_state_collapsed" = "Diciutkan";
 "a11y_state_expanded" = "Diperluas";
 "a11y_status" = "Status";
-"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
+"a11y_timeline_jumped_to_bottom" = "Lompat ke pesan terbaru";
 "a11y_tombstoned_room" = "Ruangan yang ditandai";
 "a11y_user_menu" = "Menu pengguna";
 "a11y_video_preview" = "Preview video";
@@ -198,7 +201,7 @@
 "action_tap_for_options" = "Ketuk untuk opsi";
 "action_translate" = "Terjemahkan";
 "action_try_again" = "Coba lagi";
-"action_undo" = "Undo";
+"action_undo" = "Urungkan";
 "action_unpin" = "Lepaskan sematan";
 "action_video_call" = "Panggilan video";
 "action_view" = "Lihat";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Anda menolak panggilan";
 "common_chat_backup" = "Pencadangan percakapan";
 "common_chats" = "Obrolan";
+"common_choose_account" = "Pilih akun";
 "common_code_block" = "Blok kode";
 "common_copied_to_clipboard" = "Disalin ke papan klip";
 "common_copyright" = "Hak cipta";
@@ -273,7 +277,7 @@
 "common_file" = "Berkas";
 "common_file_deleted" = "Berkas dihapus";
 "common_file_saved" = "Berkas disimpan";
-"common_forever" = "Forever";
+"common_forever" = "Selamanya";
 "common_forward_message" = "Teruskan pesan";
 "common_forward_to" = "Teruskan ke";
 "common_frequently_used" = "Sering digunakan";
@@ -287,7 +291,7 @@
 "common_leaving_room" = "Meninggalkan ruangan";
 "common_leaving_space" = "Meninggalkan ruang";
 "common_line_copied_to_clipboard" = "Baris disalin ke papan klip";
-"common_link" = "Link";
+"common_link" = "Tautan";
 "common_link_copied_to_clipboard" = "Tautan disalin ke papan klip";
 "common_link_new_device" = "Tautkan perangkat baru";
 "common_live_location" = "Lokasi langsung";
@@ -384,7 +388,7 @@
 "common_spoiler" = "Bocoran";
 "common_starting_chat" = "Memulai obrolan...";
 "common_sticker" = "Stiker";
-"common_stickers" = "Stickers";
+"common_stickers" = "Stiker";
 "common_success" = "Berhasil";
 "common_suggested" = "Disarankan";
 "common_suggestions" = "Saran";
@@ -592,7 +596,7 @@
 "rich_text_editor_quote" = "Alihkan kutipan";
 "rich_text_editor_remove_link" = "Hapus tautan";
 "rich_text_editor_unindent" = "Hapus indentasi";
-"rich_text_editor_url_placeholder" = "Link";
+"rich_text_editor_url_placeholder" = "Tautan";
 "screen_account_provider_signin_title" = "Anda akan masuk ke %@";
 "screen_advanced_settings_element_call_base_url" = "URL dasar Element Call khusus";
 "screen_advanced_settings_element_call_base_url_description" = "Tetapkan URL dasar khusus untuk Element Call.";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Mereka akan dapat bergabung dengan ruangan lagi jika diundang";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Apakah Anda yakin ingin membatalkan pencekalan anggota ini?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Membatalkan cekalan %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Hapus Tangkapan Layar";
 "screen_bug_report_a11y_screenshot" = "Tangkapan layar";
 "screen_bug_report_attach_screenshot" = "Lampirkan tangkapan layar";
 "screen_bug_report_contact_me" = "Anda dapat menghubungi saya jika Anda memiliki pertanyaan lebih lanjut.";
@@ -845,7 +850,7 @@
 "screen_edit_room_address_title" = "Edit alamat";
 "screen_encryption_reset_action_continue_reset" = "Lanjutkan";
 "screen_encryption_reset_bullet_1" = "Detail akun, kontak, preferensi, dan daftar obrolan Anda akan disimpan";
-"screen_encryption_reset_bullet_2" = "Anda akan kehilangan riwayat pesan yang hanya disimpan di server";
+"screen_encryption_reset_bullet_2" = "Anda akan kehilangan riwayat obrolan terenkripsi yang hanya disimpan di server";
 "screen_encryption_reset_bullet_3" = "Pengguna lain akan melihat bahwa identitas digital Anda telah disetel ulang";
 "screen_encryption_reset_bullet_4" = "Semua perangkat yang sedang Anda gunakan untuk masuk perlu dikonfirmasi ulang";
 "screen_encryption_reset_footer" = "Hanya atur ulang identitas Anda jika Anda tidak memiliki akses ke perangkat lain yang masuk dan Anda kehilangan kunci pemulihan.";
@@ -952,8 +957,8 @@
 "screen_labs_enable_gallery_description" = "Kirim beberapa gambar atau video sekaligus. Stabil di perangkat seluler, namun belum didukung oleh versi web.";
 "screen_labs_enable_knocking" = "Ajukan permohonan untuk bergabung";
 "screen_labs_enable_knocking_description" = "Pengguna dapat meminta akses ke room obrolan yang tidak terbuka untuk siapa pun. Stabil di perangkat seluler, implementasi web tersedia namun masih dalam tahap percobaan.";
-"screen_labs_enable_native_calls" = "Enable native Element Call";
-"screen_labs_enable_native_calls_description_ios" = "Get the latest calling features and an updated interface developed specifically for iOS.";
+"screen_labs_enable_native_calls" = "Aktifkan Element Call bawaan";
+"screen_labs_enable_native_calls_description_ios" = "Dapatkan fitur panggilan terbaru dan antarmuka yang diperbarui yang dikembangkan khusus untuk iOS.";
 "screen_labs_enable_threads" = "Aktifkan balasan utas";
 "screen_labs_enable_threads_description" = "Aplikasi akan dimulai ulang untuk menerapkan perubahan ini.";
 "screen_labs_header_description" = "Cobalah ide-ide terbaru kami yang sedang dikembangkan. Fitur-fitur ini belum final; mungkin masih tidak stabil dan dapat berubah.";
@@ -1037,12 +1042,12 @@
 "screen_media_details_uploaded_on" = "Diunggah pada";
 "screen_media_picker_error_failed_selection" = "Gagal memilih media, silakan coba lagi.";
 "screen_media_upload_preview_a11y_draw" = "Gambar";
-"screen_media_upload_preview_a11y_markup_blur" = "Blur";
-"screen_media_upload_preview_a11y_markup_color" = "Pick a colour";
-"screen_media_upload_preview_a11y_markup_open" = "Draw on image";
-"screen_media_upload_preview_a11y_markup_pen_regular" = "Regular pen";
-"screen_media_upload_preview_a11y_markup_pen_thick" = "Thick pen";
-"screen_media_upload_preview_a11y_markup_pen_thin" = "Thin pen";
+"screen_media_upload_preview_a11y_markup_blur" = "Kaburkan";
+"screen_media_upload_preview_a11y_markup_color" = "Pilih warna";
+"screen_media_upload_preview_a11y_markup_open" = "Coret dalam gambar";
+"screen_media_upload_preview_a11y_markup_pen_regular" = "Pena biasa";
+"screen_media_upload_preview_a11y_markup_pen_thick" = "Pena tebal";
+"screen_media_upload_preview_a11y_markup_pen_thin" = "Pena tipis";
 "screen_media_upload_preview_caption_warning" = "Keterangan mungkin tidak terlihat oleh orang yang menggunakan aplikasi lama.";
 "screen_media_upload_preview_change_video_quality_prompt" = "Ketuk untuk mengubah kualitas unggahan video";
 "screen_media_upload_preview_error_could_not_be_uploaded" = "Dokumen tidak dapat diunggah.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Tambahkan akun";
 "screen_multi_account_announcement_description" = "Kunjungi %1$@ untuk masuk ke akun lain. Setelah itu, Anda dapat dengan mudah beralih di antara akun-akun tersebut.";
 "screen_multi_account_announcement_title" = "Kini Anda dapat menambahkan beberapa akun";
+"screen_multi_account_limit_subtitle" = "Untuk menambahkan akun lain, Anda harus menghapus setidaknya satu akun yang sudah ada terlebih dahulu.";
+"screen_multi_account_limit_subtitle_disabled" = "Untuk menambahkan akun lain, Anda harus menghapus akun Anda saat ini terlebih dahulu.";
 "screen_notification_optin_subtitle" = "Anda dapat mengubah pengaturan Anda nanti.";
 "screen_notification_optin_title" = "Izinkan pemberitahuan dan jangan pernah melewatkan pesan";
 "screen_notification_settings_activity_section_title" = "Aktivitas";
@@ -1330,7 +1337,7 @@
 "screen_room_details_leave_conversation_title" = "Tinggalkan percakapan";
 "screen_room_details_leave_room_title" = "Tinggalkan ruangan";
 "screen_room_details_media_gallery_title" = "Media dan berkas";
-"screen_room_details_message_retention_title" = "Message retention";
+"screen_room_details_message_retention_title" = "Penyimpanan pesan";
 "screen_room_details_notification_mode_custom" = "Khusus";
 "screen_room_details_notification_mode_default" = "Bawaan";
 "screen_room_details_notification_title" = "Notifikasi";
@@ -1353,9 +1360,9 @@
 "screen_room_error_failed_retrieving_user_details" = "Tidak dapat mengambil detail pengguna";
 "screen_room_grouped_state_events_expand" = "Buka";
 "screen_room_grouped_state_events_reduce" = "Kurangi";
-"screen_room_image_packs_title" = "Emoji and stickers";
+"screen_room_image_packs_title" = "Emoji dan stiker";
 "screen_room_image_packs_usage_emoji" = "Emoji";
-"screen_room_image_packs_usage_stickers" = "Stickers";
+"screen_room_image_packs_usage_stickers" = "Stiker";
 "screen_room_invite_again_alert_message" = "Apakah Anda ingin mengundang mereka kembali?";
 "screen_room_invite_again_alert_title" = "Anda sendirian di obrolan ini";
 "screen_room_live_location_banner" = "Berbagi lokasi secara langsung";
@@ -1427,7 +1434,7 @@
 "screen_room_roles_and_permissions_space_details" = "Detail ruang";
 "screen_room_roles_and_permissions_title" = "Peran dan perizinan";
 "screen_room_select_error_cannot_load_rooms" = "Daftar kamar yang terkait dengan akun ini tidak dapat dimuat.";
-"screen_room_select_search_placeholder" = "Search chats…";
+"screen_room_select_search_placeholder" = "Cari obrolan…";
 "screen_room_single_knock_request_accept_button_title" = "Terima";
 "screen_room_single_knock_request_title" = "%1$@ ingin bergabung ke ruangan ini";
 "screen_room_single_knock_request_view_button_title" = "Lihat";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Anda belum memiliki chat prioritas rendah.";
 "screen_roomlist_filter_mention" = "Sebut";
 "screen_roomlist_filter_mention_empty_state_title" = "Anda tidak memiliki mentions yang belum dibaca";
+"screen_roomlist_filter_mentions" = "Disebut";
+"screen_roomlist_filter_mentions_empty_state_title" = "Tidak memiliki pesan yang belum dibaca dengan menyebut anda";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Anda dapat membatalkan pilihan saringan untuk melihat percakapan Anda yang lain";
 "screen_roomlist_filter_mixed_empty_state_title" = "Anda tidak memiliki percakapan untuk pemilihan ini";
 "screen_roomlist_filter_people" = "Orang";
@@ -1564,13 +1573,13 @@
 "screen_session_verification_waiting_subtitle" = "Setelah diterima, Anda akan dapat melanjutkan verifikasi.";
 "screen_session_verification_waiting_to_accept_title" = "Menunggu untuk menerima permintaan";
 "screen_settings_add_account" = "Tambahkan akun";
-"screen_settings_message_text_size_adjust_size" = "Adjust size";
-"screen_settings_message_text_size_default_description" = "Default text size is %1$d.";
-"screen_settings_message_text_size_title" = "Message text size";
+"screen_settings_message_text_size_adjust_size" = "Sesuaikan ukuran";
+"screen_settings_message_text_size_default_description" = "Ukuran teks default adalah %1$d.";
+"screen_settings_message_text_size_title" = "Ukuran teks pesan";
 "screen_settings_user_status_away" = "Pergi";
 "screen_settings_user_status_be_right_back" = "Sebentar lagi kembali";
 "screen_settings_user_status_custom" = "Kustom";
-"screen_settings_user_status_custom_hint" = "Status kustom…";
+"screen_settings_user_status_custom_hint" = "Status (wajib)";
 "screen_settings_user_status_focus_time" = "Waktu fokus";
 "screen_settings_user_status_in_a_meeting" = "Sedang rapat";
 "screen_settings_user_status_on_the_road" = "Di jalan";
@@ -1601,7 +1610,7 @@
 "screen_signout_key_backup_ongoing_subtitle" = "Harap tunggu hingga proses ini selesai sebelum melepas perangkat ini.";
 "screen_signout_key_backup_ongoing_title" = "Kunci Anda masih dicadangkan";
 "screen_signout_other_verified_device_dialog_content" = "Pastikan Anda selalu memiliki akses ke perangkat terverifikasi lainnya atau kunci pemulihan Anda untuk menghindari kehilangan riwayat obrolan terenkripsi Anda.";
-"screen_signout_other_verified_device_dialog_title" = "Apakah Anda yakin ingin non aktifkan device dari akun?";
+"screen_signout_other_verified_device_dialog_title" = "Hapus perangkat ini dari akun Anda?";
 "screen_signout_preference_item" = "Hapus device dari akun";
 "screen_signout_recovery_disabled_subtitle" = "Anda akan keluar dari sesi Anda yang terakhir. Jika Anda keluar sekarang, Anda akan kehilangan akses ke pesan terenkripsi Anda.";
 "screen_signout_recovery_disabled_title" = "Anda akan segera kehilangan akses ke obrolan terenkripsi Anda.";
@@ -1636,8 +1645,8 @@
 "screen_timeline_item_menu_send_failure_changed_identity" = "Pesan tidak terkirim karena identitas terverifikasi %1$@ telah diatur ulang.";
 "screen_timeline_item_menu_send_failure_unsigned_device" = "Pesan tidak terkirim karena %1$@ belum memverifikasi semua perangkat.";
 "screen_timeline_item_menu_send_failure_you_unsigned_device" = "Pesan tidak terkirim karena Anda belum memverifikasi satu atau beberapa perangkat Anda.";
-"screen_timeline_sample_answer" = "That’s because I ate one 🍪";
-"screen_timeline_sample_question" = "I baked a dozen cookies, but there are only 11 here 👀";
+"screen_timeline_sample_answer" = "Itu karena aku sudah makan satu 🍪";
+"screen_timeline_sample_question" = "Aku memanggang selusin kue, tapi di sini hanya ada 11 👀";
 "screen_timeline_sample_recipient" = "Sally";
 "screen_timeline_sample_sender" = "Bob";
 "screen_view_location_title" = "Lokasi";

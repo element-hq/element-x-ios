@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Gallery, image %1$d";
 "a11y_gallery_scanning" = "Gallery, scanning %1$d";
 "a11y_gallery_video" = "Gallery, video %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "비밀번호 숨기기";
 "a11y_inactive" = "Inactive";
 "a11y_info" = "정보";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "진행 중인 통화";
 "a11y_page_n" = "페이지 %1$d";
 "a11y_pause" = "일시중지";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "음성 메시지, 지속 시간: %1$@, 현재 위치: %2$@";
 "a11y_photo_preview" = "Photo preview";
 "a11y_pin_field" = "PIN 필드";
 "a11y_pinned_location" = "고정된 위치";
 "a11y_play" = "재생";
 "a11y_playback_speed" = "재생 속도";
+"a11y_playing" = "Playing";
 "a11y_poll" = "투표";
 "a11y_poll_end" = "종료된 투표";
 "a11y_polls_will_remove_selection" = "이전 선택 항목을 제거합니다";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "통화를 거절하셨습니다";
 "common_chat_backup" = "채팅 백업";
 "common_chats" = "Chats";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Code block";
 "common_copied_to_clipboard" = "클립보드에 복사됨";
 "common_copyright" = "저작권";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "초대되면 다시 방에 참여할 수 있습니다.";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "이 회원을 정말로 차단해제 하시겠습니까?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "차단 해제 %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "스크린샷";
 "screen_bug_report_attach_screenshot" = "스크린샷 첨부";
 "screen_bug_report_contact_me" = "후속 질문이 있는 경우 저에게 연락하실 수 있습니다.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Add account";
 "screen_multi_account_announcement_description" = "Go to %1$@ to sign into another account. Then you can easily switch between them.";
 "screen_multi_account_announcement_title" = "You can now add multiple accounts";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "나중에 설정을 변경할 수 있습니다.";
 "screen_notification_optin_title" = "알림을 허용하고 메시지를 놓치지 마세요.";
 "screen_notification_settings_activity_section_title" = "Activity";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "아직 낮은 우선순위 채팅이 없습니다.";
 "screen_roomlist_filter_mention" = "Mention";
 "screen_roomlist_filter_mention_empty_state_title" = "You don’t have any unread mentions";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "다른 채팅을 보려면 필터 선택을 해제하세요.";
 "screen_roomlist_filter_mixed_empty_state_title" = "이 선택 항목에 대한 채팅이 없습니다.";
 "screen_roomlist_filter_people" = "사람";

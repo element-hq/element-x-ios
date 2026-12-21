@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Gallery, image %1$d";
 "a11y_gallery_scanning" = "Gallery, scanning %1$d";
 "a11y_gallery_video" = "Gallery, video %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Skjul passord";
 "a11y_inactive" = "Inactive";
 "a11y_info" = "Info";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Pågående samtale";
 "a11y_page_n" = "Side %1$d";
 "a11y_pause" = "Setter på pause";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Talemelding, lengde: %1$@, nåværende posisjon: %2$@";
 "a11y_photo_preview" = "Forhåndsvisning av bilde";
 "a11y_pin_field" = "PIN-felt";
 "a11y_pinned_location" = "Festet lokasjon";
 "a11y_play" = "Spill av";
 "a11y_playback_speed" = "Avspillingshastighet";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Poll";
 "a11y_poll_end" = "Avsluttet avstemning";
 "a11y_polls_will_remove_selection" = "Vil fjerne forrige valg";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Du avviste en samtale";
 "common_chat_backup" = "Chat backup";
 "common_chats" = "Chats";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Code block";
 "common_copied_to_clipboard" = "Kopiert til utklippstavlen";
 "common_copyright" = "Opphavsrett";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "De vil kunne bli med i rommet igjen hvis de blir invitert";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Er du sikker på at du vil oppheve utestengelsen av dette medlemmet?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Oppheve utestengelsen av %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Skjermbilde";
 "screen_bug_report_attach_screenshot" = "Legg ved skjermbilde";
 "screen_bug_report_contact_me" = "Du kan kontakte meg hvis du har noen oppfølgingsspørsmål.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Add account";
 "screen_multi_account_announcement_description" = "Go to %1$@ to sign into another account. Then you can easily switch between them.";
 "screen_multi_account_announcement_title" = "You can now add multiple accounts";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Du kan endre innstillingene dine senere.";
 "screen_notification_optin_title" = "Tillat varslinger og gå aldri glipp av en melding";
 "screen_notification_settings_activity_section_title" = "Activity";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Du har ingen lavprioriterte chatter ennå";
 "screen_roomlist_filter_mention" = "Mention";
 "screen_roomlist_filter_mention_empty_state_title" = "You don’t have any unread mentions";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Du kan velge bort filtre for å se de andre chattene dine";
 "screen_roomlist_filter_mixed_empty_state_title" = "Du har ikke chatter for dette utvalget";
 "screen_roomlist_filter_people" = "Personer";

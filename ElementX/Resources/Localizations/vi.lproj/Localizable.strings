@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Gallery, image %1$d";
 "a11y_gallery_scanning" = "Gallery, scanning %1$d";
 "a11y_gallery_video" = "Gallery, video %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Ẩn mật khẩu";
 "a11y_inactive" = "Inactive";
 "a11y_info" = "Info";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Cuộc gọi hiện thời";
 "a11y_page_n" = "Trang %1$d";
 "a11y_pause" = "Tạm dừng";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Tin nhắn thoại, thời lượng: %1$@, vị trí hiện tại: %2$@";
 "a11y_photo_preview" = "Photo preview";
 "a11y_pin_field" = "Trường mã PIN";
 "a11y_pinned_location" = "Vị trí được ghim";
 "a11y_play" = "Phát";
 "a11y_playback_speed" = "Tốc độ phát";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Poll";
 "a11y_poll_end" = "Đã kết thúc cuộc thăm dò";
 "a11y_polls_will_remove_selection" = "Xóa lựa chọn trước đó";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "You declined a call";
 "common_chat_backup" = "Sao lưu cuộc trò chuyện";
 "common_chats" = "Chats";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Code block";
 "common_copied_to_clipboard" = "Đã sao chép";
 "common_copyright" = "Bản quyền";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "They would be able to join again if invited";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Are you sure you want to unban this member?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Đang gỡ cấm %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Screenshot";
 "screen_bug_report_attach_screenshot" = "Đính kèm ảnh chụp màn hình";
 "screen_bug_report_contact_me" = "Bạn có thể liên hệ với tôi nếu có bất kỳ câu hỏi nào khác.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Add account";
 "screen_multi_account_announcement_description" = "Go to %1$@ to sign into another account. Then you can easily switch between them.";
 "screen_multi_account_announcement_title" = "You can now add multiple accounts";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Bạn có thể thay đổi cài đặt sau.";
 "screen_notification_optin_title" = "Cho phép thông báo để không bỏ lỡ bất kỳ tin nhắn nào";
 "screen_notification_settings_activity_section_title" = "Activity";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "You don’t have any low priority chats yet";
 "screen_roomlist_filter_mention" = "Mention";
 "screen_roomlist_filter_mention_empty_state_title" = "You don’t have any unread mentions";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Bạn có thể bỏ chọn bộ lọc để xem các cuộc trò chuyện khác";
 "screen_roomlist_filter_mixed_empty_state_title" = "Bạn không có cuộc trò chuyện nào cho lựa chọn này";
 "screen_roomlist_filter_people" = "Danh bạ";

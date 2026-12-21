@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Galerie, imagine %1$d";
 "a11y_gallery_scanning" = "Galerie, scanare %1$d";
 "a11y_gallery_video" = "Galerie, videoclip %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Ascundeți parola";
 "a11y_inactive" = "Inactiv(ă)";
 "a11y_info" = "Informații";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Apel în curs";
 "a11y_page_n" = "Pagina %1$d";
 "a11y_pause" = "Pauză";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Mesaj vocal, durată:%1$@, poziție actuală: %2$@";
 "a11y_photo_preview" = "Previzualizare foto";
 "a11y_pin_field" = "Câmp PIN";
 "a11y_pinned_location" = "Locație fixată";
 "a11y_play" = "Redați";
 "a11y_playback_speed" = "Viteză de redare";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Sondaj";
 "a11y_poll_end" = "Sondaj încheiat";
 "a11y_polls_will_remove_selection" = "Va șterge selecția anterioară";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Ați respins un apel";
 "common_chat_backup" = "Backup conversații";
 "common_chats" = "Conversații";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Bloc de cod";
 "common_copied_to_clipboard" = "Copiat în clipboard";
 "common_copyright" = "Drepturi de autor";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Aceștia se vor putea alătura din nou camerei dacă sunt invitați.";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Sigur doriți să revocați excluderea impusă acestui membru?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Se anulează interzicerea pentru %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Captură de ecran";
 "screen_bug_report_attach_screenshot" = "Atașați o captură de ecran";
 "screen_bug_report_contact_me" = "Puteți să mă contactați dacă aveți întrebări suplimentare.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Adăugați un cont";
 "screen_multi_account_announcement_description" = "Accesați %1$@ pentru a vă conecta la un alt cont. Apoi, puteți trece cu ușurință de la unul la altul.";
 "screen_multi_account_announcement_title" = "Acum puteți adăuga mai multe conturi.";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Puteți modifica setările mai târziu.";
 "screen_notification_optin_title" = "Permiteți notificările și nu pierdeți niciodată un mesaj";
 "screen_notification_settings_activity_section_title" = "Activitate";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Nu aveți încă nicio conversație cu prioritate scăzută.";
 "screen_roomlist_filter_mention" = "Mențiune";
 "screen_roomlist_filter_mention_empty_state_title" = "Nu aveți nicio mențiune necitită";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Puteți deselecta filtrele pentru a vedea celelalte conversații";
 "screen_roomlist_filter_mixed_empty_state_title" = "Nu aveți conversații pentru această selecție";
 "screen_roomlist_filter_people" = "Persoane";
