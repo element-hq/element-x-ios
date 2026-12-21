@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Галерея, зображення %1$d";
 "a11y_gallery_scanning" = "Галерея, сканування %1$d";
 "a11y_gallery_video" = "Галерея, відео %1$d";
+"a11y_go_to_original_message" = "Перейти до відповіді на повідомлення";
 "a11y_hide_password" = "Cховати пароль";
 "a11y_inactive" = "Неактивний";
 "a11y_info" = "Інформація";
@@ -25,7 +26,7 @@
 "a11y_jump_to_bottom" = "Перейти вниз";
 "a11y_jump_to_unread" = "Перейти до непрочитаних";
 "a11y_jump_to_unread_messages" = "Перейти до першого непрочитаного повідомлення";
-"a11y_link" = "Link";
+"a11y_link" = "Посилання";
 "a11y_notifications_mentions_only" = "Тільки згадки";
 "a11y_notifications_muted" = "Звук вимкнено";
 "a11y_notifications_new_mentions" = "Нові згадки";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Поточний виклик";
 "a11y_page_n" = "Сторінка %1$d";
 "a11y_pause" = "Пауза";
+"a11y_paused" = "Призупинено";
 "a11y_paused_voice_message" = "Голосове повідомлення, тривалість: %1$@, поточна позиція: %2$@";
 "a11y_photo_preview" = "Попередній перегляд світлин";
 "a11y_pin_field" = "Поле PIN-коду";
 "a11y_pinned_location" = "Закріплена локація";
 "a11y_play" = "Відтворити";
 "a11y_playback_speed" = "Швидкість програвання";
+"a11y_playing" = "Відтворення";
 "a11y_poll" = "Опитування";
 "a11y_poll_end" = "Опитування завершено";
 "a11y_polls_will_remove_selection" = "Попередній вибір буде прибрано";
@@ -64,7 +67,7 @@
 "a11y_state_collapsed" = "Згорнуто";
 "a11y_state_expanded" = "Розгорнуто";
 "a11y_status" = "Статус";
-"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
+"a11y_timeline_jumped_to_bottom" = "Перейдено до найновішого повідомлення";
 "a11y_tombstoned_room" = "Кімната більше не використовується";
 "a11y_user_menu" = "Меню користувача";
 "a11y_video_preview" = "Попередній перегляд відео";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Ви відхилили виклик";
 "common_chat_backup" = "Резервне копіювання бесіди";
 "common_chats" = "Бесіди";
+"common_choose_account" = "Обрати обліковий запис";
 "common_code_block" = "Блок коду";
 "common_copied_to_clipboard" = "Скопійовано до буферу обміну";
 "common_copyright" = "Авторське право";
@@ -273,7 +277,7 @@
 "common_file" = "Файл";
 "common_file_deleted" = "Файл видалено";
 "common_file_saved" = "Файл збережено";
-"common_forever" = "Forever";
+"common_forever" = "Назавжди";
 "common_forward_message" = "Переслати повідомлення";
 "common_forward_to" = "Переслати";
 "common_frequently_used" = "Частовживані";
@@ -287,7 +291,7 @@
 "common_leaving_room" = "Вихід з кімнати";
 "common_leaving_space" = "Вихід з простору";
 "common_line_copied_to_clipboard" = "Рядок скопійовано до буфера обміну";
-"common_link" = "Link";
+"common_link" = "Посилання";
 "common_link_copied_to_clipboard" = "Посилання скопійовано в буфер обміну";
 "common_link_new_device" = "Під'єднати новий пристрій";
 "common_live_location" = "Місцезнаходження в реальному часі";
@@ -592,7 +596,7 @@
 "rich_text_editor_quote" = "Перемкнути цитату";
 "rich_text_editor_remove_link" = "Видалити посилання";
 "rich_text_editor_unindent" = "Без відступу";
-"rich_text_editor_url_placeholder" = "Link";
+"rich_text_editor_url_placeholder" = "Посилання";
 "screen_account_provider_signin_title" = "Ви збираєтесь увійти в %@";
 "screen_advanced_settings_element_call_base_url" = "Користувацька URL-адреса Element Call";
 "screen_advanced_settings_element_call_base_url_description" = "Встановіть URL-адресу для Element Call.";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Вони зможуть знову приєднатися до кімнати, якщо їх запросять";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Ви впевнені, що хочете розблокувати цього учасника?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Розблокування %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Вилучити знімок екрана";
 "screen_bug_report_a11y_screenshot" = "Знімок екрана";
 "screen_bug_report_attach_screenshot" = "Прикріпити знімок екрана";
 "screen_bug_report_contact_me" = "Ви можете зв'язатися зі мною, якщо у вас виникнуть додаткові запитання.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Додати обліковий запис";
 "screen_multi_account_announcement_description" = "Перейдіть до %1$@, щоб увійти в інший обліковий запис. Після цього ви зможете легко перемикатися між ними.";
 "screen_multi_account_announcement_title" = "Відтепер ви можете додавати кілька облікових записів";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "Щоб додати ще один обліковий запис, спочатку потрібно вилучити поточний.";
 "screen_notification_optin_subtitle" = "Ви можете змінити свої налаштування пізніше.";
 "screen_notification_optin_title" = "Дозволити сповіщення і ніколи не пропускати повідомлення";
 "screen_notification_settings_activity_section_title" = "Діяльність";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "У вас ще немає неважливих бесід";
 "screen_roomlist_filter_mention" = "Згадка";
 "screen_roomlist_filter_mention_empty_state_title" = "У вас немає непрочитаних згадок";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Ви можете зняти фільтри, щоб побачити інші ваші бесіди";
 "screen_roomlist_filter_mixed_empty_state_title" = "Ви не маєте бесід для цієї категорії";
 "screen_roomlist_filter_people" = "Люди";

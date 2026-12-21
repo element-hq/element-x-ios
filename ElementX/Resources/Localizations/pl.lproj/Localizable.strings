@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Galeria, obraz %1$d";
 "a11y_gallery_scanning" = "Galeria, skanowanie %1$d";
 "a11y_gallery_video" = "Galeria, wideo %1$d";
+"a11y_go_to_original_message" = "Przejdź do odpowiedzi na wiadomość";
 "a11y_hide_password" = "Ukryj hasło";
 "a11y_inactive" = "Nieaktywny";
 "a11y_info" = "Informacje";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Rozmowa w toku";
 "a11y_page_n" = "Strona %1$d";
 "a11y_pause" = "Wstrzymaj";
+"a11y_paused" = "Wstrzymano";
 "a11y_paused_voice_message" = "Wiadomość głosowa, czas trwania: %1$@, aktualna pozycja: %2$@";
 "a11y_photo_preview" = "Podgląd zdjęcia";
 "a11y_pin_field" = "Pole PIN";
 "a11y_pinned_location" = "Przypięta lokalizacja";
 "a11y_play" = "Odtwórz";
 "a11y_playback_speed" = "Prędkość odtwarzania";
+"a11y_playing" = "Odtwarzanie";
 "a11y_poll" = "Ankieta";
 "a11y_poll_end" = "Zakończona ankieta";
 "a11y_polls_will_remove_selection" = "Spowoduje to usunięcie poprzedniego zaznaczenia";
@@ -64,7 +67,7 @@
 "a11y_state_collapsed" = "Zwinięto";
 "a11y_state_expanded" = "Rozwinięto";
 "a11y_status" = "Status";
-"a11y_timeline_jumped_to_bottom" = "Jumped to newest message";
+"a11y_timeline_jumped_to_bottom" = "Przewinięto do najnowszej wiadomości";
 "a11y_tombstoned_room" = "Pokój nagrobkowy";
 "a11y_user_menu" = "Menu użytkownika";
 "a11y_video_preview" = "Podgląd wideo";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Odrzuciłeś połączenie";
 "common_chat_backup" = "Backup czatu";
 "common_chats" = "Czaty";
+"common_choose_account" = "Wybierz konto";
 "common_code_block" = "Blok kodu";
 "common_copied_to_clipboard" = "Skopiowano do schowka";
 "common_copyright" = "Prawa autorskie";
@@ -273,7 +277,7 @@
 "common_file" = "Plik";
 "common_file_deleted" = "Plik usunięty";
 "common_file_saved" = "Plik zapisany";
-"common_forever" = "Forever";
+"common_forever" = "Na zawsze";
 "common_forward_message" = "Przekaż wiadomość";
 "common_forward_to" = "Przekaż do";
 "common_frequently_used" = "Często używane";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Mogą ponownie dołączyć do pokoju, po otrzymaniu zaproszenia";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Czy na pewno chcesz odbanować tego członka?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Odbanowanie %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Usuń zrzut ekranu";
 "screen_bug_report_a11y_screenshot" = "Zrzut ekranu";
 "screen_bug_report_attach_screenshot" = "Załącz zrzut ekranu";
 "screen_bug_report_contact_me" = "Zezwól na kontakt ze mną, jeśli są jakiekolwiek dodatkowe pytania.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Dodaj konto";
 "screen_multi_account_announcement_description" = "Przejdź do %1$@, aby zalogować się na kolejne konto i łatwo się między nimi przełączać.";
 "screen_multi_account_announcement_title" = "Możesz teraz dodawać wiele kont";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Możesz zmienić ustawienia później.";
 "screen_notification_optin_title" = "Zezwól na powiadomienia i nie przegap żadnej wiadomości";
 "screen_notification_settings_activity_section_title" = "Aktywność";
@@ -1330,7 +1337,7 @@
 "screen_room_details_leave_conversation_title" = "Opuść rozmowę";
 "screen_room_details_leave_room_title" = "Opuść pokój";
 "screen_room_details_media_gallery_title" = "Media i pliki";
-"screen_room_details_message_retention_title" = "Message retention";
+"screen_room_details_message_retention_title" = "Przechowywanie wiadomości";
 "screen_room_details_notification_mode_custom" = "Niestandardowe";
 "screen_room_details_notification_mode_default" = "Domyślny";
 "screen_room_details_notification_title" = "Powiadomienia";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Nie masz jeszcze żadnych czatów o niskim priorytecie";
 "screen_roomlist_filter_mention" = "Wzmianka";
 "screen_roomlist_filter_mention_empty_state_title" = "Nie masz żadnych nieprzeczytanych wzmianek";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Wyczyść filtry, aby zobaczyć pozostałe czaty";
 "screen_roomlist_filter_mixed_empty_state_title" = "Brak czatów dla podanych kryteriów";
 "screen_roomlist_filter_people" = "Osoby";

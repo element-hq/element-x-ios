@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Gallery, image %1$d";
 "a11y_gallery_scanning" = "Gallery, scanning %1$d";
 "a11y_gallery_video" = "Gallery, video %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Parolni yashirish";
 "a11y_inactive" = "Inactive";
 "a11y_info" = "Maʻlumot";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Davom etayotgan qo'ng'iroq";
 "a11y_page_n" = "Sahifa %1$d";
 "a11y_pause" = "Pauza";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Ovoz xabar, davomiyligi: %1$@, joriy holati: %2$@";
 "a11y_photo_preview" = "Photo preview";
 "a11y_pin_field" = "PIN-kod maydoni";
 "a11y_pinned_location" = "Belgilangan joylashuv";
 "a11y_play" = "O'ynang";
 "a11y_playback_speed" = "Ijro tezligi";
+"a11y_playing" = "Playing";
 "a11y_poll" = "So'ro'vnoma";
 "a11y_poll_end" = "So‘rovnoma yakunlandi";
 "a11y_polls_will_remove_selection" = "Oldingi tanlov olib tashlanadi";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Siz qoʻngʻiroqni rad etdingiz";
 "common_chat_backup" = "Chatning zaxira nusxasi";
 "common_chats" = "Chats";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Code block";
 "common_copied_to_clipboard" = "Buferga nusxa koʻchirildi";
 "common_copyright" = "Mualliflik huquqi";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Agar taklif qilinsa, ular xonaga yana qo‘shilishlari mumkin";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Haqiqatan ham bu a’zoni blokdan chiqarmoqchimisiz?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Taqiqni bekor qilish %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Skrinshot";
 "screen_bug_report_attach_screenshot" = "Ekran tasvirini biriktirish";
 "screen_bug_report_contact_me" = "Agar sizda keyingi savollar bo'lsa, men bilan bog'lanishingiz mumkin.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Add account";
 "screen_multi_account_announcement_description" = "Go to %1$@ to sign into another account. Then you can easily switch between them.";
 "screen_multi_account_announcement_title" = "You can now add multiple accounts";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Sozlamalaringizni keyinroq o'zgartirishingiz mumkin.";
 "screen_notification_optin_title" = "Bildirishnomalarga ruxsat bering va hech qachon xabarni o'tkazib yubormang";
 "screen_notification_settings_activity_section_title" = "Activity";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Sizda hali past ustuvor chatlar yoʻq";
 "screen_roomlist_filter_mention" = "Mention";
 "screen_roomlist_filter_mention_empty_state_title" = "You don’t have any unread mentions";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Boshqa suhbatlaringizni koʻrish uchun filtrlarni bekor qilishingiz mumkin";
 "screen_roomlist_filter_mixed_empty_state_title" = "Sizda bu tanlov uchun chatlar yo‘q";
 "screen_roomlist_filter_people" = "Odamlar";

@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "媒体组，第 %1$d 个图像";
 "a11y_gallery_scanning" = "媒体组，正在扫描第 %1$d 个";
 "a11y_gallery_video" = "媒体组，第 %1$d 个视频";
+"a11y_go_to_original_message" = "转到原始消息";
 "a11y_hide_password" = "隐藏密码";
 "a11y_inactive" = "不活跃";
 "a11y_info" = "信息";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "正在进行的通话";
 "a11y_page_n" = "第 %1$d 页";
 "a11y_pause" = "暂停";
+"a11y_paused" = "已暂停";
 "a11y_paused_voice_message" = "语音消息，时长：%1$@，当前位置：%2$@";
 "a11y_photo_preview" = "照片预览";
 "a11y_pin_field" = "PIN 字段";
 "a11y_pinned_location" = "已钉住的位置";
 "a11y_play" = "播放";
 "a11y_playback_speed" = "播放速度";
+"a11y_playing" = "正在播放";
 "a11y_poll" = "投票";
 "a11y_poll_end" = "投票已结束";
 "a11y_polls_will_remove_selection" = "将移除之前的选择";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "你已拒接来电";
 "common_chat_backup" = "聊天记录备份";
 "common_chats" = "聊天";
+"common_choose_account" = "选择账户";
 "common_code_block" = "代码块";
 "common_copied_to_clipboard" = "已复制到剪贴板";
 "common_copyright" = "版权";
@@ -273,7 +277,7 @@
 "common_file" = "文件";
 "common_file_deleted" = "文件已删除";
 "common_file_saved" = "文件已保存";
-"common_forever" = "Forever";
+"common_forever" = "永远";
 "common_forward_message" = "转发消息";
 "common_forward_to" = "转发到";
 "common_frequently_used" = "常用";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "如果他们受到邀请，则可以重新加入";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "确定要解除该成员的封禁吗？";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "正在解除封禁 %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "移除截图";
 "screen_bug_report_a11y_screenshot" = "屏幕截图";
 "screen_bug_report_attach_screenshot" = "附上截图";
 "screen_bug_report_contact_me" = "如果有任何后续问题可以联系我。";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "添加账户";
 "screen_multi_account_announcement_description" = "转到 %1$@ 以登录另一账户。之后你可以轻松地在它们之间切换。";
 "screen_multi_account_announcement_title" = "你现在可以添加多个账户";
+"screen_multi_account_limit_subtitle" = "要添加另一个账户，首先需要删除至少一个现有账户。";
+"screen_multi_account_limit_subtitle_disabled" = "要添加另一个账户，首先需要删除当前账户。";
 "screen_notification_optin_subtitle" = "你可以稍后更改设置。";
 "screen_notification_optin_title" = "允许通知，绝不错过任何消息";
 "screen_notification_settings_activity_section_title" = "活动";
@@ -1330,7 +1337,7 @@
 "screen_room_details_leave_conversation_title" = "离开聊天";
 "screen_room_details_leave_room_title" = "离开房间";
 "screen_room_details_media_gallery_title" = "媒体与文件";
-"screen_room_details_message_retention_title" = "Message retention";
+"screen_room_details_message_retention_title" = "信息保留期";
 "screen_room_details_notification_mode_custom" = "自定义";
 "screen_room_details_notification_mode_default" = "默认";
 "screen_room_details_notification_title" = "通知";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "你暂无任何低优先级聊天";
 "screen_roomlist_filter_mention" = "提及";
 "screen_roomlist_filter_mention_empty_state_title" = "你暂无任何未读提及";
+"screen_roomlist_filter_mentions" = "提及";
+"screen_roomlist_filter_mentions_empty_state_title" = "你没有任何未读提及";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "你可以取消选择筛选器以查看其它对话";
 "screen_roomlist_filter_mixed_empty_state_title" = "你暂无适用于此选项的聊天";
 "screen_roomlist_filter_people" = "人员";

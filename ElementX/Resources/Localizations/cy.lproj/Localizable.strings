@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Gallery, image %1$d";
 "a11y_gallery_scanning" = "Gallery, scanning %1$d";
 "a11y_gallery_video" = "Gallery, video %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Cuddio cyfrinair";
 "a11y_inactive" = "Inactive";
 "a11y_info" = "Info";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Galwad cyfredol";
 "a11y_page_n" = "Tudalen %1$d";
 "a11y_pause" = "Oedi";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Neges llais, hyd: %1$@, safle presennol: %2$@";
 "a11y_photo_preview" = "Photo preview";
 "a11y_pin_field" = "Maes PIN";
 "a11y_pinned_location" = "Pinned location";
 "a11y_play" = "Chwarae";
 "a11y_playback_speed" = "Playback speed";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Pleidlais";
 "a11y_poll_end" = "Mae'r bleidlais wedi gorffen";
 "a11y_polls_will_remove_selection" = "Bydd yn dileu'r dewis blaenorol";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "You declined a call";
 "common_chat_backup" = "Sgwrs wrth gefn";
 "common_chats" = "Chats";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Code block";
 "common_copied_to_clipboard" = "Wedi'i gopïo i'r clipfwrdd";
 "common_copyright" = "Hawlfraint";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Bydden nhw'n gallu ymuno â'r ystafell eto os fydd rhywun yn eu gwahodd";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Ydych chi'n siŵr eich bod chi eisiau dadwahardd yr aelod hwn?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Dad-wahardd %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Llun sgrin";
 "screen_bug_report_attach_screenshot" = "Atodwch lun sgrin";
 "screen_bug_report_contact_me" = "Gallwch gysylltu â mi os oes gennych unrhyw gwestiynau dilynol.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Add account";
 "screen_multi_account_announcement_description" = "Go to %1$@ to sign into another account. Then you can easily switch between them.";
 "screen_multi_account_announcement_title" = "You can now add multiple accounts";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Gallwch newid eich gosodiadau yn nes ymlaen.";
 "screen_notification_optin_title" = "Caniatáu hysbysiadau a pheidio byth â cholli neges";
 "screen_notification_settings_activity_section_title" = "Activity";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Does gennych chi ddim sgyrsiau blaenoriaeth isel eto";
 "screen_roomlist_filter_mention" = "Mention";
 "screen_roomlist_filter_mention_empty_state_title" = "You don’t have any unread mentions";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Gallwch ddad-ddewis hidlwyr er mwyn gweld eich sgyrsiau eraill";
 "screen_roomlist_filter_mixed_empty_state_title" = "Does gennych chi ddim sgyrsiau ar gyfer y dewis hwn";
 "screen_roomlist_filter_people" = "Pobl";

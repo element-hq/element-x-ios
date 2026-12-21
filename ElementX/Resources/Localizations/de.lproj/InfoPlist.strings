@@ -1,6 +1,6 @@
 "NSCameraUsageDescription" = "Um Bilder oder Videos aufzunehmen und als Nachricht zu versenden, benötigt Element X Zugriff auf die Kamera.";
 "NSFaceIDUsageDescription" = "Face ID wird verwendet, um den Zugriff auf dein Konto zu schützen.";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "Dein Standort wird auch im Hintergrund verwendet, wenn du ihn in einem Chat live teilst.";
-"NSLocationWhenInUseUsageDescription" = "Dein Standort wird verwendet, wenn du ihn selbst in einem Chat teilst oder Orte in deiner Nähe anzeigen möchtest.";
+"NSLocationWhenInUseUsageDescription" = "Dein Standort wird verwendet, wenn du ihn oder Orte in deiner Nähe in einem Chat teilst.";
 "NSMicrophoneUsageDescription" = "Um Sprachnachrichten aufzunehmen und mit Element X zu versenden, wird der Zugriff auf das Mikrofon benötigt.";
 "NSPhotoLibraryUsageDescription" = "Damit kannst du Bilder und Videos in deiner Foto Galerie speichern.";

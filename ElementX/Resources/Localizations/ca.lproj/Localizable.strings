@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Gallery, image %1$d";
 "a11y_gallery_scanning" = "Gallery, scanning %1$d";
 "a11y_gallery_video" = "Gallery, video %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Amaga contrasenya";
 "a11y_inactive" = "Inactive";
 "a11y_info" = "Info";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Ongoing call";
 "a11y_page_n" = "Pàgina %1$d";
 "a11y_pause" = "Pausa";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Missatge de veu, durada: %1$@, posició actual: %2$@";
 "a11y_photo_preview" = "Photo preview";
 "a11y_pin_field" = "Camp de PIN";
 "a11y_pinned_location" = "Pinned location";
 "a11y_play" = "Reprodueix";
 "a11y_playback_speed" = "Playback speed";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Poll";
 "a11y_poll_end" = "Votació finalitzada";
 "a11y_polls_will_remove_selection" = "Will remove previous selection";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "You declined a call";
 "common_chat_backup" = "Còpia de seguretat de xat";
 "common_chats" = "Chats";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Code block";
 "common_copied_to_clipboard" = "Copiat al porta-retalls";
 "common_copyright" = "Drets d'autor";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Podrà tornar a unir-se a través d'una invitació";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Segur que vols readmetre aquest membre?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Readmetent %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Screenshot";
 "screen_bug_report_attach_screenshot" = "Adjunta captura de pantalla";
 "screen_bug_report_contact_me" = "Pots contactar amb mi si tens comentaris addicionals.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Add account";
 "screen_multi_account_announcement_description" = "Go to %1$@ to sign into another account. Then you can easily switch between them.";
 "screen_multi_account_announcement_title" = "You can now add multiple accounts";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Pots canviar la configuració més tard.";
 "screen_notification_optin_title" = "Permet les notificacions i no perdis cap missatge";
 "screen_notification_settings_activity_section_title" = "Activity";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "You don’t have any low priority chats yet";
 "screen_roomlist_filter_mention" = "Mention";
 "screen_roomlist_filter_mention_empty_state_title" = "You don’t have any unread mentions";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Pots desseleccionar els filtres per veure els altres xats";
 "screen_roomlist_filter_mixed_empty_state_title" = "Cap xats per a aquesta selecció";
 "screen_roomlist_filter_people" = "Persones";

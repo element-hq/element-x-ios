@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Galéria, kép %1$d";
 "a11y_gallery_scanning" = "Galéria, szkennelés %1$d";
 "a11y_gallery_video" = "Galéria, videó %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Jelszó elrejtése";
 "a11y_inactive" = "Inaktív";
 "a11y_info" = "Információ";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Folyamatban lévő hívás";
 "a11y_page_n" = "%1$d. oldal";
 "a11y_pause" = "Szüneteltetés";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Hangüzenet, időtartam:%1$@, jelenlegi pozíció:%2$@";
 "a11y_photo_preview" = "Fénykép előnézete";
 "a11y_pin_field" = "PIN-mező";
 "a11y_pinned_location" = "Rögzített hely";
 "a11y_play" = "Lejátszás";
 "a11y_playback_speed" = "Lejátszási sebesség";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Szavazás";
 "a11y_poll_end" = "Befejezett szavazás";
 "a11y_polls_will_remove_selection" = "Eltávolítja a korábbi kijelölést";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Elutasított egy hívást";
 "common_chat_backup" = "Csevegés biztonsági mentése";
 "common_chats" = "Csevegések";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Kódblokk";
 "common_copied_to_clipboard" = "A vágólapra másolva";
 "common_copyright" = "Szerzői jogok";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Újra beléphetnek a szobába, ha meghívják őket.";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Biztos, hogy feloldja a felhasználó kitiltását?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "%1$@ tiltásának feloldása";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Képernyőkép";
 "screen_bug_report_attach_screenshot" = "Képernyőkép mellékelése";
 "screen_bug_report_contact_me" = "Felveheti velem a kapcsolatot, ha bármilyen további kérdése van.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Fiók hozzáadása";
 "screen_multi_account_announcement_description" = "Jelentkezzen be egy másik fiókba itt: %1$@ . Ezután könnyedén válthat közöttük.";
 "screen_multi_account_announcement_title" = "Mostantól több fiókot is hozzáadhat";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "A beállításokat később is módosíthatja.";
 "screen_notification_optin_title" = "Értesítések engedélyezése, hogy soha ne maradjon le egyetlen üzenetről sem";
 "screen_notification_settings_activity_section_title" = "Tevékenység";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Még nincsenek alacsony prioritású csevegései";
 "screen_roomlist_filter_mention" = "Megemlítés";
 "screen_roomlist_filter_mention_empty_state_title" = "Nincs olvasatlan említése";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Kikapcsolhatja a szűrőket a többi csevegés megtekintéséhez";
 "screen_roomlist_filter_mixed_empty_state_title" = "Ehhez a kiválasztáshoz nem tartoznak csevegések";
 "screen_roomlist_filter_people" = "Emberek";

@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Gallery, image %1$d";
 "a11y_gallery_scanning" = "Gallery, scanning %1$d";
 "a11y_gallery_video" = "Gallery, video %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Ezkutatu pasahitza";
 "a11y_inactive" = "Inactive";
 "a11y_info" = "Info";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Ongoing call";
 "a11y_page_n" = "%1$d. orria";
 "a11y_pause" = "Eten";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Ahots-mezua, iraupena: %1$@, uneko posizioa: %2$@";
 "a11y_photo_preview" = "Photo preview";
 "a11y_pin_field" = "PINaren eremua";
 "a11y_pinned_location" = "Pinned location";
 "a11y_play" = "Erreproduzitu";
 "a11y_playback_speed" = "Playback speed";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Poll";
 "a11y_poll_end" = "Amaitutako inkesta";
 "a11y_polls_will_remove_selection" = "Aurreko hautaketa kenduko du";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "You declined a call";
 "common_chat_backup" = "Txataren babeskopia";
 "common_chats" = "Chats";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Code block";
 "common_copied_to_clipboard" = "Arbelean kopiatu da";
 "common_copyright" = "Copyrighta";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "They would be able to join again if invited";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Are you sure you want to unban this member?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "%1$@(r)i debekua kentzen";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Screenshot";
 "screen_bug_report_attach_screenshot" = "Erantsi pantaila-argazkia";
 "screen_bug_report_contact_me" = "Galderarik baduzu, nirekin jar zaitezke harremanetan.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Add account";
 "screen_multi_account_announcement_description" = "Go to %1$@ to sign into another account. Then you can easily switch between them.";
 "screen_multi_account_announcement_title" = "You can now add multiple accounts";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Geroago alda ditzakezu ezarpenak.";
 "screen_notification_optin_title" = "Baimendu jakinarazpenak eta ez galdu inoiz mezurik";
 "screen_notification_settings_activity_section_title" = "Activity";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "You don’t have any low priority chats yet";
 "screen_roomlist_filter_mention" = "Mention";
 "screen_roomlist_filter_mention_empty_state_title" = "You don’t have any unread mentions";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Iragazkiak desautatu ditzakezu gainerako txatak ikusteko";
 "screen_roomlist_filter_mixed_empty_state_title" = "Ez duzu hautaketa betetzen duen txatik";
 "screen_roomlist_filter_people" = "Jendea";

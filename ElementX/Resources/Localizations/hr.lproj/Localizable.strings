@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Galerija, slika %1$d";
 "a11y_gallery_scanning" = "Galerija, skeniranje %1$d";
 "a11y_gallery_video" = "Galerija, video %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Sakrij zaporku";
 "a11y_inactive" = "Neaktivno";
 "a11y_info" = "Informacije";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Poziv u tijeku";
 "a11y_page_n" = "Stranica %1$d";
 "a11y_pause" = "Pauziraj";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Glasovna poruka, trajanje: %1$@, trenutačno zaustavljeno na: %2$@";
 "a11y_photo_preview" = "Pregled fotografije";
 "a11y_pin_field" = "Polje za PIN";
 "a11y_pinned_location" = "Prikvačena lokacija";
 "a11y_play" = "Reproduciraj";
 "a11y_playback_speed" = "Brzina reprodukcije";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Anketa";
 "a11y_poll_end" = "Završena anketa";
 "a11y_polls_will_remove_selection" = "Uklonit će prethodni odabir";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Odbili ste poziv";
 "common_chat_backup" = "Sigurnosna kopija razgovora";
 "common_chats" = "Razgovori";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Blok koda";
 "common_copied_to_clipboard" = "Kopirano u međuspremnik";
 "common_copyright" = "Autorsko pravo";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Mogli bi se ponovno pridružiti ako budu pozvani";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Jeste li sigurni da želite poništiti zabranu pristupa ovom članu?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Uklanja se zabrana korisniku %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Snimka zaslona";
 "screen_bug_report_attach_screenshot" = "Priloži snimku zaslona";
 "screen_bug_report_contact_me" = "Možete mi se obratiti ako imate bilo kakvih dodatnih pitanja.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Dodaj još jedan račun";
 "screen_multi_account_announcement_description" = "Idite na %1$@ da biste se prijavili na drugi račun. Zatim možete jednostavno prelaziti između njih.";
 "screen_multi_account_announcement_title" = "Sada možete dodati više računa";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Postavke možete promijeniti poslije.";
 "screen_notification_optin_title" = "Omogućite obavijesti i nikada ne propustite poruku";
 "screen_notification_settings_activity_section_title" = "Aktivnost";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Još nemate razgovora niskog prioriteta";
 "screen_roomlist_filter_mention" = "Spomeni";
 "screen_roomlist_filter_mention_empty_state_title" = "Nemate nepročitanih spominjanja";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Možete poništiti odabir filtara kako biste vidjeli ostale razgovore";
 "screen_roomlist_filter_mixed_empty_state_title" = "Nemate razgovora za ovaj odabir";
 "screen_roomlist_filter_people" = "Osobe";

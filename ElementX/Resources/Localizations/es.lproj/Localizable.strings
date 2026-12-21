@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Galería, imagen %1$d";
 "a11y_gallery_scanning" = "Galería, escaneando %1$d";
 "a11y_gallery_video" = "Galería, vídeo %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Ocultar contraseña";
 "a11y_inactive" = "Inactive";
 "a11y_info" = "Info";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Llamada en curso";
 "a11y_page_n" = "Página %1$d";
 "a11y_pause" = "Pausar";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Mensaje de voz, duración: %1$@, posición actual: %2$@";
 "a11y_photo_preview" = "Vista previa de la foto";
 "a11y_pin_field" = "Campo PIN";
 "a11y_pinned_location" = "Ubicación fijada";
 "a11y_play" = "Reproducir";
 "a11y_playback_speed" = "Velocidad de reproducción";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Encuesta";
 "a11y_poll_end" = "Encuesta finalizada";
 "a11y_polls_will_remove_selection" = "Eliminará la selección anterior";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Rechazaste una llamada";
 "common_chat_backup" = "Copia de seguridad del chat";
 "common_chats" = "Chats";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Code block";
 "common_copied_to_clipboard" = "Copiado al portapapeles";
 "common_copyright" = "Derechos de autor";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Podría volver a unirse a la sala si se le invita";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "¿Seguro que quieres levantarle el veto a este miembro?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Levantando veto a %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Captura de pantalla";
 "screen_bug_report_attach_screenshot" = "Adjuntar captura de pantalla";
 "screen_bug_report_contact_me" = "Pueden ponerse en contacto conmigo si tienen alguna pregunta relacionada.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Add account";
 "screen_multi_account_announcement_description" = "Go to %1$@ to sign into another account. Then you can easily switch between them.";
 "screen_multi_account_announcement_title" = "You can now add multiple accounts";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Puedes cambiar la configuración más tarde.";
 "screen_notification_optin_title" = "Activa las notificaciones y nunca te pierdas un mensaje";
 "screen_notification_settings_activity_section_title" = "Activity";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Aún no tienes ningún chat de prioridad baja";
 "screen_roomlist_filter_mention" = "Mention";
 "screen_roomlist_filter_mention_empty_state_title" = "You don’t have any unread mentions";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Puedes deseleccionar filtros para ver tus otros chats.";
 "screen_roomlist_filter_mixed_empty_state_title" = "No tienes chats para esta selección";
 "screen_roomlist_filter_people" = "Personas";

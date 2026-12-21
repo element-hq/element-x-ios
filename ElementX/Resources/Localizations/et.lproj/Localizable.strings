@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "Galerii, %1$d. pilt";
 "a11y_gallery_scanning" = "Galerii, %1$d. objekt on skaneerimisel";
 "a11y_gallery_video" = "Galerii, %1$d. video";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "Peida salasõna";
 "a11y_inactive" = "Pole aktiivne";
 "a11y_info" = "Teave";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "Kõne on pooleli";
 "a11y_page_n" = "%1$d. lehekülg";
 "a11y_pause" = "Peata";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "Häälsõnum, kestus:%1$@, praegune asukoht: %2$@";
 "a11y_photo_preview" = "Foto eelvaade";
 "a11y_pin_field" = "PIN-koodi väli";
 "a11y_pinned_location" = "Esiletõstetud asukoht";
 "a11y_play" = "Esita";
 "a11y_playback_speed" = "Taasesituse kiirus";
+"a11y_playing" = "Playing";
 "a11y_poll" = "Küsitlus";
 "a11y_poll_end" = "Lõppenud küsitlus";
 "a11y_polls_will_remove_selection" = "See kustutab eelmise valiku";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "Sa keeldusid kõnest";
 "common_chat_backup" = "Vestluse varukoopia";
 "common_chats" = "Vestlused";
+"common_choose_account" = "Choose account";
 "common_code_block" = "Koodiplokk";
 "common_copied_to_clipboard" = "Kopeeritud lõikelauale";
 "common_copyright" = "Autoriõigused";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "Ta võib kutse saamisel liituda jututoaga uuesti";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "Kas oled kindel, et soovid selle liikme suhtluskeelu eemaldada?";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "Eemaldame suhtluskeelu kasutajalt %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "Ekraanitõmmis";
 "screen_bug_report_attach_screenshot" = "Lisa ekraanitõmmis";
 "screen_bug_report_contact_me" = "Kui sul on täiendavaid küsimusi, siis võid minuga ühendust võtta.";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "Lisa kasutajakonto";
 "screen_multi_account_announcement_description" = "Logimaks sisse teise kasutajakontoga ava %1$@. Seejärel saad nende vahel hõlpsalt vahetada.";
 "screen_multi_account_announcement_title" = "Võid nüüd lisada mitu kasutajakontot";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "Sa võid seadistusi hiljem alati muuta.";
 "screen_notification_optin_title" = "Luba teavitused ja kunagi ei jää sul sõnumid märkamata";
 "screen_notification_settings_activity_section_title" = "Tegevus";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Sul pole veel ühtegi olulist vestlust";
 "screen_roomlist_filter_mention" = "Mainimine";
 "screen_roomlist_filter_mention_empty_state_title" = "Sul pole ühtegi lugemata mainimist";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Oma teiste vestluste nägemiseks pead sa filtrid eemaldama";
 "screen_roomlist_filter_mixed_empty_state_title" = "Selle valiku jaoks sul veel pole vestlusi";
 "screen_roomlist_filter_people" = "Inimesed";

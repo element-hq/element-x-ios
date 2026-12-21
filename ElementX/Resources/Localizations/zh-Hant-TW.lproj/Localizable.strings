@@ -18,6 +18,7 @@
 "a11y_gallery_image" = "圖庫，影像 %1$d";
 "a11y_gallery_scanning" = "圖庫，正在掃描 %1$d";
 "a11y_gallery_video" = "圖庫，影片 %1$d";
+"a11y_go_to_original_message" = "Go to original message";
 "a11y_hide_password" = "隱藏密碼";
 "a11y_inactive" = "未啟用";
 "a11y_info" = "資訊";
@@ -33,12 +34,14 @@
 "a11y_notifications_ongoing_call" = "進行中的通話";
 "a11y_page_n" = "第 %1$d 頁";
 "a11y_pause" = "暫停";
+"a11y_paused" = "Paused";
 "a11y_paused_voice_message" = "語音訊息，時長：%1$@，目前位置：%2$@";
 "a11y_photo_preview" = "照片預覽";
 "a11y_pin_field" = "PIN 碼欄位";
 "a11y_pinned_location" = "固定位置";
 "a11y_play" = "播放";
 "a11y_playback_speed" = "播放速度";
+"a11y_playing" = "Playing";
 "a11y_poll" = "投票";
 "a11y_poll_end" = "投票已結束";
 "a11y_polls_will_remove_selection" = "將會移除先前的選擇";
@@ -236,6 +239,7 @@
 "common_call_you_declined" = "您拒絕了通話";
 "common_chat_backup" = "聊天室備份";
 "common_chats" = "聊天";
+"common_choose_account" = "Choose account";
 "common_code_block" = "程式碼區塊";
 "common_copied_to_clipboard" = "已複製到剪貼簿";
 "common_copyright" = "著作權";
@@ -684,6 +688,7 @@
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_description" = "若受到邀請，他們仍可再次加入聊天室";
 "screen_bottom_sheet_manage_room_member_unban_member_confirmation_title" = "您確定您想要取消封鎖此成員嗎？";
 "screen_bottom_sheet_manage_room_member_unbanning_user" = "正在解除黑名單 %1$@";
+"screen_bug_report_a11y_remove_screenshot" = "Remove screenshot";
 "screen_bug_report_a11y_screenshot" = "螢幕截圖";
 "screen_bug_report_attach_screenshot" = "附上螢幕截圖";
 "screen_bug_report_contact_me" = "如果有其他問題，你可以聯絡我。";
@@ -1068,6 +1073,8 @@
 "screen_multi_account_announcement_action" = "新增帳號";
 "screen_multi_account_announcement_description" = "前往 %1$@ 登入另一個帳號。然後您就可以輕鬆地在它們之間切換。";
 "screen_multi_account_announcement_title" = "現在您可以新增多個帳號";
+"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
+"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
 "screen_notification_optin_subtitle" = "您稍後仍可變更設定。";
 "screen_notification_optin_title" = "允許通知，永遠不會錯誤任何訊息";
 "screen_notification_settings_activity_section_title" = "活動";
@@ -1466,6 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "您尚無任何低優先程度聊天";
 "screen_roomlist_filter_mention" = "提及";
 "screen_roomlist_filter_mention_empty_state_title" = "您沒有任何未讀提及";
+"screen_roomlist_filter_mentions" = "Mentions";
+"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "您可以取消選取篩選條件以檢視其他聊天";
 "screen_roomlist_filter_mixed_empty_state_title" = "您並無此選擇的聊天";
 "screen_roomlist_filter_people" = "夥伴";

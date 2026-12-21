@@ -3433,6 +3433,10 @@ internal nonisolated enum L10n {
   internal static var screenRoomlistFilterMention: String { return L10n.tr("Localizable", "screen_roomlist_filter_mention") }
   /// You don’t have any unread mentions
   internal static var screenRoomlistFilterMentionEmptyStateTitle: String { return L10n.tr("Localizable", "screen_roomlist_filter_mention_empty_state_title") }
+  /// Mentions
+  internal static var screenRoomlistFilterMentions: String { return L10n.tr("Localizable", "screen_roomlist_filter_mentions") }
+  /// You don’t have any unread mentions
+  internal static var screenRoomlistFilterMentionsEmptyStateTitle: String { return L10n.tr("Localizable", "screen_roomlist_filter_mentions_empty_state_title") }
   /// You can deselect filters in order to see your other chats
   internal static var screenRoomlistFilterMixedEmptyStateSubtitle: String { return L10n.tr("Localizable", "screen_roomlist_filter_mixed_empty_state_subtitle") }
   /// You don’t have chats for this selection
