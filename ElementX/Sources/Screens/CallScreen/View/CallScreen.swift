@@ -102,7 +102,7 @@ struct CallView: UIViewRepresentable {
             
             DispatchQueue.main.async { // Avoid `Publishing changes from within view update` warnings
                 viewModelContext.javaScriptEvaluator = self.evaluateJavaScript
-                viewModelContext.requestPictureInPictureHandler = self.requestPictureInPicture
+                viewModelContext.canEnterPictureInPictureHandler = self.canEnterPictureInPicture
             }
             
             let configuration = WKWebViewConfiguration()
@@ -290,15 +290,14 @@ struct CallView: UIViewRepresentable {
         
         // MARK: - Picture in Picture
         
-        func requestPictureInPicture() async -> Result<Void, CallScreenError> {
+        func canEnterPictureInPicture() async -> Bool {
             guard let pictureInPictureController,
                   pictureInPictureController.isPictureInPicturePossible,
                   case .success(true) = await webViewCanEnterPictureInPicture() else {
-                return .failure(.pictureInPictureNotAvailable)
+                return false
             }
             
-            pictureInPictureController.startPictureInPicture()
-            return .success(())
+            return true
         }
         
         nonisolated func pictureInPictureControllerWillStartPictureInPicture(_ pictureInPictureController: AVPictureInPictureController) {

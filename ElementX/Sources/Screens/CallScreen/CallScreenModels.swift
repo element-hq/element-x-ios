@@ -11,7 +11,7 @@ import Foundation
 
 enum CallScreenViewModelAction {
     case pictureInPictureIsAvailable(AVPictureInPictureController)
-    case pictureInPictureStarted
+    case requestPictureInPicture
     case pictureInPictureStopped
     case dismiss
 }
@@ -27,7 +27,7 @@ struct CallScreenViewState: BindableState {
 
 struct Bindings {
     var javaScriptEvaluator: ((String) async throws -> Any)?
-    var requestPictureInPictureHandler: (() async -> Result<Void, CallScreenError>)?
+    var canEnterPictureInPictureHandler: (() async -> Bool)?
     
     var alertInfo: AlertInfo<UUID>?
 }
