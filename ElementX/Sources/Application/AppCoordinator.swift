@@ -821,8 +821,9 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
     // MARK: - Application State
     
     private func pauseClientServices(isBackgroundTask: Bool) async {
-        if isBackgroundTask, UIApplication.shared.applicationState == .active {
+        if isBackgroundTask, UIApplication.shared.applicationState != .background {
             // Attempt to pause the background task services cleanly, only if the app not already running
+            // (or on its way to the foreground: it is `.inactive` between will enter foreground and did become active).
             return
         }
         
@@ -910,6 +911,10 @@ class AppCoordinator: AppCoordinatorProtocol, NotificationManagerDelegate, Secur
     private func applicationWillEnterForeground() {
         MXLog.info("Application will enter foreground")
         endActiveBackgroundTask()
+        // A background app refresh that expired leaves its observer waiting: its timer fires as soon as the
+        // app is resumed, and would pause the sync we are about to start.
+        backgroundRefreshSyncObserver?.cancel()
+        backgroundRefreshSyncObserver = nil
         Task {
             await resumeClientServices()
         }
@@ -981,6 +986,8 @@ private extension AppCoordinator {
             MXLog.info("Background app refresh task is about to expire.")
             
             Task { @MainActor in
+                self?.backgroundRefreshSyncObserver?.cancel()
+                self?.backgroundRefreshSyncObserver = nil
                 await self?.pauseClientServices(isBackgroundTask: true)
                 MXLog.info("Marking Background app refresh task as complete.")
                 task.setTaskCompleted(success: true)
