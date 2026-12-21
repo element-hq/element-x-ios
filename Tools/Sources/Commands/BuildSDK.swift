@@ -88,7 +88,7 @@ struct BuildSDK: AsyncParsableCommand {
     /// Clones the Rust SDK if a copy isn't found in the parent directory.
     func cloneSDKIfNeeded() throws {
         guard !FileManager.default.fileExists(atPath: URL.sdkDirectory.path) else { return }
-        try Zsh.run(command: "git clone https://github.com/matrix-org/matrix-rust-sdk", directory: .parentDirectory)
+        try Zsh.run(command: "git clone -b matthew/tachyon https://github.com/element-hq/matrix-rust-sdk-tachyon matrix-rust-sdk", directory: .parentDirectory)
     }
     
     /// Checkout the specified branch of the SDK if supplied.

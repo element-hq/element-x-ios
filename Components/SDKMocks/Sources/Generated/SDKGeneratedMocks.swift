@@ -5521,6 +5521,42 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
         try await photonAtprotoPublishIdentityClosure?()
     }
 
+    //MARK: - photonConnectActivitypub
+
+    open var photonConnectActivitypubServerAcctTokenBridgeThrowableError: Error?
+    private let photonConnectActivitypubServerAcctTokenBridgeCallsCountLock = NSLock()
+    private var photonConnectActivitypubServerAcctTokenBridgeUnderlyingCallsCount = 0
+    open var photonConnectActivitypubServerAcctTokenBridgeCallsCount: Int {
+        get { photonConnectActivitypubServerAcctTokenBridgeCallsCountLock.withLock { photonConnectActivitypubServerAcctTokenBridgeUnderlyingCallsCount } }
+        set { photonConnectActivitypubServerAcctTokenBridgeCallsCountLock.withLock { photonConnectActivitypubServerAcctTokenBridgeUnderlyingCallsCount = newValue } }
+    }
+    open var photonConnectActivitypubServerAcctTokenBridgeCalled: Bool {
+        return photonConnectActivitypubServerAcctTokenBridgeCallsCount > 0
+    }
+    private let photonConnectActivitypubServerAcctTokenBridgeReceivedArgumentsLock = NSLock()
+    private var photonConnectActivitypubServerAcctTokenBridgeUnderlyingReceivedArguments: (server: String, acct: String, token: String, bridge: String?)?
+    open var photonConnectActivitypubServerAcctTokenBridgeReceivedArguments: (server: String, acct: String, token: String, bridge: String?)? {
+        get { photonConnectActivitypubServerAcctTokenBridgeReceivedArgumentsLock.withLock { photonConnectActivitypubServerAcctTokenBridgeUnderlyingReceivedArguments } }
+        set { photonConnectActivitypubServerAcctTokenBridgeReceivedArgumentsLock.withLock { photonConnectActivitypubServerAcctTokenBridgeUnderlyingReceivedArguments = newValue } }
+    }
+    private let photonConnectActivitypubServerAcctTokenBridgeReceivedInvocationsLock = NSLock()
+    private var photonConnectActivitypubServerAcctTokenBridgeUnderlyingReceivedInvocations: [(server: String, acct: String, token: String, bridge: String?)] = []
+    open var photonConnectActivitypubServerAcctTokenBridgeReceivedInvocations: [(server: String, acct: String, token: String, bridge: String?)] {
+        get { photonConnectActivitypubServerAcctTokenBridgeReceivedInvocationsLock.withLock { photonConnectActivitypubServerAcctTokenBridgeUnderlyingReceivedInvocations } }
+        set { photonConnectActivitypubServerAcctTokenBridgeReceivedInvocationsLock.withLock { photonConnectActivitypubServerAcctTokenBridgeUnderlyingReceivedInvocations = newValue } }
+    }
+    open var photonConnectActivitypubServerAcctTokenBridgeClosure: ((String, String, String, String?) async throws -> Void)?
+
+    open override func photonConnectActivitypub(server: String, acct: String, token: String, bridge: String?) async throws {
+        if let error = photonConnectActivitypubServerAcctTokenBridgeThrowableError {
+            throw error
+        }
+        photonConnectActivitypubServerAcctTokenBridgeCallsCountLock.withLock { photonConnectActivitypubServerAcctTokenBridgeUnderlyingCallsCount += 1 }
+        photonConnectActivitypubServerAcctTokenBridgeReceivedArguments = (server: server, acct: acct, token: token, bridge: bridge)
+        photonConnectActivitypubServerAcctTokenBridgeReceivedInvocationsLock.withLock { photonConnectActivitypubServerAcctTokenBridgeUnderlyingReceivedInvocations.append((server: server, acct: acct, token: token, bridge: bridge)) }
+        try await photonConnectActivitypubServerAcctTokenBridgeClosure?(server, acct, token, bridge)
+    }
+
     //MARK: - photonConnectAtproto
 
     open var photonConnectAtprotoPdsPlcDidAccessJwtBridgeNotifyThrowableError: Error?
@@ -5720,6 +5756,39 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
             return try await photonCreateAxionOnlyRoomNameClosure(name)
         } else {
             return photonCreateAxionOnlyRoomNameReturnValue
+        }
+    }
+
+    //MARK: - photonCreateRecoveryKey
+
+    open var photonCreateRecoveryKeyThrowableError: Error?
+    private let photonCreateRecoveryKeyCallsCountLock = NSLock()
+    private var photonCreateRecoveryKeyUnderlyingCallsCount = 0
+    open var photonCreateRecoveryKeyCallsCount: Int {
+        get { photonCreateRecoveryKeyCallsCountLock.withLock { photonCreateRecoveryKeyUnderlyingCallsCount } }
+        set { photonCreateRecoveryKeyCallsCountLock.withLock { photonCreateRecoveryKeyUnderlyingCallsCount = newValue } }
+    }
+    open var photonCreateRecoveryKeyCalled: Bool {
+        return photonCreateRecoveryKeyCallsCount > 0
+    }
+
+    private let photonCreateRecoveryKeyReturnValueLock = NSLock()
+    open var photonCreateRecoveryKeyUnderlyingReturnValue: String!
+    open var photonCreateRecoveryKeyReturnValue: String! {
+        get { photonCreateRecoveryKeyReturnValueLock.withLock { photonCreateRecoveryKeyUnderlyingReturnValue } }
+        set { photonCreateRecoveryKeyReturnValueLock.withLock { photonCreateRecoveryKeyUnderlyingReturnValue = newValue } }
+    }
+    open var photonCreateRecoveryKeyClosure: (() async throws -> String)?
+
+    open override func photonCreateRecoveryKey() async throws -> String {
+        if let error = photonCreateRecoveryKeyThrowableError {
+            throw error
+        }
+        photonCreateRecoveryKeyCallsCountLock.withLock { photonCreateRecoveryKeyUnderlyingCallsCount += 1 }
+        if let photonCreateRecoveryKeyClosure = photonCreateRecoveryKeyClosure {
+            return try await photonCreateRecoveryKeyClosure()
+        } else {
+            return photonCreateRecoveryKeyReturnValue
         }
     }
 
@@ -6122,6 +6191,75 @@ open class ClientSDKMock: MatrixRustSDK.Client, @unchecked Sendable {
         } else {
             return photonExportRoomRoomIdReturnValue
         }
+    }
+
+    //MARK: - photonNeedsRecovery
+
+    open var photonNeedsRecoveryThrowableError: Error?
+    private let photonNeedsRecoveryCallsCountLock = NSLock()
+    private var photonNeedsRecoveryUnderlyingCallsCount = 0
+    open var photonNeedsRecoveryCallsCount: Int {
+        get { photonNeedsRecoveryCallsCountLock.withLock { photonNeedsRecoveryUnderlyingCallsCount } }
+        set { photonNeedsRecoveryCallsCountLock.withLock { photonNeedsRecoveryUnderlyingCallsCount = newValue } }
+    }
+    open var photonNeedsRecoveryCalled: Bool {
+        return photonNeedsRecoveryCallsCount > 0
+    }
+
+    private let photonNeedsRecoveryReturnValueLock = NSLock()
+    open var photonNeedsRecoveryUnderlyingReturnValue: Bool!
+    open var photonNeedsRecoveryReturnValue: Bool! {
+        get { photonNeedsRecoveryReturnValueLock.withLock { photonNeedsRecoveryUnderlyingReturnValue } }
+        set { photonNeedsRecoveryReturnValueLock.withLock { photonNeedsRecoveryUnderlyingReturnValue = newValue } }
+    }
+    open var photonNeedsRecoveryClosure: (() async throws -> Bool)?
+
+    open override func photonNeedsRecovery() async throws -> Bool {
+        if let error = photonNeedsRecoveryThrowableError {
+            throw error
+        }
+        photonNeedsRecoveryCallsCountLock.withLock { photonNeedsRecoveryUnderlyingCallsCount += 1 }
+        if let photonNeedsRecoveryClosure = photonNeedsRecoveryClosure {
+            return try await photonNeedsRecoveryClosure()
+        } else {
+            return photonNeedsRecoveryReturnValue
+        }
+    }
+
+    //MARK: - photonRecover
+
+    open var photonRecoverRecoveryKeyThrowableError: Error?
+    private let photonRecoverRecoveryKeyCallsCountLock = NSLock()
+    private var photonRecoverRecoveryKeyUnderlyingCallsCount = 0
+    open var photonRecoverRecoveryKeyCallsCount: Int {
+        get { photonRecoverRecoveryKeyCallsCountLock.withLock { photonRecoverRecoveryKeyUnderlyingCallsCount } }
+        set { photonRecoverRecoveryKeyCallsCountLock.withLock { photonRecoverRecoveryKeyUnderlyingCallsCount = newValue } }
+    }
+    open var photonRecoverRecoveryKeyCalled: Bool {
+        return photonRecoverRecoveryKeyCallsCount > 0
+    }
+    private let photonRecoverRecoveryKeyReceivedRecoveryKeyLock = NSLock()
+    private var photonRecoverRecoveryKeyUnderlyingReceivedRecoveryKey: String?
+    open var photonRecoverRecoveryKeyReceivedRecoveryKey: String? {
+        get { photonRecoverRecoveryKeyReceivedRecoveryKeyLock.withLock { photonRecoverRecoveryKeyUnderlyingReceivedRecoveryKey } }
+        set { photonRecoverRecoveryKeyReceivedRecoveryKeyLock.withLock { photonRecoverRecoveryKeyUnderlyingReceivedRecoveryKey = newValue } }
+    }
+    private let photonRecoverRecoveryKeyReceivedInvocationsLock = NSLock()
+    private var photonRecoverRecoveryKeyUnderlyingReceivedInvocations: [String] = []
+    open var photonRecoverRecoveryKeyReceivedInvocations: [String] {
+        get { photonRecoverRecoveryKeyReceivedInvocationsLock.withLock { photonRecoverRecoveryKeyUnderlyingReceivedInvocations } }
+        set { photonRecoverRecoveryKeyReceivedInvocationsLock.withLock { photonRecoverRecoveryKeyUnderlyingReceivedInvocations = newValue } }
+    }
+    open var photonRecoverRecoveryKeyClosure: ((String) async throws -> Void)?
+
+    open override func photonRecover(recoveryKey: String) async throws {
+        if let error = photonRecoverRecoveryKeyThrowableError {
+            throw error
+        }
+        photonRecoverRecoveryKeyCallsCountLock.withLock { photonRecoverRecoveryKeyUnderlyingCallsCount += 1 }
+        photonRecoverRecoveryKeyReceivedRecoveryKey = recoveryKey
+        photonRecoverRecoveryKeyReceivedInvocationsLock.withLock { photonRecoverRecoveryKeyUnderlyingReceivedInvocations.append(recoveryKey) }
+        try await photonRecoverRecoveryKeyClosure?(recoveryKey)
     }
 
     //MARK: - photonRestoreRooms
