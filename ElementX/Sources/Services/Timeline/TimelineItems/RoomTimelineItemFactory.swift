@@ -113,6 +113,8 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
                     replyContent = .redacted
                 case .liveLocation:
                     replyContent = .liveLocation
+                case .unableToDecrypt(let encryptedMessage):
+                    replyContent = .message(.text(.init(body: buildEncryptionDetails(encryptedMessage).errorLabel)))
                 default:
                     replyContent = .message(.text(.init(body: L10n.commonUnsupportedEvent)))
                 }
@@ -586,6 +588,22 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
                                             _ messageLikeContent: MsgLikeContent,
                                             _ encryptedMessage: EncryptedMessage,
                                             _ isOutgoing: Bool) -> RoomTimelineItemProtocol {
+        let (encryptionType, errorLabel) = buildEncryptionDetails(encryptedMessage)
+        
+        return EncryptedRoomTimelineItem(id: eventItemProxy.id,
+                                         body: errorLabel,
+                                         encryptionType: encryptionType,
+                                         timestamp: eventItemProxy.timestamp,
+                                         isOutgoing: isOutgoing,
+                                         isEditable: eventItemProxy.isEditable,
+                                         canBeRepliedTo: eventItemProxy.canBeRepliedTo,
+                                         sender: eventItemProxy.sender,
+                                         properties: .init(replyDetails: buildTimelineItemReplyDetails(messageLikeContent.inReplyTo),
+                                                           isThreaded: messageLikeContent.threadRoot != nil,
+                                                           threadSummary: buildTimelineItemThreadSummary(messageLikeContent.threadSummary)))
+    }
+    
+    private func buildEncryptionDetails(_ encryptedMessage: EncryptedMessage) -> (encryptionType: EncryptedRoomTimelineItem.EncryptionType, errorLabel: String) {
         var encryptionType = EncryptedRoomTimelineItem.EncryptionType.unknown
         var errorLabel = L10n.commonWaitingForDecryptionKey
         switch encryptedMessage {
@@ -622,17 +640,7 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
             break
         }
         
-        return EncryptedRoomTimelineItem(id: eventItemProxy.id,
-                                         body: errorLabel,
-                                         encryptionType: encryptionType,
-                                         timestamp: eventItemProxy.timestamp,
-                                         isOutgoing: isOutgoing,
-                                         isEditable: eventItemProxy.isEditable,
-                                         canBeRepliedTo: eventItemProxy.canBeRepliedTo,
-                                         sender: eventItemProxy.sender,
-                                         properties: .init(replyDetails: buildTimelineItemReplyDetails(messageLikeContent.inReplyTo),
-                                                           isThreaded: messageLikeContent.threadRoot != nil,
-                                                           threadSummary: buildTimelineItemThreadSummary(messageLikeContent.threadSummary)))
+        return (encryptionType, errorLabel)
     }
     
     // MARK: - Message events content
@@ -824,6 +832,8 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
                     .message(.text(.init(body: body)))
                 case .redacted:
                     .redacted
+                case .unableToDecrypt(let encryptedMessage):
+                    .message(.text(.init(body: buildEncryptionDetails(encryptedMessage).errorLabel)))
                 default:
                     .message(.text(.init(body: L10n.commonUnsupportedEvent)))
                 }
