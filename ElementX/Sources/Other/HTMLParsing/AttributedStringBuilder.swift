@@ -25,6 +25,8 @@ nonisolated protocol MentionBuilderProtocol: Sendable {
 nonisolated extension NSAttributedString.Key {
     static let MatrixBlockquote: NSAttributedString.Key = .init(rawValue: BlockquoteAttribute.name)
     static let MatrixDetails: NSAttributedString.Key = .init(rawValue: DetailsAttribute.name)
+    static let MatrixTable: NSAttributedString.Key = .init(rawValue: TableAttribute.name)
+    static let MatrixTableCell: NSAttributedString.Key = .init(rawValue: TableCellAttribute.name)
     static let MatrixUserID: NSAttributedString.Key = .init(rawValue: UserIDAttribute.name)
     static let MatrixUserDisplayName: NSAttributedString.Key = .init(rawValue: UserDisplayNameAttribute.name)
     static let MatrixRoomDisplayName: NSAttributedString.Key = .init(rawValue: RoomDisplayNameAttribute.name)
@@ -50,7 +52,7 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
     
     private static let attributeMSC4286 = "msc4286-external-payment-details"
     /// Tags whose content already ends in a newline.
-    private static let lineTerminatingTags: Set = ["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "ul", "ol", "li"]
+    private static let lineTerminatingTags: Set = ["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "ul", "ol", "li", "table"]
     private static let caches = Mutex<[String: LRUCache<String, AttributedString>]>([:])
     
     static func invalidateCaches() {
@@ -212,6 +214,8 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
             case "blockquote":
                 content = attributedString(element: childElement, documentBody: documentBody, preserveFormatting: preserveFormatting, listTag: listTag, listIndex: &childIndex, indentLevel: indentLevel)
                 content.addAttribute(.MatrixBlockquote, value: true, range: NSRange(location: 0, length: content.length))
+                // Nested tables are flattened into the blockquote's text.
+                content.removeAttribute(.MatrixTable, range: NSRange(location: 0, length: content.length))
                 
             case "details":
                 // Pull the summary out of the tree so that it isn't rendered inline with the content,
@@ -228,6 +232,8 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
                 // Browsers fall back to a default title when the summary is missing, match them.
                 let title = summary.isEmpty ? L10n.a11yViewDetails : summary
                 content.addAttribute(.MatrixDetails, value: title, range: NSRange(location: 0, length: content.length))
+                // Nested tables are flattened into the details' text.
+                content.removeAttribute(.MatrixTable, range: NSRange(location: 0, length: content.length))
                 
             case "code", "pre":
                 let isCodeBlock = tag == "pre"
@@ -295,6 +301,12 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
                 content.insert(NSAttributedString(string: bullet), at: 0)
                 if !(content.string.last?.isNewline ?? false) {
                     content.append(NSAttributedString(string: "\n"))
+                }
+                
+            case "table":
+                content = NSMutableAttributedString(tableElement: childElement, documentBody: documentBody, preserveFormatting: preserveFormatting, builder: self)
+                if !(result.string.last?.isNewline ?? true) {
+                    content.insert(NSAttributedString(string: "\n"), at: 0)
                 }
                 
             case "img":
@@ -445,7 +457,9 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
     
     func addMatrixEntityPermalinkAttributesTo(_ attributedString: NSMutableAttributedString) {
         attributedString.enumerateAttribute(.link, in: .init(location: 0, length: attributedString.length), options: []) { value, range, _ in
+            // Table cells are rendered with `Text` which doesn't support pill attachments, keep the plain links.
             if value != nil,
+               !attributedString.containsTable(at: range),
                let url = value as? URL,
                let matrixEntity = parseMatrixEntityFrom(uri: url.absoluteString) {
                 switch matrixEntity.id {
@@ -465,7 +479,8 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
         
         attributedString.enumerateAttribute(.MatrixAllUsersMention, in: .init(location: 0, length: attributedString.length), options: []) { value, range, _ in
             if let value = value as? Bool,
-               value {
+               value,
+               !attributedString.containsTable(at: range) {
                 mentionBuilder.handleAllUsersMention(for: attributedString, in: range)
             }
         }
@@ -515,7 +530,11 @@ nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {
             guard let emoticon = value as? EmoticonAttribute.Value else { return }
             attributedString.removeAttribute(.MatrixEmoticon, range: range)
             
-            guard rendersEmoticonsAsImages else { return }
+            guard rendersEmoticonsAsImages,
+                  // Table cells are rendered with `Text` which doesn't support image attachments.
+                  !attributedString.containsTable(at: range) else {
+                return
+            }
             
             let attributes = attributedString.attributes(at: range.location, effectiveRange: nil)
             let font = attributes[.font] as? UIFont ?? .preferredFont(forTextStyle: .body)
@@ -572,6 +591,12 @@ private nonisolated extension NSMutableAttributedString {
     }
 }
 
+private nonisolated extension NSAttributedString {
+    func containsTable(at range: NSRange) -> Bool {
+        attribute(.MatrixTable, at: range.location, effectiveRange: nil) != nil
+    }
+}
+
 private nonisolated extension NSString {
     func hasSuffixCharacter(from characterSet: CharacterSet) -> Bool {
         if length == 0 {
@@ -581,5 +606,141 @@ private nonisolated extension NSString {
         let lastChar = character(at: length - 1)
         
         return (characterSet as NSCharacterSet).characterIsMember(lastChar)
+    }
+}
+
+// MARK: - Tables
+
+private nonisolated extension NSMutableAttributedString {
+    /// Every slot in a table's grid is rendered as a cell, so tables with more rows or columns are left as plain text.
+    static let maximumTableRows = 32
+    static let maximumTableColumns = 32
+    
+    /// Builds the cells of a table row by row, separating cells with tabs and rows with new lines so the
+    /// table still reads sensibly anywhere it is rendered as plain text. Any caption goes on its own line first.
+    convenience init(tableElement element: Element, documentBody: Element, preserveFormatting: Bool, builder: AttributedStringBuilder) {
+        self.init()
+        let children = element.children().array()
+        
+        if let caption = children.first(where: { $0.tagName().lowercased() == "caption" }) {
+            append(NSMutableAttributedString(tableCellElement: caption, documentBody: documentBody, preserveFormatting: preserveFormatting, builder: builder))
+            append(NSAttributedString(string: "\n"))
+        }
+        let tableStart = length
+        
+        let sectionTags: Set = ["thead", "tbody", "tfoot"]
+        let rows = Array(children.lazy
+            .flatMap { sectionTags.contains($0.tagName().lowercased()) ? $0.children().array() : [$0] }
+            .filter { $0.tagName().lowercased() == "tr" }
+            .map { $0.children().array().filter { ["td", "th"].contains($0.tagName().lowercased()) } }
+            // Like browsers, rows without any cells take up no space.
+            .filter { !$0.isEmpty })
+        
+        let grid = Self.makeTableGrid(rows: rows)
+        var emptyCells = [TableCellPosition]()
+        
+        for (rowIndex, cells) in rows.enumerated() {
+            for (cellIndex, cell) in cells.enumerated() {
+                let content = NSMutableAttributedString(tableCellElement: cell, documentBody: documentBody, preserveFormatting: preserveFormatting, builder: builder)
+                if cell.tagName().lowercased() == "th" {
+                    content.setFontPreservingSymbolicTraits(UIFont.boldSystemFont(ofSize: UIFont.preferredFont(forTextStyle: .body).pointSize))
+                }
+                
+                if let position = grid?.positions[rowIndex][cellIndex] {
+                    if content.length == 0 {
+                        emptyCells.append(position)
+                    } else {
+                        content.addAttribute(.MatrixTableCell, value: position, range: NSRange(location: 0, length: content.length))
+                    }
+                }
+                
+                append(content)
+                append(NSAttributedString(string: cellIndex < cells.count - 1 ? "\t" : "\n"))
+            }
+        }
+        
+        // Tables too big to lay out as a grid are left as plain text.
+        guard let grid else { return }
+        emptyCells += grid.gaps
+        
+        let index = (try? documentBody.getElementsByTag("table").array().firstIndex { $0 === element }) ?? 0
+        addAttribute(.MatrixTable,
+                     value: TableAttribute.Value(index: index, emptyCells: emptyCells),
+                     range: NSRange(location: tableStart, length: length - tableStart))
+    }
+    
+    /// The position of every cell in the grid, taking spans into account like a browser does, along with the gaps
+    /// left by rows that are shorter than the table. `nil` when the grid is bigger than ``maximumTableRows`` by ``maximumTableColumns``.
+    private static func makeTableGrid(rows: [[Element]]) -> (positions: [[TableCellPosition]], gaps: [TableCellPosition])? {
+        guard rows.count <= maximumTableRows else { return nil }
+        
+        var positions = [[TableCellPosition]]()
+        var occupiedSlots = Set<[Int]>()
+        var columnCount = 0
+        
+        for (rowIndex, cells) in rows.enumerated() {
+            var rowPositions = [TableCellPosition]()
+            var columnIndex = 0
+            
+            for cell in cells {
+                // Skip the slots taken by cells spanning down from the previous rows.
+                while occupiedSlots.contains([rowIndex, columnIndex]) {
+                    columnIndex += 1
+                }
+                
+                // Clamped like browsers, where a row span of 0 reaches the last row.
+                let columnSpan = min(max(Int((try? cell.attr("colspan")) ?? "") ?? 1, 1), 1000)
+                let rowSpan = Int((try? cell.attr("rowspan")) ?? "") ?? 1
+                let position = TableCellPosition(row: rowIndex,
+                                                 column: columnIndex,
+                                                 rowSpan: min(rowSpan == 0 ? .max : max(rowSpan, 1), rows.count - rowIndex),
+                                                 columnSpan: columnSpan)
+                
+                // Checked before filling the slots so a huge span can't do much work either.
+                columnCount = max(columnCount, columnIndex + columnSpan)
+                guard columnCount <= Self.maximumTableColumns else { return nil }
+                
+                for row in rowIndex..<rowIndex + position.rowSpan {
+                    for column in columnIndex..<columnIndex + columnSpan {
+                        occupiedSlots.insert([row, column])
+                    }
+                }
+                
+                rowPositions.append(position)
+                columnIndex += columnSpan
+            }
+            
+            positions.append(rowPositions)
+        }
+        
+        let gaps = rows.indices.flatMap { row in
+            (0..<columnCount).compactMap { occupiedSlots.contains([row, $0]) ? nil : TableCellPosition(row: row, column: $0) }
+        }
+        return (positions, gaps)
+    }
+    
+    /// Builds the content of a table cell or caption, which is rendered as plain text so can't contain any other block components.
+    convenience init(tableCellElement element: Element, documentBody: Element, preserveFormatting: Bool, builder: AttributedStringBuilder) {
+        var listIndex = 1
+        self.init(attributedString: builder.attributedString(element: element, documentBody: documentBody, preserveFormatting: preserveFormatting, listTag: nil, listIndex: &listIndex, indentLevel: 0))
+        
+        // Details can't be expanded here so their summary is shown before their content.
+        enumerateAttribute(.MatrixDetails, in: NSRange(location: 0, length: length), options: .reverse) { value, range, _ in
+            guard let summary = value as? String else { return }
+            insert(NSAttributedString(string: "\(summary)\n"), at: range.location)
+        }
+        
+        let range = NSRange(location: 0, length: length)
+        removeAttribute(.MatrixBlockquote, range: range)
+        removeAttribute(.MatrixDetails, range: range)
+        removeAttribute(.CodeBlock, range: range)
+        removeAttribute(.MatrixTable, range: range)
+        
+        // Like browsers, ignore any whitespace around the content.
+        let text = string
+        let end = text.lastIndex { !$0.isWhitespace }.map(text.index(after:)) ?? text.startIndex
+        let start = text[..<end].firstIndex { !$0.isWhitespace } ?? end
+        deleteCharacters(in: NSRange(end..., in: text))
+        deleteCharacters(in: NSRange(..<start, in: text))
     }
 }

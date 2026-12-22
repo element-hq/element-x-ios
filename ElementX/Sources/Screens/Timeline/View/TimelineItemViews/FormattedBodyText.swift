@@ -96,6 +96,10 @@ struct FormattedBodyText: View {
                                 UIPasteboard.general.string = component.attributedString.string
                             }
                         }
+                case .table(let cells):
+                    TableView(cells: cells)
+                        .padding(.horizontal, 4)
+                        .timelineBubbleLayoutSize(.natural)
                 case .details(let summary):
                     DetailsView(summary: summary, attributedString: component.attributedString)
                         .padding(.horizontal, 4)
@@ -121,7 +125,7 @@ struct FormattedBodyText: View {
                     CodeBlockView(attributedString: component.attributedString, mode: .layout)
                         .timelineBubbleLayoutSize(.bubbleWidth(mode: .layout))
                         .hidden()
-                case .details, .plainText:
+                case .details, .plainText, .table:
                     EmptyView()
                 }
             }
@@ -219,6 +223,124 @@ struct FormattedBodyText: View {
             .padding(.horizontal, 4)
         }
     }
+    
+    /// The view used to render a table component. Like a browser, the columns shrink to fit their content, wrapping
+    /// it when there isn't enough space, and the table only scrolls horizontally when even that isn't enough.
+    private struct TableView: View {
+        let cells: [AttributedStringBuilderComponent.TableCell]
+        
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+        @Environment(\.legibilityWeight) private var legibilityWeight
+        
+        var body: some View {
+            // Measured once here as both layouts below need them.
+            let minimumWidths = cells.map { minimumWidth(of: $0.text) }
+            
+            // Before letting the table scroll at its narrowest width, try a layout pass constrained by the current width.
+            ViewThatFits(in: .horizontal) {
+                TableGridView(cells: cells, minimumWidths: minimumWidths)
+                
+                ScrollView(.horizontal) {
+                    TableGridView(cells: cells, minimumWidths: minimumWidths)
+                }
+                .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+                .scrollIndicatorsFlash(onAppear: true)
+            }
+        }
+        
+        /// The width of the widest segment of the text that can't be wrapped, measured with the same
+        /// line breaking rules that `Text` uses. Narrower than this and `Text` would break up words.
+        private func minimumWidth(of text: AttributedString) -> CGFloat {
+            let traitCollection = UITraitCollection { traits in
+                traits.preferredContentSizeCategory = UIContentSizeCategory(dynamicTypeSize)
+                traits.legibilityWeight = legibilityWeight == .bold ? .bold : .regular
+            }
+            // Matches Compound's bodyMD.
+            let baseFont = UIFont.preferredFont(forTextStyle: .subheadline, compatibleWith: traitCollection)
+            
+            var text = text
+            for (intent, range) in text.runs[\.inlinePresentationIntent] {
+                text[range].uiKit.font = baseFont.withInlinePresentationIntent(intent)
+            }
+            let string = NSAttributedString(text)
+            
+            let tokenizer = CFStringTokenizerCreate(nil, string.string as CFString, CFRange(location: 0, length: string.length), kCFStringTokenizerUnitLineBreak, nil)
+            var width: CGFloat = 0
+            while CFStringTokenizerAdvanceToNextToken(tokenizer) != [] {
+                let range = CFStringTokenizerGetCurrentTokenRange(tokenizer)
+                let segment = string.attributedSubstring(from: NSRange(location: range.location, length: range.length))
+                // Trailing whitespace hangs off the end of a wrapped line so doesn't need to fit.
+                let trimmedLength = segment.string.lastIndex { !$0.isWhitespace }.map { segment.string[...$0].utf16.count } ?? 0
+                width = max(width, segment.attributedSubstring(from: NSRange(location: 0, length: trimmedLength)).size().width)
+            }
+            
+            // Rounded up with a point to spare as measuring with UIKit may not exactly match `Text`.
+            return width.rounded(.up) + 1
+        }
+    }
+    
+    /// The cells of a table laid out in a grid, with borders between them.
+    private struct TableGridView: View {
+        let cells: [AttributedStringBuilderComponent.TableCell]
+        let minimumWidths: [CGFloat]
+        
+        var body: some View {
+            // The spacing lets the background show through as the cell borders.
+            TableLayout(spacing: 1) {
+                ForEach(cells.indices, id: \.self) { index in
+                    let position = cells[index].position
+                    TableCellView(text: cells[index].text, isStriped: !position.row.isMultiple(of: 2), minimumWidth: minimumWidths[index])
+                        .tableLayoutCellPosition(row: position.row, column: position.column, rowSpan: position.rowSpan, columnSpan: position.columnSpan)
+                }
+            }
+            .padding(1)
+            .background(.compound.borderInteractiveSecondary)
+        }
+    }
+    
+    /// A single table cell, striped on alternate rows.
+    private struct TableCellView: View {
+        let text: AttributedString
+        let isStriped: Bool
+        /// The width of the text's widest segment that can't be wrapped.
+        let minimumWidth: CGFloat
+        
+        private let horizontalPadding: CGFloat = 8
+        
+        var body: some View {
+            Text(text)
+                .font(.compound.bodyMD)
+                .foregroundStyle(.compound.textPrimary)
+                .padding(.horizontal, horizontalPadding)
+                .padding(.vertical, 6)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .background(isStriped ? Color.compound.bgSubtleSecondary : .compound.bgCanvasDefault)
+                .tableLayoutMinimumCellWidth(minimumWidth + 2 * horizontalPadding)
+        }
+    }
+}
+
+private extension UIFont {
+    /// This font with the bold, italic and code styles of the given intent applied.
+    func withInlinePresentationIntent(_ intent: InlinePresentationIntent?) -> UIFont {
+        guard let intent else { return self }
+        
+        var descriptor = fontDescriptor
+        if intent.contains(.code) {
+            descriptor = descriptor.withDesign(.monospaced) ?? descriptor
+        }
+        
+        var traits = descriptor.symbolicTraits
+        if intent.contains(.stronglyEmphasized) {
+            traits.insert(.traitBold)
+        }
+        if intent.contains(.emphasized) {
+            traits.insert(.traitItalic)
+        }
+        descriptor = descriptor.withSymbolicTraits(traits) ?? descriptor
+        
+        return UIFont(descriptor: descriptor, size: 0)
+    }
 }
 
 // MARK: - Previews
@@ -260,6 +382,7 @@ struct FormattedBodyText_Previews: PreviewProvider, TestablePreview {
         <pre><code>B</code></pre>
         <p>C</p>
         <details><summary>D</summary><p>E</p></details>
+        <table><tr><td>F</td></tr></table>
         """
         
         if let attributedString = attributedStringBuilder.fromHTML(html) {
