@@ -90,6 +90,7 @@ private struct PINTextFieldStyle: TextFieldStyle {
 /// A single digit shown within the text field style.
 struct PINDigitField: View {
     @Environment(\.isEnabled) private var isEnabled
+    @ScaledMetric private var scaledSize = 44.0
     
     let digit: Character?
     let isRaised: Bool
@@ -102,10 +103,13 @@ struct PINDigitField: View {
     
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        let maxSize = max(44, scaledSize)
         
         // An empty field lays out a hidden digit, so that the caret shows where the digit will start.
         Text(String(digit ?? "0"))
             .font(.compound.bodyLGSemibold)
+            .lineLimit(1)
+            .minimumScaleFactor(0.1)
             .foregroundStyle(.compound.textPrimary)
             .opacity(digit == nil ? 0 : 1)
             .accessibilityHidden(digit == nil)
@@ -117,24 +121,34 @@ struct PINDigitField: View {
                         .frame(width: 0, alignment: .leading)
                 }
             }
-            .frame(width: 44, height: 44)
+            .padding(4)
+            // The digits share the available width, so they can end up smaller than their maximum size.
+            .frame(maxWidth: maxSize, maxHeight: maxSize)
+            .aspectRatio(1, contentMode: .fit)
             .background(isRaised ? Color.compound.bgCanvasDefault : .compound.bgSubtleSecondary, in: shape)
             .overlay { shape.strokeBorder(borderColor) }
     }
 }
 
-/// The blinking caret shown in the focused digit of the text field style.
+/// The blinking caret shown in the focused digit of the text field style, slightly taller than the digit's line.
 private struct PINCaret: View {
-    @State private var isBlinkedOut = false
+    private var isBlinking: Bool {
+        !ProcessInfo.isRunningTests && !AccessibilitySettings.prefersNonBlinkingTextInsertionIndicator
+    }
     
     var body: some View {
         Capsule()
             .fill(Color.compound.borderAccentPrimary)
-            .frame(width: 2, height: 24)
-            .opacity(isBlinkedOut ? 0 : 1)
-            .onAppear {
-                guard !ProcessInfo.isRunningTests, !AccessibilitySettings.prefersNonBlinkingTextInsertionIndicator else { return }
-                withAnimation(.easeInOut(duration: 0.5).repeatForever()) { isBlinkedOut = true }
+            .frame(width: 2)
+            .padding(.vertical, -2)
+            // Matches the timing of the system's caret.
+            .keyframeAnimator(initialValue: 1.0, repeating: isBlinking) { caret, opacity in
+                caret.opacity(opacity)
+            } keyframes: { _ in
+                LinearKeyframe(1, duration: 0.5)
+                LinearKeyframe(0, duration: 0.15)
+                LinearKeyframe(0, duration: 0.2)
+                LinearKeyframe(1, duration: 0.15)
             }
     }
 }
@@ -163,6 +177,31 @@ struct PINTextField_Previews: PreviewProvider, TestablePreview {
                 PINDigitField(digit: "4", isRaised: false, isFocused: true)
             }
         }
+        
+        dynamicTypeSizes
+            .previewLayout(.sizeThatFits)
+            .previewDisplayName("Dynamic Type sizes")
+    }
+    
+    /// Every text size in turn, including the widest field as it has the least room to grow.
+    static var dynamicTypeSizes: some View {
+        VStack(spacing: 24) {
+            ForEach(DynamicTypeSize.allCases, id: \.self) { size in
+                VStack(spacing: 8) {
+                    HStack(spacing: 12) {
+                        PINDigitField(digit: "●", isRaised: false, isFocused: false)
+                        PINDigitField(digit: "8", isRaised: false, isFocused: false)
+                        PINDigitField(digit: "8", isRaised: false, isFocused: true)
+                        PINDigitField(digit: nil, isRaised: false, isFocused: true)
+                    }
+                    
+                    PreviewWrapper(pinCode: "123456", isSecure: false, maxLength: 6)
+                        .disabled(true)
+                }
+                .dynamicTypeSize(size)
+            }
+        }
+        .padding(16)
     }
     
     struct PreviewWrapper: View {
