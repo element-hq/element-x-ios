@@ -263,7 +263,7 @@ private struct SearchResultsAnnouncementModifier: ViewModifier {
                 try? await Task.sleep(for: .seconds(1))
                 guard !Task.isCancelled else { return }
                 
-                var announcement = AttributedString(count == 0 ? L10n.commonNoResults : UntranslatedL10n.a11ySearchResultsCount(count))
+                var announcement = AttributedString(count == 0 ? L10n.commonNoResults : L10n.a11ySearchResultsCount(count))
                 announcement.accessibilitySpeechAnnouncementPriority = .low
                 AccessibilityNotification.Announcement(announcement).post()
             }

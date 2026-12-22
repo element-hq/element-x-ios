@@ -172,6 +172,10 @@ internal nonisolated enum L10n {
   internal static func a11yRemoveReactionWith(_ p1: Any) -> String {
     return L10n.tr("Localizable", "a11y_remove_reaction_with", String(describing: p1))
   }
+  /// Plural format key: "%#@COUNT@"
+  internal static func a11ySearchResultsCount(_ p1: Int) -> String {
+    return L10n.tr("Localizable", "a11y_search_results_count", p1)
+  }
   /// Send files
   internal static var a11ySendFiles: String { return L10n.tr("Localizable", "a11y_send_files") }
   /// Send sticker: %1$@
