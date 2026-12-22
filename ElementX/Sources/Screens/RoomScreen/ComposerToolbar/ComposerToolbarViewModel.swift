@@ -262,6 +262,15 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
             }
         case .selectedSuggestion(let suggestion):
             handleSuggestion(suggestion)
+        case .highlightSuggestion(let offset):
+            guard let index = state.highlightedSuggestionIndex else { return }
+            let count = state.suggestions.count
+            state.highlightedSuggestionIndex = ((index + offset) % count + count) % count
+        case .selectHighlightedSuggestion:
+            guard let index = state.highlightedSuggestionIndex, state.suggestions.indices.contains(index) else { return }
+            handleSuggestion(state.suggestions[index])
+        case .dismissSuggestions:
+            state.suggestions = []
         case .voiceMessage(let voiceMessageAction):
             processVoiceMessageAction(voiceMessageAction)
         case .plainComposerTextChanged:
@@ -486,6 +495,16 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
             }
         } while shouldMakeAnotherPass
         
+        // Emoticons are sent as inline HTML, which the markdown parser keeps in the formatted body.
+        let fullRange = NSRange(location: 0, length: attributedString.length)
+        attributedString.enumerateAttribute(.attachment, in: fullRange, options: .reverse) { value, range, _ in
+            guard let emoticon = value as? EmoticonTextAttachment else { return }
+            let fallbackText = emoticon.fallbackText.replacingOccurrences(of: "\"", with: "&quot;")
+            let title = emoticon.shortcode.map { " title=\"\($0.replacingOccurrences(of: "\"", with: "&quot;"))\"" } ?? ""
+            attributedString.replaceCharacters(in: range,
+                                               with: "<img data-mx-emoticon src=\"\(emoticon.url.absoluteString)\" alt=\"\(fallbackText)\"\(title) height=\"32\">")
+        }
+        
         return .init(text: attributedString.string, mentionedUserIDs: userIDs, containsAtRoomMention: containsAtRoom)
     }
     
@@ -565,23 +584,13 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
             if context.composerFormattingEnabled {
                 wysiwygViewModel.setMention(url: url.absoluteString, name: user.id, mentionType: .user)
             } else {
-                let attributedString = NSMutableAttributedString(attributedString: state.bindings.plainComposerText)
-                mentionBuilder.handleUserMention(for: attributedString, in: suggestion.range, url: url, userID: user.id, userDisplayName: user.displayName)
-                state.bindings.plainComposerText = attributedString
-                
-                let newSelectedRange = NSRange(location: state.bindings.selectedRange.location - suggestion.rawSuggestionText.count, length: 0)
-                state.bindings.selectedRange = newSelectedRange
+                replaceSuggestion(suggestion) { mentionBuilder.handleUserMention(for: $0, in: suggestion.range, url: url, userID: user.id, userDisplayName: user.displayName) }
             }
         case .allUsers:
             if context.composerFormattingEnabled {
                 wysiwygViewModel.setAtRoomMention()
             } else {
-                let attributedString = NSMutableAttributedString(attributedString: state.bindings.plainComposerText)
-                mentionBuilder.handleAllUsersMention(for: attributedString, in: suggestion.range)
-                state.bindings.plainComposerText = attributedString
-                
-                let newSelectedRange = NSRange(location: state.bindings.selectedRange.location - suggestion.rawSuggestionText.count, length: 0)
-                state.bindings.selectedRange = newSelectedRange
+                replaceSuggestion(suggestion) { mentionBuilder.handleAllUsersMention(for: $0, in: suggestion.range) }
             }
         case let .room(room):
             guard let url = permalinkBuilder.fromRoomAlias(room.canonicalAlias) else {
@@ -592,14 +601,30 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
             if context.composerFormattingEnabled {
                 wysiwygViewModel.setMention(url: url.absoluteString, name: room.name, mentionType: .room)
             } else {
-                let attributedString = NSMutableAttributedString(attributedString: state.bindings.plainComposerText)
-                mentionBuilder.handleRoomAliasMention(for: attributedString, in: suggestion.range, url: url, roomAlias: room.canonicalAlias, roomDisplayName: room.name)
-                state.bindings.plainComposerText = attributedString
-                
-                let newSelectedRange = NSRange(location: state.bindings.selectedRange.location - suggestion.rawSuggestionText.count, length: 0)
-                state.bindings.selectedRange = newSelectedRange
+                replaceSuggestion(suggestion) { mentionBuilder.handleRoomAliasMention(for: $0, in: suggestion.range, url: url, roomAlias: room.canonicalAlias, roomDisplayName: room.name) }
             }
+        case let .emoji(emoji):
+            replaceSuggestion(suggestion) { $0.replaceCharacters(in: suggestion.range, with: emoji.unicode) }
+        case let .emoticon(emoticon):
+            // Without a body the alt text is the shortcode, wrapped in colons so text-only renderings read like it was typed.
+            let fallbackText = emoticon.body == emoticon.shortcode ? ":\(emoticon.shortcode):" : emoticon.body
+            let attachment = EmoticonTextAttachment(url: emoticon.mediaSource.url, shortcode: emoticon.shortcode, fallbackText: fallbackText, font: .preferredFont(forTextStyle: .body))
+            replaceSuggestion(suggestion) { $0.replaceCharacters(in: suggestion.range, with: NSAttributedString(attachment: attachment)) }
         }
+    }
+    
+    /// Replaces the suggestion's trigger text in the plain composer using `edit`, moving the cursor after the replacement.
+    private func replaceSuggestion(_ suggestion: SuggestionItem, using edit: (NSMutableAttributedString) -> Void) {
+        let attributedString = NSMutableAttributedString(attributedString: state.bindings.plainComposerText)
+        // The text may have shrunk since the suggestion was made.
+        guard NSMaxRange(suggestion.range) <= attributedString.length else {
+            MXLog.error("Ignoring a suggestion outside of the composer's text")
+            return
+        }
+        let lengthBefore = attributedString.length
+        edit(attributedString)
+        state.bindings.plainComposerText = attributedString
+        state.bindings.selectedRange = NSRange(location: suggestion.range.upperBound + attributedString.length - lengthBefore, length: 0)
     }
     
     private func processIdentityStatusChanges(_ changes: [IdentityStatusChange]) async {
@@ -679,8 +704,25 @@ final class ComposerToolbarViewModel: ComposerToolbarViewModelType, ComposerTool
             }
             
             attributedStringBuilder.addMatrixEntityPermalinkAttributesTo(attributedString)
+            addEmoticons(to: attributedString)
             
             state.bindings.plainComposerText = attributedString
+        }
+    }
+    
+    /// Turns the inline HTML emoticons of sent messages and drafts back into images.
+    private func addEmoticons(to attributedString: NSMutableAttributedString) {
+        let string = attributedString.string
+        for match in string.matches(of: /<img [^>]*data-mx-emoticon[^>]*>/).reversed() {
+            let tag = string[match.range]
+            guard let src = tag.firstMatch(of: /src="([^"]*)"/)?.1,
+                  let url = URL(string: String(src)) else {
+                continue
+            }
+            let fallbackText = tag.firstMatch(of: /alt="([^"]*)"/).map { String($0.1).replacingOccurrences(of: "&quot;", with: "\"") } ?? ""
+            let shortcode = tag.firstMatch(of: /title="([^"]*)"/).map { String($0.1).replacingOccurrences(of: "&quot;", with: "\"") }
+            let attachment = EmoticonTextAttachment(url: url, shortcode: shortcode, fallbackText: fallbackText, font: .preferredFont(forTextStyle: .body))
+            attributedString.replaceCharacters(in: NSRange(match.range, in: string), with: NSAttributedString(attachment: attachment))
         }
     }
     

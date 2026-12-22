@@ -51,6 +51,11 @@ enum ComposerToolbarViewAction {
     case enableTextFormatting
     case composerAction(action: ComposerAction)
     case selectedSuggestion(_ suggestion: SuggestionItem)
+    /// Moves the keyboard highlight through the suggestions, wrapping around at either end.
+    case highlightSuggestion(offset: Int)
+    case selectHighlightedSuggestion
+    /// Hides the suggestions until the text changes again.
+    case dismissSuggestions
     
     case voiceMessage(ComposerToolbarVoiceMessageAction)
     
@@ -77,7 +82,16 @@ struct ComposerToolbarViewState: BindableState {
     var composerEmpty = true
     /// Could be false if sending is disabled in the room
     var canSend = true
-    var suggestions: [SuggestionItem] = []
+    var suggestions: [SuggestionItem] = [] {
+        didSet {
+            if suggestions != oldValue {
+                highlightedSuggestionIndex = suggestions.isEmpty ? nil : 0
+            }
+        }
+    }
+    
+    /// The suggestion selected when pressing enter, starting with the best match and moved with the arrow keys.
+    var highlightedSuggestionIndex: Int?
     
     var isRoomEncrypted: Bool
     var isLocationSharingEnabled: Bool

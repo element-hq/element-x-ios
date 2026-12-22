@@ -52,6 +52,13 @@ struct MentionSuggestionItemView: View {
             RoomAvatarImage(avatar: avatar, avatarSize: .room(on: .completionSuggestions), mediaProvider: mediaProvider)
         case .room(let room):
             RoomAvatarImage(avatar: room.avatar, avatarSize: .room(on: .completionSuggestions), mediaProvider: mediaProvider)
+        case .emoji(let emoji):
+            Text(emoji.unicode)
+                .font(.compound.headingLG)
+                .frame(width: UserAvatarSizeOnScreen.completionSuggestions.value, height: UserAvatarSizeOnScreen.completionSuggestions.value)
+        case .emoticon(let emoticon):
+            LoadableImage(mediaSource: emoticon.mediaSource, mediaProvider: mediaProvider) { $0.scaledToFit() } placeholder: { Color.clear }
+                .frame(width: UserAvatarSizeOnScreen.completionSuggestions.value, height: UserAvatarSizeOnScreen.completionSuggestions.value)
         }
     }
 }
@@ -115,5 +122,17 @@ struct MentionSuggestionItemView_Previews: PreviewProvider, TestablePreview {
                                               range: .init(),
                                               rawSuggestionText: ""))
             .previewDisplayName("Room")
+        
+        MentionSuggestionItemView(mediaProvider: mockMediaProvider,
+                                  item: .init(suggestionType: .emoji(.init(unicode: "👋", shortcode: "wave")),
+                                              range: .init(),
+                                              rawSuggestionText: ""))
+            .previewDisplayName("Emoji")
+        
+        MentionSuggestionItemView(mediaProvider: mockMediaProvider,
+                                  item: .init(suggestionType: .emoticon(.init(shortcode: "blobcat", body: "blobcat", mediaSource: .mockImage)),
+                                              range: .init(),
+                                              rawSuggestionText: ""))
+            .previewDisplayName("Emoticon")
     }
 }

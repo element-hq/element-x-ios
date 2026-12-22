@@ -13,8 +13,8 @@ import MatrixRustSDK
 import Testing
 import WysiwygComposer
 
-@MainActor
-final class ComposerToolbarViewModelTests {
+// swiftlint:disable:next type_body_length
+@MainActor final class ComposerToolbarViewModelTests {
     private var wysiwygViewModel: WysiwygComposerViewModel!
     private var viewModel: ComposerToolbarViewModel!
     private var completionSuggestionServiceMock: CompletionSuggestionServiceMock!
@@ -790,6 +790,97 @@ final class ComposerToolbarViewModelTests {
             }
         }
         
+        viewModel.process(viewAction: .sendMessage)
+        try await deferred.fulfill()
+    }
+    
+    @Test("Emoji suggestions replace their shortcode and emoticons are sent as inline images")
+    func selectedEmojiSuggestions() async throws {
+        viewModel.context.composerFormattingEnabled = false
+        viewModel.context.plainComposerText = NSAttributedString(string: ":wa :blob")
+        
+        let emoticon = try ImagePack.Image(shortcode: "blobcat", body: "A blob cat", mediaSource: MediaSourceProxy(url: .mockMXCImage, mimeType: "image/png"))
+        viewModel.context.send(viewAction: .selectedSuggestion(.init(suggestionType: .emoticon(emoticon), range: .init(location: 4, length: 5), rawSuggestionText: "blob")))
+        viewModel.context.send(viewAction: .selectedSuggestion(.init(suggestionType: .emoji(.init(unicode: "👋", shortcode: "wave")), range: .init(location: 0, length: 3), rawSuggestionText: "wa")))
+        
+        let attachment = viewModel.context.plainComposerText.attribute(.attachment, at: 3, effectiveRange: nil) as? EmoticonTextAttachment
+        #expect(attachment?.url == .mockMXCImage)
+        #expect(attachment?.accessibilityLabel == "A blob cat")
+        #expect(viewModel.context.viewState.bindings.selectedRange == .init(location: 2, length: 0))
+        
+        let deferred = deferFulfillment(viewModel.actions) { action in
+            guard case let .sendMessage(plainText, _, _, _) = action else { return false }
+            return plainText == "👋 <img data-mx-emoticon src=\"\(URL.mockMXCImage)\" alt=\"A blob cat\" title=\"blobcat\" height=\"32\">"
+        }
+        viewModel.process(viewAction: .sendMessage)
+        try await deferred.fulfill()
+    }
+    
+    @Test("Emoticons without a body use their shortcode wrapped in colons as alt text")
+    func emoticonWithoutBody() throws {
+        viewModel.context.composerFormattingEnabled = false
+        viewModel.context.plainComposerText = NSAttributedString(string: ":blob")
+        
+        let emoticon = try ImagePack.Image(shortcode: "blobcat", body: "blobcat", mediaSource: MediaSourceProxy(url: .mockMXCImage, mimeType: "image/png"))
+        viewModel.context.send(viewAction: .selectedSuggestion(.init(suggestionType: .emoticon(emoticon), range: .init(location: 0, length: 5), rawSuggestionText: "blob")))
+        
+        let attachment = viewModel.context.plainComposerText.attribute(.attachment, at: 0, effectiveRange: nil) as? EmoticonTextAttachment
+        #expect(attachment?.fallbackText == ":blobcat:")
+    }
+    
+    @Test("Suggestions are ignored once the composer's text no longer contains their range")
+    func staleSuggestion() {
+        viewModel.context.composerFormattingEnabled = false
+        viewModel.context.plainComposerText = NSAttributedString(string: "@al")
+        
+        let user = SuggestionItem(suggestionType: .user(.init(id: "@alice:matrix.org", displayName: "Alice", avatarURL: nil)), range: .init(location: 0, length: 6), rawSuggestionText: "alice")
+        viewModel.context.send(viewAction: .selectedSuggestion(user))
+        let emoji = SuggestionItem(suggestionType: .emoji(.init(unicode: "👋", shortcode: "wave")), range: .init(location: 0, length: 5), rawSuggestionText: "wave")
+        viewModel.context.send(viewAction: .selectedSuggestion(emoji))
+        
+        #expect(viewModel.context.plainComposerText.string == "@al")
+    }
+    
+    @Test("The best suggestion is preselected, the arrows move the selection, enter picks it and escape dismisses the list")
+    func keyboardSuggestionNavigation() {
+        viewModel.context.composerFormattingEnabled = false
+        viewModel.context.plainComposerText = NSAttributedString(string: ":wa")
+        let suggestions: [SuggestionItem] = ["👋", "🌊"].map { .init(suggestionType: .emoji(.init(unicode: $0, shortcode: "wave")), range: .init(location: 0, length: 3), rawSuggestionText: "wa") }
+        viewModel.state.suggestions = suggestions
+        #expect(viewModel.state.highlightedSuggestionIndex == 0)
+        
+        viewModel.context.send(viewAction: .highlightSuggestion(offset: -1))
+        #expect(viewModel.state.highlightedSuggestionIndex == 1)
+        viewModel.context.send(viewAction: .highlightSuggestion(offset: 1))
+        #expect(viewModel.state.highlightedSuggestionIndex == 0)
+        viewModel.context.send(viewAction: .highlightSuggestion(offset: 1))
+        #expect(viewModel.state.highlightedSuggestionIndex == 1)
+        
+        viewModel.context.send(viewAction: .selectHighlightedSuggestion)
+        #expect(viewModel.context.plainComposerText.string == "🌊")
+        
+        viewModel.state.suggestions = [suggestions[0]]
+        #expect(viewModel.state.highlightedSuggestionIndex == 0)
+        
+        viewModel.context.send(viewAction: .dismissSuggestions)
+        #expect(viewModel.state.suggestions.isEmpty)
+        #expect(viewModel.state.highlightedSuggestionIndex == nil)
+    }
+    
+    @Test("Emoticons are restored as images when editing a message")
+    func restoreEmoticonInPlainText() async throws {
+        viewModel.context.composerFormattingEnabled = false
+        let text = "Hello <img data-mx-emoticon src=\"\(URL.mockMXCImage)\" alt=\":blobcat:\" title=\":blobcat:\" height=\"32\">!"
+        viewModel.process(timelineAction: .setText(plainText: text, htmlText: nil))
+        
+        let attachment = viewModel.context.plainComposerText.attribute(.attachment, at: 6, effectiveRange: nil) as? EmoticonTextAttachment
+        #expect(attachment?.url == .mockMXCImage)
+        #expect(attachment?.accessibilityLabel == ":blobcat:")
+        
+        let deferred = deferFulfillment(viewModel.actions) { action in
+            guard case let .sendMessage(plainText, _, _, _) = action else { return false }
+            return plainText == text
+        }
         viewModel.process(viewAction: .sendMessage)
         try await deferred.fulfill()
     }
