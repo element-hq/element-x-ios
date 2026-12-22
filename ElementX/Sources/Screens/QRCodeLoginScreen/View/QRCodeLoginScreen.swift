@@ -110,7 +110,7 @@ struct QRCodeLoginScreen: View {
                         
                         PINTextField(pinCode: .constant(displayCodeState.code),
                                      maxLength: displayCodeState.code.count,
-                                     size: .small)
+                                     isRaised: true)
                             .disabled(true)
                     }
                     
@@ -252,7 +252,7 @@ struct QRCodeLoginScreen: View {
                             .multilineTextAlignment(.center)
                             .foregroundStyle(.compound.textSecondary)
                         
-                        PINTextField(pinCode: $context.checkCodeInput, maxLength: 2, size: .medium)
+                        PINTextField(pinCode: $context.checkCodeInput, maxLength: 2, isRaised: true)
                             .focused($checkCodeInputFocus)
                             .disabled(confirmCode.isSending)
                         
