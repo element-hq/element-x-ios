@@ -21,8 +21,15 @@ class JoinRoomScreenViewModel: JoinRoomScreenViewModelType, JoinRoomScreenViewMo
     private var roomPreview: RoomPreviewProxyProtocol?
     private var room: RoomProxyType?
     private var isLoadingPreview = true
-    private var membershipStateChangeCancellable: AnyCancellable?
     private var hasSentJoinAction = false
+    private var joinSyncTimeoutTask: Task<Void, Never>?
+    
+    /// Whether the server says we're in the room but the join hasn't come down the sync yet.
+    private var isWaitingForJoinToSync: Bool {
+        // The space service can open a space before then, and joined spaces are never part of the room list.
+        guard let info = roomPreview?.info, info.membership == .joined, !info.isSpace else { return false }
+        return room?.membership != .joined
+    }
     
     private let actionsSubject: PassthroughSubject<JoinRoomScreenViewModelAction, Never> = .init()
     var actionsPublisher: AnyPublisher<JoinRoomScreenViewModelAction, Never> {
@@ -60,6 +67,7 @@ class JoinRoomScreenViewModel: JoinRoomScreenViewModelType, JoinRoomScreenViewMo
         
         Task {
             await loadRoomDetails()
+            watchForMembershipChanges()
         }
     }
     
@@ -89,6 +97,7 @@ class JoinRoomScreenViewModel: JoinRoomScreenViewModelType, JoinRoomScreenViewMo
     }
     
     func stop() {
+        joinSyncTimeoutTask?.cancel()
         hideLoadingIndicator()
     }
     
@@ -121,7 +130,9 @@ class JoinRoomScreenViewModel: JoinRoomScreenViewModelType, JoinRoomScreenViewMo
             isLoadingPreview = false
         }
         
-        hideLoadingIndicator()
+        if !isWaitingForJoinToSync {
+            hideLoadingIndicator()
+        }
         
         await updateRoomDetails()
     }
@@ -138,7 +149,6 @@ class JoinRoomScreenViewModel: JoinRoomScreenViewModelType, JoinRoomScreenViewMo
     }
     
     private func updateRoomDetails() async {
-        membershipStateChangeCancellable = nil
         var roomInfo: BaseRoomInfoProxyProtocol?
         var inviter: RoomInviterDetails?
         
@@ -148,10 +158,8 @@ class JoinRoomScreenViewModel: JoinRoomScreenViewModelType, JoinRoomScreenViewMo
         case .invited(let invitedRoomProxy):
             inviter = invitedRoomProxy.inviter.map(RoomInviterDetails.init)
             roomInfo = invitedRoomProxy.info
-            watchForMembershipChange(from: .invited)
         case .knocked(let knockedRoomProxy):
             roomInfo = knockedRoomProxy.info
-            watchForMembershipChange(from: .knocked)
         case .banned(let bannedRoomProxy):
             roomInfo = bannedRoomProxy.info
         default:
@@ -171,29 +179,39 @@ class JoinRoomScreenViewModel: JoinRoomScreenViewModelType, JoinRoomScreenViewMo
         // (https://github.com/element-hq/synapse/issues/16307), or the invite was accepted
         // on another of our devices. Advance into the room as if the join button had been
         // tapped, matching Android's RoomFlowNode.
-        if case .joined = room {
-            await finishJoinAction()
-        } else if roomPreview?.info.membership == .joined {
-            // The server says we're in the room but it hasn't come down the sync yet.
+        if isWaitingForJoinToSync {
+            dismissIfJoinDoesNotSync()
+        } else if room?.membership == .joined || roomPreview?.info.membership == .joined {
             await finishJoinAction()
         }
     }
     
-    private func watchForMembershipChange(from membership: Membership) {
+    /// Reloads the screen when the sync brings a membership that differs from the one being shown,
+    /// including when the room wasn't known at all.
+    private func watchForMembershipChanges() {
         let roomID = state.roomID
-        membershipStateChangeCancellable = clientProxy
+        clientProxy
             .staticRoomSummaryProvider
             .roomListPublisher
-            .compactMap { summaries -> Void? in
-                guard let roomSummary = summaries.first(where: { $0.id == roomID }),
-                      roomSummary.room.membership() != membership else {
-                    return nil
-                }
-                return ()
+            .compactMap { summaries in summaries.first { $0.id == roomID }?.room.membership() }
+            .removeDuplicates()
+            .sink { [weak self] membership in
+                guard let self, membership != room?.membership else { return }
+                Task { [weak self] in await self?.loadRoomDetails() }
             }
-            .sink { [weak self] in
-                Task { await self?.loadRoomDetails() }
-            }
+            .store(in: &cancellables)
+    }
+    
+    private func dismissIfJoinDoesNotSync() {
+        guard joinSyncTimeoutTask == nil else { return }
+        
+        joinSyncTimeoutTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(10))
+            guard let self, !Task.isCancelled, isWaitingForJoinToSync else { return }
+            
+            MXLog.error("Timed out waiting for the join to sync: \(state.roomID)")
+            actionsSubject.send(.dismiss)
+        }
     }
     
     private func updateGenericRoomDetails(roomID: String, roomInfo: BaseRoomInfoProxyProtocol?, inviter: RoomInviterDetails?) async {
@@ -530,5 +548,17 @@ class JoinRoomScreenViewModel: JoinRoomScreenViewModelType, JoinRoomScreenViewMo
     
     private func hideLoadingIndicator() {
         userIndicatorController.retractIndicatorWithId(Self.loadingIndicatorIdentifier)
+    }
+}
+
+private extension RoomProxyType {
+    var membership: Membership {
+        switch self {
+        case .joined: .joined
+        case .invited: .invited
+        case .knocked: .knocked
+        case .banned: .banned
+        case .left: .left
+        }
     }
 }
