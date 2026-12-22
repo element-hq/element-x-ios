@@ -114,7 +114,7 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
                 case .liveLocation:
                     replyContent = .liveLocation
                 case .unableToDecrypt(let encryptedMessage):
-                    replyContent = .message(.text(.init(body: buildEncryptionDetails(encryptedMessage).errorLabel)))
+                    replyContent = .message(.text(.init(body: encryptedMessage.errorLabel)))
                 default:
                     replyContent = .message(.text(.init(body: L10n.commonUnsupportedEvent)))
                 }
@@ -588,59 +588,17 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
                                             _ messageLikeContent: MsgLikeContent,
                                             _ encryptedMessage: EncryptedMessage,
                                             _ isOutgoing: Bool) -> RoomTimelineItemProtocol {
-        let (encryptionType, errorLabel) = buildEncryptionDetails(encryptedMessage)
-        
-        return EncryptedRoomTimelineItem(id: eventItemProxy.id,
-                                         body: errorLabel,
-                                         encryptionType: encryptionType,
-                                         timestamp: eventItemProxy.timestamp,
-                                         isOutgoing: isOutgoing,
-                                         isEditable: eventItemProxy.isEditable,
-                                         canBeRepliedTo: eventItemProxy.canBeRepliedTo,
-                                         sender: eventItemProxy.sender,
-                                         properties: .init(replyDetails: buildTimelineItemReplyDetails(messageLikeContent.inReplyTo),
-                                                           isThreaded: messageLikeContent.threadRoot != nil,
-                                                           threadSummary: buildTimelineItemThreadSummary(messageLikeContent.threadSummary)))
-    }
-    
-    private func buildEncryptionDetails(_ encryptedMessage: EncryptedMessage) -> (encryptionType: EncryptedRoomTimelineItem.EncryptionType, errorLabel: String) {
-        var encryptionType = EncryptedRoomTimelineItem.EncryptionType.unknown
-        var errorLabel = L10n.commonWaitingForDecryptionKey
-        switch encryptedMessage {
-        case .megolmV1AesSha2(let sessionID, let cause):
-            switch cause {
-            case .unknown, .malformed: // TBC: Should we treat .malformed differently?
-                encryptionType = .megolmV1AesSha2(sessionID: sessionID, cause: .unknown)
-                errorLabel = L10n.commonWaitingForDecryptionKey
-            case .verificationViolation:
-                encryptionType = .megolmV1AesSha2(sessionID: sessionID, cause: .verificationViolation)
-                errorLabel = L10n.commonUnableToDecryptVerificationViolation
-            case .unsignedDevice, .unknownDevice:
-                encryptionType = .megolmV1AesSha2(sessionID: sessionID, cause: .insecureDevice)
-                errorLabel = L10n.commonUnableToDecryptInsecureDevice
-            case .sentBeforeWeJoined:
-                encryptionType = .megolmV1AesSha2(sessionID: sessionID, cause: .sentBeforeWeJoined)
-                errorLabel = L10n.commonUnableToDecryptNoAccess
-            case .historicalMessageAndBackupIsDisabled:
-                encryptionType = .megolmV1AesSha2(sessionID: sessionID, cause: .historicalMessageAndBackupDisabled)
-                errorLabel = L10n.timelineDecryptionFailureHistoricalEventNoKeyBackup
-            case .historicalMessageAndDeviceIsUnverified:
-                encryptionType = .megolmV1AesSha2(sessionID: sessionID, cause: .historicalMessageAndDeviceIsUnverified)
-                errorLabel = L10n.timelineDecryptionFailureHistoricalEventUnverifiedDevice
-            case .withheldForUnverifiedOrInsecureDevice:
-                encryptionType = .megolmV1AesSha2(sessionID: sessionID, cause: .withheldForUnverifiedOrInsecureDevice)
-                errorLabel = L10n.timelineDecryptionFailureWithheldUnverified
-            case .withheldBySender:
-                encryptionType = .megolmV1AesSha2(sessionID: sessionID, cause: .witheldBySender)
-                errorLabel = L10n.timelineDecryptionFailureUnableToDecrypt
-            }
-        case .olmV1Curve25519AesSha2(let senderKey):
-            encryptionType = .olmV1Curve25519AesSha2(senderKey: senderKey)
-        case .unknown:
-            break
-        }
-        
-        return (encryptionType, errorLabel)
+        EncryptedRoomTimelineItem(id: eventItemProxy.id,
+                                  body: encryptedMessage.errorLabel,
+                                  encryptionType: encryptedMessage.encryptionType,
+                                  timestamp: eventItemProxy.timestamp,
+                                  isOutgoing: isOutgoing,
+                                  isEditable: eventItemProxy.isEditable,
+                                  canBeRepliedTo: eventItemProxy.canBeRepliedTo,
+                                  sender: eventItemProxy.sender,
+                                  properties: .init(replyDetails: buildTimelineItemReplyDetails(messageLikeContent.inReplyTo),
+                                                    isThreaded: messageLikeContent.threadRoot != nil,
+                                                    threadSummary: buildTimelineItemThreadSummary(messageLikeContent.threadSummary)))
     }
     
     // MARK: - Message events content
@@ -833,7 +791,7 @@ nonisolated struct RoomTimelineItemFactory: RoomTimelineItemFactoryProtocol {
                 case .redacted:
                     .redacted
                 case .unableToDecrypt(let encryptedMessage):
-                    .message(.text(.init(body: buildEncryptionDetails(encryptedMessage).errorLabel)))
+                    .message(.text(.init(body: encryptedMessage.errorLabel)))
                 default:
                     .message(.text(.init(body: L10n.commonUnsupportedEvent)))
                 }
@@ -972,6 +930,47 @@ private nonisolated extension EmbeddedEventDetails {
             return messageLikeContent.threadRoot != nil
         default:
             return false
+        }
+    }
+}
+
+private nonisolated extension EncryptedMessage {
+    var encryptionType: EncryptedRoomTimelineItem.EncryptionType {
+        switch self {
+        case .megolmV1AesSha2(let sessionID, let cause):
+            let cause: EncryptedRoomTimelineItem.UTDCause = switch cause {
+            case .unknown, .malformed: .unknown // TBC: Should we treat .malformed differently?
+            case .verificationViolation: .verificationViolation
+            case .unsignedDevice, .unknownDevice: .insecureDevice
+            case .sentBeforeWeJoined: .sentBeforeWeJoined
+            case .historicalMessageAndBackupIsDisabled: .historicalMessageAndBackupDisabled
+            case .historicalMessageAndDeviceIsUnverified: .historicalMessageAndDeviceIsUnverified
+            case .withheldForUnverifiedOrInsecureDevice: .withheldForUnverifiedOrInsecureDevice
+            case .withheldBySender: .witheldBySender
+            }
+            return .megolmV1AesSha2(sessionID: sessionID, cause: cause)
+        case .olmV1Curve25519AesSha2(let senderKey):
+            return .olmV1Curve25519AesSha2(senderKey: senderKey)
+        case .unknown:
+            return .unknown
+        }
+    }
+    
+    var errorLabel: String {
+        switch self {
+        case .megolmV1AesSha2(_, let cause):
+            switch cause {
+            case .unknown, .malformed: L10n.commonWaitingForDecryptionKey
+            case .verificationViolation: L10n.commonUnableToDecryptVerificationViolation
+            case .unsignedDevice, .unknownDevice: L10n.commonUnableToDecryptInsecureDevice
+            case .sentBeforeWeJoined: L10n.commonUnableToDecryptNoAccess
+            case .historicalMessageAndBackupIsDisabled: L10n.timelineDecryptionFailureHistoricalEventNoKeyBackup
+            case .historicalMessageAndDeviceIsUnverified: L10n.timelineDecryptionFailureHistoricalEventUnverifiedDevice
+            case .withheldForUnverifiedOrInsecureDevice: L10n.timelineDecryptionFailureWithheldUnverified
+            case .withheldBySender: L10n.timelineDecryptionFailureUnableToDecrypt
+            }
+        case .olmV1Curve25519AesSha2, .unknown:
+            L10n.commonWaitingForDecryptionKey
         }
     }
 }
