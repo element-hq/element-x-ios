@@ -48,8 +48,10 @@ struct MessageComposerTextField: View {
         Button("") {
             keyHandler(.keyboardEscape)
         }
-        // Need this to enable escape on the textView and forward the presses
+        // Registering escape stops the system handling it (removing focus from
+        // the text view), so ElementTextView.pressesBegan receives the press.
         .keyboardShortcut(.escape, modifiers: [])
+        .opacity(0) // Keep it completely hidden, even with accessibility button shapes enabled.
     }
 }
 

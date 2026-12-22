@@ -52,9 +52,8 @@ struct ExpressionPickerScreen: View {
                                                        height: isStickerPicker ? stickerSize : imageSize)
                                         }
                                     }
-                                    .padding(9.0)
-                                    .background(emojiBackgroundColor(for: emoji.item.key), in: .circle)
                                 }
+                                .buttonStyle(ExpressionButtonStyle(isSelected: context.viewState.selectedEmojis.contains(emoji.item.key)))
                                 .accessibilityLabel(accessibilityLabel(for: emoji.item))
                             }
                         } header: {
@@ -97,14 +96,6 @@ struct ExpressionPickerScreen: View {
         }
     }
     
-    private func emojiBackgroundColor(for emoji: String) -> Color {
-        if context.viewState.selectedEmojis.contains(emoji) {
-            return .compound.bgActionPrimaryRest
-        } else {
-            return .clear
-        }
-    }
-    
     @ToolbarContentBuilder
     var toolbar: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
@@ -121,6 +112,26 @@ struct ExpressionPickerScreen: View {
         if !searchString.isBlank, let emoji = context.viewState.categories.first?.emojis.first {
             context.send(viewAction: .emojiTapped(emoji: emoji))
         }
+    }
+}
+
+/// The style that draws the selection circle behind an expression, replacing the default style's Button Shapes platter.
+private struct ExpressionButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityShowButtonShapes) private var showButtonShapes
+    
+    let isSelected: Bool
+    
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .padding(9.0)
+            .background(isSelected ? .compound.bgActionPrimaryRest : .clear, in: .circle)
+            .overlay {
+                if showButtonShapes, !isSelected {
+                    Circle().strokeBorder(Color.compound.borderInteractiveSecondary)
+                }
+            }
+            .compositingGroup()
+            .opacity(configuration.isPressed ? 0.3 : 1)
     }
 }
 
@@ -160,6 +171,11 @@ struct ExpressionPickerScreen_Previews: PreviewProvider, TestablePreview {
     static var previews: some View {
         ExpressionPickerScreen(context: viewModel.context)
             .previewDisplayName("Screen")
+            .snapshotPreferences(expect: viewModel.context.observe(\.viewState.categories).map { !$0.isEmpty })
+        
+        ExpressionPickerScreen(context: viewModel.context)
+            .environment(\._accessibilityShowButtonShapes, true)
+            .previewDisplayName("Button Shapes")
             .snapshotPreferences(expect: viewModel.context.observe(\.viewState.categories).map { !$0.isEmpty })
         
         ExpressionPickerScreen(context: emoticonsViewModel.context)
