@@ -13,7 +13,7 @@ struct InviteUsersScreen: View {
     @ObservedObject var context: InviteUsersScreenViewModel.Context
     
     var showTopSection: Bool {
-        !context.viewState.selectedUsers.isEmpty || context.viewState.isSearching
+        !context.viewState.selectedUsers.isEmpty || context.viewState.isFetchingUsers
     }
     
     var body: some View {
@@ -29,6 +29,7 @@ struct InviteUsersScreen: View {
                               disablesInteractiveDismiss: true,
                               accessibilityFocusOnStart: true)
             .compoundSearchField()
+            .searchResultsAnnouncement(count: context.viewState.searchResultCount)
             .sheet(isPresented: $context.presentConfirmationDialog) {
                 InviteUsersConfirmationSheetView(context: context, users: context.viewState.usersToConfirm)
             }
@@ -50,7 +51,7 @@ struct InviteUsersScreen: View {
                             .textCase(.none)
                             .containerRelativeFrame(.horizontal)
                         
-                        if context.viewState.isSearching {
+                        if context.viewState.isFetchingUsers {
                             ProgressView()
                                 .frame(maxWidth: .infinity, alignment: .center)
                                 .listRowBackground(Color.clear)

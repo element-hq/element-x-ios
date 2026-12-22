@@ -32,6 +32,11 @@ struct StartChatScreenViewState: BindableState {
         isSearching && usersSection.type == .searchResult && usersSection.users.isEmpty
     }
     
+    /// The number of search results shown, or `nil` when the screen isn't showing search results.
+    var searchResultCount: Int? {
+        isSearching && usersSection.type == .searchResult ? usersSection.users.count : nil
+    }
+    
     var joinByAddressState: JoinByAddressState = .example
 }
 

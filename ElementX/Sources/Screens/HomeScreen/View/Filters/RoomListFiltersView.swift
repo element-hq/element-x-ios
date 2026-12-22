@@ -12,7 +12,6 @@ import SwiftUI
 struct RoomListFiltersView: View {
     let leadingID = "leading"
     @Binding var state: RoomListFiltersState
-    @Namespace private var namespace
     
     /// When you connect a mouse on macOS the scrollbars aren't hidden. This is some extra padding
     /// applied to the scroll view content to make sure the bars don't overlap the filters.
@@ -34,17 +33,12 @@ struct RoomListFiltersView: View {
                             clearButton(scrollViewProxy: proxy)
                         }
                         
-                        ForEach(state.activeFilters) { filter in
+                        // A single ForEach keeps a filter's identity when it moves, so VoiceOver focus stays on it.
+                        ForEach(state.activeFilters.elements + state.availableFilters) { filter in
                             RoomListFilterView(filter: filter,
                                                isActive: getBinding(for: filter, scrollViewProxy: proxy))
-                                .matchedGeometryEffect(id: filter.id, in: namespace)
                                 // This will make the animation always render the enabled ones on top
-                                .zIndex(1)
-                        }
-                        ForEach(state.availableFilters) { filter in
-                            RoomListFilterView(filter: filter,
-                                               isActive: getBinding(for: filter, scrollViewProxy: proxy))
-                                .matchedGeometryEffect(id: filter.id, in: namespace)
+                                .zIndex(state.isFilterActive(filter) ? 1 : 0)
                         }
                     }
                     .padding(.horizontal, 16)
