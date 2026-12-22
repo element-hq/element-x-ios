@@ -227,14 +227,14 @@ class InviteUsersScreenViewModel: InviteUsersScreenViewModelType, InviteUsersScr
             return
         }
         
-        state.isSearching = true
+        state.isFetchingUsers = true
         
         fetchUsersTask = Task {
             let result = await userDiscoveryService.searchProfiles(with: searchQuery)
             
             guard !Task.isCancelled else { return }
             
-            state.isSearching = false
+            state.isFetchingUsers = false
             
             switch result {
             case .success(let users):

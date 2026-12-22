@@ -33,15 +33,15 @@ struct InviteUsersScreenViewState: BindableState {
     var membershipState: [String: MembershipState] = .init()
     var usersToConfirm: [UserProfile] = []
     
-    var isSearching = false
+    var isFetchingUsers = false
     
     var hasEmptySearchResults: Bool {
-        !isSearching && usersSection.type == .searchResult && usersSection.users.isEmpty
+        !isFetchingUsers && usersSection.type == .searchResult && usersSection.users.isEmpty
     }
     
     /// The number of search results shown, or `nil` while searching or when the screen isn't showing search results.
     var searchResultCount: Int? {
-        !isSearching && usersSection.type == .searchResult ? usersSection.users.count : nil
+        !isFetchingUsers && usersSection.type == .searchResult ? usersSection.users.count : nil
     }
     
     var hasInvitableSelectedUsers: Bool {
