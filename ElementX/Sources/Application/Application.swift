@@ -30,6 +30,7 @@ struct Application: App {
         }
         
         SceneDelegate.windowManager = appCoordinator.windowManager
+        CarPlaySceneDelegate.appCoordinator = appCoordinator
     }
     
     var body: some Scene {

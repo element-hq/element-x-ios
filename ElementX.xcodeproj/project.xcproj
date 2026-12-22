@@ -432,6 +432,7 @@
                   "kind": "group",
                   "path": "Windowing",
                   "children": [
+                    { "path": "CarPlaySceneDelegate.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "OrientationManagerProtocol.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "SceneDelegate.swift", "target-membership": [ "ElementX/compile-sources" ] },
                     { "path": "WindowManager.swift", "target-membership": [ "ElementX/compile-sources" ] },
@@ -937,6 +938,13 @@
                   "path": "Share",
                   "children": [
                     { "path": "RoomSelectionScreenShareSender.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Siri",
+                  "children": [
+                    { "path": "CallIntentHandler.swift", "target-membership": [ "ElementX/compile-sources" ] },
+                    { "path": "MessagingIntentHandler.swift", "target-membership": [ "ElementX/compile-sources" ] },
                   ],
                 }, {
                   "kind": "group",
