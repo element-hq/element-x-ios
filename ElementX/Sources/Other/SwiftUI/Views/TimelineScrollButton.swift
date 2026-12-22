@@ -28,9 +28,6 @@ struct TimelineScrollButton: View {
     /// Set when a long-press is recognized so the trailing touch-up doesn't also fire `callback()`.
     @State private var consumedByLongPress = false
     
-    /// Padding around the chevron, balanced so the total circle stays ~36pt at default text size.
-    private let iconPadding: CGFloat = 6
-    
     /// Vertical offset that half-centers the badge dot on the circle's edge. Magnitude is half
     /// the dot's diameter so half sits inside the circle, half outside. Sign is applied at the
     /// call site based on direction.
@@ -84,12 +81,16 @@ struct TimelineScrollButton: View {
             }
             callback()
         } label: {
-            ZStack(alignment: direction == .down ? .bottom : .top) {
-                icon
-                if showsBadge {
-                    badge
-                        .offset(y: direction == .down ? badgeOffsetMagnitude : -badgeOffsetMagnitude)
-                }
+            CompoundIcon(direction == .down ? \.chevronDown : \.chevronUp,
+                         size: .medium,
+                         relativeTo: .compound.headingLG)
+        }
+        .buttonStyle(TimelineScrollButtonStyle())
+        .overlay(alignment: direction == .down ? .bottom : .top) {
+            if showsBadge {
+                badge
+                    .offset(y: direction == .down ? badgeOffsetMagnitude : -badgeOffsetMagnitude)
+                    .allowsHitTesting(false)
             }
         }
         .opacity(isHidden ? 0 : 1)
@@ -99,28 +100,34 @@ struct TimelineScrollButton: View {
         .animation(.elementDefault, value: isHidden)
     }
     
-    @ViewBuilder
-    private var icon: some View {
-        let chevron = CompoundIcon(direction == .down ? \.chevronDown : \.chevronUp,
-                                   size: .medium,
-                                   relativeTo: .compound.headingLG)
-            .foregroundStyle(.compound.iconPrimary)
-            .scaledPadding(iconPadding, relativeTo: .compound.headingLG)
-        if #available(iOS 26, *) {
-            chevron
-                .glassEffect(.regular, in: Circle())
-                .overlay(Circle().stroke(Color.compound.borderInteractiveSecondary, lineWidth: 1))
-        } else {
-            chevron
-                .background(.regularMaterial, in: Circle())
-                .overlay(Circle().stroke(Color.compound.borderInteractiveSecondary, lineWidth: 1))
-        }
-    }
-    
     private var badge: some View {
         Circle()
             .fill(Color.compound.iconAccentPrimary)
             .frame(width: badgeDotSize, height: badgeDotSize)
+    }
+}
+
+/// A custom style, mainly to hide the accessibility button shape as the buttons already have an obvious shape.
+private struct TimelineScrollButtonStyle: ButtonStyle {
+    /// Padding around the chevron, balanced so the total circle stays ~36pt at default text size.
+    private let iconPadding: CGFloat = 6
+    
+    func makeBody(configuration: Configuration) -> some View {
+        let label = configuration.label
+            .foregroundStyle(.compound.iconPrimary)
+            .scaledPadding(iconPadding, relativeTo: .compound.headingLG)
+        
+        if #available(iOS 26, *) {
+            label
+                .overlay(Circle().stroke(Color.compound.borderInteractiveSecondary, lineWidth: 1))
+                .glassEffect(.regular.interactive(), in: Circle())
+        } else {
+            label
+                .background(.regularMaterial, in: Circle())
+                .overlay(Circle().stroke(Color.compound.borderInteractiveSecondary, lineWidth: 1))
+                .compositingGroup()
+                .opacity(configuration.isPressed ? 0.6 : 1)
+        }
     }
 }
 

@@ -62,6 +62,7 @@ struct TimelineReactionsView: View {
                     TimelineCollapseButtonLabel(collapsed: collapsed.wrappedValue)
                         .transaction { $0.animation = nil }
                 }
+                .buttonStyle(TimelineReactionsButtonStyle())
                 .reactionLayoutItem(.expandCollapse)
                 .environment(\.layoutDirection, layoutDirection)
             }
@@ -71,6 +72,7 @@ struct TimelineReactionsView: View {
             } label: {
                 TimelineReactionAddMoreButtonLabel()
             }
+            .buttonStyle(TimelineReactionsButtonStyle())
             .reactionLayoutItem(.addMore)
         }
         .environment(\.layoutDirection, reactionsLayoutDirection)
@@ -124,6 +126,15 @@ private struct ReactionEffectTrigger: View {
                 let origin = frame.maxY < 0 ? nil : CGPoint(x: frame.midX, y: frame.midY)
                 context.send(viewAction: .playReactionEffect(origin: origin))
             }
+    }
+}
+
+/// A custom style, mainly to hide the accessibility button shape as the buttons already have an obvious shape.
+private struct TimelineReactionsButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .compositingGroup()
+            .opacity(configuration.isPressed ? 0.3 : 1)
     }
 }
 
