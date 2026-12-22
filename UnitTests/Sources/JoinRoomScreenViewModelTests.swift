@@ -10,7 +10,6 @@ import Combine
 @testable import ElementX
 import Testing
 
-@MainActor
 final class JoinRoomScreenViewModelTests {
     private enum TestMode {
         case joined
@@ -20,6 +19,8 @@ final class JoinRoomScreenViewModelTests {
         case banned
         case alreadyJoined
         case joinedOnServer
+        case spaceJoinedOnServer
+        case unknown
     }
     
     var viewModel: JoinRoomScreenViewModelProtocol!
@@ -34,6 +35,7 @@ final class JoinRoomScreenViewModelTests {
     }
     
     private let userSettings = UserSettings.mock()
+    private let spaceRoomListProxy = SpaceRoomListProxyMock(.init(spaceServiceRoom: .mock(id: "1", isSpace: true)))
     
     isolated deinit {
         viewModel = nil
@@ -134,14 +136,52 @@ final class JoinRoomScreenViewModelTests {
         try await deferred.fulfill()
     }
     
-    @Test("A room the server says is joined shows loading and advances the screen")
+    @Test("An invite accepted on another device keeps loading until the join syncs, then advances the screen")
     func joinedOnServer() async throws {
         setupViewModel(mode: .joinedOnServer)
         
-        let deferred = deferFulfillment(viewModel.actionsPublisher) { $0 == .joined(.roomID("1")) }
-        try await deferred.fulfill()
-        
+        let deferredFailure = deferFailure(viewModel.actionsPublisher, timeout: .milliseconds(500)) { $0 == .joined(.roomID("1")) }
+        try await deferredFailure.fulfill()
         #expect(context.viewState.mode == .loading)
+        
+        // Simulate the join arriving through the room list.
+        clientProxy.roomForIdentifierClosure = { .joined(JoinedRoomProxyMock(.init(id: $0))) }
+        let deferred = deferFulfillment(viewModel.actionsPublisher) { $0 == .joined(.roomID("1")) }
+        roomListSubject.send([.mock(id: "1", name: "Test")])
+        try await deferred.fulfill()
+    }
+    
+    @Test("An invite that syncs after opening the screen can be accepted")
+    func inviteSyncsWhileUnknown() async throws {
+        setupViewModel(mode: .unknown)
+        try await deferFulfillment(viewModel.context.$viewState) { $0.mode == .inviteRequired }.fulfill()
+        
+        // Simulate the invite arriving through the room list.
+        clientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock.invited())
+        clientProxy.roomForIdentifierClosure = { _ in .invited(InvitedRoomProxyMock(.init())) }
+        let deferred = deferFulfillment(viewModel.context.$viewState) { $0.mode == .invited(isDM: false) }
+        roomListSubject.send([.mock(id: "1", name: "Test", isJoined: false)])
+        try await deferred.fulfill()
+    }
+    
+    @Test("A joined room that syncs after opening the screen advances the screen")
+    func joinSyncsWhileUnknown() async throws {
+        setupViewModel(mode: .unknown)
+        try await deferFulfillment(viewModel.context.$viewState) { $0.mode == .inviteRequired }.fulfill()
+        
+        // Simulate the join arriving through the room list.
+        clientProxy.roomForIdentifierClosure = { .joined(JoinedRoomProxyMock(.init(id: $0))) }
+        let deferred = deferFulfillment(viewModel.actionsPublisher) { $0 == .joined(.roomID("1")) }
+        roomListSubject.send([.mock(id: "1", name: "Test")])
+        try await deferred.fulfill()
+    }
+    
+    @Test("A space joined on another device advances the screen without waiting for the sync")
+    func spaceJoinedOnServer() async throws {
+        setupViewModel(mode: .spaceJoinedOnServer)
+        
+        let deferred = deferFulfillment(viewModel.actionsPublisher) { $0 == .joined(.space(self.spaceRoomListProxy)) }
+        try await deferred.fulfill()
     }
     
     @Test("A server side join while invited advances the screen")
@@ -254,7 +294,16 @@ final class JoinRoomScreenViewModelTests {
                 .joined(JoinedRoomProxyMock(.init(id: roomID)))
             }
         case .joinedOnServer:
-            clientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock(.init(membership: .joined, joinRule: .public)))
+            clientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock(.init(membership: .joined, joinRule: .invite)))
+            // The SDK only reports the server's membership for rooms it already knows about.
+            clientProxy.roomForIdentifierClosure = { _ in .invited(InvitedRoomProxyMock(.init())) }
+        case .spaceJoinedOnServer:
+            clientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock(.init(roomType: .space, membership: .joined, joinRule: .invite)))
+            clientProxy.roomForIdentifierClosure = { _ in .invited(InvitedRoomProxyMock(.init(isSpace: true))) }
+            clientProxy.spaceService = SpaceServiceProxyMock(.init(spaceRoomLists: ["1": spaceRoomListProxy]))
+        case .unknown:
+            clientProxy.roomPreviewForIdentifierViaReturnValue = .success(RoomPreviewProxyMock.inviteRequired)
+            clientProxy.roomForIdentifierClosure = { _ in nil }
         }
         
         viewModel = JoinRoomScreenViewModel(source: .generic(roomID: "1", via: []),
