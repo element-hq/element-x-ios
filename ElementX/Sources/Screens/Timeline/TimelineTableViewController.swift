@@ -31,6 +31,56 @@ class TimelineTypingIndicatorCell: UITableViewCell {
     static let reuseIdentifier = "TimelineTypingIndicatorCell"
 }
 
+/// The timeline's **flipped** table view, whose newest items are at the start of its content but the bottom of the screen.
+class TimelineTableView: UITableView {
+    private var isAccessibilityScrolling = false
+    
+    private var pageHeight: CGFloat {
+        bounds.height - adjustedContentInset.top - adjustedContentInset.bottom
+    }
+    
+    /// The current scroll position in pages, counting from the newest items.
+    var accessibilityScrollStatus: String {
+        guard pageHeight > 0 else { return L10n.a11yPageN(1) }
+        let distance = max(0, contentOffset.y + adjustedContentInset.top)
+        return L10n.a11yPageN(Int((distance / pageHeight).rounded(.up)) + 1)
+    }
+    
+    override func accessibilityScroll(_ direction: UIAccessibilityScrollDirection) -> Bool {
+        guard pageHeight > 0 else { return super.accessibilityScroll(direction) }
+        
+        // UIKit's default page scrolling ignores the flip, so the vertical directions are reversed here.
+        let delta: CGFloat
+        switch direction {
+        case .up: delta = pageHeight
+        case .down: delta = -pageHeight
+        default: return super.accessibilityScroll(direction)
+        }
+        
+        let newestOffset = -adjustedContentInset.top - 1 // Matches the offset used by scrollViewDidScroll at the bottom.
+        let oldestOffset = max(newestOffset, contentSize.height + adjustedContentInset.bottom - bounds.height)
+        let offset = min(max(contentOffset.y + delta, newestOffset), oldestOffset)
+        
+        isAccessibilityScrolling = true
+        if abs(offset - contentOffset.y) < 1 {
+            // Already at the end, repeating the status lets VoiceOver indicate that.
+            accessibilityScrollDidEnd()
+        } else {
+            setContentOffset(CGPoint(x: contentOffset.x, y: offset), animated: true)
+        }
+        
+        // Returning false, even at either end, would trigger the default scroll in the wrong direction.
+        return true
+    }
+    
+    /// Announces the new position if the scroll that ended was started by an assistive technology.
+    func accessibilityScrollDidEnd() {
+        guard isAccessibilityScrolling else { return }
+        isAccessibilityScrolling = false
+        UIAccessibility.post(notification: .pageScrolled, argument: accessibilityScrollStatus)
+    }
+}
+
 class TypingMembersObservableObject: ObservableObject {
     @Published var members: [String] = []
     
@@ -46,7 +96,7 @@ class TypingMembersObservableObject: ObservableObject {
 /// Also this TableViewController uses a **flipped tableview**
 class TimelineTableViewController: UIViewController {
     private let coordinator: TimelineViewRepresentable.Coordinator
-    private let tableView = UITableView(frame: .zero, style: .plain)
+    private let tableView = TimelineTableView(frame: .zero, style: .plain)
     
     var timelineItemsDictionary = OrderedDictionary<TimelineItemIdentifier.UniqueID, RoomTimelineItemViewState>() {
         didSet {
@@ -570,6 +620,7 @@ extension TimelineTableViewController: UITableViewDelegate {
     
     func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) {
         sendLastVisibleItemReadReceipt()
+        tableView.accessibilityScrollDidEnd()
     }
 }
 

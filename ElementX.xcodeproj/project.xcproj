@@ -4242,6 +4242,7 @@
             { "path": "TimelineMediaPreviewDataSourceTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "TimelineMediaPreviewViewModelTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "TimelineStateTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
+            { "path": "TimelineTableViewTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "TimelineViewModelTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "URLComponentsTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "URLTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
