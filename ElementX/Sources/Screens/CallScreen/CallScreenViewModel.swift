@@ -198,17 +198,13 @@ class CallScreenViewModel: CallScreenViewModelType, CallScreenViewModelProtocol 
     private func handleBackwardsNavigation() async {
         guard state.url != nil,
               isPictureInPictureAllowed,
-              let requestPictureInPictureHandler = state.bindings.requestPictureInPictureHandler else {
+              let canEnterPictureInPictureHandler = state.bindings.canEnterPictureInPictureHandler,
+              await canEnterPictureInPictureHandler() else {
             actionsSubject.send(.dismiss)
             return
         }
         
-        switch await requestPictureInPictureHandler() {
-        case .success:
-            actionsSubject.send(.pictureInPictureStarted)
-        case .failure:
-            actionsSubject.send(.dismiss)
-        }
+        actionsSubject.send(.requestPictureInPicture)
     }
     
     func hangup() async {

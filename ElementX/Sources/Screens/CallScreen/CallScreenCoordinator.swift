@@ -24,7 +24,7 @@ enum CallScreenCoordinatorAction {
     /// to change the app's navigation when backgrounding the app with the call screen visible.
     case pictureInPictureIsAvailable(AVPictureInPictureController)
     /// The call is still ongoing but the user requested to navigate around the app.
-    case pictureInPictureStarted
+    case requestPictureInPicture
     /// The call is hidden and the user wishes to return to it.
     case pictureInPictureStopped
     /// The call is finished and the screen is done with.
@@ -54,8 +54,8 @@ final class CallScreenCoordinator: CoordinatorProtocol {
             switch action {
             case .pictureInPictureIsAvailable(let controller):
                 actionsSubject.send(.pictureInPictureIsAvailable(controller))
-            case .pictureInPictureStarted:
-                actionsSubject.send(.pictureInPictureStarted)
+            case .requestPictureInPicture:
+                actionsSubject.send(.requestPictureInPicture)
             case .pictureInPictureStopped:
                 actionsSubject.send(.pictureInPictureStopped)
             case .dismiss:
