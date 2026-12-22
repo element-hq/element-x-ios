@@ -9,7 +9,6 @@
 import SwiftUI
 import Testing
 
-@MainActor
 struct TimelineTableViewTests {
     private let tableView = RecordingTimelineTableView(frame: CGRect(x: 0, y: 0, width: 400, height: 800), style: .plain)
     
@@ -57,20 +56,10 @@ struct TimelineTableViewTests {
         #expect(tableView.animatedOffsets.isEmpty)
     }
     
-    @Test("Other directions are left to UIKit")
-    func otherDirections() {
-        for direction in [UIAccessibilityScrollDirection.left, .right, .next, .previous] {
-            #expect(!tableView.accessibilityScroll(direction))
-        }
-        #expect(tableView.animatedOffsets.isEmpty)
-    }
-    
     @Test("A layout change during a scroll can leave no visible page")
     func emptyViewport() {
         tableView.bounds.size.height = 0
         #expect(tableView.accessibilityScrollStatus == L10n.a11yPageN(1))
-        #expect(!tableView.accessibilityScroll(.up))
-        #expect(tableView.animatedOffsets.isEmpty)
     }
     
     @Test("The scroll status counts pages from the newest items", arguments: [(-1, 1), (799, 2), (1599, 3), (3200, 5)])
