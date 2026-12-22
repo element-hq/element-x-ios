@@ -164,7 +164,7 @@
       "kind": "remote",
       "repository": "https://github.com/element-hq/matrix-rust-components-swift",
       "version": {
-        "version": "26.12.17",
+        "version": "26.12.22",
       },
     }, {
       "kind": "remote",
@@ -3886,6 +3886,8 @@
                     }, {
                       "path": "de.lproj/SAS.strings",
                     }, {
+                      "path": "el.lproj/SAS.strings",
+                    }, {
                       "path": "en.lproj/SAS.strings",
                     }, {
                       "path": "es.lproj/SAS.strings",
@@ -3908,11 +3910,17 @@
                     }, {
                       "path": "ja.lproj/SAS.strings",
                     }, {
+                      "path": "ka.lproj/SAS.strings",
+                    }, {
                       "path": "nl.lproj/SAS.strings",
+                    }, {
+                      "path": "pl.lproj/SAS.strings",
                     }, {
                       "path": "pt.lproj/SAS.strings",
                     }, {
                       "path": "pt-BR.lproj/SAS.strings",
+                    }, {
+                      "path": "ro.lproj/SAS.strings",
                     }, {
                       "path": "ru.lproj/SAS.strings",
                     }, {
