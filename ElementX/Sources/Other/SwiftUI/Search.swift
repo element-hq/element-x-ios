@@ -213,6 +213,12 @@ extension View {
     func focusSearchIfHardwareKeyboardAvailable() -> some View {
         modifier(FocusSearchIfHardwareKeyboardAvailableModifier())
     }
+    
+    /// Announces the number of search results to VoiceOver once it stops changing.
+    /// - Parameter count: The number of results shown, or `nil` when there are none to announce yet.
+    func searchResultsAnnouncement(count: Int?) -> some View {
+        modifier(SearchResultsAnnouncementModifier(count: count))
+    }
 }
 
 private struct IsSearchingModifier: ViewModifier {
@@ -242,5 +248,24 @@ private struct FocusSearchIfHardwareKeyboardAvailableModifier: ViewModifier {
             isFocused = true
         }
         #endif
+    }
+}
+
+private struct SearchResultsAnnouncementModifier: ViewModifier {
+    let count: Int?
+    
+    func body(content: Content) -> some View {
+        content
+            .task(id: count) {
+                guard let count else { return }
+                
+                // Wait for the count to settle so the announcement doesn't talk over the user's typing.
+                try? await Task.sleep(for: .seconds(1))
+                guard !Task.isCancelled else { return }
+                
+                var announcement = AttributedString(count == 0 ? L10n.commonNoResults : UntranslatedL10n.a11ySearchResultsCount(count))
+                announcement.accessibilitySpeechAnnouncementPriority = .low
+                AccessibilityNotification.Announcement(announcement).post()
+            }
     }
 }

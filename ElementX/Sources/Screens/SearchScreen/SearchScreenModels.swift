@@ -46,6 +46,16 @@ struct SearchScreenViewState: BindableState {
     var isSearchPending: Bool {
         isSearching && searchedQueries[bindings.searchMode] != bindings.searchQuery
     }
+    
+    /// The number of results in the current search mode, or `nil` when there's no query or the results are still loading.
+    var searchResultCount: Int? {
+        guard isSearching else { return nil }
+        
+        return switch bindings.searchMode {
+        case .rooms: isLoadingRooms ? nil : rooms.count
+        case .messages: isLoadingMessages || isSearchPending ? nil : messages.count
+        }
+    }
 }
 
 struct SearchScreenViewStateBindings {

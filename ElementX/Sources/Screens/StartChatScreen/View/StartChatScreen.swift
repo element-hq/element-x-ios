@@ -31,6 +31,7 @@ struct StartChatScreen: View {
                           showsCancelButton: false,
                           disablesInteractiveDismiss: true)
         .compoundSearchField()
+        .searchResultsAnnouncement(count: context.viewState.searchResultCount)
         .alert(item: $context.alertInfo)
         .sheet(item: $context.selectedUserToInvite) { userToInvite in
             SendInviteConfirmationView(userToInvite: userToInvite,

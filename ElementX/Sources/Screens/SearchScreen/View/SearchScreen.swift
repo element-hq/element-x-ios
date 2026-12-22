@@ -91,6 +91,7 @@ struct SearchScreen: View {
         .frame(maxHeight: .infinity, alignment: .top)
         .background(Color.compound.bgCanvasDefault)
         .conditionalSearchable(searchQuery: $context.searchQuery)
+        .searchResultsAnnouncement(count: context.viewState.searchResultCount)
         .searchFocused($isSearchFieldFocused)
         .autocorrectionDisabled(true)
         .scrollDismissesKeyboard(.immediately)

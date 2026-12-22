@@ -29,6 +29,7 @@ struct InviteUsersScreen: View {
                               disablesInteractiveDismiss: true,
                               accessibilityFocusOnStart: true)
             .compoundSearchField()
+            .searchResultsAnnouncement(count: context.viewState.searchResultCount)
             .sheet(isPresented: $context.presentConfirmationDialog) {
                 InviteUsersConfirmationSheetView(context: context, users: context.viewState.usersToConfirm)
             }
