@@ -19,6 +19,7 @@ struct MapLibreStaticMapView<PinAnnotation: View>: View {
     private let pinAnnotationView: PinAnnotation
     
     @Environment(\.colorScheme) private var colorScheme
+    @State private var lastLoadedImage: Image?
     @State private var fetchAttempt = 0
     
     init(coordinates: CLLocationCoordinate2D,
@@ -58,14 +59,14 @@ struct MapLibreStaticMapView<PinAnnotation: View>: View {
                 AsyncImage(url: url) { phase in
                     switch phase {
                     case .empty:
-                        placeholderImage
-                    case .success(let image):
-                        ZStack {
-                            image
-                                .resizable()
-                                .scaledToFill()
-                            pinAnnotationView
+                        if let lastLoadedImage {
+                            mapView(with: lastLoadedImage)
+                        } else {
+                            placeholderImage
                         }
+                    case .success(let image):
+                        mapView(with: image)
+                            .onAppear { lastLoadedImage = image }
                     case .failure(let error):
                         let _ = MXLog.error("Failed retrieving tile with error: \(error.localizedDescription)")
                         errorView
@@ -98,6 +99,15 @@ struct MapLibreStaticMapView<PinAnnotation: View>: View {
                         Text(L10n.actionStaticMapLoad)
                     }
                 }
+        }
+    }
+    
+    private func mapView(with image: Image) -> some View {
+        ZStack {
+            image
+                .resizable()
+                .scaledToFill()
+            pinAnnotationView
         }
     }
 }
