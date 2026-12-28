@@ -1539,15 +1539,11 @@ private struct ClientProxyServices {
         Task { [roomSummaryProvider, alternateRoomSummaryProvider, globalSearchSummaryProvider, staticRoomSummaryProvider] in
             // Wait for actual content (or a loaded-but-empty account) as the loading state
             // doesn't take into account the app having build and published any summaries.
-            for await rooms in roomSummaryProvider.roomListPublisher.values {
-                if !rooms.isEmpty {
-                    break
-                }
-                
-                if case .loaded(0) = roomSummaryProvider.statePublisher.value {
-                    break
-                }
-            }
+            // The latter doesn't publish any more rooms after loading, so observe the loading state too.
+            let readyPublisher = roomSummaryProvider.roomListPublisher
+                .combineLatest(roomSummaryProvider.statePublisher)
+                .first { rooms, state in !rooms.isEmpty || state.totalNumberOfRooms == 0 }
+            for await _ in readyPublisher.values { }
             
             do {
                 try await alternateRoomSummaryProvider.setRoomList(roomListService.allRooms())
