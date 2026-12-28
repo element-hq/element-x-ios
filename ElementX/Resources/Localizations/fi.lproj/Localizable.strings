@@ -272,8 +272,8 @@
 "common_everyone" = "Kaikki";
 "common_face_id_ios" = "Face ID";
 "common_failed" = "Epäonnistui";
-"common_favourite" = "Lisää suosikkeihin";
-"common_favourited" = "Lisätty suosikkeihin";
+"common_favourite" = "Suosikki";
+"common_favourited" = "Suosikki";
 "common_file" = "Tiedosto";
 "common_file_deleted" = "Tiedosto poistettu";
 "common_file_saved" = "Tiedosto tallennettu";

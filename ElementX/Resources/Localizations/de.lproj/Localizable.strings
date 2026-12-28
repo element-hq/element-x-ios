@@ -18,7 +18,7 @@
 "a11y_gallery_image" = "Galerie, Bild %1$d";
 "a11y_gallery_scanning" = "Galerie, scanne %1$d";
 "a11y_gallery_video" = "Galerie, Video %1$d";
-"a11y_go_to_original_message" = "Zur beantworteten Nachricht springen";
+"a11y_go_to_original_message" = "Zur ursprünglichen Nachricht springen";
 "a11y_hide_password" = "Passwort ausblenden";
 "a11y_inactive" = "Inaktiv";
 "a11y_info" = "Info";
@@ -295,7 +295,7 @@
 "common_link_copied_to_clipboard" = "Link in die Zwischenablage kopiert";
 "common_link_new_device" = "Neues Gerät verknüpfen";
 "common_live_location" = "Live-Standort";
-"common_live_location_ended" = "Live-Standort teilen beendet";
+"common_live_location_ended" = "Live-Standort beendet";
 "common_loading" = "Wird geladen …";
 "common_loading_more" = "Weitere werden geladen …";
 "common_location_sharing" = "Standortfreigabe";
@@ -1073,8 +1073,8 @@
 "screen_multi_account_announcement_action" = "Konto hinzufügen";
 "screen_multi_account_announcement_description" = "Gehe zu %1$@, um dich bei einem weiteren Konto anzumelden. Danach kannst du ganz einfach zwischen den Konten wechseln.";
 "screen_multi_account_announcement_title" = "Du kannst jetzt mehrere Konten hinzufügen";
-"screen_multi_account_limit_subtitle" = "To add another account, you first need to remove at least one existing account.";
-"screen_multi_account_limit_subtitle_disabled" = "To add another account, you first need to remove your current account.";
+"screen_multi_account_limit_subtitle" = "Um ein weiteres Konto hinzuzufügen, musst du zuerst mindestens ein vorhandenes Konto entfernen.";
+"screen_multi_account_limit_subtitle_disabled" = "Um ein anderes Konto hinzuzufügen, musst du zuerst dein aktuelles Konto entfernen.";
 "screen_notification_optin_subtitle" = "Du kannst deine Einstellungen später ändern.";
 "screen_notification_optin_title" = "Erlaube Benachrichtigungen und verpasse keine Nachricht";
 "screen_notification_settings_activity_section_title" = "Aktivität";
@@ -1473,8 +1473,8 @@
 "screen_roomlist_filter_low_priority_empty_state_title" = "Du hast noch keine Chats mit niedriger Priorität";
 "screen_roomlist_filter_mention" = "Erwähnungen";
 "screen_roomlist_filter_mention_empty_state_title" = "Du hast keine ungelesenen Erwähnungen";
-"screen_roomlist_filter_mentions" = "Mentions";
-"screen_roomlist_filter_mentions_empty_state_title" = "You don’t have any unread mentions";
+"screen_roomlist_filter_mentions" = "Erwähnungen";
+"screen_roomlist_filter_mentions_empty_state_title" = "Du hast keine ungelesenen Erwähnungen";
 "screen_roomlist_filter_mixed_empty_state_subtitle" = "Entferne Filter, um Chats zu sehen";
 "screen_roomlist_filter_mixed_empty_state_title" = "Für diese Auswahl hast du keinen Chat";
 "screen_roomlist_filter_people" = "Personen";
@@ -1594,7 +1594,7 @@
 "screen_share_open_osm_maps" = "In OpenStreetMap öffnen";
 "screen_share_this_location_action" = "Diesen Standort teilen";
 "screen_sharing_location_option_sheet_title" = "Optionen zum Teilen";
-"screen_signed_out_reason_1" = "Du hast dieses Gerät aus deinem Konto entfernt\t";
+"screen_signed_out_reason_1" = "Du hast dieses Gerät aus deinem Konto entfernt";
 "screen_signed_out_reason_2" = "Du hast dein Passwort auf einem anderen Gerät geändert";
 "screen_signed_out_reason_3" = "Deine Anmeldung ist abgelaufen oder dein Kontoanbieter hat deinen Zugang gesperrt";
 "screen_signed_out_subtitle_v2" = "Dieses Gerät wurde aus einem der unten genannten Gründe entfernt. Bitte melde dich erneut an, um dieses Gerät mit deinem Konto zu verbinden.";

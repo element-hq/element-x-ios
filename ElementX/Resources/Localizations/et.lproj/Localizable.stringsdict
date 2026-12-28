@@ -66,6 +66,22 @@
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>
 	</dict>
+	<key>a11y_search_results_count</key>
+	<dict>
+		<key>COUNT</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%1$d tulemus</string>
+			<key>other</key>
+			<string>%1$d tulemust</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@COUNT@</string>
+	</dict>
 	<key>action_forward_messages</key>
 	<dict>
 		<key>COUNT</key>
@@ -443,9 +459,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>You can only have %1$d account active on this device</string>
+			<string>Sul võib selles seadmes olla vaid %1$d aktiivne seade</string>
 			<key>other</key>
-			<string>You can only have up to %1$d accounts active on this device</string>
+			<string>Sul võib selles seadmes olla vaid %1$d aktiivset seadet</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>
@@ -667,9 +683,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Maximum %1$d account</string>
+			<string>Kuni %1$d kasutajakonto</string>
 			<key>other</key>
-			<string>Maximum %1$d accounts</string>
+			<string>Kuni %1$d kasutajakontot</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@COUNT@</string>
