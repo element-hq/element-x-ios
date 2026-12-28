@@ -732,7 +732,7 @@
 "screen_change_server_title_register" = "Choose an account provider";
 "screen_chat_backup_key_backup_action_disable" = "Stäng av säkerhetskopiering";
 "screen_chat_backup_key_backup_action_enable" = "Slå på säkerhetskopiering";
-"screen_chat_backup_key_backup_description" = "Lagra din kryptografiska identitet och dina meddelandenycklar säkert på servern. Detta gör att du kan se din meddelandehistorik på alla nya enheter. %1$@.";
+"screen_chat_backup_key_backup_description" = "Detta gör att du kan se din chatthistorik på alla nya enheter och är nödvändigt för säkerhetskopiering av chattar och digital identitet. %1$@.";
 "screen_chat_backup_key_backup_title" = "Nyckellagring";
 "screen_chat_backup_key_storage_disabled_error" = "Nyckellagring måste vara aktiverat för att konfigurera återställning.";
 "screen_chat_backup_key_storage_toggle_description" = "Ladda upp nycklar från den här enheten";
@@ -850,15 +850,15 @@
 "screen_edit_room_address_title" = "Redigera adress";
 "screen_encryption_reset_action_continue_reset" = "Fortsätt återställning";
 "screen_encryption_reset_bullet_1" = "Dina kontouppgifter, kontakter, inställningar och chattlistor kommer bevaras";
-"screen_encryption_reset_bullet_2" = "Du kommer att förlora din befintliga meddelandehistorik";
-"screen_encryption_reset_bullet_3" = "Du måste verifiera alla dina befintliga enheter och kontakter igen";
+"screen_encryption_reset_bullet_2" = "Du kommer att förlora all krypterad chatthistorik som endast lagras på servern.";
+"screen_encryption_reset_bullet_3" = "Andra användare kommer att se att din digitala identitet har återställts";
 "screen_encryption_reset_bullet_4" = "Any devices you’re signed in to will need to be reconfirmed";
 "screen_encryption_reset_footer" = "Återställ bara din identitet om du inte har tillgång till en annan inloggad enhet och du har tappat bort din återställningsnyckel.";
 "screen_encryption_reset_no_chats_message" = "It looks like you don’t have any encrypted chats yet. If this is correct, you can safely proceed with resetting your digital identity.";
 "screen_encryption_reset_no_options_subtitle" = "You don’t have access to any other verified devices or a recovery key, so you’ll need to reset your digital identity to continue using the app.";
 "screen_encryption_reset_no_options_title" = "You need to reset your digital identity";
 "screen_encryption_reset_subtitle" = "If you don’t have access to any other verified devices and you don’t have your recovery key, then you’ll need to reset your digital identity to continue using the app.";
-"screen_encryption_reset_title" = "Återställ din identitet ifall du inte kan bekräfta på annat sätt";
+"screen_encryption_reset_title" = "Kan du inte bekräfta? Då måste du återställa din digitala identitet.";
 "screen_home_tab_chats" = "Chats";
 "screen_home_tab_search" = "Search";
 "screen_home_tab_spaces" = "Utrymmen";
