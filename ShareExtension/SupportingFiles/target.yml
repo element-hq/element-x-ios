@@ -58,7 +58,7 @@ targets:
             # The dictionary form of this rule can't match contacts, so this predicate is its equivalent for files, images, movies,
             # web URLs and text (which means plain or rich text) with the addition of vCards. Every attachment must be supported.
             NSExtensionActivationRule: >-
-              SUBQUERY(extensionItems, $item,
+              extensionItems.@count == 1 AND SUBQUERY(extensionItems, $item,
               $item.attachments.@count > 0
               AND SUBQUERY($item.attachments, $attachment,
               ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.file-url"
