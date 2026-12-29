@@ -6523,6 +6523,49 @@ open class ClientBuilderSDKMock: MatrixRustSDK.ClientBuilder, @unchecked Sendabl
         }
     }
 
+    //MARK: - updateHttpSettings
+
+    private let updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesCallsCountLock = NSLock()
+    private var updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingCallsCount = 0
+    open var updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesCallsCount: Int {
+        get { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesCallsCountLock.withLock { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingCallsCount } }
+        set { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesCallsCountLock.withLock { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingCallsCount = newValue } }
+    }
+    open var updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesCalled: Bool {
+        return updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesCallsCount > 0
+    }
+    private let updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReceivedArgumentsLock = NSLock()
+    private var updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingReceivedArguments: (additionalRootCertificates: [HttpCertificate]?, disableBuiltInRootCertificates: Bool?)?
+    open var updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReceivedArguments: (additionalRootCertificates: [HttpCertificate]?, disableBuiltInRootCertificates: Bool?)? {
+        get { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReceivedArgumentsLock.withLock { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingReceivedArguments } }
+        set { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReceivedArgumentsLock.withLock { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingReceivedArguments = newValue } }
+    }
+    private let updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReceivedInvocationsLock = NSLock()
+    private var updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingReceivedInvocations: [(additionalRootCertificates: [HttpCertificate]?, disableBuiltInRootCertificates: Bool?)] = []
+    open var updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReceivedInvocations: [(additionalRootCertificates: [HttpCertificate]?, disableBuiltInRootCertificates: Bool?)] {
+        get { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReceivedInvocationsLock.withLock { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingReceivedInvocations } }
+        set { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReceivedInvocationsLock.withLock { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingReceivedInvocations = newValue } }
+    }
+
+    private let updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReturnValueLock = NSLock()
+    open var updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingReturnValue: ClientBuilder!
+    open var updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReturnValue: ClientBuilder! {
+        get { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReturnValueLock.withLock { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingReturnValue } }
+        set { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReturnValueLock.withLock { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingReturnValue = newValue } }
+    }
+    open var updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesClosure: (([HttpCertificate]?, Bool?) -> ClientBuilder)?
+
+    open override func updateHttpSettings(additionalRootCertificates: [HttpCertificate]? = nil, disableBuiltInRootCertificates: Bool? = nil) -> ClientBuilder {
+        updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesCallsCountLock.withLock { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingCallsCount += 1 }
+        updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReceivedArguments = (additionalRootCertificates: additionalRootCertificates, disableBuiltInRootCertificates: disableBuiltInRootCertificates)
+        updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReceivedInvocationsLock.withLock { updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesUnderlyingReceivedInvocations.append((additionalRootCertificates: additionalRootCertificates, disableBuiltInRootCertificates: disableBuiltInRootCertificates)) }
+        if let updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesClosure = updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesClosure {
+            return updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesClosure(additionalRootCertificates, disableBuiltInRootCertificates)
+        } else {
+            return updateHttpSettingsAdditionalRootCertificatesDisableBuiltInRootCertificatesReturnValue
+        }
+    }
+
     //MARK: - withSearchIndexStore
 
     private let withSearchIndexStorePathKeyCallsCountLock = NSLock()
