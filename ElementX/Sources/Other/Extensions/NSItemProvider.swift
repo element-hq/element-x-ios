@@ -215,7 +215,9 @@ extension NSItemProvider {
     private func isIdentifierSupported(_ identifier: String?) -> Bool {
         // Don't filter out generic public.image content as screenshots are in this format
         // and we can convert them to a PNG ourselves.
-        identifier == UTType.image.identifier
+        identifier == UTType.image.identifier ||
+            // Contacts are text, but they're only useful to the recipient as a file.
+            identifier == UTType.vCard.identifier
     }
     
     private func isMimeTypeSupported(_ mimeType: String?) -> Bool {
