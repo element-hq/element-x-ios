@@ -55,12 +55,37 @@ targets:
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareExtensionViewController
           NSExtensionAttributes:
             IntentsSupported: [INSendMessageIntent]
-            NSExtensionActivationRule:
-              NSExtensionActivationSupportsFileWithMaxCount: 60
-              NSExtensionActivationSupportsImageWithMaxCount: 60
-              NSExtensionActivationSupportsMovieWithMaxCount: 60
-              NSExtensionActivationSupportsText: true
-              NSExtensionActivationSupportsWebURLWithMaxCount: 10
+            # The dictionary form of this rule can't match contacts, so this predicate is its equivalent for files, images, movies,
+            # web URLs and text (which means plain or rich text) with the addition of vCards. Every attachment must be supported.
+            NSExtensionActivationRule: >-
+              extensionItems.@count == 1 AND SUBQUERY(extensionItems, $item,
+              $item.attachments.@count > 0
+              AND SUBQUERY($item.attachments, $attachment,
+              ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.file-url"
+              OR ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.image"
+              OR ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.movie"
+              OR ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.url"
+              OR ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.plain-text"
+              OR ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.rtf"
+              OR ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.vcard"
+              ).@count == $item.attachments.@count
+              AND SUBQUERY($item.attachments, $attachment,
+              ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.file-url"
+              ).@count <= 60
+              AND SUBQUERY($item.attachments, $attachment,
+              ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.image"
+              ).@count <= 60
+              AND SUBQUERY($item.attachments, $attachment,
+              ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.movie"
+              ).@count <= 60
+              AND SUBQUERY($item.attachments, $attachment,
+              ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.vcard"
+              ).@count <= 60
+              AND SUBQUERY($item.attachments, $attachment,
+              ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.url"
+              AND NOT (ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.file-url")
+              ).@count <= 10
+              ).@count == extensionItems.@count
 
     entitlements:
       path: ShareExtension.entitlements

@@ -114,6 +114,25 @@ struct NSItemProviderTests {
         #expect(FileManager.default.fileExists(atPath: storedURL.path(percentEncoded: false)))
     }
     
+    @Test("Contacts are stored as vCard files")
+    func contact() async throws {
+        let data = Data("BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Kate Bell\r\nEND:VCARD\r\n".utf8)
+        let provider = NSItemProvider(item: data as NSData, typeIdentifier: UTType.vCard.identifier)
+        provider.suggestedName = "Kate Bell"
+        
+        let storedURL = try #require(await provider.storeData())
+        
+        #expect(storedURL.lastPathComponent == "Kate Bell.vcf")
+        #expect(try Data(contentsOf: storedURL) == data)
+    }
+    
+    @Test("Plain text isn't stored as a file")
+    func plainText() async {
+        let provider = NSItemProvider(object: "Hello" as NSString)
+        
+        #expect(await provider.storeData() == nil)
+    }
+    
     // MARK: - Helpers
     
     private func makeImageProvider() throws -> NSItemProvider {
