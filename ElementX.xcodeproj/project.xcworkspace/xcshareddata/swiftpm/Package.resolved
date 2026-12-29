@@ -176,8 +176,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/element-hq/matrix-rust-components-swift",
       "state" : {
-        "revision" : "bfbd775f7c0cd40e220747635e35f0e518d3dc72",
-        "version" : "26.12.22"
+        "revision" : "beaf71591cd8ba49a88327c000785aec91fa5edd",
+        "version" : "26.12.29"
       }
     },
     {
