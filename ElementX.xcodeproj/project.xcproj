@@ -4124,6 +4124,7 @@
             { "path": "BugReportServiceTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "ChatsTabFlowCoordinatorTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "ClassicAppAccountManagerTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
+            { "path": "ClientProxyTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "CompletionSuggestionServiceTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "ComposerToolbarViewModelTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
             { "path": "ContentScannerServiceTests.swift", "target-membership": [ "UnitTests/compile-sources" ] },
